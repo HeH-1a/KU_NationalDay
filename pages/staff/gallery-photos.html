@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gallery photos · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<!-- Gallery photos = the "products" of the media library.
+     Each photo belongs to at most one album (collection) and at most one category.
+     A photo can exist with no album ("Unassigned") or with no category (its category was deleted). -->
+<body class="layout-staff" data-nav="gallery-photos">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Gallery photos</h1>
+            <p>Official photos shown in the public gallery. Organise them into albums and categories.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--outline" type="button" data-dialog-open="bulk-upload-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Bulk upload</button>
+            <a class="btn btn--primary" href="gallery-photo-editor.html?mode=new"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add photo</a>
+          </div>
+        </header>
+
+        <!-- Attention: photos that need organising -->
+        <div class="grid-2">
+          <a class="alert alert--warn" href="?album=none" style="text-decoration:none">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>
+            <div><p class="alert__title">3 photos are not in any album</p><p>Their album was deleted. They stay hidden from album pages until you assign them.</p></div>
+          </a>
+          <a class="alert alert--warn" href="?category=none" style="text-decoration:none">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#tag"/></svg>
+            <div><p class="alert__title">4 photos have no category</p><p>Their category was deleted. Choose a new one when you edit them.</p></div>
+          </a>
+        </div>
+
+        <section class="card">
+          <!-- Filters -->
+          <form class="card__body toolbar" role="search" method="get">
+            <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>
+              <input class="input" type="search" name="q" placeholder="Search title or caption" aria-label="Search photos"></div>
+            <select class="select" name="album" aria-label="Album">
+              <option value="">All albums</option><option value="2026">National Day 2026</option><option value="2025">National Day 2025</option><option value="lumiere">Lumière — light show</option><option value="none">Unassigned (no album)</option>
+            </select>
+            <select class="select" name="category" aria-label="Category">
+              <option value="">All categories</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option><option value="none">No category</option>
+            </select>
+            <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</button>
+          </form>
+
+          <!-- Bulk actions for selected photos: assign / unassign album, set category -->
+          <div class="card__body" style="padding-top:0">
+            <div class="bulk-bar" role="region" aria-label="Bulk actions">
+              <span class="bulk-bar__count">2 photos selected</span>
+              <button class="btn btn--light btn--sm" type="button" data-dialog-open="assign-album-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#link"/></svg>Assign to album</button>
+              <button class="btn btn--light btn--sm" type="button" data-dialog-open="unassign-album-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>Remove from album</button>
+              <button class="btn btn--light btn--sm" type="button" data-dialog-open="set-category-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#tag"/></svg>Set category</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr>
+                <th scope="col" class="select-col"><input type="checkbox" aria-label="Select all photos"></th>
+                <th scope="col">Photo</th><th scope="col">Album</th><th scope="col">Category</th><th scope="col">Uploaded</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" checked aria-label="Select Flag raising at the opening"></td>
+                  <td><div class="cell-main"><span class="ph" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Flag raising at the opening</strong><small>2400 × 1600 · JPG</small></span></div></td>
+                  <td>National Day 2025</td><td><span class="badge">Ceremony</span></td><td class="small">12 Dec 2025</td>
+                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" checked aria-label="Select Lanterns over the courtyard"></td>
+                  <td><div class="cell-main"><span class="ph ph--4" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Lanterns over the courtyard</strong><small>2560 × 1707 · JPG</small></span></div></td>
+                  <td><span class="badge badge--outline"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>Unassigned</span></td><td><span class="badge">Performances</span></td><td class="small">16 Dec 2025</td>
+                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Night market stalls"></td>
+                  <td><div class="cell-main"><span class="ph ph--2" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Night market stalls</strong><small>2400 × 1600 · JPG</small></span></div></td>
+                  <td>National Day 2025</td><td><span class="badge badge--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>Category deleted</span></td><td class="small">16 Dec 2025</td>
+                  <td class="actions"><a class="btn btn--outline btn--sm" href="gallery-photo-editor.html?mode=orphan">Assign category</a></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Ring toss station"></td>
+                  <td><div class="cell-main"><span class="ph ph--5" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Ring toss station</strong><small>1920 × 1280 · WebP</small></span></div></td>
+                  <td>National Day 2025</td><td><span class="badge">Games</span></td><td class="small">16 Dec 2025</td>
+                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Pagination"><span>Showing 1–24 of 50</span><ul class="pagination__pages"><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li></ul></nav>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bulk upload: drag & drop, resized in the browser, uploaded 3 at a time -->
+  <dialog class="dialog dialog--wide" id="bulk-upload-dialog" aria-labelledby="bulk-title">
+    <form data-preview="Upload preview — files are stored in the next phase.">
+      <div class="dialog__header"><div><h2 id="bulk-title">Bulk upload</h2><p>JPG, PNG or WebP up to 4 MB each. Every uploaded photo needs a category.</p></div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
+      <div class="dialog__body">
+        <div class="form-grid">
+          <div class="field"><label class="field__label" for="bu-album">Album<span class="opt">(optional)</span></label>
+            <select class="select" id="bu-album"><option value="">No album (unassigned)</option><option selected>National Day 2026</option><option>National Day 2025</option><option>Lumière — light show</option></select></div>
+          <div class="field"><label class="field__label" for="bu-category">Category<span class="req" aria-hidden="true">*</span></label>
+            <select class="select" id="bu-category" required><option value="">Choose a category…</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option></select></div>
+        </div>
+        <label class="dropzone" for="bu-files">
+          <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>
+          <strong>Drop photos here or choose files</strong>
+          <span class="small">Location data is removed and large photos are resized before upload</span>
+          <input class="visually-hidden" id="bu-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Upload</button></div>
+    </form>
+  </dialog>
+
+  <!-- Assign selected photos to an album (replaces their current album) -->
+  <dialog class="dialog" id="assign-album-dialog" aria-labelledby="assign-title">
+    <form data-preview="Preview only — album assignment is saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="assign-title">Assign 2 photos to an album</h2><p>A photo belongs to one album at a time; this replaces its current album.</p></div></div>
+      <div class="dialog__body"><div class="field"><label class="field__label" for="assign-album">Album</label>
+        <select class="select" id="assign-album" required><option value="">Choose an album…</option><option>National Day 2026</option><option>National Day 2025</option><option>Lumière — light show</option></select></div></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="submit">Assign</button></div>
+    </form>
+  </dialog>
+
+  <!-- Unassign: photos are kept, only the album link is removed -->
+  <dialog class="dialog" id="unassign-album-dialog" aria-labelledby="unassign-title">
+    <div class="dialog__header"><div><h2 id="unassign-title">Remove 2 photos from their album?</h2></div></div>
+    <div class="dialog__body">
+      <ul class="consequences">
+        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>The photos are kept, with their titles and categories.</li>
+        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>They become <strong>Unassigned</strong>. No other album is chosen for them.</li>
+      </ul>
+    </div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="button" data-dialog-close>Remove from album</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="set-category-dialog" aria-labelledby="setcat-title">
+    <form data-preview="Preview only — categories are saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="setcat-title">Set the category of 2 photos</h2></div></div>
+      <div class="dialog__body"><div class="field"><label class="field__label" for="setcat">Category</label>
+        <select class="select" id="setcat" required><option value="">Choose a category…</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option></select></div></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="submit">Set category</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="delete-photo-dialog" aria-labelledby="delete-photo-title">
+    <div class="dialog__header"><div><h2 id="delete-photo-title">Delete this photo?</h2><p>The image file is removed from storage. Its album and category are not affected.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete photo</button></div>
+  </dialog>
+</body>
+</html>

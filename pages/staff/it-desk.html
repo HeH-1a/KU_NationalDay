@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IT Desk results · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+  <script src="../../js/pages/it-desk.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="it-desk">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>IT Desk results</h1>
+            <p>Games are played at the stations; record each guest's total games played and won here. 75% or more qualifies for a teddy bear.</p>
+          </div>
+          <div class="page-header__actions"><a class="btn btn--outline" href="teddy.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bear"/></svg>Teddy bear list</a></div>
+        </header>
+
+        <div class="split--even split">
+          <!-- Find a guest -->
+          <section class="card" aria-labelledby="find-title">
+            <div class="card__header"><h2 class="card__title" id="find-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>Find a guest</h2></div>
+            <div class="card__body stack">
+              <form class="cluster" role="search" data-preview="Search preview — connected in the next phase.">
+                <label class="visually-hidden" for="find-q">Guest ID or name</label>
+                <input class="input input--lg" id="find-q" placeholder="Guest ID or name" style="flex:1 1 200px">
+                <button class="btn btn--sea btn--lg" type="submit">Search</button>
+              </form>
+              <p class="field__hint">An exact Guest ID opens the guest directly; otherwise up to 8 matches are listed.</p>
+              <ul class="list-plain card">
+                <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>8 played · 6 won</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
+                <li class="list-row"><span class="code-tag">G-1104</span><div class="list-row__main"><strong>Maryam Saleh</strong><small>No results yet</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Result recorder -->
+          <section class="card" aria-labelledby="record-title">
+            <div class="card__header">
+              <h2 class="card__title" id="record-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</h2>
+              <span class="cell-main"><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
+            </div>
+            <form class="card__body form" id="recorder" data-preview="Preview only — results are saved in the next phase.">
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field__label" for="played">Games played</label>
+                  <div class="stepper" data-stepper>
+                    <button type="button" data-step="-1" aria-label="One less played"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#minus"/></svg></button>
+                    <input id="played" type="number" min="0" max="500" value="8" inputmode="numeric">
+                    <button type="button" data-step="1" aria-label="One more played"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="won">Games won</label>
+                  <div class="stepper" data-stepper>
+                    <button type="button" data-step="-1" aria-label="One less won"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#minus"/></svg></button>
+                    <input id="won" type="number" min="0" max="500" value="6" inputmode="numeric">
+                    <button type="button" data-step="1" aria-label="One more won"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stack-sm" aria-live="polite">
+                <div class="cluster cluster--between"><span>Win rate</span><strong class="tabular" data-win-rate>75%</strong></div>
+                <div class="progress" style="margin-top:var(--s-4)"><div class="progress__bar progress__bar--ok" data-win-bar style="width:75%"></div><span class="progress__marker" style="inset-inline-start:75%" data-label="75%"></span></div>
+                <p data-eligibility><span class="badge badge--ok">Qualifies for a teddy bear</span></p>
+                <p class="field__error" data-won-error hidden><svg class="icon icon--sm" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>Games won can't be more than games played.</p>
+              </div>
+
+              <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><p>Once the teddy bear is collected, only an administrator can change this guest's results.</p></div>
+              <div class="form-actions"><button class="btn btn--primary" type="submit" data-save>Save results</button></div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Records table -->
+        <section class="card" aria-labelledby="records-title">
+          <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge">198 guests</span></div>
+          <div class="card__body stack" style="padding-bottom:0">
+            <nav class="chips" aria-label="Filter results">
+              <a class="chip is-active" href="#">All</a><a class="chip" href="#">Eligible</a><a class="chip" href="#">Not eligible</a><a class="chip" href="#">To collect</a><a class="chip" href="#">Collected</a>
+            </nav>
+            <div class="input-group"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg><input class="input" type="search" placeholder="Search by Guest ID or name" aria-label="Search results"></div>
+          </div>
+          <div class="table-wrap" style="margin-top:var(--s-4)">
+            <table class="table">
+              <thead><tr><th scope="col">Guest</th><th scope="col" class="num">Played</th><th scope="col" class="num">Won</th><th scope="col" class="num">Win rate</th><th scope="col">Teddy bear</th><th scope="col">Updated</th></tr></thead>
+              <tbody>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td class="num">8</td><td class="num">6</td><td class="num">75%</td><td><span class="badge badge--ok">Collected</span></td><td class="small muted">19:04</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><strong>Hussain Jaffar</strong></div></td><td class="num">10</td><td class="num">8</td><td class="num">80%</td><td><span class="badge badge--warn">To collect</span></td><td class="small muted">18:52</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1012</span><strong>Fatima Ahmed</strong></div></td><td class="num">10</td><td class="num">7</td><td class="num">70%</td><td><span class="badge">Not eligible</span></td><td class="small muted">18:40</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1150</span><strong>Yousif Abdulla</strong></div></td><td class="num">4</td><td class="num">3</td><td class="num">75%</td><td><span class="badge badge--warn">To collect</span></td><td class="small muted">18:31</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

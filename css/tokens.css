@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Design tokens — KU National Day 2026
+   Identity: "Pearl & Sea" — Bahrain's pearling heritage (deep sea, pearl
+   white) with the national flag red as the single strong accent.
+   ========================================================================== */
+
+:root {
+  /* Sea — primary brand surfaces */
+  --c-sea-950: #061b27;
+  --c-sea-900: #0a2b3d;
+  --c-sea-800: #0f3b53;
+  --c-sea-700: #15516d;
+  --c-sea-600: #1c6a86;
+  --c-sea-200: #bcd9e3;
+  --c-sea-100: #e3f0f4;
+  --c-sea-50:  #f1f7f9;
+
+  /* Flag red — accent, calls to action */
+  --c-flag:     #ce1126;
+  --c-flag-600: #a90e1f;
+  --c-flag-100: #f9d3d8;
+  --c-flag-50:  #fdecee;
+
+  /* Pearl — page backgrounds and soft fills */
+  --c-pearl:     #f7f5f0;
+  --c-pearl-200: #ece8df;
+  --c-pearl-300: #ddd7ca;
+  --c-white:     #ffffff;
+
+  /* Text and lines */
+  --c-ink:   #14212b;
+  --c-muted: #5b6b76;
+  --c-line:  #dce3e7;
+
+  /* Status */
+  --c-ok:      #1f8a5b;
+  --c-ok-50:   #e6f5ee;
+  --c-warn:    #9a5b00;
+  --c-warn-50: #fff4e0;
+  --c-warn-line: #f0cf95;
+
+  /* Ranks */
+  --c-rank-silver:   #aeb9c0;
+  --c-rank-gold:     #d2a443;
+  --c-rank-platinum: #7f9aa8;
+  --c-rank-crystal:  #4fc0d8;
+
+  /* Typography — both families support Arabic */
+  --font-display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Rubik", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius:    14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(6, 27, 39, .06), 0 2px 8px rgba(6, 27, 39, .05);
+  --shadow-2: 0 12px 32px rgba(6, 27, 39, .14);
+  --ring: 0 0 0 3px rgba(28, 106, 134, .25);
+
+  /* Spacing scale */
+  --s-1: .25rem;
+  --s-2: .5rem;
+  --s-3: .75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  /* Layout */
+  --container: 1200px;
+  --sidebar-w: 272px;
+  --header-h: 72px;
+}

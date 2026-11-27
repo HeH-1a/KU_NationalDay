@@ -1,0 +1,38 @@
+<!-- Component: site header for a signed-in guest -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header no-print">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{root}}pages/guest/pass.html">
+      <img class="brand__mark" src="{{root}}assets/images/brand-mark.svg" alt="" width="40" height="40">
+      <span class="brand__text"><strong>KU National Day</strong><small>Guest portal</small></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Guest">
+      <button class="icon-btn site-nav__close" type="button" data-drawer-toggle="site-nav" aria-label="Close menu">
+        <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#x"/></svg>
+      </button>
+      <ul class="site-nav__list">
+        <li><a data-nav-id="pass" href="{{root}}pages/guest/pass.html">My pass</a></li>
+        <li><a data-nav-id="rewards" href="{{root}}pages/guest/rewards.html">Rewards</a></li>
+        <li><a data-nav-id="photos" href="{{root}}pages/guest/photos.html">My photos</a></li>
+        <li><a data-nav-id="programme" href="{{root}}pages/public/programme.html">Programme</a></li>
+        <li><a data-nav-id="gallery" href="{{root}}pages/public/gallery.html">Gallery</a></li>
+        <li><a data-nav-id="profile" href="{{root}}pages/guest/profile.html">Profile</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="btn btn--ghost btn--sm" type="button" data-locale-toggle>
+          <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#globe"/></svg>
+          <span data-locale-label>العربية</span>
+        </button>
+        <a class="btn btn--outline btn--sm" href="{{root}}pages/public/login.html">
+          <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#log-out"/></svg>
+          Sign out
+        </a>
+      </div>
+    </nav>
+
+    <button class="icon-btn site-header__menu" type="button" data-drawer-toggle="site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#menu"/></svg>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guest sign in · KU National Day</title>
+  <meta name="theme-color" content="#0a2b3d">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body data-nav="login">
+  <div data-include="site-header"></div>
+
+  <main id="main" class="container auth">
+    <section class="card auth__card" aria-labelledby="page-title">
+      <span class="eyebrow">Guest portal</span>
+      <h1 id="page-title">Welcome back</h1>
+      <p class="muted" style="margin-bottom:var(--s-5)">Sign in to see your pass, rank, game results and prizes.</p>
+
+      <!-- Possible server messages (phase 2): pending application, not approved, too many attempts -->
+      <div class="alert alert--warn" role="alert" style="margin-bottom:var(--s-4)" hidden>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#clock"/></svg>
+        <div><p class="alert__title">Your application is still pending</p><p>The organisers haven't reviewed it yet. Please try again later.</p></div>
+      </div>
+
+      <!-- On success: redirect to ?next= (same-site paths only) or to My pass -->
+      <form class="form" action="../guest/pass.html" method="get">
+        <div class="field">
+          <label class="field__label" for="login-id">Guest ID, mobile number or email</label>
+          <input class="input ltr" id="login-id" name="identifier" autocomplete="username" placeholder="G-1001" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="login-password">Password</label>
+          <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="field__hint">Forgot your password? Ask an event administrator at the IT Desk to reset it for you.</p>
+        </div>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#log-in"/></svg>Sign in
+        </button>
+      </form>
+    </section>
+
+    <aside class="auth__aside" aria-labelledby="new-title">
+      <div class="pearl-field" aria-hidden="true"></div>
+      <div class="stack" style="position:relative">
+        <h2 id="new-title">New here?</h2>
+        <p>Choose how you're joining the celebration and register online.</p>
+        <div class="stack-sm">
+          <a class="choice" href="register.html?type=student"><span class="choice__title">Student</span><span class="choice__text">Register with your university email</span></a>
+          <a class="choice" href="register.html?type=visitor"><span class="choice__title">Visitor or family</span><span class="choice__text">Bring your children along on one account</span></a>
+          <a class="choice" href="register.html?type=graduate"><span class="choice__title">Graduate</span><span class="choice__text">Register with your previous student ID</span></a>
+          <a class="choice" href="register.html?type=staff"><span class="choice__title">University staff</span><span class="choice__text">Register with your university email</span></a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div data-include="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Application · Registrations · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="registrations">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li><li aria-current="page">Saeed Al-Mannai</li></ol>
+            <div class="cluster"><h1>Saeed Al-Mannai</h1><span class="badge badge--warn badge--dot">Pending</span></div>
+            <p>Visitor · family application · submitted 26 Nov 2026, 10:42</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--danger" type="button" data-dialog-open="reject-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Reject</button>
+            <button class="btn btn--success" type="button" data-dialog-open="approve-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</button>
+          </div>
+        </header>
+
+        <div class="split">
+          <section class="card" aria-labelledby="details-title">
+            <div class="card__header"><h2 class="card__title" id="details-title">Application details</h2></div>
+            <div class="card__body">
+              <dl class="kv">
+                <dt>Type</dt><dd>Visitor</dd>
+                <dt>Full name</dt><dd>Saeed Al-Mannai</dd>
+                <dt>Mobile</dt><dd class="ltr">+973 3900 1122</dd>
+                <dt>Email</dt><dd class="ltr">saeed.mannai@example.com</dd>
+                <dt>Family</dt><dd>Yes — 3 children (4 people)</dd>
+                <dt>Signs in with</dt><dd>Mobile number</dd>
+              </dl>
+            </div>
+          </section>
+
+          <aside class="card" aria-labelledby="review-title">
+            <div class="card__header"><h2 class="card__title" id="review-title">Review</h2></div>
+            <div class="card__body">
+              <dl class="kv">
+                <dt>Status</dt><dd>Pending</dd>
+                <dt>Reviewed by</dt><dd class="muted">—</dd>
+                <dt>Reviewed at</dt><dd class="muted">—</dd>
+                <dt>Reason</dt><dd class="muted">—</dd>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Holder and children; Guest IDs appear after approval -->
+        <section class="card" aria-labelledby="members-title">
+          <div class="card__header"><h2 class="card__title" id="members-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>People on this application</h2></div>
+          <ul class="list-plain">
+            <li class="list-row"><span class="avatar">SA</span><div class="list-row__main"><strong>Saeed Al-Mannai</strong><small>Account holder</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">1</span><div class="list-row__main"><strong>Hamad Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">2</span><div class="list-row__main"><strong>Shaikha Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">3</span><div class="list-row__main"><strong>Rashid Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
+    <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p>4 Guest IDs will be created (the applicant and 3 children). The applicant can then sign in.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-dialog-close>Approve</button></div>
+  </dialog>
+  <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">
+    <form class="form" data-preview="Preview only — rejection is connected in the next phase.">
+      <div class="dialog__header"><div><h2 id="reject-title">Reject this application?</h2><p>The applicant's email, phone and student ID become available to register again.</p></div></div>
+      <div class="dialog__body">
+        <div class="field"><label class="field__label" for="reject-reason">Reason<span class="opt">(optional)</span></label><textarea class="textarea" id="reject-reason" maxlength="300"></textarea></div>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="submit">Reject</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

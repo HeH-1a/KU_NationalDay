@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Announcements · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="announcements">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Announcements</h1>
+            <p>Published news appears on the home page (2 newest) and on guests' pass pages (5 newest).</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--primary" type="button" data-dialog-open="announcement-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New announcement</button>
+          </div>
+        </header>
+
+        <section class="stack" aria-label="Announcements">
+          <article class="card">
+            <div class="card__header"><div><h2 class="card__title">Grand prize draw at 20:00</h2><p class="card__subtitle">16 Dec 2026 · Event Administrator</p></div><span class="badge badge--ok">Published</span></div>
+            <div class="card__body"><p class="muted">Be at the main stage — winners must be present to collect their prize.</p></div>
+            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-announcement-dialog">Delete</button></div>
+          </article>
+          <article class="card">
+            <div class="card__header"><div><h2 class="card__title">Parking update for the evening</h2><p class="card__subtitle">Draft · last edited 25 Nov 2026</p></div><span class="badge">Draft</span></div>
+            <div class="card__body"><p class="muted">Additional parking will be available at the north car park from 15:30.</p></div>
+            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-announcement-dialog">Delete</button></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog dialog--wide" id="announcement-dialog" aria-labelledby="announcement-title">
+    <form data-preview="Preview only — announcements are saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="announcement-title">Announcement</h2></div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
+      <div class="dialog__body form-grid">
+        <div class="field"><label class="field__label" for="an-title-en">Title (English)<span class="req" aria-hidden="true">*</span></label><input class="input" id="an-title-en" required maxlength="120"></div>
+        <div class="field"><label class="field__label" for="an-title-ar">Title (Arabic)<span class="opt">(optional)</span></label><input class="input" id="an-title-ar" dir="rtl" lang="ar" maxlength="120"></div>
+        <div class="field"><label class="field__label" for="an-body-en">Text (English)<span class="req" aria-hidden="true">*</span></label><textarea class="textarea" id="an-body-en" required maxlength="1000"></textarea></div>
+        <div class="field"><label class="field__label" for="an-body-ar">Text (Arabic)<span class="opt">(optional)</span></label><textarea class="textarea" id="an-body-ar" dir="rtl" lang="ar" maxlength="1000"></textarea></div>
+        <label class="switch span-2"><input type="checkbox" checked> Published</label>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="delete-announcement-dialog" aria-labelledby="delete-announcement-title">
+    <div class="dialog__header"><div><h2 id="delete-announcement-title">Delete this announcement?</h2><p>It disappears from the home page and guest pages.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete</button></div>
+  </dialog>
+</body>
+</html>

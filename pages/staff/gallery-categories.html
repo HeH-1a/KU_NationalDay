@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Categories · Gallery · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<!-- Gallery categories. Deleting a category deletes ONLY the category.
+     Photos that used it are kept with category = null; no fallback category is assigned.
+     New photos must still choose a category. -->
+<body class="layout-staff" data-nav="gallery-categories">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Categories</h1>
+            <p>Categories become filter chips on album pages. Every new photo needs one.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--primary" type="button" data-dialog-open="category-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New category</button>
+          </div>
+        </header>
+
+        <div class="split">
+          <section class="card" aria-labelledby="list-title">
+            <div class="card__header"><h2 class="card__title" id="list-title">Gallery categories</h2><span class="badge">4</span></div>
+            <div class="table-wrap">
+              <table class="table" style="min-width:560px">
+                <thead><tr><th scope="col">Name</th><th scope="col">Arabic</th><th scope="col" class="num">Photos</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Ceremony</strong></td><td lang="ar" dir="rtl">المراسم</td><td class="num"><a href="gallery-photos.html?category=ceremony">14</a></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="category-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-category-dialog">Delete</button></td></tr>
+                  <tr><td><strong>Heritage</strong></td><td lang="ar" dir="rtl">التراث</td><td class="num"><a href="gallery-photos.html?category=heritage">12</a></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="category-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-category-dialog">Delete</button></td></tr>
+                  <tr><td><strong>Performances</strong></td><td lang="ar" dir="rtl">العروض</td><td class="num"><a href="gallery-photos.html?category=performances">11</a></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="category-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-category-dialog">Delete</button></td></tr>
+                  <tr><td><strong>Games</strong></td><td class="muted">—</td><td class="num"><a href="gallery-photos.html?category=games">9</a></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="category-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-category-dialog">Delete</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="stack">
+            <a class="alert alert--warn" href="gallery-photos.html?category=none" style="text-decoration:none">
+              <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#tag"/></svg>
+              <div><p class="alert__title">4 photos have no category</p><p>Their category was deleted. Open them to choose a new one.</p></div>
+            </a>
+            <section class="card card--soft" aria-labelledby="rules-title">
+              <div class="card__body stack-sm">
+                <h2 class="card__title" id="rules-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg>How deleting works</h2>
+                <p class="small muted">Deleting a category never deletes photos. Those photos keep everything else and simply have no category until an administrator assigns one.</p>
+                <p class="small muted">Programme activities use a fixed list of activity categories, managed with the programme.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="category-dialog" aria-labelledby="category-title">
+    <form data-preview="Preview only — categories are saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="category-title">Category</h2><p>Renaming a category updates every photo that uses it.</p></div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
+      <div class="dialog__body">
+        <div class="field"><label class="field__label" for="cat-en">Name (English)<span class="req" aria-hidden="true">*</span></label><input class="input" id="cat-en" required maxlength="40"><p class="field__hint">Must be unique.</p></div>
+        <div class="field"><label class="field__label" for="cat-ar">Name (Arabic)<span class="opt">(optional)</span></label><input class="input" id="cat-ar" dir="rtl" lang="ar" maxlength="40"></div>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save category</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="delete-category-dialog" aria-labelledby="delete-category-title">
+    <div class="dialog__header"><div><h2 id="delete-category-title">Delete the category “Heritage”?</h2><p>Only the category is deleted.</p></div></div>
+    <div class="dialog__body">
+      <ul class="consequences">
+        <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg><span><strong>Deleted:</strong> the category “Heritage”.</span></li>
+        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg><span><strong>Kept:</strong> its 12 photos, in their current albums.</span></li>
+        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#tag"/></svg><span>Those photos will have <strong>no category</strong>. No other category is assigned; you choose a new one when you edit each photo.</span></li>
+      </ul>
+    </div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete category, keep photos</button></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KU National Day">
+  <!-- Placeholder event mark: a pearl over the sea with the flag-red arc.
+       Replace with the official Kingdom University artwork when available. -->
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#15516d"/>
+      <stop offset="1" stop-color="#061b27"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".38" cy=".34" r=".7">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#ece8df"/>
+      <stop offset="1" stop-color="#bcd9e3"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#sea)"/>
+  <path d="M10 46c6 3 11 3 16 0s10-3 15 0 10 3 13 0v8H10z" fill="#1c6a86" opacity=".7"/>
+  <path d="M14 30a18 18 0 0136 0" fill="none" stroke="#ce1126" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="31" r="10" fill="url(#pearl)"/>
+</svg>

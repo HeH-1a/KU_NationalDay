@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Staff accounts · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="team">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Staff accounts</h1>
+            <p>Staff accounts are deactivated rather than deleted, so the activity log keeps who did what.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--primary" type="button" data-dialog-open="staff-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Add staff member</button>
+          </div>
+        </header>
+
+        <!-- Role descriptions -->
+        <section class="grid-3" aria-label="Roles">
+          <article class="card card--soft"><div class="card__body stack-sm"><span class="badge badge--sea">Administrator</span><p class="small muted">Everything: approvals, guests, draw, winners, ranks, content, gallery, staff and settings.</p></div></article>
+          <article class="card card--soft"><div class="card__body stack-sm"><span class="badge badge--info">Reception</span><p class="small muted">Reception desk: register walk-ins and check guests in.</p></div></article>
+          <article class="card card--soft"><div class="card__body stack-sm"><span class="badge badge--ok">IT Desk</span><p class="small muted">Reception, plus recording game results and handing out teddy bears.</p></div></article>
+        </section>
+
+        <section class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td><div class="cell-main"><span class="avatar">EA</span><strong>Event Administrator</strong><span class="badge badge--info">You</span></div></td><td class="ltr">admin</td><td><span class="badge badge--sea">Administrator</span></td><td><span class="badge badge--ok">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+                <tr><td><div class="cell-main"><span class="avatar">RC</span><strong>Reem Coordinator</strong></div></td><td class="ltr">reception1</td><td><span class="badge badge--info">Reception</span></td><td><span class="badge badge--ok">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+                <tr><td><div class="cell-main"><span class="avatar">IT</span><strong>IT Desk 1</strong></div></td><td class="ltr">itdesk1</td><td><span class="badge badge--ok">IT Desk</span></td><td><span class="badge badge--ok">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+                <tr><td><div class="cell-main"><span class="avatar">VT</span><strong>Volunteer Team</strong></div></td><td class="ltr">volunteer</td><td><span class="badge badge--info">Reception</span></td><td><span class="badge badge--danger">Inactive</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="staff-dialog" aria-labelledby="staff-title">
+    <form data-preview="Preview only — staff accounts are saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="staff-title">Staff member</h2><p>Changing the role or deactivating signs the person out.</p></div>
+        <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
+      <div class="dialog__body">
+        <div class="field"><label class="field__label" for="s-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-name" required maxlength="80"></div>
+        <div class="field"><label class="field__label" for="s-user">Username<span class="req" aria-hidden="true">*</span></label><input class="input ltr" id="s-user" required pattern="[a-z0-9._\-]{3,32}"><p class="field__hint">3–32 lowercase letters, digits, dots, dashes or underscores.</p></div>
+        <div class="field"><label class="field__label" for="s-role">Role<span class="req" aria-hidden="true">*</span></label><select class="select" id="s-role"><option value="admin">Administrator</option><option value="reception" selected>Reception</option><option value="itdesk">IT Desk</option></select></div>
+        <div class="field"><label class="field__label" for="s-pass">Password<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-pass" type="password" autocomplete="new-password" minlength="8"><p class="field__hint">Only when creating. At least 8 characters with a letter and a digit.</p></div>
+        <label class="switch"><input type="checkbox" checked> Active</label>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="password-dialog" aria-labelledby="password-title">
+    <form data-preview="Preview only — passwords are saved in the next phase.">
+      <div class="dialog__header"><div><h2 id="password-title">Set a new password</h2><p>The staff member is signed out everywhere.</p></div></div>
+      <div class="dialog__body"><div class="field"><label class="field__label" for="sp-new">New password</label><input class="input" id="sp-new" type="password" autocomplete="new-password" minlength="8" required></div></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="submit">Set password</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reception desk · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="reception">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Reception desk</h1>
+            <p>Register walk-in guests and check guests in by Guest ID or QR code.</p>
+          </div>
+        </header>
+
+        <div class="split--even split">
+          <!-- Check in -->
+          <section class="card" aria-labelledby="checkin-title">
+            <div class="card__header"><h2 class="card__title" id="checkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Check a guest in</h2></div>
+            <div class="card__body stack">
+              <form class="cluster" role="search" data-preview="Lookup preview — guest search is connected in the next phase.">
+                <label class="visually-hidden" for="checkin-code">Guest ID</label>
+                <input class="input input--code input--lg" id="checkin-code" placeholder="G-1001" style="flex:1 1 180px" autocomplete="off">
+                <button class="btn btn--sea btn--lg" type="submit">Find</button>
+                <button class="btn btn--outline btn--lg" type="button" data-dialog-open="scan-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#scan"/></svg>Scan QR</button>
+              </form>
+              <p class="field__hint">Accepts G-1001, g1001, 1001 or a scanned pass (NDG:G-1001).</p>
+
+              <!-- Guest card returned by the lookup -->
+              <article class="card card--soft" aria-live="polite">
+                <div class="card__body stack-sm">
+                  <div class="cluster cluster--between">
+                    <div class="cell-main"><span class="avatar">HJ</span><span><strong>Hussain Jaffar</strong><small class="code-tag">G-1078</small></span></div>
+                    <span class="badge badge--warn">Not checked in this year</span>
+                  </div>
+                  <div class="meta"><span>Student</span><span>Silver rank</span><span>Registered online</span></div>
+                  <button class="btn btn--success btn--lg btn--block" type="button">
+                    <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Check in for 2026
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Register a walk-in -->
+          <section class="card" aria-labelledby="walkin-title">
+            <div class="card__header"><h2 class="card__title" id="walkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Register a walk-in</h2></div>
+            <form class="card__body form" data-preview="Preview only — desk registration is connected in the next phase.">
+              <div class="form-grid">
+                <div class="field span-2"><label class="field__label" for="w-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="w-name" required maxlength="80"></div>
+                <div class="field"><label class="field__label" for="w-phone">Mobile<span class="opt">(optional)</span></label><input class="input ltr" id="w-phone" type="tel" placeholder="+973 3xxx xxxx"></div>
+                <div class="field"><label class="field__label" for="w-email">Email<span class="opt">(optional)</span></label><input class="input ltr" id="w-email" type="email"></div>
+                <div class="field"><label class="field__label" for="w-category">Category<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="w-category" required><option value="visitor" selected>Visitor</option><option value="student">Student</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select></div>
+                <div class="field"><label class="field__label" for="w-notes">Notes<span class="opt">(optional)</span></label><input class="input" id="w-notes" maxlength="300"></div>
+              </div>
+              <label class="switch"><input type="checkbox" checked> Check in now</label>
+              <div class="form-actions"><button class="btn btn--primary" type="submit">Register guest</button></div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Result after a desk registration: shown once, printable -->
+        <section class="card" aria-labelledby="created-title">
+          <div class="card__header"><h2 class="card__title" id="created-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Guest registered</h2><span class="badge badge--ok">Checked in</span></div>
+          <div class="card__body cluster" style="gap:var(--s-6);align-items:center">
+            <div class="qr-box" style="border:1px solid var(--c-line)"><img src="../../assets/images/qr-placeholder.svg" alt="QR code for G-1188" width="128" height="128"></div>
+            <dl class="kv" style="flex:1">
+              <dt>Name</dt><dd>Khalid Mansoor</dd>
+              <dt>Guest ID</dt><dd><span class="code-tag" style="font-size:1.1rem">G-1188</span></dd>
+              <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem">kP7mRt4x</span> <span class="small muted">— shown only once; ask the guest to change it</span></dd>
+            </dl>
+          </div>
+          <div class="card__footer">
+            <button class="btn btn--outline" type="button" data-print><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#printer"/></svg>Print</button>
+            <button class="btn btn--sea" type="button">Register another</button>
+          </div>
+        </section>
+
+        <!-- Most recent guests -->
+        <section class="card" aria-labelledby="recent-title">
+          <div class="card__header"><h2 class="card__title" id="recent-title">Recent guests</h2><span class="small muted">Last 8</span></div>
+          <ul class="list-plain">
+            <li class="list-row"><span class="code-tag">G-1188</span><div class="list-row__main"><strong>Khalid Mansoor</strong><small>Visitor · <span class="ltr">+973 3355 1020</span></small></div><span class="badge badge--ok">Checked in</span></li>
+            <li class="list-row"><span class="code-tag">G-1187</span><div class="list-row__main"><strong>Zainab Ebrahim</strong><small>Visitor · no contact details</small></div><span class="badge badge--ok">Checked in</span></li>
+            <li class="list-row"><span class="code-tag">G-1186</span><div class="list-row__main"><strong>Ali Hassan</strong><small>Child of G-1184</small></div><span class="badge">Not checked in</span></li>
+            <li class="list-row"><span class="code-tag">G-1185</span><div class="list-row__main"><strong>Noora Hassan</strong><small>Child of G-1184</small></div><span class="badge">Not checked in</span></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- QR scanner (camera, rear lens) — connected in phase 2 -->
+  <dialog class="dialog" id="scan-dialog" aria-labelledby="scan-title">
+    <div class="dialog__header"><div><h2 id="scan-title">Scan a guest pass</h2><p>Point the camera at the QR code on the guest's pass.</p></div>
+      <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
+    <div class="dialog__body">
+      <div class="scanner-view"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#camera"/></svg></div>
+    </div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Stop scanning</button></div>
+  </dialog>
+</body>
+</html>

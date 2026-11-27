@@ -1,0 +1,241 @@
+/**
+ * i18n.js — English ⇄ Arabic switching for every page.
+ *
+ * How it works (gettext style): the English text written in the HTML is the
+ * key; js/i18n/ar.js maps each English string to its Arabic translation.
+ *  - Translates text nodes and the attributes placeholder, aria-label, title,
+ *    alt, label, data-preview and value (text inputs).
+ *  - A MutationObserver also translates anything added later: shared
+ *    components, toasts, and text changed by page scripts.
+ *  - Switching back restores the original English exactly.
+ *  - The saved language is applied before the page is drawn (this script is
+ *    loaded synchronously in <head>), so there is no flash of English.
+ *
+ * Never translated: <script>/<style>, [translate="no"], .code-tag, .mono,
+ * .ltr (emails, phone numbers, Guest IDs) and elements already in Arabic
+ * (lang="ar"). Elements with data-en="…" show that English text while the
+ * page is in Arabic (used for the "other language" subtitles).
+ *
+ * Public API: window.KUND_I18N.setLocale("ar"|"en"), .locale(), .t(english)
+ */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "kund-locale";
+  var AR = window.KUND_AR || {};
+  var html = document.documentElement;
+  var ATTRS = ["placeholder", "aria-label", "title", "alt", "label", "data-preview", "value"];
+  var TEXT_INPUTS = { "": 1, text: 1, search: 1 };
+  var SKIP = 'script,style,[translate="no"],[data-locale-label],.code-tag,.mono,.ltr,[lang="ar"]:not(html)';
+
+  var textOriginals = new WeakMap();   // Text node → { en, ar }
+  var attrOriginals = new WeakMap();   // Element → { attrName: { en, ar } }
+  var swapOriginals = new WeakMap();   // [data-en] element → { html, lang, dir }
+  var titleOriginal = null;
+
+  function readPref() { try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } }
+  function writePref(v) { try { window.localStorage.setItem(STORAGE_KEY, v); } catch (e) { /* ignore */ } }
+
+  var locale = readPref() === "ar" ? "ar" : "en";
+
+  /* ---------- Lookup ---------- */
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+
+  function lookup(en) {
+    var key = norm(en);
+    if (!key) return null;
+    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : null;
+  }
+
+  // Keep the original leading/trailing spaces so inline text still flows
+  function withSpacing(original, translated) {
+    var lead = original.match(/^\s*/)[0];
+    var trail = original.match(/\s*$/)[0];
+    return lead + translated + trail;
+  }
+
+  // Titles are built from segments: "Guests · Staff · KU National Day"
+  function translateSegments(text) {
+    return text.split(" · ").map(function (part) {
+      var ar = lookup(part);
+      return ar === null ? part : ar;
+    }).join(" · ");
+  }
+
+  function t(en) {
+    if (locale !== "ar") return en;
+    var ar = lookup(en);
+    return ar === null ? en : ar;
+  }
+
+  function isSkipped(el) { return !el || !!el.closest(SKIP); }
+
+  /* ---------- Text nodes ---------- */
+  function applyText(node) {
+    var parent = node.parentElement;
+    if (!parent) return;
+    if (parent.tagName === "TITLE") { applyTitle(); return; }
+    if (isSkipped(parent)) return;
+
+    var record = textOriginals.get(node);
+    var current = node.nodeValue;
+
+    if (locale === "ar") {
+      if (record && current === record.ar) return;          // already translated
+      var ar = lookup(current);
+      if (ar === null) return;
+      var value = withSpacing(current, ar);
+      textOriginals.set(node, { en: current, ar: value });
+      node.nodeValue = value;
+    } else if (record && current === record.ar) {
+      node.nodeValue = record.en;
+    }
+  }
+
+  /* ---------- Attributes ---------- */
+  function translatable(el, name) {
+    if (name !== "value") return true;
+    if (el.tagName !== "INPUT") return false;
+    return TEXT_INPUTS.hasOwnProperty((el.getAttribute("type") || "").toLowerCase());
+  }
+
+  function applyAttr(el, name) {
+    if (!el.hasAttribute(name) || !translatable(el, name)) return;
+    // aria-label/title on a skipped element still belong to the UI, except data/code elements
+    if (name !== "aria-label" && name !== "title" && isSkipped(el)) return;
+    if ((name === "aria-label" || name === "title") && el.closest("script,style,[translate=\"no\"]")) return;
+
+    var records = attrOriginals.get(el) || {};
+    var record = records[name];
+    var current = el.getAttribute(name);
+
+    if (locale === "ar") {
+      if (record && current === record.ar) return;
+      var ar = lookup(current);
+      if (ar === null) return;
+      records[name] = { en: current, ar: ar };
+      attrOriginals.set(el, records);
+      el.setAttribute(name, ar);
+    } else if (record && current === record.ar) {
+      el.setAttribute(name, record.en);
+    }
+  }
+
+  /* ---------- "Other language" subtitles: data-en ---------- */
+  function applySwap(el) {
+    if (locale === "ar") {
+      if (swapOriginals.has(el)) return;
+      swapOriginals.set(el, { html: el.innerHTML, lang: el.getAttribute("lang"), dir: el.getAttribute("dir") });
+      el.textContent = el.getAttribute("data-en");
+      el.setAttribute("lang", "en");
+      el.setAttribute("dir", "ltr");
+    } else if (swapOriginals.has(el)) {
+      var o = swapOriginals.get(el);
+      swapOriginals.delete(el);
+      el.innerHTML = o.html;
+      if (o.lang) el.setAttribute("lang", o.lang); else el.removeAttribute("lang");
+      if (o.dir) el.setAttribute("dir", o.dir); else el.removeAttribute("dir");
+    }
+  }
+
+  /* ---------- Title ---------- */
+  function applyTitle() {
+    var current = document.title;
+    if (locale === "ar") {
+      if (titleOriginal && current === titleOriginal.ar) return;
+      var ar = translateSegments(current);
+      titleOriginal = { en: current, ar: ar };
+      if (ar !== current) document.title = ar;
+    } else if (titleOriginal && current === titleOriginal.ar) {
+      document.title = titleOriginal.en;
+    }
+  }
+
+  /* ---------- Language-name labels on the switch button ---------- */
+  function applyLabel(el) {
+    el.textContent = locale === "ar" ? "English" : "العربية";
+  }
+
+  /* ---------- Walk a subtree ---------- */
+  function walk(root) {
+    if (root.nodeType === Node.TEXT_NODE) { applyText(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+
+    var elements = [root].concat(Array.prototype.slice.call(root.querySelectorAll("*")));
+    elements.forEach(function (el) {
+      if (el.hasAttribute("data-locale-label")) applyLabel(el);
+      if (el.hasAttribute("data-en")) applySwap(el);
+      for (var i = 0; i < ATTRS.length; i++) {
+        if (el.hasAttribute(ATTRS[i])) applyAttr(el, ATTRS[i]);
+      }
+    });
+
+    // Collect first, then change: translating a node (e.g. the <title>, whose
+    // text node is replaced) must not cut the walk short.
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(applyText);
+  }
+
+  /* ---------- Watch for new or changed content ---------- */
+  var observer = new MutationObserver(function (mutations) {
+    if (locale !== "ar") return;
+    mutations.forEach(function (m) {
+      if (m.type === "characterData") applyText(m.target);
+      else if (m.type === "attributes") applyAttr(m.target, m.attributeName);
+      else m.addedNodes.forEach(walk);
+    });
+  });
+  observer.observe(html, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ATTRS
+  });
+
+  /* ---------- Switching ---------- */
+  function setDocumentLocale() {
+    html.setAttribute("lang", locale);
+    html.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+  }
+
+  function setLocale(next) {
+    locale = next === "ar" ? "ar" : "en";
+    writePref(locale);
+    setDocumentLocale();
+    walk(document.documentElement);
+    applyTitle();
+    document.dispatchEvent(new CustomEvent("locale:change", { detail: { locale: locale } }));
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-locale-toggle]")) return;
+    setLocale(locale === "ar" ? "en" : "ar");
+  });
+
+  /* ---------- Initial state (runs in <head>, before the body is drawn) ---------- */
+  setDocumentLocale();
+  if (locale === "ar") {
+    // Hide the body until the first pass so English never flashes
+    var style = document.createElement("style");
+    style.textContent = "html.i18n-pending body{visibility:hidden}";
+    document.head.appendChild(style);
+    html.classList.add("i18n-pending");
+    var reveal = function () { html.classList.remove("i18n-pending"); };
+    document.addEventListener("DOMContentLoaded", function () {
+      walk(document.documentElement);
+      applyTitle();
+      reveal();
+    });
+    setTimeout(reveal, 2000); // safety net
+  }
+
+  window.KUND_I18N = {
+    setLocale: setLocale,
+    locale: function () { return locale; },
+    t: t
+  };
+})();

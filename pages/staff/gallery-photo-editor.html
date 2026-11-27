@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Photo editor · Gallery · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+  <script src="../../js/pages/photo-editor.js" defer></script>
+</head>
+<!-- One editor for three situations (?mode=):
+       new    → creating a photo: image and Category are required
+       edit   → editing a photo that has a category: Category stays required
+       orphan → editing a photo whose category was deleted: the editor says so,
+                Category is empty (no fallback is chosen) and the admin picks a new one.
+                The photo can also be saved without a category — e.g. to fix only its title. -->
+<body class="layout-staff" data-nav="gallery-photos">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <ol class="breadcrumb"><li><a href="gallery-photos.html">Gallery photos</a></li><li aria-current="page" data-editor-crumb>Edit photo</li></ol>
+            <h1 data-editor-title>Edit photo</h1>
+            <p data-editor-lede>Update the photo's details, album and category.</p>
+          </div>
+          <nav class="page-header__actions" aria-label="Editor preview states">
+            <span class="small muted">Preview:</span>
+            <a class="chip" href="?mode=new" data-mode-link="new">New photo</a>
+            <a class="chip" href="?mode=edit" data-mode-link="edit">Edit</a>
+            <a class="chip" href="?mode=orphan" data-mode-link="orphan">Category deleted</a>
+          </nav>
+        </header>
+
+        <!-- Shown only in "orphan" mode -->
+        <div class="alert alert--warn" data-orphan-alert hidden role="status">
+          <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
+          <div>
+            <p class="alert__title">This photo's category no longer exists</p>
+            <p>Its previous category, <strong>“Night market”</strong>, was deleted on 16 Dec 2026. The photo was kept without a category. Choose a new category below — nothing was assigned automatically.</p>
+          </div>
+        </div>
+
+        <form class="split" id="photo-editor" data-preview="Preview only — photos are saved in the next phase.">
+          <div class="stack">
+            <section class="card" aria-labelledby="details-title">
+              <div class="card__header"><h2 class="card__title" id="details-title">Details</h2></div>
+              <div class="card__body form">
+                <div class="field"><label class="field__label" for="ph-title">Title<span class="req" aria-hidden="true">*</span></label><input class="input" id="ph-title" maxlength="100" required value="Night market stalls"></div>
+                <div class="field"><label class="field__label" for="ph-caption">Caption<span class="opt">(optional)</span></label><textarea class="textarea" id="ph-caption" maxlength="300">Food and craft stalls lit up after sunset.</textarea></div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="organise-title">
+              <div class="card__header"><h2 class="card__title" id="organise-title">Organise</h2></div>
+              <div class="card__body form-grid">
+                <!-- Album (collection) is optional: "No album" = unassigned -->
+                <div class="field">
+                  <label class="field__label" for="ph-album">Album<span class="opt">(optional)</span></label>
+                  <select class="select" id="ph-album">
+                    <option value="">No album (unassigned)</option>
+                    <option value="2026">National Day 2026</option>
+                    <option value="2025" selected>National Day 2025</option>
+                    <option value="lumiere">Lumière — light show</option>
+                  </select>
+                  <p class="field__hint">Unassigned photos are kept in the library but don't appear on album pages.</p>
+                </div>
+
+                <!-- Category -->
+                <div class="field" data-category-field>
+                  <label class="field__label" for="ph-category">Category<span class="req" data-category-req aria-hidden="true">*</span><span class="opt" data-category-opt hidden>(needs a new category)</span></label>
+                  <select class="select" id="ph-category" required>
+                    <option value="" data-placeholder>Choose a category…</option>
+                    <option value="ceremony">Ceremony</option>
+                    <option value="heritage" selected>Heritage</option>
+                    <option value="performances">Performances</option>
+                    <option value="games">Games</option>
+                  </select>
+                  <p class="field__hint" data-category-hint>Required for every photo you add.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <section class="card" aria-labelledby="image-title">
+              <div class="card__header"><h2 class="card__title" id="image-title">Image</h2></div>
+              <div class="card__body stack">
+                <div class="ph ph--2" data-image-preview style="aspect-ratio:4/3;border-radius:12px" role="img" aria-label="Current image"></div>
+                <label class="dropzone" for="ph-file" style="padding:var(--s-4)">
+                  <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>
+                  <strong data-file-label>Replace image</strong>
+                  <span class="small">JPG, PNG or WebP · up to 4 MB</span>
+                  <input class="visually-hidden" id="ph-file" type="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <dl class="kv small" data-file-meta><dt>Uploaded</dt><dd>16 Dec 2025 by Event Administrator</dd><dt>Size</dt><dd>2400 × 1600 · 612 KB</dd></dl>
+              </div>
+            </section>
+
+            <div class="card">
+              <div class="card__body stack-sm">
+                <button class="btn btn--primary btn--block" type="submit" data-submit-label>Save changes</button>
+                <a class="btn btn--ghost btn--block" href="gallery-photos.html">Cancel</a>
+                <button class="btn btn--danger btn--block" type="button" data-delete-photo data-dialog-open="delete-photo-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Delete photo</button>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="delete-photo-dialog" aria-labelledby="delete-photo-title">
+    <div class="dialog__header"><div><h2 id="delete-photo-title">Delete this photo?</h2><p>The image file is removed from storage. Its album and category are not affected.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete photo</button></div>
+  </dialog>
+</body>
+</html>

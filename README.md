@@ -1,0 +1,223 @@
+# KU National Day — website & event operations system
+
+A new, rebuilt version of the **Kingdom University (Bahrain) National Day** system. Bahrain National Day is on **16 December 2026**. The project serves three audiences:
+
+| Audience | What they do |
+|---|---|
+| **Public** | Read event info, the programme and the photo gallery; register online |
+| **Guests** (account holders) | See their pass and QR code, rank, game results and awards; share photos; manage their profile |
+| **Staff** (admin, reception, IT Desk) | Register and check guests in, record game results, hand out teddy bears, run the grand prize draw, and manage people, content and the gallery |
+
+> **Status: Phase 1, HTML foundation.** Every page exists with its real structure, navigation and design. Nothing is saved yet: forms show a "preview only" message. The backend, database and authentication come in the next phases.
+
+---
+
+## Running the project
+
+The shared header, sidebar and footer are loaded from `components/` with `fetch()`, so the pages must be served over HTTP. Opening them from a `file://` address won't load the components.
+
+**Option A: VS Code, press Ctrl+F5 (recommended)**
+Open this folder in VS Code and press **Ctrl+F5** (Run Without Debugging).
+- It runs `tools/dev-server.js`, a small Node.js web server with no dependencies, and opens the site in your default browser.
+- Press **Shift+F5** to stop it.
+- The server only listens on `127.0.0.1`, so only your computer can open it.
+- If port 5500 is busy (for example Live Server is running), it uses the next free port.
+- The setup is in `.vscode/launch.json`. It needs Node.js.
+
+**Option B: Live Server extension**
+Install the recommended **Live Server** extension, then right-click `index.html` and choose **Open with Live Server**. Pages reload automatically when you save.
+
+**Option C: any terminal**
+```powershell
+node tools/dev-server.js
+```
+Then open the address it prints, for example http://127.0.0.1:5500/index.html.
+
+| Start here | URL |
+|---|---|
+| Public site | `/index.html` |
+| Guest portal | `/pages/guest/pass.html` |
+| Staff portal | `/pages/staff/login.html` → `/pages/staff/dashboard.html` |
+
+---
+
+## Folder structure
+
+```
+KU_NationalDay/
+├── index.html                 Public home page (entry point)
+├── README.md
+│
+├── pages/
+│   ├── public/                Visitor pages (no sign-in)
+│   ├── guest/                 Signed-in guest portal
+│   └── staff/                 Staff portal (admin / reception / IT Desk)
+│
+├── components/                Shared HTML fragments, injected by js/include.js
+│
+├── css/
+│   ├── main.css               Entry point: imports the files below in order
+│   ├── tokens.css             Design tokens (colours, fonts, spacing, radius)
+│   ├── base.css               Reset, typography, utilities
+│   ├── layout.css             Site header/footer, guest shell, staff shell, grids
+│   ├── components.css         Buttons, cards, forms, tables, dialogs, badges…
+│   ├── pages.css              Hero, auth screens, guest pass, draw stage…
+│   └── responsive.css         Tablet/phone rules (drawers, tab bar, stacking)
+│
+├── js/
+│   ├── i18n/                  Arabic dictionary (ar.js) and translation engine (i18n.js)
+│   ├── include.js             Loads components; highlights the active nav item
+│   ├── navigation.js          Mobile drawers, staff role preview
+│   ├── ui.js                  Dialogs, tabs, steppers, toasts
+│   └── pages/                 Page-specific scripts (register, IT Desk, photo editor)
+│
+├── tools/
+│   └── dev-server.js          Local web server used by Ctrl+F5 (development only)
+│
+└── assets/
+    ├── icons/icons.svg        SVG icon sprite (<use href="…/icons.svg#name">)
+    └── images/                Brand mark and the QR placeholder
+```
+
+Later phases can add `server/`, `database/` and `tests/` folders next to these without moving anything.
+
+### How components work
+Each page sets two attributes and places placeholders:
+```html
+<html data-root="../../">               <!-- path from the page back to the project root -->
+<body data-nav="programme">             <!-- id of the nav link to highlight -->
+<div data-include="site-header"></div>  <!-- replaced by components/site-header.html -->
+```
+Inside components, `{{root}}` is replaced with the page's `data-root`, so links work at any folder depth.
+
+| Component | Used on |
+|---|---|
+| `site-header.html` | Public pages |
+| `guest-header.html` | Guest portal |
+| `guest-tabbar.html` | Guest portal (bottom bar on phones) |
+| `site-footer.html` | Public and guest pages |
+| `staff-sidebar.html` | Staff portal. Items carry `data-roles` for role-based menus |
+| `staff-topbar.html` | Staff portal |
+| `winner-celebration.html` | Guest portal (one-time prize pop-up) |
+
+---
+
+## Pages
+
+### Public: `pages/public/`
+| Page | Contents |
+|---|---|
+| `../../index.html` | Hero, how it works, programme preview, gallery preview, prize rules, announcements, contact |
+| `programme.html` | Timeline grouped by date (past / now / upcoming), Arabic titles, "all evening" attractions |
+| `gallery.html` | Album folders (yearly and themed) plus the Guest photos album |
+| `album.html` | Category chips, photo grid, lightbox |
+| `register.html` | Type chooser (student, visitor, graduate, staff) → fields for that type, family children, honeypot → confirmation |
+| `login.html` | Guest sign-in (Guest ID, phone or email) and a "New here?" panel |
+| `not-found.html` | 404 page |
+
+### Guest portal: `pages/guest/`
+| Page | Contents |
+|---|---|
+| `pass.html` | Printable pass with QR code and rank, games and rewards, family, what's on now, news |
+| `rewards.html` | Rank with progress, attendance history, games and teddy status, awards |
+| `photos.html` | Review notices, uploader (up to 10 photos), own submissions with status and withdraw |
+| `profile.html` | Contact details and password change |
+
+### Staff portal: `pages/staff/`
+| Page | Roles | Contents |
+|---|---|---|
+| `login.html` | — | Staff sign-in |
+| `dashboard.html` | admin | Key figures, quick actions, registration statistics, accounts per hour, recent activity |
+| `reception.html` | all staff | Check-in by ID or QR scan, walk-in registration, one-time credentials card, recent guests |
+| `it-desk.html` | admin, itdesk | Guest finder, played/won steppers with live 75% preview, results table |
+| `teddy.html` | admin, itdesk | Counters, To collect / Collected / Eligible tabs, collect and undo (undo is admin only) |
+| `draw.html` | admin | Counters, entry pool, full-screen draw ceremony, confirm or cancel, history |
+| `winners.html` | admin | Announce a prize (two-step), seen status, withdraw |
+| `ranks.html` | admin | Count per rank, thresholds, attendance per year, ranked guests |
+| `registrations.html` | admin | Status tabs, search, type filter, applications table |
+| `registration-detail.html` | admin | Application details, family members, approve and reject dialogs |
+| `guests.html` | admin | Search and filters, guests table, add-guest dialog |
+| `guest-detail.html` | admin | Stats, edit form, attendance and rank, awards, family, reset password, deactivate, delete |
+| `programme.html` | admin | Activities table, bilingual editor, missing-Arabic flag |
+| `announcements.html` | admin | Announcement cards, bilingual editor, published/draft |
+| `gallery-photos.html` | admin | Photo library: filters, bulk assign/unassign album, set category, bulk upload |
+| `gallery-photo-editor.html` | admin | Create or edit a photo (`?mode=new`, `?mode=edit`, `?mode=orphan`) |
+| `gallery-albums.html` | admin | Album cards, the Unassigned bucket, create/edit/delete |
+| `gallery-categories.html` | admin | Category list, create/edit/delete |
+| `photo-approval.html` | admin | Guest photo moderation: approve, reject with reason, delete |
+| `team.html` | admin | Staff accounts, roles, set password, deactivate |
+| `activity.html` | admin | Activity log with action filter |
+| `settings.html` | admin | Event details, contact, university email domains |
+
+---
+
+## Products, collections and categories in this project
+
+The original system is an event system, not a shop. It has no products or orders. The catalogue concepts map onto the **gallery library**:
+
+| Generic concept | In KU National Day | Pages |
+|---|---|---|
+| **Product** | Gallery photo | `gallery-photos.html`, `gallery-photo-editor.html` |
+| **Collection** | Album (e.g. *National Day 2025*, *Lumière — light show*) | `gallery-albums.html` |
+| **Category** | Gallery category (e.g. *Ceremony*, *Heritage*) | `gallery-categories.html` |
+| Assign / unassign | Add photos to an album, or remove them from it | Bulk bar on `gallery-photos.html`, Album field in the editor |
+
+Guest categories (student, visitor, graduate, staff) and activity categories are fixed lists, not managed entities.
+
+## Business rules the structure is built around
+
+**A. Deleting an album (collection)** deletes the album only. Its photos are kept, their album becomes `null`, and they show up in the **Unassigned** bucket. No other album is chosen for them. See the delete dialog on `gallery-albums.html`.
+
+**B. Deleting a category** deletes the category only. Its photos are kept with `category = null`.
+- **New photo:** Category is required (`?mode=new`).
+- **Editing a photo that has a category:** Category stays required (`?mode=edit`).
+- **Editing a photo whose category was deleted:** a warning names the deleted category, the field is empty with no fallback, and the admin chooses a new one. The photo can still be saved without one (`?mode=orphan`).
+
+**C. Relationships:** deleting an entity never silently deletes related records. Every delete dialog lists what is **deleted** and what is **kept**.
+
+**Other rules carried over from the original system**
+- **Guest IDs:** permanent and sequential from G-1001. Family children get their own IDs but sign in through the parent's account.
+- **Online applications:** need admin approval. Approving one creates every Guest ID at once.
+- **Teddy bear:** given when `played > 0` and `won × 100 ≥ 75 × played`. A guest collects one at most. Only an admin can change results after collection.
+- **Grand prize draw:** picks a random winner. A drawn ID is never drawn again, even if that draw was cancelled. A draw still waiting for a decision blocks new draws.
+- **Ranks:** come from the number of National Days attended. Default thresholds are Silver 1, Gold 2, Platinum 3, Crystal 5.
+- **Guest photos:** private until an admin approves them. The public gallery never shows who shared a photo.
+- **Activity log:** every change is recorded.
+
+### Problems from the audit of the original, fixed in this structure
+- The guest pass now shows a QR code (the original promised one but never showed it).
+- Check-in is per year ("Check in for 2026"), so returning guests can check in again.
+- Phone is optional when guests or admins edit details (it was required, which blocked children and some students).
+- The admin "Add guest" dialog has a category selector.
+- The "forgot password" text points to an administrator, who is the only role that can reset passwords.
+
+---
+
+## Design
+
+- **Identity:** "Pearl & Sea". Deep sea blues and pearl whites from Bahrain's pearling heritage, with the flag red `#CE1126` as the single accent. Pearl rings and a wave divider are the recurring visual motifs.
+- **Fonts:** *Readex Pro* for headings and *Rubik* for body text. Both support Arabic.
+- **Fully bilingual (English / Arabic):** the **العربية / English** button translates every page and flips the layout to right-to-left. The choice is remembered and applied before the page draws, so English never flashes. See *Arabic translation* below.
+- **Responsive:** the staff sidebar and public menu become drawers, guests get a bottom tab bar on phones, and wide tables scroll inside their cards.
+
+## Arabic translation
+
+| File | Role |
+|---|---|
+| `js/i18n/ar.js` | The dictionary. Each key is the English text exactly as written in the HTML, and its value is the Arabic (gettext style) |
+| `js/i18n/i18n.js` | The engine. It is loaded in `<head>` (not deferred) on every page, before the other scripts |
+
+**What gets translated:** text and the attributes `placeholder`, `aria-label`, `title`, `alt`, `label`, `data-preview` and text-input `value`. A MutationObserver also translates anything added later, such as shared components, toasts, and text that page scripts change. Switching back restores the original English exactly.
+
+**What never gets translated:** Guest IDs, emails, phone numbers and codes. Mark such elements with `.code-tag`, `.mono`, `.ltr` or `translate="no"`.
+
+**Subtitles in the other language:** an Arabic subtitle under an English title carries `data-en="English title"`. When the page is in Arabic, it shows the English instead.
+
+**When you add or change text:** add the same English string as a key in `ar.js`. If a string has no entry, it stays in English, so a missing key is easy to spot.
+
+## Next phase
+1. Choose the backend stack. Add `server/` (API and auth) and `database/` (schema and migrations).
+2. Replace the sample content with real data. Wire up the forms, staff and guest sessions, and role checks.
+3. Generate real QR codes (`NDG:<Guest ID>`), connect the camera scanner, and handle image upload and resizing.
+4. Translate data from the database, such as activities and announcements, which have their own Arabic fields. Add server-side validation and the activity log.
+5. Add tests for the business rules above.

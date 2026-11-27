@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rewards · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2b3d">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-guest" data-nav="rewards">
+  <div data-include="guest-header"></div>
+
+  <main id="main">
+    <section class="guest-band" aria-labelledby="page-title">
+      <div class="pearl-field" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <span class="eyebrow">Rank, games &amp; rewards</span>
+        <h1 id="page-title">Your National Day journey</h1>
+        <p>Your rank grows with every National Day you attend at Kingdom University.</p>
+      </div>
+      <div class="wave-divider" aria-hidden="true"></div>
+    </section>
+
+    <div class="container guest-content stack-lg">
+      <!-- Rank -->
+      <section class="card" id="rank" aria-labelledby="rank-title">
+        <div class="card__body rank-card">
+          <span class="rank-emblem rank-emblem--gold rank-emblem--lg" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#crown"/></svg></span>
+          <div class="stack-sm">
+            <p class="eyebrow">Current rank</p>
+            <h2 id="rank-title">Gold</h2>
+            <p class="muted">2 National Days attended · 1 more to reach <strong>Platinum</strong></p>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67" aria-label="Progress to Platinum"><div class="progress__bar" style="width:67%"></div></div>
+            <ul class="legend" aria-label="Rank thresholds">
+              <li><span class="rank-emblem rank-emblem--sm" aria-hidden="true"></span>Silver · 1</li>
+              <li><span class="rank-emblem rank-emblem--sm rank-emblem--gold" aria-hidden="true"></span>Gold · 2</li>
+              <li><span class="rank-emblem rank-emblem--sm rank-emblem--platinum" aria-hidden="true"></span>Platinum · 3</li>
+              <li><span class="rank-emblem rank-emblem--sm rank-emblem--crystal" aria-hidden="true"></span>Crystal · 5</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="split--even split">
+        <!-- Attendance history -->
+        <section class="card" aria-labelledby="history-title">
+          <div class="card__header"><h2 class="card__title" id="history-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Attendance history</h2></div>
+          <ul class="list-plain">
+            <li class="list-row"><div class="list-row__main"><strong>National Day 2026</strong><small>Checked in at reception · 16 Dec, 16:12</small></div><span class="badge badge--ok">Check-in</span></li>
+            <li class="list-row"><div class="list-row__main"><strong>National Day 2025</strong><small>Added by an administrator</small></div><span class="badge">Added</span></li>
+          </ul>
+        </section>
+
+        <!-- Games & rewards -->
+        <section class="card" aria-labelledby="games-title">
+          <div class="card__header"><h2 class="card__title" id="games-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#gift"/></svg>Games &amp; rewards</h2><span class="code-tag">G-1042</span></div>
+          <div class="card__body stack">
+            <dl class="kv">
+              <dt>Games played</dt><dd class="tabular">8</dd>
+              <dt>Games won</dt><dd class="tabular">6</dd>
+              <dt>Win rate</dt><dd class="tabular">75%</dd>
+              <dt>Teddy bear</dt><dd><span class="badge badge--ok">Collected · 16 Dec, 19:02</span></dd>
+              <dt>Grand prize draw</dt><dd><span class="badge badge--info">Entered</span></dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <!-- Awards announced to this guest -->
+      <section class="card" aria-labelledby="awards-title">
+        <div class="card__header"><h2 class="card__title" id="awards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>My awards</h2></div>
+        <ul class="list-plain">
+          <li class="list-row">
+            <span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span>
+            <div class="list-row__main"><strong>Smart watch</strong><small>Announced 16 Dec 2026, 20:10 · “Well played at the heritage quiz!”</small></div>
+          </li>
+        </ul>
+        <!-- Empty state when there are no awards -->
+        <div class="empty-state" hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg><strong>No awards yet</strong><span>Prizes announced to you will appear here.</span></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-include="winner-celebration"></div>
+  <div data-include="guest-tabbar"></div>
+  <div data-include="site-footer"></div>
+</body>
+</html>

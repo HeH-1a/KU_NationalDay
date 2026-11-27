@@ -1,0 +1,23 @@
+# Editor / tool-local files
+.claude/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Dependencies and builds (for later phases)
+node_modules/
+dist/
+
+# Environment and secrets (for later phases)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

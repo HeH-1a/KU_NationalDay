@@ -1,0 +1,22 @@
+{
+  // Ctrl+F5 (Run Without Debugging) or F5:
+  //   1. runs tools/dev-server.js (a small local web server, this computer only)
+  //   2. when it prints its address, VS Code opens that address in your default browser
+  // Stop it with Shift+F5 (or the red square in the debug toolbar).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run KU National Day",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/dev-server.js",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "running at (http://127\\.0\\.0\\.1:[0-9]+/index\\.html)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}

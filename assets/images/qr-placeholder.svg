@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code placeholder">
+  <!-- Static stand-in. The real QR (payload "NDG:<Guest ID>") is generated in phase 2. -->
+  <rect width="29" height="29" fill="#fff"/>
+  <g fill="#061b27">
+    <path d="M1 1h7v7H1zM2 2v5h5V2zM3 3h3v3H3z" fill-rule="evenodd"/>
+    <path d="M21 1h7v7h-7zM22 2v5h5V2zM23 3h3v3h-3z" fill-rule="evenodd"/>
+    <path d="M1 21h7v7H1zM2 22v5h5v-5zM3 23h3v3H3z" fill-rule="evenodd"/>
+    <path d="M10 1h1v2h-1zM12 2h2v1h-2zM15 1h2v3h-2zM18 2h1v2h-1zM10 5h3v1h-3zM14 6h2v2h-2zM17 5h2v1h-2zM11 8h2v2h-2z"/>
+    <path d="M1 10h2v1H1zM4 10h3v2H4zM9 10h1v3H9zM12 11h3v1h-3zM16 10h2v2h-2zM19 11h1v3h-1zM21 10h3v1h-3zM25 10h3v2h-3z"/>
+    <path d="M2 13h2v2H2zM6 13h2v1H6zM11 13h1v2h-1zM13 14h3v2h-3zM17 13h1v1h-1zM21 13h2v3h-2zM24 14h2v1h-2zM27 13h1v3h-1z"/>
+    <path d="M1 17h3v1H1zM5 16h2v3H5zM9 17h3v1H9zM14 17h1v3h-1zM16 18h3v1h-3zM20 17h1v1h-1zM23 17h3v2h-3z"/>
+    <path d="M10 20h2v2h-2zM13 21h1v1h-1zM16 21h2v3h-2zM19 20h3v1h-3zM23 21h2v2h-2zM26 20h2v1h-2zM10 24h3v1h-3zM14 23h1v3h-1zM19 23h3v2h-3zM24 25h4v1h-4zM11 26h2v2h-2zM16 26h3v1h-3zM20 26h2v2h-2zM25 27h3v1h-3z"/>
+  </g>
+</svg>

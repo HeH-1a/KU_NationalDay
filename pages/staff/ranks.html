@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ranks &amp; attendance · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="ranks">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Ranks &amp; attendance</h1>
+            <p>Ranks are based on how many National Days a guest has attended. Attendance comes from check-ins, or is added by an administrator.</p>
+          </div>
+        </header>
+
+        <!-- Count per rank — each tile filters the list below -->
+        <nav class="grid-auto" aria-label="Filter by rank" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+          <a class="card stat" href="?rank=silver" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Silver</p><p class="stat__value">214</p></a>
+          <a class="card stat" href="?rank=gold" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--gold" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Gold</p><p class="stat__value">71</p></a>
+          <a class="card stat" href="?rank=platinum" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--platinum" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Platinum</p><p class="stat__value">22</p></a>
+          <a class="card stat" href="?rank=crystal" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--crystal" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Crystal</p><p class="stat__value">5</p></a>
+          <a class="card stat" href="?rank=none" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--none" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">No rank yet</p><p class="stat__value">174</p></a>
+        </nav>
+
+        <div class="split--even split">
+          <!-- Thresholds: whole numbers 1–100, strictly increasing -->
+          <section class="card" aria-labelledby="thresholds-title">
+            <div class="card__header"><h2 class="card__title" id="thresholds-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#settings"/></svg>Rank thresholds</h2></div>
+            <form class="card__body form" data-preview="Preview only — thresholds are saved in the next phase.">
+              <p class="small muted">Number of National Days attended to reach each rank. Each must be higher than the one before.</p>
+              <div class="grid-4" style="gap:var(--s-3)">
+                <div class="field"><label class="field__label" for="th-silver">Silver</label><input class="input" id="th-silver" type="number" min="1" max="100" value="1"></div>
+                <div class="field"><label class="field__label" for="th-gold">Gold</label><input class="input" id="th-gold" type="number" min="1" max="100" value="2"></div>
+                <div class="field"><label class="field__label" for="th-platinum">Platinum</label><input class="input" id="th-platinum" type="number" min="1" max="100" value="3"></div>
+                <div class="field"><label class="field__label" for="th-crystal">Crystal</label><input class="input" id="th-crystal" type="number" min="1" max="100" value="5"></div>
+              </div>
+              <div class="form-actions"><button class="btn btn--sea" type="submit">Save thresholds</button></div>
+            </form>
+          </section>
+
+          <!-- Attendance per year -->
+          <section class="card" aria-labelledby="years-title">
+            <div class="card__header"><h2 class="card__title" id="years-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Attendance per year</h2></div>
+            <div class="table-wrap">
+              <table class="table" style="min-width:0">
+                <thead><tr><th scope="col">Year</th><th scope="col" class="num">Check-ins</th><th scope="col" class="num">Added by admin</th><th scope="col" class="num">Total</th></tr></thead>
+                <tbody>
+                  <tr><td>2026</td><td class="num">312</td><td class="num">0</td><td class="num">312</td></tr>
+                  <tr><td>2025</td><td class="num">0</td><td class="num">96</td><td class="num">96</td></tr>
+                  <tr><td>2024</td><td class="num">0</td><td class="num">31</td><td class="num">31</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Ranked guests -->
+        <section class="card" aria-labelledby="ranked-title">
+          <div class="card__header"><h2 class="card__title" id="ranked-title">Guests by rank</h2>
+            <form class="input-group" role="search" style="min-width:min(280px,100%)"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg><input class="input" type="search" name="q" placeholder="Name or Guest ID" aria-label="Search ranked guests"></form></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Guest</th><th scope="col">Rank</th><th scope="col" class="num">Attended</th><th scope="col">Years</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1003</span><strong>Ebrahim Ali</strong></div></td><td><span class="cell-main"><span class="rank-emblem rank-emblem--sm rank-emblem--crystal" aria-hidden="true"></span>Crystal</span></td><td class="num">5</td><td class="small">2022–2026</td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1017</span><strong>Amina Hasan</strong></div></td><td><span class="cell-main"><span class="rank-emblem rank-emblem--sm rank-emblem--platinum" aria-hidden="true"></span>Platinum</span></td><td class="num">3</td><td class="small">2024, 2025, 2026</td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td><span class="cell-main"><span class="rank-emblem rank-emblem--sm rank-emblem--gold" aria-hidden="true"></span>Gold</span></td><td class="num">2</td><td class="small">2025, 2026</td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Pagination"><span>Showing 1–25 of 312</span><ul class="pagination__pages"><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><a href="#">…</a></li><li><a href="#">13</a></li></ul></nav>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

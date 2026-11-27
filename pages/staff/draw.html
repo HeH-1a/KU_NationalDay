@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grand prize draw · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="draw">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Grand prize draw</h1>
+            <p>The server picks a winner at random from the entry pool. Drawn Guest IDs — confirmed or cancelled — are never drawn again.</p>
+          </div>
+          <div class="page-header__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-dialog-open="draw-stage"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Start the draw</button>
+          </div>
+        </header>
+
+        <section class="grid-3 stat-grid" aria-label="Draw counters">
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Registered guests</p><p class="stat__value">486</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#ticket"/></svg></span><p class="stat__label">Eligible entries</p><p class="stat__value">483</p><p class="stat__meta">active, not yet drawn</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Winners</p><p class="stat__value">3</p></article>
+        </section>
+
+        <!-- A draw that was revealed but not yet confirmed/cancelled blocks new draws -->
+        <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
+          <div><p class="alert__title">A drawn winner is waiting for a decision</p><p>G-1063 · Noora Saleh was drawn at 20:14. Confirm or cancel it before starting another draw.</p></div>
+          <button class="btn btn--outline btn--sm" type="button" data-dialog-open="draw-stage" style="margin-inline-start:auto">Show again</button>
+        </div>
+
+        <div class="split">
+          <!-- Draw history -->
+          <section class="card" aria-labelledby="history-title">
+            <div class="card__header"><h2 class="card__title" id="history-title">Draw history</h2></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">#</th><th scope="col">Guest</th><th scope="col" class="num">Entries</th><th scope="col">Status</th><th scope="col">Drawn</th><th scope="col">Decided by</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">5</td><td><div class="cell-main"><span class="code-tag">G-1063</span><strong>Noora Saleh</strong></div></td><td class="num">484</td><td><span class="badge badge--warn">Awaiting decision</span></td><td class="small">20:14</td><td class="small muted">—</td></tr>
+                  <tr><td class="num">4</td><td><div class="cell-main"><span class="code-tag">G-1121</span><strong>Ahmed Mahdi</strong></div></td><td class="num">485</td><td><span class="badge badge--ok">Confirmed</span></td><td class="small">20:11</td><td class="small">Event Administrator</td></tr>
+                  <tr><td class="num">3</td><td><div class="cell-main"><span class="code-tag">G-1009</span><strong>Latifa Isa</strong></div></td><td class="num">486</td><td><span class="badge badge--danger">Cancelled · absent</span></td><td class="small">20:08</td><td class="small">Event Administrator</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Entry pool -->
+          <aside class="card" aria-labelledby="pool-title">
+            <div class="card__header"><h2 class="card__title" id="pool-title">Entry pool</h2></div>
+            <div class="card__body stack">
+              <fieldset class="stack-sm">
+                <legend class="field__label" style="margin-bottom:var(--s-2)">Who can be drawn</legend>
+                <label class="choice"><input type="radio" name="pool" value="all" checked><span class="choice__title">All registered guests</span><span class="choice__text">483 entries, including family children</span></label>
+                <label class="choice"><input type="radio" name="pool" value="checked-in"><span class="choice__title">Checked in this year only</span><span class="choice__text">309 entries</span></label>
+              </fieldset>
+              <div class="stack-sm">
+                <p class="field__label">Entries (by Guest ID)</p>
+                <p class="mono small muted" style="line-height:2">G-1001 · G-1002 · G-1003 · G-1004 · G-1005 · G-1006 · G-1007 · G-1008 · G-1010 · …</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full-screen draw ceremony: rolling codes, reveal, then confirm or cancel -->
+  <dialog class="dialog draw-stage" id="draw-stage" aria-labelledby="stage-title">
+    <button class="icon-btn icon-btn--dark draw-stage__close" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
+    <div class="draw-stage__inner">
+      <div class="pearl-field" aria-hidden="true"></div>
+      <p class="eyebrow" style="color:#ffb3bc">Grand prize · Draw #5</p>
+      <h2 id="stage-title" class="visually-hidden">Draw result</h2>
+      <p class="draw-stage__code" aria-live="assertive">G-1063</p>
+      <p class="draw-stage__name">Noora Saleh</p>
+      <div class="cluster" style="justify-content:center">
+        <button class="btn btn--success btn--lg" type="button" data-dialog-close><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Confirm winner</button>
+        <button class="btn btn--light btn--lg" type="button" data-dialog-close><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Cancel draw (winner absent)</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

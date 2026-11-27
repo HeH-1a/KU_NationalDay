@@ -1,0 +1,20 @@
+<!-- Component: one-time winner pop-up shown on any guest page while the guest has unseen awards.
+     Phase 2 opens it automatically; "Awesome!" marks the award as seen. -->
+<dialog class="dialog celebration" id="winner-dialog" aria-labelledby="winner-title">
+  <div class="celebration__top">
+    <div class="pearl-field" aria-hidden="true"></div>
+    <div class="celebration__trophy" aria-hidden="true">
+      <svg class="icon"><use href="{{root}}assets/icons/icons.svg#trophy"/></svg>
+    </div>
+    <p class="eyebrow" style="color:#ffb3bc">You won</p>
+    <h2 id="winner-title">Congratulations!</h2>
+    <p class="celebration__prize">Smart watch</p>
+  </div>
+  <div class="dialog__body" style="padding-top:var(--s-5)">
+    <p>Please collect your prize from the IT Desk before the closing ceremony.</p>
+    <p class="small muted">Announced 16 Dec 2026, 20:10</p>
+  </div>
+  <div class="dialog__footer" style="justify-content:center">
+    <button class="btn btn--primary btn--lg" type="button" data-dialog-close>Awesome!</button>
+  </div>
+</dialog>

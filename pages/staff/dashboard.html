@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashboard · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Dashboard</h1>
+            <p>Live overview of guests, check-ins and prizes for National Day 2026.</p>
+          </div>
+        </header>
+
+        <!-- Key figures -->
+        <section class="grid-3 stat-grid" aria-label="Key figures">
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Guests</p><p class="stat__value">486</p><p class="stat__meta">412 online · 74 at desks</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value">312</p><p class="stat__meta">64% of guests</p></article>
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Results recorded</p><p class="stat__value">198</p><p class="stat__meta">at the IT Desk</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bear"/></svg></span><p class="stat__label">Teddy qualified</p><p class="stat__value">57</p><p class="stat__meta">win rate 75% or more</p></article>
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#gift"/></svg></span><p class="stat__label">Teddy collected</p><p class="stat__value">41</p><p class="stat__meta">16 still to collect</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Grand prize winners</p><p class="stat__value">3</p><p class="stat__meta">confirmed draws</p></article>
+        </section>
+
+        <!-- Quick actions -->
+        <section class="card" aria-labelledby="quick-title">
+          <div class="card__header"><h2 class="card__title" id="quick-title">Quick actions</h2></div>
+          <div class="card__body cluster">
+            <a class="btn btn--outline" href="registrations.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#inbox"/></svg>Review registrations <span class="badge badge--danger">12</span></a>
+            <a class="btn btn--outline" href="reception.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Reception desk</a>
+            <a class="btn btn--outline" href="it-desk.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</a>
+            <a class="btn btn--outline" href="draw.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Grand prize draw</a>
+            <a class="btn btn--outline" href="photo-approval.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Approve photos <span class="badge badge--danger">5</span></a>
+          </div>
+        </section>
+
+        <div class="split">
+          <!-- Registration statistics by category (approved individuals) -->
+          <section class="card" aria-labelledby="regstats-title">
+            <div class="card__header">
+              <h2 class="card__title" id="regstats-title">Registration statistics</h2>
+              <select class="select" aria-label="Show category detail" style="width:auto;min-height:36px">
+                <option>All categories</option><option>Students</option><option>Visitors</option><option>Graduates</option><option>University staff</option>
+              </select>
+            </div>
+            <div class="card__body stack">
+              <div class="share-bar" role="img" aria-label="Students 41%, visitors 37%, graduates 12%, staff 10%">
+                <span class="c-student" style="--v:41"></span><span class="c-visitor" style="--v:37"></span><span class="c-graduate" style="--v:12"></span><span class="c-staff" style="--v:10"></span>
+              </div>
+              <ul class="legend">
+                <li><i class="c-student"></i>Students · 199</li>
+                <li><i class="c-visitor"></i>Visitors · 180 (incl. 96 children)</li>
+                <li><i class="c-graduate"></i>Graduates · 58</li>
+                <li><i class="c-staff"></i>University staff · 49</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th scope="col">Category</th><th scope="col" class="num">Approved</th><th scope="col" class="num">Checked in</th><th scope="col" class="num">Online</th><th scope="col" class="num">Desk</th><th scope="col" class="num">Families</th><th scope="col" class="num">Pending</th></tr></thead>
+                  <tbody>
+                    <tr><td>Students</td><td class="num">199</td><td class="num">131</td><td class="num">188</td><td class="num">11</td><td class="num">—</td><td class="num">5</td></tr>
+                    <tr><td>Visitors</td><td class="num">180</td><td class="num">117</td><td class="num">141</td><td class="num">39</td><td class="num">31</td><td class="num">4</td></tr>
+                    <tr><td>Graduates</td><td class="num">58</td><td class="num">34</td><td class="num">49</td><td class="num">9</td><td class="num">—</td><td class="num">2</td></tr>
+                    <tr><td>University staff</td><td class="num">49</td><td class="num">30</td><td class="num">34</td><td class="num">15</td><td class="num">—</td><td class="num">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Guest accounts created per hour (Bahrain time) -->
+          <section class="card" aria-labelledby="hourly-title">
+            <div class="card__header"><h2 class="card__title" id="hourly-title">Guest accounts per hour</h2><span class="small muted">Desk + approvals</span></div>
+            <div class="card__body">
+              <div class="bars" role="img" aria-label="Guest accounts created per hour, last 8 hours">
+                <div class="bars__col"><span class="bars__bar" style="--h:20%" data-value="6"></span><span class="bars__label">12:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:32%" data-value="10"></span><span class="bars__label">13:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:45%" data-value="14"></span><span class="bars__label">14:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:58%" data-value="18"></span><span class="bars__label">15:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:100%" data-value="31"></span><span class="bars__label">16:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:74%" data-value="23"></span><span class="bars__label">17:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:39%" data-value="12"></span><span class="bars__label">18:00</span></div>
+                <div class="bars__col"><span class="bars__bar" style="--h:16%" data-value="5"></span><span class="bars__label">19:00</span></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Recent activity (latest audit log entries) -->
+        <section class="card" aria-labelledby="recent-title">
+          <div class="card__header"><h2 class="card__title" id="recent-title">Recent activity</h2><a class="btn btn--ghost btn--sm" href="activity.html">Full activity log</a></div>
+          <ul class="list-plain">
+            <li class="list-row"><span class="avatar">IT</span><div class="list-row__main"><strong>Results recorded for G-1042</strong><small>IT Desk · 6 won of 8 played</small></div><time class="small muted">19:04</time></li>
+            <li class="list-row"><span class="avatar">IT</span><div class="list-row__main"><strong>Teddy bear collected by G-1042</strong><small>IT Desk</small></div><time class="small muted">19:02</time></li>
+            <li class="list-row"><span class="avatar">RC</span><div class="list-row__main"><strong>Guest G-1187 registered and checked in</strong><small>Reception</small></div><time class="small muted">18:57</time></li>
+            <li class="list-row"><span class="avatar">EA</span><div class="list-row__main"><strong>Registration approved — 3 Guest IDs created</strong><small>Event Administrator · G-1184 to G-1186</small></div><time class="small muted">18:41</time></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

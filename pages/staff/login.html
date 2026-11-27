@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Staff sign in · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#061b27">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body>
+  <main id="main" class="staff-login">
+    <div class="pearl-field" aria-hidden="true"></div>
+    <button class="btn btn--light btn--sm staff-login__corner" type="button" data-locale-toggle>
+      <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#globe"/></svg><span data-locale-label>العربية</span>
+    </button>
+
+    <section class="card staff-login__card" aria-labelledby="page-title">
+      <div class="staff-login__brand">
+        <img src="../../assets/images/brand-mark.svg" alt="" width="48" height="48">
+        <div><p class="eyebrow">Staff portal</p><h1 id="page-title" style="font-size:1.5rem">KU National Day 2026</h1></div>
+      </div>
+
+      <!-- Error example (phase 2): invalid credentials / account locked for 15 minutes -->
+      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
+        <p>Too many attempts. Try again in 15 minutes.</p>
+      </div>
+
+      <!-- On success: redirect to ?next= or the role's home (admin → Dashboard, reception → Reception, itdesk → IT Desk) -->
+      <form class="form" action="dashboard.html" method="get">
+        <div class="field">
+          <label class="field__label" for="staff-user">Username</label>
+          <div class="input-group">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>
+            <input class="input ltr" id="staff-user" name="username" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="staff-password">Password</label>
+          <div class="input-group">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>
+            <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">Sign in</button>
+      </form>
+
+      <p class="small muted" style="margin-top:var(--s-5);text-align:center"><a href="../../index.html">← Back to the public site</a></p>
+    </section>
+  </main>
+</body>
+</html>

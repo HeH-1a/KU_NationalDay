@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My photos · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2b3d">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-guest" data-nav="photos">
+  <div data-include="guest-header"></div>
+
+  <main id="main">
+    <section class="guest-band" aria-labelledby="page-title">
+      <div class="pearl-field" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <span class="eyebrow">My photos</span>
+        <h1 id="page-title">Share your moments</h1>
+        <p>Photos appear in the public Guest photos album after the organisers approve them. Your name is never shown.</p>
+      </div>
+      <div class="wave-divider" aria-hidden="true"></div>
+    </section>
+
+    <div class="container guest-content stack-lg">
+      <!-- One-time review notices (shown once after a photo is reviewed) -->
+      <div class="stack-sm" aria-live="polite">
+        <div class="alert alert--ok"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg><div><p class="alert__title">2 photos approved</p><p>They're now in the Guest photos album.</p></div></div>
+        <div class="alert alert--danger"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x-circle"/></svg><div><p class="alert__title">1 photo was not approved</p><p>See the reason below.</p></div></div>
+      </div>
+
+      <!-- Uploader: up to 10 photos per batch, resized in the browser, JPG / PNG / WebP up to 4 MB -->
+      <section class="card" aria-labelledby="upload-title">
+        <div class="card__header"><h2 class="card__title" id="upload-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Upload photos</h2><span class="small muted">Up to 10 at a time</span></div>
+        <form class="card__body form" data-preview="Upload preview — photos are sent for approval in the next phase.">
+          <label class="dropzone" for="guest-files">
+            <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#image"/></svg>
+            <strong>Choose photos or drag them here</strong>
+            <span class="small">JPG, PNG or WebP · location data is removed before upload</span>
+            <input class="visually-hidden" id="guest-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+
+          <!-- Selected files: optional title (≤100) and caption (≤300) each -->
+          <ul class="list-plain card card--soft" aria-label="Selected photos">
+            <li class="list-row" style="align-items:start">
+              <span class="ph" style="width:88px;aspect-ratio:4/3;border-radius:10px;flex:none" role="img" aria-label="Selected photo preview"></span>
+              <div class="list-row__main form-grid">
+                <div class="field"><label class="field__label" for="t1">Title<span class="opt">(optional)</span></label><input class="input" id="t1" maxlength="100" value="Family at the heritage village"></div>
+                <div class="field"><label class="field__label" for="c1">Caption<span class="opt">(optional)</span></label><input class="input" id="c1" maxlength="300"></div>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Remove photo"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
+            </li>
+          </ul>
+
+          <div class="stack-sm">
+            <div class="cluster cluster--between small"><span>Uploading 1 of 1</span><span class="tabular">60%</span></div>
+            <div class="progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><div class="progress__bar" style="width:60%"></div></div>
+          </div>
+          <div class="form-actions"><button class="btn btn--primary" type="submit">Send for approval</button></div>
+        </form>
+      </section>
+
+      <!-- Own submissions -->
+      <section class="card" aria-labelledby="mine-title">
+        <div class="card__header"><h2 class="card__title" id="mine-title">My submissions</h2><span class="badge">4 photos</span></div>
+        <div class="card__body photo-grid">
+          <article class="photo-tile"><span class="photo-tile__img ph ph--2" role="img" aria-label="Family at the heritage village"></span><div class="photo-tile__body"><span class="photo-tile__title">Family at the heritage village</span><span class="badge badge--warn badge--dot">Pending review</span><div class="photo-tile__actions"><button class="btn btn--danger btn--sm" type="button" data-dialog-open="withdraw-dialog">Withdraw</button></div></div></article>
+          <article class="photo-tile"><span class="photo-tile__img ph ph--4" role="img" aria-label="Fireworks"></span><div class="photo-tile__body"><span class="photo-tile__title">Fireworks</span><span class="badge badge--ok badge--dot">Approved</span></div></article>
+          <article class="photo-tile"><span class="photo-tile__img ph" role="img" aria-label="Flag parade"></span><div class="photo-tile__body"><span class="photo-tile__title">Flag parade</span><span class="badge badge--ok badge--dot">Approved</span></div></article>
+          <article class="photo-tile"><span class="photo-tile__img ph ph--5" role="img" aria-label="Untitled photo"></span><div class="photo-tile__body"><span class="photo-tile__title">Untitled</span><span class="badge badge--danger badge--dot">Not approved</span><p class="small muted">Reason: the photo is too blurry.</p></div></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="withdraw-dialog" aria-labelledby="withdraw-title">
+    <div class="dialog__header"><div><h2 id="withdraw-title">Withdraw this photo?</h2><p>It will be removed before anyone reviews it. Only pending photos can be withdrawn.</p></div></div>
+    <div class="dialog__footer">
+      <button class="btn btn--ghost" type="button" data-dialog-close>Keep it</button>
+      <button class="btn btn--danger-solid" type="button" data-dialog-close>Withdraw</button>
+    </div>
+  </dialog>
+
+  <div data-include="winner-celebration"></div>
+  <div data-include="guest-tabbar"></div>
+  <div data-include="site-footer"></div>
+</body>
+</html>

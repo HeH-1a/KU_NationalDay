@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teddy bears · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="teddy">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Teddy bears</h1>
+            <p>Guests with a win rate of 75% or more collect one teddy bear. Each guest can only be marked once, even across several desks.</p>
+          </div>
+        </header>
+
+        <section class="grid-3 stat-grid" aria-label="Teddy bear counters">
+          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Qualified</p><p class="stat__value">57</p></article>
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bear"/></svg></span><p class="stat__label">Collected</p><p class="stat__value">41</p></article>
+          <article class="card stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#gift"/></svg></span><p class="stat__label">Remaining</p><p class="stat__value">16</p></article>
+        </section>
+
+        <section class="card">
+          <div class="tabs" role="tablist" data-tabs aria-label="Teddy bear lists" style="padding-inline:var(--s-4)">
+            <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-collect" id="tab-collect" type="button">To collect <span class="tab__count">16</span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-collected" id="tab-collected" type="button">Collected <span class="tab__count">41</span></button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-eligible" id="tab-eligible" type="button">All eligible <span class="tab__count">57</span></button>
+          </div>
+          <div class="card__body" style="padding-bottom:0">
+            <div class="input-group"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg><input class="input" type="search" placeholder="Search by Guest ID or name" aria-label="Search guests"></div>
+          </div>
+
+          <div id="panel-collect" role="tabpanel" aria-labelledby="tab-collect">
+            <ul class="list-plain" style="margin-top:var(--s-3)">
+              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>8 of 10 won · 80%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
+              <li class="list-row"><span class="code-tag">G-1150</span><div class="list-row__main"><strong>Yousif Abdulla</strong><small>3 of 4 won · 75%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
+            </ul>
+          </div>
+          <div id="panel-collected" role="tabpanel" aria-labelledby="tab-collected" hidden>
+            <ul class="list-plain" style="margin-top:var(--s-3)">
+              <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>Collected 19:02 · by IT Desk 1</small></div>
+                <!-- Undo is administrator-only -->
+                <button class="btn btn--danger btn--sm" type="button" data-roles="admin" data-dialog-open="undo-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#undo"/></svg>Undo</button></li>
+            </ul>
+          </div>
+          <div id="panel-eligible" role="tabpanel" aria-labelledby="tab-eligible" hidden>
+            <ul class="list-plain" style="margin-top:var(--s-3)">
+              <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>6 of 8 won · 75%</small></div><span class="badge badge--ok">Collected</span></li>
+              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>8 of 10 won · 80%</small></div><span class="badge badge--warn">To collect</span></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="collect-dialog" aria-labelledby="collect-title">
+    <div class="dialog__header"><div><h2 id="collect-title">Hand over a teddy bear?</h2><p>Hussain Jaffar · G-1078 · 80%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-dialog-close>Mark as collected</button></div>
+  </dialog>
+  <dialog class="dialog" id="undo-dialog" aria-labelledby="undo-title">
+    <div class="dialog__header"><div><h2 id="undo-title">Undo this collection?</h2><p>Maryam Yusuf will appear in "To collect" again. The change is recorded in the activity log.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Undo collection</button></div>
+  </dialog>
+</body>
+</html>

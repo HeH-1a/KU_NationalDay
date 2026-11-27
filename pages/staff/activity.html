@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Activity log · Staff · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-staff" data-nav="activity">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="staff-shell">
+    <div data-include="staff-sidebar"></div>
+    <div class="staff-main">
+      <div data-include="staff-topbar"></div>
+
+      <main id="main" class="staff-content">
+        <header class="page-header">
+          <div class="page-header__text">
+            <h1>Activity log</h1>
+            <p>Every change in the system is recorded here: who, when and what changed.</p>
+          </div>
+        </header>
+
+        <section class="card">
+          <form class="card__body toolbar" method="get">
+            <label class="field__label" for="action-filter">Action</label>
+            <select class="select" id="action-filter" name="action">
+              <option value="">All actions</option>
+              <optgroup label="Guests"><option>guest.registered</option><option>guest.checked_in</option><option>guest.updated</option><option>guest.deleted</option></optgroup>
+              <optgroup label="Registrations"><option>registration.submitted</option><option>registration.approved</option><option>registration.rejected</option></optgroup>
+              <optgroup label="Prizes"><option>results.recorded</option><option>results.updated</option><option>teddy.collected</option><option>teddy.undone</option><option>draw.drawn</option><option>draw.finalized</option><option>draw.cancelled</option><option>winner.announced</option></optgroup>
+              <optgroup label="Gallery"><option>gallery.photo_added</option><option>gallery.photo_updated</option><option>gallery.album_deleted</option><option>gallery.category_deleted</option><option>photo.approved</option><option>photo.rejected</option></optgroup>
+              <optgroup label="System"><option>staff.created</option><option>settings.updated</option></optgroup>
+            </select>
+            <button class="btn btn--outline" type="submit">Apply</button>
+          </form>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Details</th></tr></thead>
+              <tbody>
+                <tr><td class="small nowrap">16 Dec, 19:04</td><td>IT Desk 1</td><td><span class="code-tag">results.updated</span></td><td class="small">G-1042 · played 7 → 8, won 5 → 6</td></tr>
+                <tr><td class="small nowrap">16 Dec, 19:02</td><td>IT Desk 1</td><td><span class="code-tag">teddy.collected</span></td><td class="small">G-1042</td></tr>
+                <tr><td class="small nowrap">16 Dec, 18:57</td><td>Reem Coordinator</td><td><span class="code-tag">guest.registered</span></td><td class="small">G-1187 · Zainab Ebrahim · checked in</td></tr>
+                <tr><td class="small nowrap">16 Dec, 15:20</td><td>Event Administrator</td><td><span class="code-tag">gallery.album_deleted</span></td><td class="small">Album "Lumière" · 3 photos moved to Unassigned</td></tr>
+                <tr><td class="small nowrap">16 Dec, 15:12</td><td>Event Administrator</td><td><span class="code-tag">gallery.category_deleted</span></td><td class="small">Category "Night market" · 4 photos left without a category</td></tr>
+                <tr><td class="small nowrap">26 Nov, 10:42</td><td class="muted">System</td><td><span class="code-tag">registration.submitted</span></td><td class="small">Visitor · Saeed Al-Mannai · family of 4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Pagination"><span>Showing 1–40 of 1,284</span><ul class="pagination__pages"><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li><li><a href="#">…</a></li><li><a href="#">33</a></li></ul></nav>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

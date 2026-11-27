@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profile · KU National Day</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2b3d">
+  <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/main.css">
+  <script src="../../js/i18n/ar.js"></script>
+  <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/include.js" defer></script>
+  <script src="../../js/navigation.js" defer></script>
+  <script src="../../js/ui.js" defer></script>
+</head>
+<body class="layout-guest" data-nav="profile">
+  <div data-include="guest-header"></div>
+
+  <main id="main">
+    <section class="guest-band" aria-labelledby="page-title">
+      <div class="pearl-field" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <span class="eyebrow">Profile</span>
+        <h1 id="page-title">Account settings</h1>
+        <p>Keep your contact details up to date so we can reach you about prizes.</p>
+      </div>
+      <div class="wave-divider" aria-hidden="true"></div>
+    </section>
+
+    <div class="container guest-content split--even split">
+      <!-- Contact details: at least one of mobile or email is required -->
+      <section class="card" aria-labelledby="contact-title">
+        <div class="card__header"><h2 class="card__title" id="contact-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>Contact details</h2></div>
+        <form class="card__body form" data-preview="Preview only — contact details are saved in the next phase.">
+          <div class="field">
+            <span class="field__label">Full name</span>
+            <p class="input" style="background:var(--c-sea-50)">Maryam Yusuf</p>
+            <p class="field__hint">To change your name, ask an event administrator.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="p-phone">Mobile number<span class="opt">(optional if you have an email)</span></label>
+            <div class="phone-field">
+              <select class="select" aria-label="Country code"><option selected>🇧🇭 Bahrain +973</option><option>🇸🇦 Saudi Arabia +966</option><option>🇦🇪 UAE +971</option></select>
+              <input class="input ltr" id="p-phone" type="tel" inputmode="tel" value="3612 4410">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="p-email">Email<span class="opt">(optional if you have a mobile number)</span></label>
+            <input class="input ltr" id="p-email" type="email" value="maryam.yusuf@example.com">
+          </div>
+          <div class="form-actions"><button class="btn btn--sea" type="submit">Save details</button></div>
+        </form>
+      </section>
+
+      <!-- Password change: signs out the guest's other devices -->
+      <section class="card" aria-labelledby="password-title">
+        <div class="card__header"><h2 class="card__title" id="password-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>Change password</h2></div>
+        <form class="card__body form" data-preview="Preview only — password changes are connected in the next phase.">
+          <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><p>Registered at a desk? Replace the temporary password you were given.</p></div>
+          <div class="field"><label class="field__label" for="pw-current">Current password</label><input class="input" id="pw-current" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label class="field__label" for="pw-new">New password</label><input class="input" id="pw-new" type="password" autocomplete="new-password" minlength="8" required><p class="field__hint">At least 8 characters, with a letter and a digit.</p></div>
+          <div class="field"><label class="field__label" for="pw-confirm">Confirm new password</label><input class="input" id="pw-confirm" type="password" autocomplete="new-password" required></div>
+          <p class="small muted">Changing your password signs you out on your other devices.</p>
+          <div class="form-actions"><button class="btn btn--sea" type="submit">Update password</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div data-include="winner-celebration"></div>
+  <div data-include="guest-tabbar"></div>
+  <div data-include="site-footer"></div>
+</body>
+</html>
