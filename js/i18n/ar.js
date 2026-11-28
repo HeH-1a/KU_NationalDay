@@ -140,6 +140,7 @@ window.KUND_AR = {
   "Activity": "النشاط",
   "Prize": "الجائزة",
   "Prizes": "الجوائز",
+  "Awards": "الجوائز",
   "Rank": "المرتبة",
   "Role": "الدور",
   "Roles": "الأدوار",
