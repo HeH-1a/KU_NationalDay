@@ -1,8 +1,9 @@
 {
-  // Ctrl+F5 (Run Without Debugging) or F5:
-  //   1. runs tools/dev-server.js (a small local web server, this computer only)
-  //   2. when it prints its address, VS Code opens that address in your default browser
-  // Stop it with Shift+F5 (or the red square in the debug toolbar).
+  // Ctrl+F5 (Run Without Debugging) or F5 runs the configuration selected in the Run and Debug panel:
+  //   "Run KU National Day"       → Node server (tools/dev-server.js), port 5500
+  //   "Run KU National Day (PHP)" → PHP built-in server (tools/php-server.js + server/router.php), port 8000
+  // When the server prints its address, VS Code opens it in your default browser.
+  // Both serve this computer only. Stop with Shift+F5 (or the red square in the debug toolbar).
   "version": "0.2.0",
   "configurations": [
     {
@@ -10,6 +11,19 @@
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/tools/dev-server.js",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "running at (http://127\\.0\\.0\\.1:[0-9]+/index\\.html)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Run KU National Day (PHP)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/tools/php-server.js",
       "cwd": "${workspaceFolder}",
       "skipFiles": ["<node_internals>/**"],
       "serverReadyAction": {

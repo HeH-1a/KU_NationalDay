@@ -33,6 +33,22 @@ node tools/dev-server.js
 ```
 Then open the address it prints, for example http://127.0.0.1:5500/index.html.
 
+**Option D: PHP server (ready for the PHP backend)**
+In VS Code, open the **Run and Debug** panel (Ctrl+Shift+D), choose **"Run KU National Day (PHP)"**, then press **Ctrl+F5**. From a terminal, run:
+```powershell
+node tools/php-server.js
+```
+- It uses PHP's built-in server at **http://127.0.0.1:8000**, or the next free port, and serves this computer only.
+- `server/router.php` serves the site and runs any `.php` files. It blocks private folders (`.git`, `.vscode`, `storage`, `tools`) and shows the site's 404 page for missing pages.
+- **PHP settings:** `tools/php-server.js` applies them with `-d` flags only for this server, so your global `php.ini` is not changed. The settings are:
+  - **Errors:** all shown, and logged to `storage/logs/php-error.log`.
+  - **Uploads:** up to 4 MB each.
+  - **Timezone:** `Asia/Bahrain`.
+  - **Extensions:** it turns on `mbstring`, `fileinfo`, `openssl` and `pdo_sqlite` if your `php.ini` leaves them off.
+- **Check:** http://127.0.0.1:8000/server/health.php shows the PHP version, extensions and storage status. It is read-only.
+- **Requirements:** PHP 8.1 or newer; it was tested with 8.3.36. To use a different `php.exe`, set `PHP_BIN`, for example `$env:PHP_BIN="C:\xampp\php\php.exe"`.
+- **No database is configured yet.** The database is chosen and connected in Phase 2. Both `pdo_mysql` and `pdo_sqlite` are available.
+
 | Start here | URL |
 |---|---|
 | Public site | `/index.html` |
@@ -71,8 +87,17 @@ KU_NationalDay/
 │   ├── ui.js                  Dialogs, tabs, steppers, toasts
 │   └── pages/                 Page-specific scripts (register, IT Desk, photo editor)
 │
+├── server/
+│   ├── router.php             Router for PHP's built-in server
+│   └── health.php             PHP environment check (development)
+│
+├── storage/
+│   ├── logs/                  PHP error log (contents not committed)
+│   └── uploads/               Future uploaded files (contents not committed)
+│
 ├── tools/
-│   └── dev-server.js          Local web server used by Ctrl+F5 (development only)
+│   ├── dev-server.js          Node local web server (Ctrl+F5)
+│   └── php-server.js          Starts the PHP server with the project's settings
 │
 └── assets/
     ├── icons/icons.svg        SVG icon sprite (<use href="…/icons.svg#name">)
