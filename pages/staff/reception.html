@@ -27,7 +27,7 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>Reception desk</h1>
-            <p>Register walk-in guests and check guests in by Guest ID or QR code.</p>
+            <p>Register walk-in guests and check guests in by Guest ID.</p>
           </div>
         </header>
 
@@ -40,9 +40,8 @@
                 <label class="visually-hidden" for="checkin-code">Guest ID</label>
                 <input class="input input--code input--lg" id="checkin-code" placeholder="G-1001" style="flex:1 1 180px" autocomplete="off">
                 <button class="btn btn--sea btn--lg" type="submit">Find</button>
-                <button class="btn btn--outline btn--lg" type="button" data-dialog-open="scan-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#scan"/></svg>Scan QR</button>
               </form>
-              <p class="field__hint">Accepts G-1001, g1001, 1001 or a scanned pass (NDG:G-1001).</p>
+              <p class="field__hint">Accepts G-1001, g1001 or 1001.</p>
 
               <!-- Guest card returned by the lookup -->
               <article class="card card--soft" aria-live="polite">
@@ -109,14 +108,5 @@
     </div>
   </div>
 
-  <!-- QR scanner (camera, rear lens) — connected in phase 2 -->
-  <dialog class="dialog" id="scan-dialog" aria-labelledby="scan-title">
-    <div class="dialog__header"><div><h2 id="scan-title">Scan a guest pass</h2><p>Point the camera at the QR code on the guest's pass.</p></div>
-      <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
-    <div class="dialog__body">
-      <div class="scanner-view"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#camera"/></svg></div>
-    </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Stop scanning</button></div>
-  </dialog>
 </body>
 </html>

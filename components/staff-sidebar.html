@@ -10,6 +10,15 @@
     <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#x"/></svg>
   </button>
 
+  <label class="staff-sidebar__preview">
+    <span>Preview as</span>
+    <select class="select" data-role-preview>
+      <option value="admin">Administrator</option>
+      <option value="reception">Reception</option>
+      <option value="itdesk">IT Desk</option>
+    </select>
+  </label>
+
   <nav class="staff-nav">
     <div class="staff-nav__group">
       <p class="staff-nav__label">Overview</p>
@@ -23,7 +32,7 @@
       <ul>
         <li data-roles="admin reception itdesk"><a data-nav-id="reception" href="{{root}}pages/staff/reception.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#user-check"/></svg>Reception desk</a></li>
         <li data-roles="admin itdesk"><a data-nav-id="it-desk" href="{{root}}pages/staff/it-desk.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#bar-chart"/></svg>IT Desk results</a></li>
-        <li data-roles="admin itdesk"><a data-nav-id="teddy" href="{{root}}pages/staff/teddy.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#bear"/></svg>Teddy bears</a></li>
+        <li data-roles="admin itdesk"><a data-nav-id="teddy" href="{{root}}pages/staff/teddy.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#award"/></svg>Awards</a></li>
       </ul>
     </div>
 

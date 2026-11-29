@@ -153,7 +153,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 |---|---|---|
 | `login.html` | — | Staff sign-in |
 | `dashboard.html` | admin | Key figures, quick actions, registration statistics, accounts per hour, recent activity |
-| `reception.html` | all staff | Check-in by ID or QR scan, walk-in registration, one-time credentials card, recent guests |
+| `reception.html` | all staff | Check-in by Guest ID, walk-in registration, one-time credentials card, recent guests |
 | `it-desk.html` | admin, itdesk | Guest finder, played/won steppers with live 75% preview, results table |
 | `teddy.html` | admin, itdesk | Counters, To collect / Collected / Eligible tabs, collect and undo (undo is admin only) |
 | `draw.html` | admin | Counters, entry pool, full-screen draw ceremony, confirm or cancel, history |
@@ -243,6 +243,6 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 ## Next phase
 1. Choose the backend stack. Add `server/` (API and auth) and `database/` (schema and migrations).
 2. Replace the sample content with real data. Wire up the forms, staff and guest sessions, and role checks.
-3. Generate real QR codes (`NDG:<Guest ID>`), connect the camera scanner, and handle image upload and resizing.
+3. Generate real QR codes (`NDG:<Guest ID>`) and handle image upload and resizing.
 4. Translate data from the database, such as activities and announcements, which have their own Arabic fields. Add server-side validation and the activity log.
 5. Add tests for the business rules above.

@@ -177,6 +177,26 @@
 }
 .staff-sidebar__brand:hover { color: #fff; }
 .staff-sidebar__brand small { display: block; color: #8fb0be; font-size: .75rem; }
+.staff-sidebar__preview {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0 var(--s-3) var(--s-4);
+  padding: 0 var(--s-3);
+}
+.staff-sidebar__preview span {
+  font: 600 .7rem/2 var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #6f909f;
+}
+.staff-sidebar__preview .select {
+  min-height: 38px;
+  padding-block: .3rem;
+  background-color: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+.staff-sidebar__preview .select option { color: var(--c-ink, #0a2b3d); background: #fff; }
 .staff-nav { padding: 0 var(--s-3) var(--s-5); flex: 1; }
 .staff-nav__group + .staff-nav__group { margin-top: var(--s-4); }
 .staff-nav__label {
