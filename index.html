@@ -26,7 +26,7 @@
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div>
-          <span class="hero__badge"><span class="dot" aria-hidden="true"></span>Wednesday 16 December 2026 · Kingdom University</span>
+          <!-- <span class="hero__badge"><span class="dot" aria-hidden="true"></span>Wednesday 16 December 2026 · Kingdom University</span> -->
           <h1 id="hero-title">Bahrain National Day — <em>celebrated together</em></h1>
           <p class="hero__lede">An evening of heritage, music and games for students, families, graduates and staff. Get your Guest ID, play the games, and enter the grand prize draw.</p>
           <div class="hero__actions">
@@ -39,6 +39,21 @@
           </div>
           <p class="hero__note">No account yet? Register online, or visit the IT Desk on the day.</p>
         </div>
+
+        <!-- Jump links to sections further down this page -->
+        <nav class="hero__jump" aria-label="On this page">
+          <p class="hero__jump-label">On this page</p>
+          <a class="jump-link" href="#how-it-works">
+            <span class="jump-link__icon" aria-hidden="true"><svg class="icon"><use href="assets/icons/icons.svg#list"/></svg></span>
+            <span class="jump-link__text"><strong>How it works</strong><small>Three steps from sign-up to prizes</small></span>
+            <svg class="icon jump-link__arrow" aria-hidden="true"><use href="assets/icons/icons.svg#chevron-down"/></svg>
+          </a>
+          <a class="jump-link" href="#contact">
+            <span class="jump-link__icon" aria-hidden="true"><svg class="icon"><use href="assets/icons/icons.svg#mail"/></svg></span>
+            <span class="jump-link__text"><strong>Contact</strong><small>Venue, email and phone</small></span>
+            <svg class="icon jump-link__arrow" aria-hidden="true"><use href="assets/icons/icons.svg#chevron-down"/></svg>
+          </a>
+        </nav>
       </div>
       <div class="wave-divider" aria-hidden="true"></div>
     </section>
@@ -151,11 +166,11 @@
       </div>
     </section>
 
-    <!-- ============ Announcements + contact ============ -->
-    <section class="section section--tight" id="contact" aria-labelledby="news-title">
-      <div class="container split">
-        <div class="stack">
-          <h2 id="news-title">Announcements</h2>
+    <!-- ============ Announcements ============ -->
+    <section class="section section--tight" aria-labelledby="news-title">
+      <div class="container stack">
+        <h2 id="news-title">Announcements</h2>
+        <div class="grid-2">
           <article class="card"><div class="card__body announcement">
             <time datetime="2026-11-20">20 November 2026</time>
             <h3>Online registration is open</h3>
@@ -167,20 +182,6 @@
             <p class="muted">Signed-in guests can share their photos. Approved photos appear in the Guest photos album.</p>
           </div></article>
         </div>
-        <aside class="card" aria-labelledby="contact-title">
-          <div class="card__header"><h2 class="card__title" id="contact-title">Contact &amp; venue</h2></div>
-          <div class="card__body">
-            <dl class="kv">
-              <dt>Venue</dt><dd>Kingdom University campus, Bahrain</dd>
-              <dt>Date</dt><dd>Wednesday 16 December 2026</dd>
-              <dt>Email</dt><dd><a class="ltr" href="mailto:nationalday@ku.edu.bh">nationalday@ku.edu.bh</a></dd>
-              <dt>Phone</dt><dd><a class="ltr" href="tel:+97317000000">+973 1700 0000</a></dd>
-            </dl>
-          </div>
-          <div class="card__footer" style="justify-content:flex-start">
-            <a class="btn btn--ghost btn--sm" href="pages/staff/login.html"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#shield"/></svg>Staff portal</a>
-          </div>
-        </aside>
       </div>
     </section>
   </main>

@@ -101,7 +101,6 @@ window.KUND_AR = {
   "Email": "البريد الإلكتروني",
   "Mobile": "الجوال",
   "Mobile number": "رقم الجوال",
-  "Phone": "الهاتف",
   "Password": "كلمة المرور",
   "Category": "الفئة",
   "Type": "النوع",
@@ -298,6 +297,9 @@ window.KUND_AR = {
   "Create an account": "إنشاء حساب",
   "No account yet? Register online, or visit the IT Desk on the day.": "ليس لديك حساب؟ سجّل عبر الإنترنت، أو زر مكتب تقنية المعلومات يوم الفعالية.",
   "Three steps to the celebration": "ثلاث خطوات إلى الاحتفال",
+  "On this page": "في هذه الصفحة",
+  "Three steps from sign-up to prizes": "ثلاث خطوات من التسجيل إلى الجوائز",
+  "Venue, email and phone": "المكان والبريد والهاتف",
   "Get your guest account": "احصل على حساب ضيف",
   "Register online and wait for approval, or register at the reception desk on the day. You receive a permanent Guest ID such as": "سجّل عبر الإنترنت وانتظر الموافقة، أو سجّل في مكتب الاستقبال يوم الفعالية. ستحصل على رقم ضيف دائم مثل",
   "and a QR pass.": "وبطاقة دخول برمز QR.",
@@ -333,7 +335,6 @@ window.KUND_AR = {
   "Students, visitors and their families, graduates and university staff can register online now. Applications are reviewed within two working days.": "يمكن للطلاب والزوار وعائلاتهم والخريجين وموظفي الجامعة التسجيل عبر الإنترنت الآن. تُراجَع الطلبات خلال يومي عمل.",
   "Share your photos after the event": "شارك صورك بعد الفعالية",
   "Signed-in guests can share their photos. Approved photos appear in the Guest photos album.": "يمكن للضيوف المسجّلين مشاركة صورهم. تظهر الصور المعتمدة في ألبوم صور الضيوف.",
-  "Contact & venue": "التواصل والمكان",
 
   /* ===================== Gallery (public) ===================== */
   "Photo albums": "ألبومات الصور",

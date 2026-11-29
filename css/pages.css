@@ -31,7 +31,7 @@
   color: #fff;
   padding-block: var(--s-8) calc(var(--s-8) + 40px);
 }
-.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-items: center; }
+.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: var(--s-7); align-items: center; }
 .hero__badge {
   display: inline-flex;
   align-items: center;
@@ -48,6 +48,48 @@
 .hero__lede { font-size: 1.1rem; color: #cfe0e7; max-width: 52ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 .hero__note { margin-top: var(--s-3); font-size: .9rem; color: #a9c5d1; }
+
+/* Jump links beside the hero ("On this page") */
+.hero__jump { display: grid; gap: var(--s-3); }
+.hero__jump-label {
+  font: 600 .78rem/1.2 var(--font-display);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #a9c5d1;
+}
+html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
+.jump-link {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-decoration: none;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.jump-link:hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); color: #fff; transform: translateY(-2px); }
+.jump-link:focus-visible { border-radius: var(--radius-lg); box-shadow: 0 0 0 3px rgba(255, 255, 255, .45); }
+.jump-link__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+}
+.jump-link__text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.jump-link__text strong { font: 600 1.05rem/1.3 var(--font-display); }
+.jump-link__text small { font-size: .86rem; color: #a9c5d1; }
+.jump-link__arrow { opacity: .7; transition: transform .15s, opacity .15s; }
+.jump-link:hover .jump-link__arrow { opacity: 1; transform: translateY(2px); }
+
+/* Sections reached from the jump links: keep their titles clear of the sticky header */
+#how-it-works, #contact { scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
 
 .prize-examples { display: grid; gap: var(--s-2); list-style: none; }
 .prize-examples li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) var(--s-3); border-radius: 10px; background: var(--c-sea-50); }
