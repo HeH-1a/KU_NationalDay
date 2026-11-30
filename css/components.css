@@ -695,18 +695,6 @@ a.album-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); c
 .c-graduate { background: var(--c-rank-gold); }
 .c-staff { background: var(--c-flag); }
 
-/* QR placeholder block */
-.qr-box {
-  display: grid;
-  place-items: center;
-  width: 148px;
-  aspect-ratio: 1;
-  padding: 10px;
-  border-radius: 14px;
-  background: #fff;
-}
-.qr-box svg { width: 100%; height: 100%; }
-
 /* Toasts */
 .toast-region {
   position: fixed;

@@ -147,7 +147,7 @@ html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
 .pass {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   padding: var(--s-6);
   border-radius: var(--radius-lg);
@@ -161,7 +161,6 @@ html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
 .pass__code { font: 700 2.1rem/1 var(--font-mono); letter-spacing: .06em; }
 .pass__rank { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-5); }
 .pass__rank small { display: block; color: #a9c5d1; }
-.pass__side { display: grid; justify-items: center; gap: var(--s-2); text-align: center; font-size: .8rem; color: #cfe0e7; position: relative; }
 .pass__footer {
   grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5);

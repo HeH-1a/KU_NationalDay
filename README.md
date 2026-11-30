@@ -5,7 +5,7 @@ A new, rebuilt version of the **Kingdom University (Bahrain) National Day** syst
 | Audience | What they do |
 |---|---|
 | **Public** | Read event info, the programme and the photo gallery; register online |
-| **Guests** (account holders) | See their pass and QR code, rank, game results and awards; share photos; manage their profile |
+| **Guests** (account holders) | See their pass, rank, game results and awards; share photos; manage their profile |
 | **Staff** (admin, reception, IT Desk) | Register and check guests in, record game results, hand out teddy bears, run the grand prize draw, and manage people, content and the gallery |
 
 > **Status: Phase 1, HTML foundation.** Every page exists with its real structure, navigation and design. Nothing is saved yet: forms show a "preview only" message. The backend, database and authentication come in the next phases.
@@ -84,6 +84,7 @@ KU_NationalDay/
 │   ├── i18n/                  Arabic dictionary (ar.js) and translation engine (i18n.js)
 │   ├── include.js             Loads components; highlights the active nav item
 │   ├── navigation.js          Mobile drawers, staff role preview
+│   ├── session.js             Guest signed-in state: guest header on shared pages, visitor pages redirect
 │   ├── ui.js                  Dialogs, tabs, steppers, toasts
 │   └── pages/                 Page-specific scripts (register, IT Desk, photo editor)
 │
@@ -101,7 +102,7 @@ KU_NationalDay/
 │
 └── assets/
     ├── icons/icons.svg        SVG icon sprite (<use href="…/icons.svg#name">)
-    └── images/                Brand mark and the QR placeholder
+    └── images/                Brand mark
 ```
 
 Later phases can add `server/`, `database/` and `tests/` folders next to these without moving anything.
@@ -143,7 +144,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 ### Guest portal: `pages/guest/`
 | Page | Contents |
 |---|---|
-| `pass.html` | Printable pass with QR code and rank, games and rewards, family, what's on now, news |
+| `pass.html` | Guest pass with rank, games and rewards, family, what's on now, news |
 | `rewards.html` | Rank with progress, attendance history, games and teddy status, awards |
 | `photos.html` | Review notices, uploader (up to 10 photos), own submissions with status and withdraw |
 | `profile.html` | Contact details and password change |
@@ -210,7 +211,6 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 - **Activity log:** every change is recorded.
 
 ### Problems from the audit of the original, fixed in this structure
-- The guest pass now shows a QR code (the original promised one but never showed it).
 - Check-in is per year ("Check in for 2026"), so returning guests can check in again.
 - Phone is optional when guests or admins edit details (it was required, which blocked children and some students).
 - The admin "Add guest" dialog has a category selector.
@@ -243,6 +243,6 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 ## Next phase
 1. Choose the backend stack. Add `server/` (API and auth) and `database/` (schema and migrations).
 2. Replace the sample content with real data. Wire up the forms, staff and guest sessions, and role checks.
-3. Generate real QR codes (`NDG:<Guest ID>`) and handle image upload and resizing.
+3. Handle image upload and resizing.
 4. Translate data from the database, such as activities and announcements, which have their own Arabic fields. Add server-side validation and the activity log.
 5. Add tests for the business rules above.

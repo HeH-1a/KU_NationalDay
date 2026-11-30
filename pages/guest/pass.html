@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-root="../../">
+<html lang="en" dir="ltr" data-root="../../" data-page-access="guest">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/session.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
@@ -33,7 +34,7 @@
 
     <div class="container guest-content stack-lg">
       <div class="split">
-        <!-- Guest pass (printable) -->
+        <!-- Guest pass -->
         <article class="pass" aria-label="Guest pass">
           <div class="pearl-field" aria-hidden="true"></div>
           <div style="position:relative">
@@ -46,14 +47,8 @@
               <span><strong>Gold guest</strong><small>2 National Days attended</small></span>
             </div>
           </div>
-          <div class="pass__side">
-            <!-- QR payload: "NDG:G-1042" (generated in phase 2) -->
-            <div class="qr-box"><img src="../../assets/images/qr-placeholder.svg" alt="QR code for Guest ID G-1042" width="128" height="128"></div>
-          </div>
           <div class="pass__footer">
-            <span><svg class="icon icon--sm" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Wednesday 16 December 2026</span>
             <span><svg class="icon icon--sm" aria-hidden="true"><use href="../../assets/icons/icons.svg#map-pin"/></svg>Kingdom University campus</span>
-            <button class="btn btn--light btn--sm no-print" type="button" data-print style="margin-inline-start:auto"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#printer"/></svg>Print pass</button>
           </div>
         </article>
 
@@ -70,7 +65,7 @@
               <div class="progress"><div class="progress__bar progress__bar--ok" style="width:75%"></div><span class="progress__marker" style="inset-inline-start:75%" aria-hidden="true"></span></div>
             </div>
             <ul class="list-plain stack-sm">
-              <li class="cluster cluster--between"><span>Teddy bear</span><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Qualifies · collect at the IT Desk</span></li>
+              <li class="cluster cluster--between"><span style="display:inline-flex;align-items:center;gap:.4rem"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Awards</span><span class="badge badge--ok"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Qualifies · collect at the IT Desk</span></li>
               <li class="cluster cluster--between"><span>Grand prize draw</span><span class="badge badge--info">Entered</span></li>
             </ul>
           </div>

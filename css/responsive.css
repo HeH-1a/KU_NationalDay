@@ -80,7 +80,6 @@
   .stat__icon { width: 36px; height: 36px; }
   .stat__value { font-size: 1.4rem; }
   .pass { grid-template-columns: minmax(0, 1fr); padding: var(--s-5); }
-  .pass__side { justify-items: start; text-align: start; }
   .timeline__card { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .page-header__actions { width: 100%; }
   .toolbar .select { flex: 1 1 140px; min-width: 0; }

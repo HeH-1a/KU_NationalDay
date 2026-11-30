@@ -44,6 +44,7 @@ legend { padding: 0; }
 table { border-collapse: collapse; }
 hr { border: 0; border-top: 1px solid var(--c-line); margin: var(--s-5) 0; }
 [hidden] { display: none !important; }
+.is-guest-signed-in [data-visitor-only] { display: none !important; } /* see js/session.js */
 
 :focus-visible { outline: none; box-shadow: var(--ring); border-radius: 6px; }
 

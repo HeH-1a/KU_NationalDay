@@ -18,8 +18,15 @@
 
   var root = document.documentElement.getAttribute("data-root") || "./";
 
+  // Signed-in guests get the guest version of a component on shared pages (see session.js):
+  //   <div data-include="site-header" data-include-guest="guest-header"></div>
+  //   <div data-include-guest="guest-tabbar"></div>   (loaded only when signed in)
+  var signedIn = !!(window.KUND_SESSION && window.KUND_SESSION.signedIn);
+
   function loadInclude(el) {
     var name = el.getAttribute("data-include");
+    if (signedIn && el.hasAttribute("data-include-guest")) name = el.getAttribute("data-include-guest");
+    if (!name) { el.remove(); return Promise.resolve(); }
     return fetch(root + "components/" + name + ".html")
       .then(function (res) {
         if (!res.ok) throw new Error("Component not found: " + name);
@@ -58,7 +65,10 @@
   }
 
   function init() {
-    var placeholders = Array.prototype.slice.call(document.querySelectorAll("[data-include]"));
+    var placeholders = Array.prototype.slice.call(document.querySelectorAll("[data-include], [data-include-guest]"));
+    if (signedIn && document.documentElement.getAttribute("data-page-access") === "shared") {
+      document.body.classList.add("layout-guest"); // room for the phone tab bar
+    }
     if (location.protocol === "file:" && placeholders.length) showFileProtocolNotice();
 
     Promise.all(placeholders.map(loadInclude)).then(function () {
