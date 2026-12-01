@@ -2,77 +2,240 @@
    Design tokens — KU National Day 2026
    Identity: "Pearl & Sea" — Bahrain's pearling heritage (deep sea, pearl
    white) with the national flag red as the single strong accent.
+   Enhanced with UI UX Pro Max professional design system principles.
    ========================================================================== */
 
 :root {
-  /* Sea — primary brand surfaces */
-  --c-sea-950: #061b27;
+  /* ===== SEA — Primary brand surfaces (Bahrain's coastal waters) ===== */
+  --c-sea-950: #051620;
   --c-sea-900: #0a2b3d;
   --c-sea-800: #0f3b53;
   --c-sea-700: #15516d;
   --c-sea-600: #1c6a86;
+  --c-sea-500: #2284a0;
+  --c-sea-400: #2e9eb8;
+  --c-sea-300: #5ab6cc;
   --c-sea-200: #bcd9e3;
   --c-sea-100: #e3f0f4;
   --c-sea-50:  #f1f7f9;
 
-  /* Flag red — accent, calls to action */
+  /* ===== FLAG RED — Accent, calls to action (Bahrain national flag) ===== */
   --c-flag:     #ce1126;
   --c-flag-600: #a90e1f;
+  --c-flag-500: #ce1126;
+  --c-flag-400: #e0404f;
+  --c-flag-300: #ea707c;
   --c-flag-100: #f9d3d8;
   --c-flag-50:  #fdecee;
 
-  /* Pearl — page backgrounds and soft fills */
+  /* ===== PEARL — Page backgrounds and soft fills (Bahrain's pearls) ===== */
   --c-pearl:     #f7f5f0;
+  --c-pearl-100: #faf9f6;
   --c-pearl-200: #ece8df;
   --c-pearl-300: #ddd7ca;
+  --c-pearl-400: #c9bfb0;
   --c-white:     #ffffff;
 
-  /* Text and lines */
-  --c-ink:   #14212b;
-  --c-muted: #5b6b76;
-  --c-line:  #dce3e7;
+  /* ===== GOLD — Rank accents (achievement, celebration) ===== */
+  --c-gold-500:  #d2a443;
+  --c-gold-400:  #e0b866;
+  --c-gold-300:  #ebcc8a;
+  --c-gold-100:  #f6e7c6;
+  --c-gold-50:   #fbf3e0;
 
-  /* Status */
-  --c-ok:      #1f8a5b;
-  --c-ok-50:   #e6f5ee;
-  --c-warn:    #9a5b00;
-  --c-warn-50: #fff4e0;
+  /* ===== TEXT AND LINES ===== */
+  --c-ink:       #0f172a;
+  --c-ink-soft:  #1e293b;
+  --c-muted:     #5b6b76;
+  --c-muted-soft: #8a9aa8;
+  --c-line:      #dce3e7;
+  --c-line-soft: #e8edf0;
+
+  /* ===== STATUS COLORS ===== */
+  --c-ok:        #1f8a5b;
+  --c-ok-600:    #18704a;
+  --c-ok-400:    #34a86e;
+  --c-ok-100:    #dcf5e9;
+  --c-ok-50:     #eefaf3;
+
+  --c-warn:      #9a5b00;
+  --c-warn-600:  #7a4800;
+  --c-warn-400:  #c47800;
+  --c-warn-100:  #fef3d6;
+  --c-warn-50:   #fff8e8;
   --c-warn-line: #f0cf95;
 
-  /* Ranks */
+  --c-info:      #1c6a86;
+  --c-info-100:  #e3f0f4;
+  --c-info-50:   #f1f7f9;
+
+  /* ===== RANK COLORS ===== */
   --c-rank-silver:   #aeb9c0;
   --c-rank-gold:     #d2a443;
   --c-rank-platinum: #7f9aa8;
   --c-rank-crystal:  #4fc0d8;
 
-  /* Typography — both families support Arabic */
-  --font-display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
-  --font-body:    "Rubik", "Segoe UI", system-ui, sans-serif;
-  --font-mono:    ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* ===== TYPOGRAPHY — Both families support Arabic ===== */
+  --font-display: "Readex Pro", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Rubik", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Shape */
-  --radius-sm: 8px;
-  --radius:    14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  /* Font weights */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
 
-  /* Elevation */
-  --shadow-1: 0 1px 2px rgba(6, 27, 39, .06), 0 2px 8px rgba(6, 27, 39, .05);
-  --shadow-2: 0 12px 32px rgba(6, 27, 39, .14);
-  --ring: 0 0 0 3px rgba(28, 106, 134, .25);
+  /* Font sizes - fluid typography scale */
+  --text-xs:    0.75rem;    /* 12px */
+  --text-sm:    0.875rem;   /* 14px */
+  --text-base:  1rem;       /* 16px */
+  --text-lg:    1.125rem;   /* 18px */
+  --text-xl:    1.25rem;    /* 20px */
+  --text-2xl:   1.5rem;     /* 24px */
+  --text-3xl:   1.875rem;   /* 30px */
+  --text-4xl:   2.25rem;    /* 36px */
+  --text-5xl:   3rem;       /* 48px */
+  --text-6xl:   3.75rem;    /* 60px */
 
-  /* Spacing scale */
-  --s-1: .25rem;
-  --s-2: .5rem;
-  --s-3: .75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 3rem;
-  --s-8: 4.5rem;
+  /* Line heights */
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+  --leading-loose:   2;
 
-  /* Layout */
-  --container: 1200px;
-  --sidebar-w: 272px;
-  --header-h: 72px;
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.02em;
+  --tracking-wider:  0.08em;
+
+  /* ===== SHAPE ===== */
+  --radius-xs:    4px;
+  --radius-sm:    8px;
+  --radius:       12px;
+  --radius-md:    14px;
+  --radius-lg:    18px;
+  --radius-xl:    24px;
+  --radius-2xl:   32px;
+  --radius-pill:  999px;
+
+  /* ===== ELEVATION & SHADOWS ===== */
+  --shadow-xs: 0 1px 2px rgba(6, 27, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(6, 27, 39, 0.06), 0 1px 2px rgba(6, 27, 39, 0.04);
+  --shadow-1:  0 2px 8px rgba(6, 27, 39, 0.06), 0 1px 3px rgba(6, 27, 39, 0.04);
+  --shadow-2:  0 12px 28px rgba(6, 27, 39, 0.10), 0 4px 12px rgba(6, 27, 39, 0.06);
+  --shadow-3:  0 24px 48px rgba(6, 27, 39, 0.14), 0 8px 16px rgba(6, 27, 39, 0.08);
+  --shadow-inner: inset 0 2px 4px rgba(6, 27, 39, 0.05);
+
+  /* Focus ring */
+  --ring: 0 0 0 3px rgba(28, 106, 134, 0.25);
+  --ring-flag: 0 0 0 3px rgba(206, 17, 38, 0.25);
+  --ring-gold: 0 0 0 3px rgba(210, 164, 67, 0.25);
+
+  /* ===== SPACING SCALE (4px base) ===== */
+  --s-0:   0;
+  --s-1:   0.25rem;  /* 4px */
+  --s-2:   0.5rem;   /* 8px */
+  --s-3:   0.75rem;  /* 12px */
+  --s-4:   1rem;     /* 16px */
+  --s-5:   1.5rem;   /* 24px */
+  --s-6:   2rem;     /* 32px */
+  --s-7:   3rem;     /* 48px */
+  --s-8:   4rem;     /* 64px */
+  --s-9:   6rem;     /* 96px */
+  --s-10:  8rem;     /* 128px */
+
+  /* ===== LAYOUT ===== */
+  --container:    1280px;
+  --container-lg: 1440px;
+  --sidebar-w:    280px;
+  --header-h:     72px;
+  --footer-h:     auto;
+
+  /* ===== TRANSITIONS ===== */
+  --transition-fast:    100ms ease;
+  --transition-base:    150ms ease;
+  --transition-smooth:  200ms ease;
+  --transition-slow:    300ms ease;
+  --transition-bounce:  350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== Z-INDEX LAYERS ===== */
+  --z-0:   0;
+  --z-10:  10;
+  --z-20:  20;
+  --z-30:  30;
+  --z-40:  40;
+  --z-50:  50;
+  --z-60:  60;
+  --z-70:  70;
+  --z-80:  80;
+  --z-90:  90;
+  --z-100: 100;
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-pearl:     #0f172a;
+    --c-pearl-100: #111827;
+    --c-pearl-200: #1e293b;
+    --c-pearl-300: #334155;
+    --c-pearl-400: #475569;
+    --c-white:     #1e293b;
+
+    --c-ink:       #f8fafc;
+    --c-ink-soft:  #e2e8f0;
+    --c-muted:     #94a3b8;
+    --c-muted-soft: #64748b;
+    --c-line:      #334155;
+    --c-line-soft: #1e293b;
+
+    --c-sea-50:  #0c1a24;
+    --c-sea-100: #0f2533;
+    --c-sea-200: #164255;
+    --c-sea-900: #e0f2fe;
+    --c-sea-800: #b9e6fa;
+    --c-sea-700: #7dd3fc;
+    --c-sea-600: #38bdf8;
+    --c-sea-500: #0ea5e9;
+
+    --c-flag-50:  #450a0a;
+    --c-flag-100: #7f1d1d;
+    --c-flag-200: #991b1b;
+    --c-flag-300: #ef4444;
+    --c-flag-400: #f87171;
+    --c-flag-500: #fca5a5;
+    --c-flag-600: #fda4a4;
+
+    --c-ok-50:  #052e16;
+    --c-ok-100: #064e23;
+    --c-ok-200: #065f2a;
+    --c-ok-400: #4ade80;
+    --c-ok-500: #22c55e;
+
+    --c-warn-50:  #422006;
+    --c-warn-100: #78350f;
+    --c-warn-200: #a16207;
+    --c-warn-400: #fbbf24;
+    --c-warn-500: #f59e0b;
+
+    --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-2: 0 12px 28px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-3: 0 24px 48px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3);
+
+    --ring: 0 0 0 3px rgba(56, 189, 248, 0.35);
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast:    0ms;
+    --transition-base:    0ms;
+    --transition-smooth:  0ms;
+    --transition-slow:    0ms;
+    --transition-bounce:  0ms;
+  }
 }
