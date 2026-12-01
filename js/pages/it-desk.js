@@ -25,7 +25,7 @@
     bar.style.width = invalid ? "0%" : Math.min(100, rate) + "%";
     bar.classList.toggle("progress__bar--ok", eligible);
     form.querySelector("[data-eligibility]").innerHTML = eligible
-      ? '<span class="badge badge--ok">Qualifies for a teddy bear</span>'
+      ? '<span class="badge badge--ok">Qualifies for an award</span>'
       : '<span class="badge">Below 75% — does not qualify yet</span>';
     form.querySelector("[data-won-error]").hidden = !invalid;
     won.setAttribute("aria-invalid", String(invalid));

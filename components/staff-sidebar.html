@@ -1,6 +1,6 @@
 <!-- Component: staff portal sidebar.
      data-roles lists the staff roles allowed to see each item (admin, reception, itdesk).
-     Phase 1 uses the "Preview as" switch in the top bar; phase 2 renders only the signed-in role's items. -->
+     Phase 2 renders only the signed-in role's items. The search box filters the menu (js/navigation.js). -->
 <aside class="staff-sidebar no-print" id="staff-sidebar" aria-label="Staff navigation">
   <a class="staff-sidebar__brand" href="{{root}}pages/staff/dashboard.html">
     <img src="{{root}}assets/images/brand-mark.svg" alt="" width="38" height="38">
@@ -10,14 +10,12 @@
     <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#x"/></svg>
   </button>
 
-  <label class="staff-sidebar__preview">
-    <span>Preview as</span>
-    <select class="select" data-role-preview>
-      <option value="admin">Administrator</option>
-      <option value="reception">Reception</option>
-      <option value="itdesk">IT Desk</option>
-    </select>
-  </label>
+  <div class="staff-sidebar__search" role="search">
+    <label class="visually-hidden" for="staff-nav-search">Search the menu</label>
+    <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#search"/></svg>
+    <input class="input" id="staff-nav-search" type="search" placeholder="Search the menu" autocomplete="off" data-nav-search>
+  </div>
+  <p class="staff-nav__empty" data-nav-search-empty hidden>No matching pages</p>
 
   <nav class="staff-nav">
     <div class="staff-nav__group">
@@ -32,7 +30,7 @@
       <ul>
         <li data-roles="admin reception itdesk"><a data-nav-id="reception" href="{{root}}pages/staff/reception.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#user-check"/></svg>Reception desk</a></li>
         <li data-roles="admin itdesk"><a data-nav-id="it-desk" href="{{root}}pages/staff/it-desk.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#bar-chart"/></svg>IT Desk results</a></li>
-        <li data-roles="admin itdesk"><a data-nav-id="teddy" href="{{root}}pages/staff/teddy.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#award"/></svg>Awards</a></li>
+        <li data-roles="admin itdesk"><a data-nav-id="awards" href="{{root}}pages/staff/awards.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#award"/></svg>Awards</a></li>
       </ul>
     </div>
 

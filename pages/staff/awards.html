@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Teddy bears · Staff · KU National Day</title>
+  <title>Awards · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
 </head>
-<body class="layout-staff" data-nav="teddy">
+<body class="layout-staff" data-nav="awards">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="staff-shell">
     <div data-include="staff-sidebar"></div>
@@ -26,19 +26,19 @@
       <main id="main" class="staff-content">
         <header class="page-header">
           <div class="page-header__text">
-            <h1>Teddy bears</h1>
-            <p>Guests with a win rate of 75% or more collect one teddy bear. Each guest can only be marked once, even across several desks.</p>
+            <h1>Awards</h1>
+            <p>Guests with a win rate of 75% or more collect one award. Each guest can only be marked once, even across several desks.</p>
           </div>
         </header>
 
-        <section class="grid-3 stat-grid" aria-label="Teddy bear counters">
+        <section class="grid-3 stat-grid" aria-label="Award counters">
           <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Qualified</p><p class="stat__value">57</p></article>
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bear"/></svg></span><p class="stat__label">Collected</p><p class="stat__value">41</p></article>
+          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Collected</p><p class="stat__value">41</p></article>
           <article class="card stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#gift"/></svg></span><p class="stat__label">Remaining</p><p class="stat__value">16</p></article>
         </section>
 
         <section class="card">
-          <div class="tabs" role="tablist" data-tabs aria-label="Teddy bear lists" style="padding-inline:var(--s-4)">
+          <div class="tabs" role="tablist" data-tabs aria-label="Award lists" style="padding-inline:var(--s-4)">
             <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-collect" id="tab-collect" type="button">To collect <span class="tab__count">16</span></button>
             <button class="tab" role="tab" aria-selected="false" aria-controls="panel-collected" id="tab-collected" type="button">Collected <span class="tab__count">41</span></button>
             <button class="tab" role="tab" aria-selected="false" aria-controls="panel-eligible" id="tab-eligible" type="button">All eligible <span class="tab__count">57</span></button>
@@ -72,7 +72,7 @@
   </div>
 
   <dialog class="dialog" id="collect-dialog" aria-labelledby="collect-title">
-    <div class="dialog__header"><div><h2 id="collect-title">Hand over a teddy bear?</h2><p>Hussain Jaffar · G-1078 · 80%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
+    <div class="dialog__header"><div><h2 id="collect-title">Hand over an award?</h2><p>Hussain Jaffar · G-1078 · 80%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-dialog-close>Mark as collected</button></div>
   </dialog>
   <dialog class="dialog" id="undo-dialog" aria-labelledby="undo-title">

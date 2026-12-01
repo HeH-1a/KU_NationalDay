@@ -1,19 +1,11 @@
 /**
  * navigation.js — structural navigation behaviour.
  *  - Mobile drawers (public nav, staff sidebar): [data-drawer-toggle="<id>"]
- *  - Staff role preview (shows which menu items each role sees): [data-role-preview]
+ *  - Staff menu search (filters the sidebar; Enter opens the first match): [data-nav-search]
  * Uses event delegation so it works with components injected by include.js.
  */
 (function () {
   "use strict";
-
-  /* ---------- Small storage helpers (storage may be unavailable) ---------- */
-  function readPref(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function writePref(key, value) {
-    try { window.localStorage.setItem(key, value); } catch (e) { /* ignore */ }
-  }
 
   /* ---------- Drawers ---------- */
   var backdrop = null;
@@ -60,34 +52,44 @@
 
   /* Language switching lives in js/i18n/i18n.js */
 
-  /* ---------- Staff role preview ---------- */
-  function applyRole(role) {
-    document.querySelectorAll("[data-roles]").forEach(function (item) {
-      var roles = item.getAttribute("data-roles").split(" ");
-      item.hidden = roles.indexOf(role) === -1;
+  /* ---------- Staff menu search ---------- */
+  // Matches the visible page and section names, so it works in English and Arabic.
+  // Typing a section name (e.g. "Gallery library") shows every page in that section.
+  function filterStaffNav(input) {
+    var query = input.value.trim().toLowerCase();
+    var sidebar = input.closest(".staff-sidebar");
+    var shown = 0;
+    function has(el) { return !!el && el.textContent.toLowerCase().indexOf(query) !== -1; }
+    sidebar.querySelectorAll(".staff-nav__group").forEach(function (group) {
+      var sectionMatch = !query || has(group.querySelector(".staff-nav__label"));
+      var groupShown = 0;
+      group.querySelectorAll("li").forEach(function (item) {
+        var match = sectionMatch || has(item);
+        item.hidden = !match;
+        if (match) groupShown++;
+      });
+      group.hidden = groupShown === 0;
+      shown += groupShown;
     });
-    // Hide nav groups that end up empty
-    document.querySelectorAll(".staff-nav__group").forEach(function (group) {
-      var visible = group.querySelectorAll("li:not([hidden])").length;
-      group.hidden = visible === 0;
-    });
-    document.querySelectorAll("[data-role-preview]").forEach(function (select) { select.value = role; });
-    document.querySelectorAll("[data-role-label]").forEach(function (label) {
-      label.textContent = { admin: "Administrator", reception: "Reception", itdesk: "IT Desk" }[role] || role;
-    });
+    var empty = sidebar.querySelector("[data-nav-search-empty]");
+    if (empty) empty.hidden = shown > 0;
   }
 
-  document.addEventListener("change", function (event) {
-    var select = event.target.closest("[data-role-preview]");
-    if (!select) return;
-    applyRole(select.value);
-    writePref("kund-role", select.value);
+  document.addEventListener("input", function (event) {
+    var input = event.target.closest && event.target.closest("[data-nav-search]");
+    if (input) filterStaffNav(input);
   });
 
-  function onReady() {
-    if (document.querySelector("[data-role-preview]")) applyRole(readPref("kund-role") || "admin");
-  }
-
-  if (window.KUND_COMPONENTS_READY) onReady();
-  else document.addEventListener("components:ready", onReady);
+  document.addEventListener("keydown", function (event) {
+    var input = event.target.closest && event.target.closest("[data-nav-search]");
+    if (!input) return;
+    if (event.key === "Enter") {
+      var first = input.closest(".staff-sidebar").querySelector(".staff-nav li:not([hidden]) a");
+      if (first && input.value.trim()) { event.preventDefault(); window.location.href = first.href; }
+    } else if (event.key === "Escape" && input.value) {
+      event.stopPropagation();
+      input.value = "";
+      filterStaffNav(input);
+    }
+  });
 })();

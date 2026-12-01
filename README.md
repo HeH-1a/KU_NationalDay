@@ -6,7 +6,7 @@ A new, rebuilt version of the **Kingdom University (Bahrain) National Day** syst
 |---|---|
 | **Public** | Read event info, the programme and the photo gallery; register online |
 | **Guests** (account holders) | See their pass, rank, game results and awards; share photos; manage their profile |
-| **Staff** (admin, reception, IT Desk) | Register and check guests in, record game results, hand out teddy bears, run the grand prize draw, and manage people, content and the gallery |
+| **Staff** (admin, reception, IT Desk) | Register and check guests in, record game results, hand out awards, run the grand prize draw, and manage people, content and the gallery |
 
 > **Status: Phase 1, HTML foundation.** Every page exists with its real structure, navigation and design. Nothing is saved yet: forms show a "preview only" message. The backend, database and authentication come in the next phases.
 
@@ -145,7 +145,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | Page | Contents |
 |---|---|
 | `pass.html` | Guest pass with rank, games and rewards, family, what's on now, news |
-| `rewards.html` | Rank with progress, attendance history, games and teddy status, awards |
+| `rewards.html` | Rank with progress, attendance history, games and award status, awards |
 | `photos.html` | Review notices, uploader (up to 10 photos), own submissions with status and withdraw |
 | `profile.html` | Contact details and password change |
 
@@ -156,7 +156,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `dashboard.html` | admin | Key figures, quick actions, registration statistics, accounts per hour, recent activity |
 | `reception.html` | all staff | Check-in by Guest ID, walk-in registration, one-time credentials card, recent guests |
 | `it-desk.html` | admin, itdesk | Guest finder, played/won steppers with live 75% preview, results table |
-| `teddy.html` | admin, itdesk | Counters, To collect / Collected / Eligible tabs, collect and undo (undo is admin only) |
+| `awards.html` | admin, itdesk | Counters, To collect / Collected / Eligible tabs, collect and undo (undo is admin only) |
 | `draw.html` | admin | Counters, entry pool, full-screen draw ceremony, confirm or cancel, history |
 | `winners.html` | admin | Announce a prize (two-step), seen status, withdraw |
 | `ranks.html` | admin | Count per rank, thresholds, attendance per year, ranked guests |
@@ -204,7 +204,7 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 **Other rules carried over from the original system**
 - **Guest IDs:** permanent and sequential from G-1001. Family children get their own IDs but sign in through the parent's account.
 - **Online applications:** need admin approval. Approving one creates every Guest ID at once.
-- **Teddy bear:** given when `played > 0` and `won × 100 ≥ 75 × played`. A guest collects one at most. Only an admin can change results after collection.
+- **Award:** given when `played > 0` and `won × 100 ≥ 75 × played`. A guest collects one at most. Only an admin can change results after collection.
 - **Grand prize draw:** picks a random winner. A drawn ID is never drawn again, even if that draw was cancelled. A draw still waiting for a decision blocks new draws.
 - **Ranks:** come from the number of National Days attended. Default thresholds are Silver 1, Gold 2, Platinum 3, Crystal 5.
 - **Guest photos:** private until an admin approves them. The public gallery never shows who shared a photo.
