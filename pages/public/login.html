@@ -33,7 +33,7 @@
       </div>
 
       <!-- On success: redirect to ?next= (same-site paths only) or to My pass -->
-      <form class="form" action="../guest/pass.html" method="get">
+      <form class="form" action="../guest/pass.html" method="post" data-guest-login>
         <div class="field">
           <label class="field__label" for="login-id">Guest ID, mobile number or email</label>
           <input class="input ltr" id="login-id" name="identifier" autocomplete="username" placeholder="G-1001" required>

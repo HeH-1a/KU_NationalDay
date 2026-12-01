@@ -1,0 +1,291 @@
+/**
+ * draw-wheel.js — prize wheel for the grand prize draw ceremony (pages/staff/draw.html).
+ *
+ * Visual only. The wheel NEVER chooses the winner: it reads the Guest ID already chosen
+ * by the draw (data-winner on [data-wheel]; phase 2 fills it from the draw API) and
+ * animates so that exact segment stops under the pointer.
+ *
+ *   [data-wheel]          data-winner, data-winner-name, data-entries (sample of the pool),
+ *                         data-drawn (grand prize Guest IDs already drawn — confirmed or cancelled)
+ *   [data-wheel-spin]     Start spin button
+ *   [data-wheel-reveal]   opener that shows the existing result without spinning ("Show again")
+ *   [data-wheel-decision] "confirm" / "cancel" — enabled once the winner is shown. They record the
+ *                         decision and keep the ceremony open (phase 2: sends it to the draw API);
+ *                         Start spin is then available again for the next draw.
+ *
+ * Next draw: after a decision, Start spin asks window.KUND_DRAW (draw-service.js) for the next
+ * winner — it never returns an already-drawn Guest ID — then spins to it.
+ *
+ * Guest pop-up: the moment the wheel stops, the selected guest is sent a "you won the grand
+ * prize" notice (js/notices.js). Cancelling the draw (winner absent) withdraws it if the
+ * guest has not opened it yet.
+ *
+ * Already-drawn guard: IDs in data-drawn never appear on the wheel, and the wheel refuses to
+ * spin if it is given a winner who was already drawn. A confirmed or cancelled winner is added
+ * to data-drawn straight away (phase 2: the server keeps this list in the database, and the
+ * next draw sets a new data-winner / data-winner-name before Start spin).
+ */
+(function () {
+  "use strict";
+
+  var wheel = document.querySelector("[data-wheel]");
+  if (!wheel) return;
+
+  var stage = wheel.closest("dialog");
+  var disc = wheel.querySelector("[data-wheel-disc]");
+  var svg = wheel.querySelector("[data-wheel-svg]");
+  var pointer = wheel.querySelector("[data-wheel-pointer]");
+  var spinBtn = stage.querySelector("[data-wheel-spin]");
+  var drawNoEl = stage.querySelector("[data-draw-number]");
+  var drawNo = drawNoEl ? parseInt(drawNoEl.textContent.replace(/\D/g, ""), 10) || 1 : 1;
+  var statusEl = stage.querySelector("[data-wheel-status]");
+  var codeEl = stage.querySelector("[data-wheel-code]");
+  var nameEl = stage.querySelector("[data-wheel-name]");
+  var decisions = stage.querySelectorAll("[data-wheel-decision]");
+
+  var NS = "http://www.w3.org/2000/svg";
+  var SEGMENTS = 24;
+  var R_SEG = 214;          // segment radius
+  var R_TEXT = 138;         // where the Guest ID sits
+  var COLORS = ["#0f3b53", "#ce1126", "#15516d", "#f7f5f0"]; // sea, flag, sea, pearl
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var winner = null;
+  var drawn = {};           // Guest IDs already drawn for the grand prize
+  (wheel.getAttribute("data-drawn") || "").split(/\s+/).forEach(function (id) { if (id) drawn[id] = true; });
+  var ids = [];             // Guest IDs in segment order (clockwise from the top)
+  var winnerIndex = 0;
+  var rotation = 0;         // current disc rotation in degrees
+  var frame = null;
+  var state = "idle";       // idle | spinning | done | decided | needs-draw | empty
+
+  /* ---------- Build the segments ---------- */
+  function buildIds() {
+    var pool = (wheel.getAttribute("data-entries") || "").split(/\s+/).filter(function (id) {
+      return id && id !== winner && !drawn[id];
+    });
+    var list = pool.slice(0, SEGMENTS - 1);
+    winnerIndex = -1;
+    if (winner && !drawn[winner]) {
+      // Where the winner sits on the wheel is purely visual; the winner itself is fixed.
+      winnerIndex = Math.floor(Math.random() * (list.length + 1));
+      list.splice(winnerIndex, 0, winner);
+    }
+    ids = list;
+  }
+
+  function polar(r, deg) {
+    var rad = (deg - 90) * Math.PI / 180; // 0° = top, clockwise
+    return [r * Math.cos(rad), r * Math.sin(rad)];
+  }
+
+  function el(name, attrs) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    return node;
+  }
+
+  function draw() {
+    var n = ids.length;
+    var seg = 360 / n;
+    svg.textContent = "";
+
+    // Outer rim
+    svg.appendChild(el("circle", { r: 246, class: "prize-wheel__rim" }));
+    svg.appendChild(el("circle", { r: 222, class: "prize-wheel__rim-inner" }));
+
+    // Segments + labels
+    ids.forEach(function (id, i) {
+      var start = i * seg, end = start + seg;
+      var a = polar(R_SEG, start), b = polar(R_SEG, end);
+      var g = el("g", { class: "prize-wheel__seg" + (id === winner ? " is-winner-slot" : ""), "data-index": i });
+      var color = COLORS[i % COLORS.length];
+      g.appendChild(el("path", {
+        d: "M0 0 L" + a[0].toFixed(2) + " " + a[1].toFixed(2) +
+           " A" + R_SEG + " " + R_SEG + " 0 0 1 " + b[0].toFixed(2) + " " + b[1].toFixed(2) + " Z",
+        fill: color,
+        class: "prize-wheel__slice"
+      }));
+      var mid = start + seg / 2;
+      var label = el("text", {
+        class: "prize-wheel__label",
+        transform: "rotate(" + (mid - 90) + ") translate(" + R_TEXT + " 0)",
+        fill: color === "#f7f5f0" ? "#0a2b3d" : "#ffffff",
+        "text-anchor": "middle",
+        "dominant-baseline": "central"
+      });
+      label.textContent = id;
+      g.appendChild(label);
+      svg.appendChild(g);
+    });
+
+    // Rim lights between segments
+    for (var i = 0; i < n; i++) {
+      var p = polar(234, i * seg);
+      svg.appendChild(el("circle", { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: 4.2, class: "prize-wheel__bulb" + (i % 2 ? " is-alt" : "") }));
+    }
+  }
+
+  /* ---------- Spin ---------- */
+  // Speed rises quickly, then eases down slowly — like a real wheel losing momentum.
+  var PROFILE = (function () {
+    var steps = 600, accel = 0.1, table = [0], total = 0;
+    for (var s = 1; s <= steps; s++) {
+      var t = s / steps;
+      var v = t < accel ? Math.sin((t / accel) * Math.PI / 2)
+                        : Math.pow((1 - t) / (1 - accel), 2.6);
+      total += v;
+      table.push(total);
+    }
+    return table.map(function (x) { return x / total; });
+  })();
+
+  function progress(t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    var f = t * (PROFILE.length - 1), i = Math.floor(f);
+    return PROFILE[i] + (PROFILE[i + 1] - PROFILE[i]) * (f - i);
+  }
+
+  function setRotation(deg) {
+    rotation = deg;
+    disc.style.transform = "rotate(" + deg + "deg)";
+  }
+
+  function targetRotation(turns) {
+    var seg = 360 / ids.length;
+    var center = winnerIndex * seg + seg / 2;
+    var jitter = (Math.random() - 0.5) * seg * 0.6; // land inside the segment, not always dead centre
+    var current = ((rotation % 360) + 360) % 360;
+    var needed = ((-center + jitter - current) % 360 + 360) % 360;
+    return rotation + turns * 360 + needed;
+  }
+
+  function tick() {
+    pointer.classList.remove("is-ticking");
+    void pointer.offsetWidth; // restart the CSS tick animation
+    pointer.classList.add("is-ticking");
+  }
+
+  // Ask the draw for the next winner (never one already drawn), without leaving the ceremony
+  function nextDraw() {
+    if (!window.KUND_DRAW) return false;
+    var next = window.KUND_DRAW.next(Object.keys(drawn));
+    if (!next) {
+      state = "empty";
+      spinBtn.disabled = true;
+      statusEl.textContent = "No eligible entries are left for the draw.";
+      return false;
+    }
+    wheel.setAttribute("data-winner", next.id);
+    wheel.setAttribute("data-winner-name", next.name || "");
+    drawNo += 1;
+    if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
+    prepare();
+    return state === "idle";
+  }
+
+  function spin() {
+    if (state === "decided" || state === "needs-draw") {
+      if (!nextDraw()) return;
+    }
+    if (state !== "idle") return;
+    state = "spinning";
+    stage.classList.add("is-spinning");
+    spinBtn.disabled = true;
+    statusEl.textContent = "Spinning…";
+
+    var from = rotation;
+    var to = targetRotation(reduceMotion ? 1 : 8);
+    var duration = reduceMotion ? 1500 : 8200;
+    var seg = 360 / ids.length;
+    var lastSeg = Math.floor(from / seg);
+    var startTime = null;
+
+    function step(now) {
+      if (startTime === null) startTime = now;
+      var t = Math.min(1, (now - startTime) / duration);
+      var deg = from + (to - from) * progress(t);
+      setRotation(deg);
+      var current = Math.floor(deg / seg);
+      if (current !== lastSeg && !reduceMotion) { lastSeg = current; tick(); }
+      if (t < 1) frame = requestAnimationFrame(step);
+      else finish();
+    }
+    frame = requestAnimationFrame(step);
+  }
+
+  function finish() {
+    frame = null;
+    state = "done";
+    stage.classList.remove("is-spinning");
+    stage.classList.add("is-revealed");
+    var slot = svg.querySelector(".is-winner-slot");
+    if (slot) slot.classList.add("is-winner");
+    statusEl.textContent = "Winner";
+    if (window.KUND_NOTICES) window.KUND_NOTICES.send({ to: winner, type: "grand" });
+    codeEl.hidden = false;
+    nameEl.hidden = false;
+    decisions.forEach(function (btn) { btn.disabled = false; });
+  }
+
+  // "Show again": land on the existing result straight away
+  function reveal() {
+    if (state !== "idle") return;
+    if (frame) cancelAnimationFrame(frame);
+    state = "spinning";
+    spinBtn.disabled = true;
+    setRotation(targetRotation(0));
+    finish();
+  }
+
+  // Confirm / Cancel: record the decision, stay on the wheel
+  function decide(kind) {
+    if (state !== "done") return;
+    state = "decided";
+    // Confirmed or cancelled, this Guest ID is never drawn again
+    drawn[winner] = true;
+    wheel.setAttribute("data-drawn", Object.keys(drawn).join(" "));
+    decisions.forEach(function (btn) { btn.disabled = true; });
+    statusEl.textContent = kind === "confirm" ? "Winner confirmed" : "Draw cancelled · winner absent";
+    stage.classList.toggle("is-cancelled", kind === "cancel");
+    if (kind === "cancel" && window.KUND_NOTICES) window.KUND_NOTICES.withdraw(winner, "grand");
+    spinBtn.disabled = false;
+  }
+
+  function prepare() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = null;
+    stage.classList.remove("is-spinning", "is-revealed", "is-cancelled");
+    winner = wheel.getAttribute("data-winner");
+    codeEl.textContent = winner;
+    nameEl.textContent = wheel.getAttribute("data-winner-name") || "";
+    buildIds();
+    draw();
+    setRotation(((rotation % 360) + 360) % 360);
+    codeEl.hidden = true;
+    nameEl.hidden = true;
+    decisions.forEach(function (btn) { btn.disabled = true; });
+    if (winnerIndex === -1) {
+      // The current Guest ID was already drawn: never land on it again — Start spin makes a new draw
+      state = "needs-draw";
+      spinBtn.disabled = !window.KUND_DRAW;
+      statusEl.textContent = "Ready for a new draw";
+      return;
+    }
+    state = "idle";
+    spinBtn.disabled = false;
+    statusEl.textContent = "Ready to spin";
+  }
+
+  spinBtn.addEventListener("click", spin);
+  decisions.forEach(function (btn) {
+    btn.addEventListener("click", function () { decide(btn.getAttribute("data-wheel-decision")); });
+  });
+  stage.addEventListener("close", prepare);
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-wheel-reveal]")) setTimeout(reveal, 0);
+  });
+
+  prepare();
+})();

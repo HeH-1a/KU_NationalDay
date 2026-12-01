@@ -1,20 +1,40 @@
-<!-- Component: one-time winner pop-up shown on any guest page while the guest has unseen awards.
-     Phase 2 opens it automatically; "Awesome!" marks the award as seen. -->
-<dialog class="dialog celebration" id="winner-dialog" aria-labelledby="winner-title">
-  <div class="celebration__top">
-    <div class="pearl-field" aria-hidden="true"></div>
-    <div class="celebration__trophy" aria-hidden="true">
-      <svg class="icon"><use href="{{root}}assets/icons/icons.svg#trophy"/></svg>
+<!-- Component: congratulations pop-ups for the signed-in guest (js/notices.js opens them).
+     Two separate designs:
+       #award-dialog  — the 75% award, sent when the IT Desk saves a qualifying result
+       #grand-dialog  — the grand prize, sent automatically when the draw selects the guest
+     Closing either one marks it as seen. -->
+
+<!-- Award: light card, green "qualified" theme, medal -->
+<dialog class="dialog award-pop" id="award-dialog" aria-labelledby="award-pop-title">
+  <div class="award-pop__ribbon" aria-hidden="true">
+    <span class="award-pop__medal"><svg class="icon"><use href="{{root}}assets/icons/icons.svg#award"/></svg></span>
+  </div>
+  <div class="award-pop__body">
+    <span class="award-pop__tag"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#check"/></svg>75% or more</span>
+    <h2 id="award-pop-title">Congratulations!</h2>
+    <p class="award-pop__lead">You won the award</p>
+    <p class="award-pop__text">Pick your prize from the IT Desk.</p>
+  </div>
+  <div class="award-pop__footer">
+    <button class="btn btn--success btn--lg btn--block" type="button" data-dialog-close>Got it</button>
+  </div>
+</dialog>
+
+<!-- Grand prize: dark full-screen stage, gold trophy with light rays and confetti -->
+<dialog class="dialog grand-pop" id="grand-dialog" aria-labelledby="grand-pop-title">
+  <div class="grand-pop__confetti" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="grand-pop__inner">
+    <div class="grand-pop__trophy" aria-hidden="true">
+      <span class="grand-pop__rays"></span>
+      <span class="grand-pop__cup"><svg class="icon"><use href="{{root}}assets/icons/icons.svg#trophy"/></svg></span>
     </div>
-    <p class="eyebrow" style="color:#ffb3bc">You won</p>
-    <h2 id="winner-title">Congratulations!</h2>
-    <p class="celebration__prize">Smart watch</p>
-  </div>
-  <div class="dialog__body" style="padding-top:var(--s-5)">
-    <p>Please collect your prize from the IT Desk before the closing ceremony.</p>
-    <p class="small muted">Announced 16 Dec 2026, 20:10</p>
-  </div>
-  <div class="dialog__footer" style="justify-content:center">
-    <button class="btn btn--primary btn--lg" type="button" data-dialog-close>Awesome!</button>
+    <p class="grand-pop__eyebrow">Grand prize draw</p>
+    <h2 id="grand-pop-title" class="grand-pop__title">Congratulations!</h2>
+    <p class="grand-pop__lead">You won the grand prize!</p>
+    <p class="grand-pop__id ltr" data-notice-guest>G-1042</p>
+    <p class="grand-pop__text">You have been selected in the grand prize draw. Please come to the main stage to collect your prize.</p>
+    <button class="btn btn--lg grand-pop__btn" type="button" data-dialog-close>Awesome!</button>
   </div>
 </dialog>

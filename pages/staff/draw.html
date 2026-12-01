@@ -15,6 +15,9 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/notices.js" defer></script>
+  <script src="../../js/pages/draw-service.js" defer></script>
+  <script src="../../js/pages/draw-wheel.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="draw">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +46,7 @@
         <!-- A draw that was revealed but not yet confirmed/cancelled blocks new draws -->
         <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
           <div><p class="alert__title">A drawn winner is waiting for a decision</p><p>G-1063 · Noora Saleh was drawn at 20:14. Confirm or cancel it before starting another draw.</p></div>
-          <button class="btn btn--outline btn--sm" type="button" data-dialog-open="draw-stage" style="margin-inline-start:auto">Show again</button>
+          <button class="btn btn--outline btn--sm" type="button" data-dialog-open="draw-stage" data-wheel-reveal style="margin-inline-start:auto">Show again</button>
         </div>
 
         <div class="split">
@@ -82,20 +85,56 @@
     </div>
   </div>
 
-  <!-- Full-screen draw ceremony: rolling codes, reveal, then confirm or cancel -->
+  <!-- Full-screen draw ceremony: prize wheel, reveal, then confirm or cancel.
+       Confirm / Cancel record the decision and keep the ceremony open; only the X button (or Esc) leaves it.
+       The wheel never picks a winner. data-winner is the Guest ID chosen by the server's
+       draw (phase 2: filled from the draw API); the wheel only animates to land on it.
+       data-entries is a sample of the entry pool shown on the segments (the winner is always added).
+       data-drawn lists grand prize Guest IDs already drawn (see Draw history); they never appear on the wheel. -->
   <dialog class="dialog draw-stage" id="draw-stage" aria-labelledby="stage-title">
     <button class="icon-btn icon-btn--dark draw-stage__close" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
     <div class="draw-stage__inner">
       <div class="pearl-field" aria-hidden="true"></div>
-      <p class="eyebrow" style="color:#ffb3bc">Grand prize · Draw #5</p>
-      <h2 id="stage-title" class="visually-hidden">Draw result</h2>
-      <p class="draw-stage__code" aria-live="assertive">G-1063</p>
-      <p class="draw-stage__name">Noora Saleh</p>
-      <div class="cluster" style="justify-content:center">
-        <button class="btn btn--success btn--lg" type="button" data-dialog-close><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Confirm winner</button>
-        <button class="btn btn--light btn--lg" type="button" data-dialog-close><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Cancel draw (winner absent)</button>
+
+      <div class="draw-stage__wheel">
+        <div class="prize-wheel" data-wheel
+             data-winner="G-1063" data-winner-name="Noora Saleh"
+             data-drawn="G-1121 G-1009"
+             data-entries="G-1001 G-1002 G-1003 G-1004 G-1005 G-1006 G-1007 G-1008 G-1010 G-1012 G-1015 G-1018 G-1024 G-1031 G-1042 G-1056 G-1078 G-1090 G-1104 G-1133 G-1150 G-1172 G-1188">
+          <div class="prize-wheel__disc" data-wheel-disc>
+            <svg class="prize-wheel__svg" viewBox="-250 -250 500 500" data-wheel-svg role="img" aria-label="Prize wheel of Guest IDs" translate="no"></svg>
+          </div>
+          <span class="prize-wheel__shine" aria-hidden="true"></span>
+          <span class="prize-wheel__pointer" data-wheel-pointer aria-hidden="true"></span>
+          <span class="prize-wheel__hub" aria-hidden="true"><img src="../../assets/images/brand-mark.svg" alt="" width="64" height="64"></span>
+        </div>
+      </div>
+
+      <div class="draw-stage__panel">
+        <p class="eyebrow" style="color:#ffb3bc">Grand prize · Draw <span class="ltr" data-draw-number>#5</span></p>
+        <h2 id="stage-title" class="visually-hidden">Draw result</h2>
+        <div class="draw-stage__result" aria-live="assertive">
+          <p class="draw-stage__status" data-wheel-status>Ready to spin</p>
+          <p class="draw-stage__code" data-wheel-code hidden>G-1063</p>
+          <p class="draw-stage__name" data-wheel-name hidden>Noora Saleh</p>
+        </div>
+        <button class="btn btn--primary btn--lg draw-stage__spin" type="button" data-wheel-spin><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Start spin</button>
+        <div class="cluster draw-stage__decision">
+          <button class="btn btn--success btn--lg" type="button" data-wheel-decision="confirm" disabled><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Confirm winner</button>
+          <button class="btn btn--light btn--lg" type="button" data-wheel-decision="cancel" disabled><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Cancel draw (winner absent)</button>
+        </div>
       </div>
     </div>
   </dialog>
+
+  <!-- Sample entry pool for the phase 1 draw stand-in (js/pages/draw-service.js).
+       Phase 2: the server draws from the real pool; this block is removed. -->
+  <script type="application/json" id="draw-pool">
+  {"G-1001":"Hamad Ali","G-1002":"Sara Jasim","G-1003":"Ebrahim Ali","G-1004":"Mariam Hasan","G-1005":"Reem Khalil",
+   "G-1006":"Ali Abbas","G-1007":"Zahra Mohamed","G-1008":"Yusuf Salman","G-1010":"Huda Ebrahim","G-1012":"Fatima Ahmed",
+   "G-1015":"Abdulla Rashid","G-1018":"Layla Mansoor","G-1024":"Jasim Ahmed","G-1031":"Noor Abdulla","G-1042":"Maryam Yusuf",
+   "G-1056":"Hasan Jaffar","G-1063":"Noora Saleh","G-1078":"Hussain Jaffar","G-1090":"Aisha Khalid","G-1104":"Mohamed Isa",
+   "G-1133":"Dana Ali","G-1150":"Yousif Abdulla","G-1172":"Salman Hamad","G-1188":"Khalid Mansoor"}
+  </script>
 </body>
 </html>

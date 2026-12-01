@@ -85,6 +85,7 @@ KU_NationalDay/
 │   ├── include.js             Loads components; highlights the active nav item
 │   ├── navigation.js          Mobile drawers, staff role preview
 │   ├── session.js             Guest signed-in state: guest header on shared pages, visitor pages redirect
+│   ├── notices.js             Congratulations pop-ups for guests (award from IT Desk, grand prize from the draw)
 │   ├── ui.js                  Dialogs, tabs, steppers, toasts
 │   └── pages/                 Page-specific scripts (register, IT Desk, photo editor)
 │
@@ -157,7 +158,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `reception.html` | all staff | Check-in by Guest ID, walk-in registration, one-time credentials card, recent guests |
 | `it-desk.html` | admin, itdesk | Guest finder, played/won steppers with live 75% preview, results table |
 | `awards.html` | admin, itdesk | Counters, To collect / Collected / Eligible tabs, collect and undo (undo is admin only) |
-| `draw.html` | admin | Counters, entry pool, full-screen draw ceremony, confirm or cancel, history |
+| `draw.html` | admin | Counters, entry pool, full-screen prize wheel ceremony (lands on the server-drawn Guest ID), confirm or cancel, history |
 | `winners.html` | admin | Announce a prize (two-step), seen status, withdraw |
 | `ranks.html` | admin | Count per rank, thresholds, attendance per year, ranked guests |
 | `registrations.html` | admin | Status tabs, search, type filter, applications table |
