@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/announcements.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="announcements">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +39,7 @@
           </div>
         </header>
 
-        <section class="stack" aria-label="Announcements">
+        <section class="stack" aria-label="Announcements" data-announcements>
           <article class="card">
             <div class="card__header"><div><h2 class="card__title">Grand prize draw at 20:00</h2><p class="card__subtitle">16 Dec 2026 · Event Administrator</p></div><span class="badge badge--ok">Published</span></div>
             <div class="card__body"><p class="muted">Be at the main stage — winners must be present to collect their prize.</p></div>
@@ -51,7 +56,7 @@
   </div>
 
   <dialog class="dialog dialog--wide" id="announcement-dialog" aria-labelledby="announcement-title">
-    <form data-preview="Preview only — announcements are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="announcement-title">Announcement</h2></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body form-grid">
@@ -66,7 +71,7 @@
   </dialog>
   <dialog class="dialog" id="delete-announcement-dialog" aria-labelledby="delete-announcement-title">
     <div class="dialog__header"><div><h2 id="delete-announcement-title">Delete this announcement?</h2><p>It disappears from the home page and guest pages.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
   </dialog>
 </body>
 </html>

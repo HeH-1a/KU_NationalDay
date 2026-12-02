@@ -15,7 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/pages/photo-editor.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/gallery-photo-editor.js" defer></script>
 </head>
 <!-- One editor for three situations (?mode=):
        new    → creating a photo: image and Category are required
@@ -37,12 +41,6 @@
             <h1 data-editor-title>Edit photo</h1>
             <p data-editor-lede>Update the photo's details, album and category.</p>
           </div>
-          <nav class="page-header__actions" aria-label="Editor preview states">
-            <span class="small muted">Preview:</span>
-            <a class="chip" href="?mode=new" data-mode-link="new">New photo</a>
-            <a class="chip" href="?mode=edit" data-mode-link="edit">Edit</a>
-            <a class="chip" href="?mode=orphan" data-mode-link="orphan">Category deleted</a>
-          </nav>
         </header>
 
         <!-- Shown only in "orphan" mode -->
@@ -54,7 +52,7 @@
           </div>
         </div>
 
-        <form class="split" id="photo-editor" data-preview="Preview only — photos are saved in the next phase.">
+        <form class="split" id="photo-editor">
           <div class="stack">
             <section class="card" aria-labelledby="details-title">
               <div class="card__header"><h2 class="card__title" id="details-title">Details</h2></div>
@@ -125,7 +123,7 @@
 
   <dialog class="dialog" id="delete-photo-dialog" aria-labelledby="delete-photo-title">
     <div class="dialog__header"><div><h2 id="delete-photo-title">Delete this photo?</h2><p>The image file is removed from storage. Its album and category are not affected.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete photo</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete photo</button></div>
   </dialog>
 </body>
 </html>

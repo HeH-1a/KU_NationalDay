@@ -32,6 +32,19 @@
         <div><p class="alert__title">Your application is still pending</p><p>The organisers haven't reviewed it yet. Please try again later.</p></div>
       </div>
 
+      <!-- Why the visitor was sent here (js/session.js shows one, from ?next=) -->
+      <div class="alert alert--info" style="margin-bottom:var(--s-4)" data-login-reason hidden>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#log-in"/></svg>
+        <div data-reason="photos" hidden>
+          <p class="alert__title">Please sign in to share your photos.</p>
+          <p>No account yet? Create one below, then share your photos once it is approved.</p>
+        </div>
+        <div data-reason="other" hidden>
+          <p class="alert__title">Please sign in to continue.</p>
+          <p>No account yet? Create one below.</p>
+        </div>
+      </div>
+
       <!-- On success: redirect to ?next= (same-site paths only) or to My pass -->
       <form class="form" action="../guest/pass.html" method="post" data-guest-login>
         <div class="field">

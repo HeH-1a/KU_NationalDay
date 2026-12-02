@@ -137,6 +137,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `../../index.html` | Hero, how it works, programme preview, gallery preview, prize rules, announcements, contact |
 | `programme.html` | Timeline grouped by date (past / now / upcoming), Arabic titles, "all evening" attractions |
 | `gallery.html` | Album folders (yearly and themed) plus the Guest photos album |
+| `map.html` | Event Map — empty area reserved for the interactive venue map (to be provided) |
 | `album.html` | Category chips, photo grid, lightbox |
 | `register.html` | Type chooser (student, visitor, graduate, staff) → fields for that type, family children, honeypot → confirmation |
 | `login.html` | Guest sign-in (Guest ID, phone or email) and a "New here?" panel |
@@ -168,7 +169,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `programme.html` | admin | Activities table, bilingual editor, missing-Arabic flag |
 | `announcements.html` | admin | Announcement cards, bilingual editor, published/draft |
 | `gallery-photos.html` | admin | Photo library: filters, bulk assign/unassign album, set category, bulk upload |
-| `gallery-photo-editor.html` | admin | Create or edit a photo (`?mode=new`, `?mode=edit`, `?mode=orphan`) |
+| `gallery-photo-editor.html` | admin | Create a photo (no `?id=`) or edit one (`?id=P-0001`); a photo whose category was deleted opens in the "needs a new category" state |
 | `gallery-albums.html` | admin | Album cards, the Unassigned bucket, create/edit/delete |
 | `gallery-categories.html` | admin | Category list, create/edit/delete |
 | `photo-approval.html` | admin | Guest photo moderation: approve, reject with reason, delete |
@@ -196,9 +197,9 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 **A. Deleting an album (collection)** deletes the album only. Its photos are kept, their album becomes `null`, and they show up in the **Unassigned** bucket. No other album is chosen for them. See the delete dialog on `gallery-albums.html`.
 
 **B. Deleting a category** deletes the category only. Its photos are kept with `category = null`.
-- **New photo:** Category is required (`?mode=new`).
-- **Editing a photo that has a category:** Category stays required (`?mode=edit`).
-- **Editing a photo whose category was deleted:** a warning names the deleted category, the field is empty with no fallback, and the admin chooses a new one. The photo can still be saved without one (`?mode=orphan`).
+- **New photo:** Category is required.
+- **Editing a photo that has a category:** Category stays required.
+- **Editing a photo whose category was deleted:** a warning names the deleted category, the field is empty with no fallback, and the admin chooses a new one. The photo can still be saved without one.
 
 **C. Relationships:** deleting an entity never silently deletes related records. Every delete dialog lists what is **deleted** and what is **kept**.
 
@@ -241,7 +242,17 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 
 **When you add or change text:** add the same English string as a key in `ar.js`. If a string has no entry, it stays in English, so a missing key is easy to spot.
 
+## Phase 1 test mode (staff control panel)
+Every button in the staff pages works on a **test database stored in the browser** (`js/admin/db.js`, localStorage `kund-db`), so the control panel can be tried end to end before the server exists.
+- `js/admin/db.js` — the test database and ALL the sample data; records every action in the activity log.
+- `js/admin/kit.js` — small helpers shared by the page scripts.
+- `js/admin/staff-session.js` — staff sign-in for testing (any active username; the password is not checked), role-based menu, live menu badges.
+- `js/admin/pages/*.js` — one script per staff page.
+- **Event settings → Reset test data** puts the sample data back.
+Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls to the PHP API; the page scripts and the rules they enforce stay.
+
 ## Next phase
+0. **First, before anything else: delete all Phase 1 sample data** — the browser test database, sample guests/names, registrations, results, awards, draws, winners, programme, announcements, gallery items, staff accounts, the draw pool and stand-ins (`js/pages/draw-service.js`), hard-coded sample text and numbers in the pages, and the TEST ONLY buttons on My pass. The real system starts empty (only the first admin account).
 1. Choose the backend stack. Add `server/` (API and auth) and `database/` (schema and migrations).
 2. Replace the sample content with real data. Wire up the forms, staff and guest sessions, and role checks.
 3. Handle image upload and resizing.

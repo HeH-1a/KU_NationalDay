@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/gallery-photos.js" defer></script>
 </head>
 <!-- Gallery photos = the "products" of the media library.
      Each photo belongs to at most one album (collection) and at most one category.
@@ -34,17 +39,17 @@
           </div>
           <div class="page-header__actions">
             <button class="btn btn--outline" type="button" data-dialog-open="bulk-upload-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Bulk upload</button>
-            <a class="btn btn--primary" href="gallery-photo-editor.html?mode=new"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add photo</a>
+            <a class="btn btn--primary" href="gallery-photo-editor.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add photo</a>
           </div>
         </header>
 
         <!-- Attention: photos that need organising -->
         <div class="grid-2">
-          <a class="alert alert--warn" href="?album=none" style="text-decoration:none">
+          <a class="alert alert--warn" href="?album=none" style="text-decoration:none" data-no-album-alert>
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>
             <div><p class="alert__title">3 photos are not in any album</p><p>Their album was deleted. They stay hidden from album pages until you assign them.</p></div>
           </a>
-          <a class="alert alert--warn" href="?category=none" style="text-decoration:none">
+          <a class="alert alert--warn" href="?category=none" style="text-decoration:none" data-no-category-alert>
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#tag"/></svg>
             <div><p class="alert__title">4 photos have no category</p><p>Their category was deleted. Choose a new one when you edit them.</p></div>
           </a>
@@ -116,7 +121,7 @@
 
   <!-- Bulk upload: drag & drop, resized in the browser, uploaded 3 at a time -->
   <dialog class="dialog dialog--wide" id="bulk-upload-dialog" aria-labelledby="bulk-title">
-    <form data-preview="Upload preview — files are stored in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="bulk-title">Bulk upload</h2><p>JPG, PNG or WebP up to 4 MB each. Every uploaded photo needs a category.</p></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body">
@@ -139,7 +144,7 @@
 
   <!-- Assign selected photos to an album (replaces their current album) -->
   <dialog class="dialog" id="assign-album-dialog" aria-labelledby="assign-title">
-    <form data-preview="Preview only — album assignment is saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="assign-title">Assign 2 photos to an album</h2><p>A photo belongs to one album at a time; this replaces its current album.</p></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="assign-album">Album</label>
         <select class="select" id="assign-album" required><option value="">Choose an album…</option><option>National Day 2026</option><option>National Day 2025</option><option>Lumière — light show</option></select></div></div>
@@ -156,11 +161,11 @@
         <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>They become <strong>Unassigned</strong>. No other album is chosen for them.</li>
       </ul>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="button" data-dialog-close>Remove from album</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="button" data-unassign-confirm>Remove from album</button></div>
   </dialog>
 
   <dialog class="dialog" id="set-category-dialog" aria-labelledby="setcat-title">
-    <form data-preview="Preview only — categories are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="setcat-title">Set the category of 2 photos</h2></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="setcat">Category</label>
         <select class="select" id="setcat" required><option value="">Choose a category…</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option></select></div></div>
@@ -170,7 +175,7 @@
 
   <dialog class="dialog" id="delete-photo-dialog" aria-labelledby="delete-photo-title">
     <div class="dialog__header"><div><h2 id="delete-photo-title">Delete this photo?</h2><p>The image file is removed from storage. Its album and category are not affected.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete photo</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete photo</button></div>
   </dialog>
 </body>
 </html>

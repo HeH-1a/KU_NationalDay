@@ -1,0 +1,82 @@
+/**
+ * kit.js — small helpers shared by the staff page scripts (js/admin/pages/*.js).
+ * Phase 1: used with the test database (db.js). Phase 2 keeps these helpers.
+ */
+(function () {
+  "use strict";
+
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var CATEGORY = { student: "Student", visitor: "Visitor", graduate: "Graduate", staff: "University staff" };
+  var ROLE = { admin: "Administrator", reception: "Reception", itdesk: "IT Desk" };
+  var ROLE_BADGE = { admin: "badge--sea", reception: "badge--info", itdesk: "badge--ok" };
+  var root = document.documentElement.getAttribute("data-root") || "./";
+
+  var kit = {
+    CATEGORY: CATEGORY,
+    ROLE: ROLE,
+    ROLE_BADGE: ROLE_BADGE,
+    /** Escape text for safe use inside HTML. */
+    esc: function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    },
+    initials: function (name) {
+      var parts = String(name || "").replace(/^(Dr\.|Mr\.|Mrs\.|Ms\.)\s+/i, "").trim().split(/\s+/)
+        .filter(function (p) { return !/^\d+$/.test(p); });            // "IT Desk 1" → IT, D
+      if (parts.length && /^[A-Z]{2,}$/.test(parts[0])) return parts[0].slice(0, 2); // "IT Desk 1" → IT
+      return ((parts[0] || "")[0] || "").toUpperCase() + ((parts.length > 1 ? parts[parts.length - 1][0] : "") || "").toUpperCase();
+    },
+    /** "2026-11-26T10:42" → "26 Nov, 10:42" (withYear → "26 Nov 2026, 10:42"). */
+    when: function (iso, withYear) {
+      if (!iso) return "—";
+      var m = /^(\d{4})-(\d{2})-(\d{2})T?(\d{2}:\d{2})?/.exec(iso);
+      if (!m) return iso;
+      return parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + (withYear ? " " + m[1] : "") + (m[4] ? ", " + m[4] : "");
+    },
+    time: function (iso) { var m = /T(\d{2}:\d{2})/.exec(iso || ""); return m ? m[1] : ""; },
+    category: function (c) { return CATEGORY[c] || c || ""; },
+    /** Read ?name= from the address. */
+    param: function (name) {
+      var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+    },
+    staffUrl: function (page, id) { return root + "pages/staff/" + page + (id ? "?id=" + encodeURIComponent(id) : ""); },
+    /** "g1042", "1042", "G-1042" → "G-1042". */
+    normaliseGuestId: function (v) {
+      var m = String(v || "").trim().replace(/^NDG:/i, "").match(/^g?-?(\d{4,})$/i);
+      return m ? "G-" + m[1] : "";
+    },
+    /** Temporary password shown once (letters and digits, no look-alikes). */
+    tempPassword: function () {
+      var chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+      var buf = new Uint32Array(8);
+      (window.crypto || {}).getRandomValues ? window.crypto.getRandomValues(buf) : buf.forEach(function (_, i) { buf[i] = Math.random() * 1e9; });
+      for (var i = 0; i < 8; i++) out += chars[buf[i] % chars.length];
+      return /\d/.test(out) ? out : out.slice(0, 7) + "7";
+    },
+    toast: function (msg) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg); },
+    /** Award rule: played > 0 and won × 100 ≥ 75 × played. */
+    eligible: function (guest) { return guest.played > 0 && guest.won * 100 >= 75 * guest.played; },
+    winRate: function (guest) { return guest.played > 0 ? Math.round((guest.won / guest.played) * 1000) / 10 + "%" : "—"; },
+    /** Rank from the number of National Days attended (thresholds from Ranks settings). */
+    rank: function (attended, thresholds) {
+      var t = thresholds || { silver: 1, gold: 2, platinum: 3, crystal: 5 };
+      if (attended >= t.crystal) return "crystal";
+      if (attended >= t.platinum) return "platinum";
+      if (attended >= t.gold) return "gold";
+      if (attended >= t.silver) return "silver";
+      return "none";
+    },
+    RANK_LABEL: { crystal: "Crystal", platinum: "Platinum", gold: "Gold", silver: "Silver", none: "No rank yet" },
+    /** Placeholder image class for sample photos (ph, ph--2 … ph--6). */
+    ph: function (n) { return "ph" + (n > 1 ? " ph--" + n : ""); },
+    /** Turn a name into a short id: "Night market" → "night-market". */
+    slug: function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item"; },
+    /** Open / close a <dialog> by id. */
+    open: function (id) { var d = document.getElementById(id); if (d && !d.open) d.showModal(); return d; },
+    close: function (id) { var d = document.getElementById(id); if (d && d.open) d.close(); }
+  };
+
+  window.KUND_KIT = kit;
+})();

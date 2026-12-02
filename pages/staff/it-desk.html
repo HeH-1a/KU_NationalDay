@@ -17,6 +17,11 @@
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/notices.js" defer></script>
   <script src="../../js/pages/it-desk.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/it-desk.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="it-desk">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,13 +44,13 @@
           <section class="card" aria-labelledby="find-title">
             <div class="card__header"><h2 class="card__title" id="find-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>Find a guest</h2></div>
             <div class="card__body stack">
-              <form class="cluster" role="search" data-preview="Search preview — connected in the next phase.">
+              <form class="cluster" role="search" data-find-form>
                 <label class="visually-hidden" for="find-q">Guest ID or name</label>
                 <input class="input input--lg" id="find-q" placeholder="Guest ID or name" style="flex:1 1 200px">
                 <button class="btn btn--sea btn--lg" type="submit">Search</button>
               </form>
               <p class="field__hint">An exact Guest ID opens the guest directly; otherwise up to 8 matches are listed.</p>
-              <ul class="list-plain card">
+              <ul class="list-plain card" data-matches>
                 <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>8 played · 6 won</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
                 <li class="list-row"><span class="code-tag">G-1104</span><div class="list-row__main"><strong>Maryam Saleh</strong><small>No results yet</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
               </ul>
@@ -56,9 +61,9 @@
           <section class="card" aria-labelledby="record-title">
             <div class="card__header">
               <h2 class="card__title" id="record-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</h2>
-              <span class="cell-main"><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
+              <span class="cell-main" data-selected><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
             </div>
-            <form class="card__body form" id="recorder" data-guest="G-1042" data-preview="Preview only — results are saved in the next phase.">
+            <form class="card__body form" id="recorder" data-guest="G-1042">
               <div class="grid-2">
                 <div class="field">
                   <label class="field__label" for="played">Games played</label>
@@ -85,7 +90,7 @@
                 <p class="field__error" data-won-error hidden><svg class="icon icon--sm" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>Games won can't be more than games played.</p>
               </div>
 
-              <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><p>Once the award is collected, only an administrator can change this guest's results.</p></div>
+              <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><p data-lock-note>Once the award is collected, only an administrator can change this guest's results.</p></div>
               <div class="form-actions"><button class="btn btn--primary" type="submit" data-save>Save results</button></div>
             </form>
           </section>
@@ -93,7 +98,7 @@
 
         <!-- Records table -->
         <section class="card" aria-labelledby="records-title">
-          <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge">198 guests</span></div>
+          <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge" data-records-count>198 guests</span></div>
           <div class="card__body stack" style="padding-bottom:0">
             <nav class="chips" aria-label="Filter results">
               <a class="chip is-active" href="#">All</a><a class="chip" href="#">Eligible</a><a class="chip" href="#">Not eligible</a><a class="chip" href="#">To collect</a><a class="chip" href="#">Collected</a>

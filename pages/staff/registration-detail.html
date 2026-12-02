@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/registration-detail.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="registrations">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,10 +85,10 @@
 
   <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
     <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p>4 Guest IDs will be created (the applicant and 3 children). The applicant can then sign in.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-dialog-close>Approve</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-approve>Approve</button></div>
   </dialog>
   <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">
-    <form class="form" data-preview="Preview only — rejection is connected in the next phase.">
+    <form class="form">
       <div class="dialog__header"><div><h2 id="reject-title">Reject this application?</h2><p>The applicant's email, phone and student ID become available to register again.</p></div></div>
       <div class="dialog__body">
         <div class="field"><label class="field__label" for="reject-reason">Reason<span class="opt">(optional)</span></label><textarea class="textarea" id="reject-reason" maxlength="300"></textarea></div>

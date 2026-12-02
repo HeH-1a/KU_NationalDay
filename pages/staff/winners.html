@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/winners.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="winners">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +39,7 @@
         <div class="split">
           <!-- Announced winners -->
           <section class="card" aria-labelledby="list-title">
-            <div class="card__header"><h2 class="card__title" id="list-title">Announced</h2><span class="badge">3</span></div>
+            <div class="card__header"><h2 class="card__title" id="list-title">Announced</h2><span class="badge" data-announced-count>3</span></div>
             <div class="table-wrap">
               <table class="table">
                 <thead><tr><th scope="col">Guest</th><th scope="col">Prize</th><th scope="col">Announced</th><th scope="col">Seen</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
@@ -50,7 +55,7 @@
           <!-- Announce form (two-step: preview guest → confirm) -->
           <aside class="card" aria-labelledby="announce-title">
             <div class="card__header"><h2 class="card__title" id="announce-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#megaphone"/></svg>Announce a winner</h2></div>
-            <form class="card__body form" data-confirm="confirm-dialog">
+            <form class="card__body form" data-announce>
               <div class="field"><label class="field__label" for="a-code">Guest ID<span class="req" aria-hidden="true">*</span></label><input class="input input--code" id="a-code" placeholder="G-1001" required></div>
               <div class="field"><label class="field__label" for="a-prize">Prize<span class="req" aria-hidden="true">*</span></label>
                 <input class="input" id="a-prize" list="prize-suggestions" maxlength="100" required>
@@ -67,11 +72,11 @@
 
   <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
     <div class="dialog__header"><div><h2 id="confirm-title">Announce to Hussain Jaffar?</h2><p>G-1078 · Prize: Smart watch. The guest sees the pop-up on their next visit.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Back</button><button class="btn btn--primary" type="button" data-dialog-close>Announce</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Back</button><button class="btn btn--primary" type="button" data-announce-confirm>Announce</button></div>
   </dialog>
   <dialog class="dialog" id="withdraw-dialog" aria-labelledby="withdraw-title">
     <div class="dialog__header"><div><h2 id="withdraw-title">Withdraw this announcement?</h2><p>The guest will no longer see it in their awards. This is recorded in the activity log.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Withdraw</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-withdraw-confirm>Withdraw</button></div>
   </dialog>
 </body>
 </html>

@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/dashboard.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="dashboard">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,8 +65,8 @@
           <section class="card" aria-labelledby="regstats-title">
             <div class="card__header">
               <h2 class="card__title" id="regstats-title">Registration statistics</h2>
-              <select class="select" aria-label="Show category detail" style="width:auto;min-height:36px">
-                <option>All categories</option><option>Students</option><option>Visitors</option><option>Graduates</option><option>University staff</option>
+              <select class="select" aria-label="Show category detail" style="width:auto;min-height:36px" data-category-picker>
+                <option value="">All categories</option><option value="student">Students</option><option value="visitor">Visitors</option><option value="graduate">Graduates</option><option value="staff">University staff</option>
               </select>
             </div>
             <div class="card__body stack">
@@ -88,11 +93,11 @@
             </div>
           </section>
 
-          <!-- Guest accounts created per hour (Bahrain time) -->
+          <!-- Check-ins per hour on event day (Bahrain time) -->
           <section class="card" aria-labelledby="hourly-title">
-            <div class="card__header"><h2 class="card__title" id="hourly-title">Guest accounts per hour</h2><span class="small muted">Desk + approvals</span></div>
+            <div class="card__header"><h2 class="card__title" id="hourly-title">Check-ins per hour</h2><span class="small muted">Event day</span></div>
             <div class="card__body">
-              <div class="bars" role="img" aria-label="Guest accounts created per hour, last 8 hours">
+              <div class="bars" role="img" aria-label="Check-ins per hour on event day">
                 <div class="bars__col"><span class="bars__bar" style="--h:20%" data-value="6"></span><span class="bars__label">12:00</span></div>
                 <div class="bars__col"><span class="bars__bar" style="--h:32%" data-value="10"></span><span class="bars__label">13:00</span></div>
                 <div class="bars__col"><span class="bars__bar" style="--h:45%" data-value="14"></span><span class="bars__label">14:00</span></div>

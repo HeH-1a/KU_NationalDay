@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/settings.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="settings">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +36,7 @@
           </div>
         </header>
 
-        <form class="stack" data-preview="Preview only — settings are saved in the next phase.">
+        <form class="stack" data-settings>
           <section class="card" aria-labelledby="event-title">
             <div class="card__header"><h2 class="card__title" id="event-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Event</h2></div>
             <div class="card__body form-grid">
@@ -52,8 +57,21 @@
 
           <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit">Save settings</button></div>
         </form>
+
+        <!-- TEST ONLY (phase 1): put the browser test database back to the sample data. Remove in phase 2. -->
+        <section class="card" aria-labelledby="testdata-title" style="border:2px dashed var(--c-rank-gold)">
+          <div class="card__header"><h2 class="card__title" id="testdata-title">Test data</h2><span class="badge badge--warn">Test only</span></div>
+          <div class="card__body cluster cluster--between">
+            <p class="muted" style="max-width:60ch">Everything you change while testing is saved in this browser. Reset puts all guests, registrations, results, draws, winners, programme, announcements and gallery items back to the original sample data.</p>
+            <button class="btn btn--danger" type="button" data-dialog-open="reset-dialog">Reset test data</button>
+          </div>
+        </section>
       </main>
     </div>
   </div>
+  <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog__header"><div><h2 id="reset-title">Reset all test data?</h2><p>All changes made while testing are lost and the sample data comes back. This only affects this browser.</p></div></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-reset-confirm>Reset test data</button></div>
+  </dialog>
 </body>
 </html>

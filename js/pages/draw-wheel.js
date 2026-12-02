@@ -20,6 +20,10 @@
  * prize" notice (js/notices.js). Cancelling the draw (winner absent) withdraws it if the
  * guest has not opened it yet.
  *
+ * Draw records (draw-records.js): every winner the wheel stops on is recorded as "waiting for
+ * a decision" — the page then shows the waiting message with Show again, even after the
+ * ceremony is closed or the page reloaded — until Confirm or Cancel records the decision.
+ *
  * Already-drawn guard: IDs in data-drawn never appear on the wheel, and the wheel refuses to
  * spin if it is given a winner who was already drawn. A confirmed or cancelled winner is added
  * to data-drawn straight away (phase 2: the server keeps this list in the database, and the
@@ -41,7 +45,7 @@
   var statusEl = stage.querySelector("[data-wheel-status]");
   var codeEl = stage.querySelector("[data-wheel-code]");
   var nameEl = stage.querySelector("[data-wheel-name]");
-  var decisions = stage.querySelectorAll("[data-wheel-decision]");
+  var decisionBtns = stage.querySelectorAll("[data-wheel-decision]");
 
   var NS = "http://www.w3.org/2000/svg";
   var SEGMENTS = 24;
@@ -53,6 +57,22 @@
   var winner = null;
   var drawn = {};           // Guest IDs already drawn for the grand prize
   (wheel.getAttribute("data-drawn") || "").split(/\s+/).forEach(function (id) { if (id) drawn[id] = true; });
+
+  // Draw records (draw-records.js): decided draws stay off the wheel, and a drawn winner
+  // still waiting for a decision is the one the ceremony shows (Show again / Start the draw)
+  var records = window.KUND_DRAW_RECORDS || null;
+  if (records) {
+    records.decidedIds().forEach(function (id) { drawn[id] = true; });
+    drawNo = Math.max(drawNo, records.lastNo());
+    var waiting = records.pending();
+    if (waiting) {
+      wheel.setAttribute("data-winner", waiting.id);
+      wheel.setAttribute("data-winner-name", waiting.name);
+      if (waiting.no) drawNo = waiting.no;
+    }
+    if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
+  }
+
   var ids = [];             // Guest IDs in segment order (clockwise from the top)
   var winnerIndex = 0;
   var rotation = 0;         // current disc rotation in degrees
@@ -181,6 +201,8 @@
     wheel.setAttribute("data-winner-name", next.name || "");
     drawNo += 1;
     if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
+    // The draw has happened: record it now, so closing mid-spin still leaves it waiting
+    if (records) records.record(next.id, next.name || "", drawNo);
     prepare();
     return state === "idle";
   }
@@ -224,9 +246,10 @@
     if (slot) slot.classList.add("is-winner");
     statusEl.textContent = "Winner";
     if (window.KUND_NOTICES) window.KUND_NOTICES.send({ to: winner, type: "grand" });
+    if (records) records.record(winner, wheel.getAttribute("data-winner-name") || "", drawNo);
     codeEl.hidden = false;
     nameEl.hidden = false;
-    decisions.forEach(function (btn) { btn.disabled = false; });
+    decisionBtns.forEach(function (btn) { btn.disabled = false; });
   }
 
   // "Show again": land on the existing result straight away
@@ -246,7 +269,8 @@
     // Confirmed or cancelled, this Guest ID is never drawn again
     drawn[winner] = true;
     wheel.setAttribute("data-drawn", Object.keys(drawn).join(" "));
-    decisions.forEach(function (btn) { btn.disabled = true; });
+    if (records) records.decide(winner, kind);
+    decisionBtns.forEach(function (btn) { btn.disabled = true; });
     statusEl.textContent = kind === "confirm" ? "Winner confirmed" : "Draw cancelled · winner absent";
     stage.classList.toggle("is-cancelled", kind === "cancel");
     if (kind === "cancel" && window.KUND_NOTICES) window.KUND_NOTICES.withdraw(winner, "grand");
@@ -265,7 +289,7 @@
     setRotation(((rotation % 360) + 360) % 360);
     codeEl.hidden = true;
     nameEl.hidden = true;
-    decisions.forEach(function (btn) { btn.disabled = true; });
+    decisionBtns.forEach(function (btn) { btn.disabled = true; });
     if (winnerIndex === -1) {
       // The current Guest ID was already drawn: never land on it again — Start spin makes a new draw
       state = "needs-draw";
@@ -279,7 +303,7 @@
   }
 
   spinBtn.addEventListener("click", spin);
-  decisions.forEach(function (btn) {
+  decisionBtns.forEach(function (btn) {
     btn.addEventListener("click", function () { decide(btn.getAttribute("data-wheel-decision")); });
   });
   stage.addEventListener("close", prepare);

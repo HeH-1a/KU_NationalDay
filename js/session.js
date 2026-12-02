@@ -3,7 +3,8 @@
  * Loaded synchronously in <head>, after i18n, so it runs before the page is shown.
  *
  * Each public/guest page says who it is for on <html data-page-access="...">:
- *   guest    My pass, Rewards, My photos, Profile — opening one marks the guest as signed in
+ *   guest    My pass, Rewards, My photos, Profile — signed-out visitors are sent to Sign in
+ *            (?next= brings them back to that page after signing in)
  *   visitor  Home, Sign in, Register — a signed-in guest is sent to My pass instead
  *   shared   Programme, Gallery, Album, Not found — include.js loads the guest header
  *            (and phone tab bar) when signed in, the public header otherwise
@@ -43,17 +44,41 @@
     return m ? "G-" + m[1] : null;
   }
 
-  if (access === "guest") write(true);
   var signedIn = read();
+
+  // Guest pages need a signed-in guest: send visitors to Sign in, then back here
+  if (access === "guest" && !signedIn) {
+    var here = location.pathname.split("/").pop() || "pass.html";
+    location.replace(root + "pages/public/login.html?next=" + encodeURIComponent(here));
+    return;
+  }
 
   var guestId = null;
   try { guestId = window.localStorage.getItem(ID_KEY); } catch (e) { /* ignore */ }
   window.KUND_SESSION = { signedIn: signedIn, guestId: signedIn ? (guestId || SAMPLE_ID) : null };
   if (signedIn) html.classList.add("is-guest-signed-in"); // hides [data-visitor-only] links
 
+  // ?next= only ever points to one of our own guest pages (never another site)
+  function nextPage() {
+    var m = /[?&]next=([^&]+)/.exec(location.search);
+    var page = m ? decodeURIComponent(m[1]) : "";
+    return /^(pass|rewards|photos|profile)\.html$/.test(page) ? page : "";
+  }
+
   if (access === "visitor" && signedIn) {
-    location.replace(root + "pages/guest/pass.html");
+    location.replace(root + "pages/guest/" + (nextPage() || "pass.html"));
     return;
+  }
+
+  // Sign-in page: say why the visitor was sent here
+  if (nextPage()) {
+    document.addEventListener("DOMContentLoaded", function () {
+      var box = document.querySelector("[data-login-reason]");
+      if (!box) return;
+      var reason = box.querySelector('[data-reason="' + (nextPage() === "photos.html" ? "photos" : "other") + '"]');
+      if (reason) reason.hidden = false;
+      box.hidden = false;
+    });
   }
 
   document.addEventListener("click", function (event) {
@@ -67,7 +92,8 @@
     if (!form) return;
     event.preventDefault();
     var id = normaliseId((form.querySelector("[name=identifier]") || {}).value);
+    write(true);
     try { window.localStorage.setItem(ID_KEY, id || SAMPLE_ID); } catch (e) { /* ignore */ }
-    window.location.href = form.getAttribute("action");
+    window.location.href = nextPage() ? root + "pages/guest/" + nextPage() : form.getAttribute("action");
   });
 })();

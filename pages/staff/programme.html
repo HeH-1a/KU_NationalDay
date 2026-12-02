@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/programme.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="programme">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +40,7 @@
         </header>
 
         <section class="card" aria-labelledby="day-title">
-          <div class="card__header"><h2 class="card__title" id="day-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Wednesday 16 December 2026</h2><span class="badge">9 activities</span></div>
+          <div class="card__header"><h2 class="card__title" id="day-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Wednesday 16 December 2026</h2><span class="badge" data-activity-count>9 activities</span></div>
           <div class="table-wrap">
             <table class="table">
               <thead><tr><th scope="col">Time</th><th scope="col">Activity</th><th scope="col">Location</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
@@ -54,7 +59,7 @@
 
   <!-- Activity editor (add / edit) — bilingual fields -->
   <dialog class="dialog dialog--wide" id="activity-dialog" aria-labelledby="activity-title">
-    <form data-preview="Preview only — activities are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="activity-title">Activity</h2><p>English is required; Arabic is shown to Arabic readers when provided.</p></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body form-grid">
@@ -76,7 +81,7 @@
   </dialog>
   <dialog class="dialog" id="delete-activity-dialog" aria-labelledby="delete-activity-title">
     <div class="dialog__header"><div><h2 id="delete-activity-title">Delete this activity?</h2><p>It is removed from the public programme. To keep it but stop showing it, make it hidden instead.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
   </dialog>
 </body>
 </html>

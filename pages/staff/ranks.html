@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/ranks.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="ranks">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +49,7 @@
           <!-- Thresholds: whole numbers 1–100, strictly increasing -->
           <section class="card" aria-labelledby="thresholds-title">
             <div class="card__header"><h2 class="card__title" id="thresholds-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#settings"/></svg>Rank thresholds</h2></div>
-            <form class="card__body form" data-preview="Preview only — thresholds are saved in the next phase.">
+            <form class="card__body form" data-thresholds>
               <p class="small muted">Number of National Days attended to reach each rank. Each must be higher than the one before.</p>
               <div class="grid-4" style="gap:var(--s-3)">
                 <div class="field"><label class="field__label" for="th-silver">Silver</label><input class="input" id="th-silver" type="number" min="1" max="100" value="1"></div>

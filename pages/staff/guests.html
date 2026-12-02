@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/guests.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="guests">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +44,7 @@
             <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>
               <input class="input" type="search" name="q" placeholder="Name, Guest ID, phone or email" aria-label="Search guests"></div>
             <select class="select" name="status" aria-label="Status"><option value="">All guests</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="checked-in">Checked in this year</option><option value="not-checked-in">Not checked in this year</option></select>
-            <select class="select" name="category" aria-label="Category"><option value="">All categories</option><option>Student</option><option>Visitor</option><option>Graduate</option><option>University staff</option></select>
+            <select class="select" name="category" aria-label="Category"><option value="">All categories</option><option value="student">Student</option><option value="visitor">Visitor</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select>
             <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</button>
           </form>
 
@@ -63,7 +68,7 @@
 
   <!-- Add guest (admin). Same fields as the reception form, including category. -->
   <dialog class="dialog" id="add-guest-dialog" aria-labelledby="add-guest-title">
-    <form data-preview="Preview only — guests are created in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="add-guest-title">Add a guest</h2><p>A Guest ID and a temporary password are created and shown once.</p></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body form-grid">
@@ -76,6 +81,19 @@
       </div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Add guest</button></div>
     </form>
+  </dialog>
+
+  <!-- Shown once after adding a guest -->
+  <dialog class="dialog" id="guest-created-dialog" aria-labelledby="guest-created-title">
+    <div class="dialog__header"><div><h2 id="guest-created-title">Guest added</h2><p>Give these details to the guest. The temporary password is shown only once.</p></div></div>
+    <div class="dialog__body">
+      <dl class="kv">
+        <dt>Name</dt><dd data-new-name></dd>
+        <dt>Guest ID</dt><dd><span class="code-tag" style="font-size:1.1rem" data-new-id></span></dd>
+        <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem" data-new-pass></span></dd>
+      </dl>
+    </div>
+    <div class="dialog__footer"><a class="btn btn--outline" href="guest-detail.html" data-new-link>Open guest</a><button class="btn btn--sea" type="button" data-dialog-close>Done</button></div>
   </dialog>
 </body>
 </html>

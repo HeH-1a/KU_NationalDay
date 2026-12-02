@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/photo-approval.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="photo-approval">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +91,7 @@
     <div class="dialog__body"><div class="ph ph--2" style="aspect-ratio:3/2;border-radius:12px" role="img" aria-label="Guest photo"></div></div>
   </dialog>
   <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">
-    <form data-preview="Preview only — reviews are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="reject-title">Reject this photo?</h2><p>The guest sees the reason the next time they open My photos.</p></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="reject-reason">Reason<span class="opt">(optional)</span></label><textarea class="textarea" id="reject-reason" maxlength="300"></textarea></div></div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="submit">Reject</button></div>
@@ -94,7 +99,7 @@
   </dialog>
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog__header"><div><h2 id="delete-title">Delete this guest photo?</h2><p>The file is removed permanently and the guest no longer sees it.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
   </dialog>
 </body>
 </html>

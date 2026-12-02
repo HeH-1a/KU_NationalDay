@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/gallery-albums.js" defer></script>
 </head>
 <!-- Albums = the "collections" of the media library.
      Deleting an album deletes ONLY the album. Its photos are kept and become
@@ -37,7 +42,7 @@
           </div>
         </header>
 
-        <section class="grid-3" aria-label="Albums">
+        <section class="grid-3" aria-label="Albums" data-albums>
           <article class="album-card">
             <div class="album-card__cover album-card__cover--empty"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#image"/></svg></div>
             <div class="album-card__body">
@@ -95,7 +100,7 @@
 
   <!-- Create / edit album -->
   <dialog class="dialog" id="album-dialog" aria-labelledby="album-title">
-    <form data-preview="Preview only — albums are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="album-title">Album</h2></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body">
@@ -124,13 +129,13 @@
         <input class="input" id="confirm-album" placeholder="Lumière — light show" autocomplete="off">
       </div>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete album, keep photos</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-album-confirm>Delete album, keep photos</button></div>
   </dialog>
 
   <!-- Delete an empty album -->
   <dialog class="dialog" id="delete-empty-album-dialog" aria-labelledby="delete-empty-title">
     <div class="dialog__header"><div><h2 id="delete-empty-title">Delete the album “National Day 2026”?</h2><p>The album has no photos. It is removed from the public gallery.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Delete album</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-empty-confirm>Delete album</button></div>
   </dialog>
 </body>
 </html>

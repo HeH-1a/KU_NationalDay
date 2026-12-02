@@ -44,7 +44,17 @@
   function lookup(en) {
     var key = norm(en);
     if (!key) return null;
-    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : null;
+    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : arabicDate(key);
+  }
+
+  // Dates written by the pages ("1 Dec, 23:07", "16 Dec 2026, 20:10", "26 Nov 2026")
+  // are translated by pattern, so new dates don't each need a dictionary entry.
+  var MONTHS_AR = { Jan: "يناير", Feb: "فبراير", Mar: "مارس", Apr: "أبريل", May: "مايو", Jun: "يونيو",
+    Jul: "يوليو", Aug: "أغسطس", Sep: "سبتمبر", Oct: "أكتوبر", Nov: "نوفمبر", Dec: "ديسمبر" };
+  function arabicDate(text) {
+    var m = /^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)( \d{4})?(?:, (\d{2}:\d{2}))?$/.exec(text);
+    if (!m) return null;
+    return m[1] + " " + MONTHS_AR[m[2]] + (m[3] || "") + (m[4] ? "، " + m[4] : "");
   }
 
   // Keep the original leading/trailing spaces so inline text still flows

@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/team.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="team">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,7 +64,7 @@
   </div>
 
   <dialog class="dialog" id="staff-dialog" aria-labelledby="staff-title">
-    <form data-preview="Preview only — staff accounts are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="staff-title">Staff member</h2><p>Changing the role or deactivating signs the person out.</p></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body">
@@ -73,7 +78,7 @@
     </form>
   </dialog>
   <dialog class="dialog" id="password-dialog" aria-labelledby="password-title">
-    <form data-preview="Preview only — passwords are saved in the next phase.">
+    <form>
       <div class="dialog__header"><div><h2 id="password-title">Set a new password</h2><p>The staff member is signed out everywhere.</p></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="sp-new">New password</label><input class="input" id="sp-new" type="password" autocomplete="new-password" minlength="8" required></div></div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="submit">Set password</button></div>

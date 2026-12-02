@@ -15,6 +15,10 @@
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
 </head>
 <body>
   <main id="main" class="staff-login">
@@ -30,13 +34,13 @@
       </div>
 
       <!-- Error example (phase 2): invalid credentials / account locked for 15 minutes -->
-      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden>
+      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden data-login-error>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
         <p>Too many attempts. Try again in 15 minutes.</p>
       </div>
 
       <!-- On success: redirect to ?next= or the role's home (admin → Dashboard, reception → Reception, itdesk → IT Desk) -->
-      <form class="form" action="dashboard.html" method="get">
+      <form class="form" action="dashboard.html" method="post" data-staff-login>
         <div class="field">
           <label class="field__label" for="staff-user">Username</label>
           <div class="input-group">

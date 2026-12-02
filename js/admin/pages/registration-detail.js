@@ -1,0 +1,102 @@
+/** Registration detail — approve (creates Guest IDs) or reject (phase 1: test database). */
+(function () {
+  "use strict";
+  var DB = window.KUND_DB, K = window.KUND_KIT;
+  if (!DB || !K) return;
+
+  var id = K.param("id") || (DB.all("registrations").filter(function (r) { return r.status === "pending"; })[0] || DB.all("registrations")[0] || {}).id;
+  var main = document.getElementById("main");
+  var BADGE = { pending: "badge--warn badge--dot", approved: "badge--ok", rejected: "badge--danger" };
+  var LABEL = { pending: "Pending", approved: "Approved", rejected: "Rejected" };
+
+  function render() {
+    if (window.KUND_STAFF && window.KUND_STAFF.refreshBadges) window.KUND_STAFF.refreshBadges();
+    var r = DB.get("registrations", id);
+    if (!r) {
+      main.querySelector(".page-header__text").innerHTML = '<ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li></ol><h1>Application not found</h1>';
+      main.querySelectorAll(".split, section.card, .page-header__actions").forEach(function (el) { el.hidden = true; });
+      return;
+    }
+    var kids = r.children || [];
+    var people = 1 + kids.length;
+
+    main.querySelector(".breadcrumb li[aria-current]").textContent = r.name;
+    main.querySelector(".page-header h1").textContent = r.name;
+    var badge = main.querySelector(".page-header .badge");
+    badge.className = "badge " + BADGE[r.status]; badge.textContent = LABEL[r.status];
+    main.querySelector(".page-header__text > p").textContent =
+      K.category(r.type) + (kids.length ? " · family application" : "") + " · submitted " + K.when(r.submitted, true);
+    main.querySelector(".page-header__actions").hidden = r.status !== "pending";
+
+    var kv = main.querySelectorAll(".split .kv");
+    kv[0].innerHTML =
+      "<dt>Type</dt><dd>" + K.esc(K.category(r.type)) + "</dd><dt>Full name</dt><dd>" + K.esc(r.name) + "</dd>" +
+      '<dt>Mobile</dt><dd class="ltr">' + K.esc(r.phone || "—") + '</dd><dt>Email</dt><dd class="ltr">' + K.esc(r.email || "—") + "</dd>" +
+      (r.note ? "<dt>Details</dt><dd>" + K.esc(r.note) + "</dd>" : "") +
+      "<dt>Family</dt><dd>" + (kids.length ? "Yes — " + kids.length + " children (" + people + " people)" : "No") + "</dd>" +
+      "<dt>Signs in with</dt><dd>" + (r.signIn === "email" ? "Email" : "Mobile number") + "</dd>";
+    kv[1].innerHTML =
+      "<dt>Status</dt><dd>" + LABEL[r.status] + "</dd>" +
+      '<dt>Reviewed by</dt><dd class="' + (r.reviewedBy ? "" : "muted") + '">' + K.esc(r.reviewedBy || "—") + "</dd>" +
+      '<dt>Reviewed at</dt><dd class="' + (r.reviewedAt ? "" : "muted") + '">' + K.esc(r.reviewedAt ? K.when(r.reviewedAt, true) : "—") + "</dd>" +
+      '<dt>Reason</dt><dd class="' + (r.reason ? "" : "muted") + '">' + K.esc(r.reason || "—") + "</dd>";
+
+    var ids = r.guestIds || [];
+    function person(name, role, i) {
+      var tag = ids[i]
+        ? '<a class="code-tag" href="' + K.staffUrl("guest-detail.html", ids[i]) + '">' + ids[i] + "</a>"
+        : '<span class="badge badge--outline">' + (r.status === "rejected" ? "Not created" : "Guest ID after approval") + "</span>";
+      return '<li class="list-row"><span class="avatar">' + (i === 0 ? K.esc(K.initials(name)) : i) + '</span><div class="list-row__main"><strong>' +
+        K.esc(name) + "</strong><small>" + role + "</small></div>" + tag + "</li>";
+    }
+    main.querySelector("section.card .list-plain").innerHTML =
+      person(r.name, "Account holder", 0) + kids.map(function (c, i) { return person(c, "Child", i + 1); }).join("");
+
+    document.querySelector("#approve-dialog .dialog__header p").textContent =
+      people === 1 ? "1 Guest ID will be created. The applicant can then sign in."
+                   : people + " Guest IDs will be created (the applicant and " + kids.length + (kids.length === 1 ? " child" : " children") + "). The applicant can then sign in.";
+  }
+
+  // Approve: create a Guest ID for the applicant and each child
+  document.querySelector("#approve-dialog [data-approve]").addEventListener("click", function () {
+    var r = DB.get("registrations", id);
+    if (!r || r.status !== "pending") return;
+    var holderId = DB.nextGuestId();
+    var created = [];
+    DB.insert("guests", {
+      id: holderId, name: r.name, category: r.type, phone: r.phone || "", email: r.email || "", notes: "",
+      parent: null, source: "online", active: true, attendance: [], checkIn: null, played: 0, won: 0, award: null, created: DB.now()
+    });
+    created.push(holderId);
+    (r.children || []).forEach(function (child) {
+      var cid = DB.nextGuestId();
+      DB.insert("guests", {
+        id: cid, name: child, category: r.type, phone: "", email: "", notes: "",
+        parent: holderId, source: "online", active: true, attendance: [], checkIn: null, played: 0, won: 0, award: null, created: DB.now()
+      });
+      created.push(cid);
+    });
+    DB.update("registrations", id, { status: "approved", reviewedBy: DB.actor, reviewedAt: DB.now(), guestIds: created });
+    DB.log("registration.approved", id, created.length + " Guest ID" + (created.length > 1 ? "s" : "") + " created (" + created[0] + (created.length > 1 ? " to " + created[created.length - 1] : "") + ")");
+    K.close("approve-dialog");
+    render();
+    K.toast("Application approved — " + created.join(", ") + " created.");
+  });
+
+  // Reject with an optional reason
+  var rejectForm = document.querySelector("#reject-dialog form");
+  rejectForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var r = DB.get("registrations", id);
+    if (!r || r.status !== "pending") return;
+    var reason = rejectForm.querySelector("textarea").value.trim();
+    DB.update("registrations", id, { status: "rejected", reviewedBy: DB.actor, reviewedAt: DB.now(), reason: reason });
+    DB.log("registration.rejected", id, reason ? "Reason: " + reason : "No reason given");
+    K.close("reject-dialog");
+    rejectForm.reset();
+    render();
+    K.toast("Application rejected.");
+  });
+
+  render();
+})();

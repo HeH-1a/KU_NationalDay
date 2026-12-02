@@ -498,6 +498,10 @@ html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
   .grand-pop__confetti { display: none; }
 }
 
+/* ---------- Event map (page: pages/public/map.html) ---------- */
+/* Empty area reserved for the future interactive venue map */
+.map-area { min-height: 60vh; }
+
 /* TEST ONLY — panel with pop-up preview buttons on My pass (remove before hosting) */
 .test-panel {
   display: flex;

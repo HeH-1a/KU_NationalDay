@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/reception.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="reception">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,15 +41,15 @@
           <section class="card" aria-labelledby="checkin-title">
             <div class="card__header"><h2 class="card__title" id="checkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Check a guest in</h2></div>
             <div class="card__body stack">
-              <form class="cluster" role="search" data-preview="Lookup preview — guest search is connected in the next phase.">
+              <form class="cluster" role="search" data-find-form>
                 <label class="visually-hidden" for="checkin-code">Guest ID</label>
                 <input class="input input--code input--lg" id="checkin-code" placeholder="G-1001" style="flex:1 1 180px" autocomplete="off">
                 <button class="btn btn--sea btn--lg" type="submit">Find</button>
               </form>
-              <p class="field__hint">Accepts G-1001, g1001 or 1001.</p>
+              <p class="field__hint">Accepts G-1001, g1001 or 1001 — or a name or mobile number.</p>
 
               <!-- Guest card returned by the lookup -->
-              <article class="card card--soft" aria-live="polite">
+              <article class="card card--soft" aria-live="polite" data-lookup>
                 <div class="card__body stack-sm">
                   <div class="cluster cluster--between">
                     <div class="cell-main"><span class="avatar">HJ</span><span><strong>Hussain Jaffar</strong><small class="code-tag">G-1078</small></span></div>
@@ -62,7 +67,7 @@
           <!-- Register a walk-in -->
           <section class="card" aria-labelledby="walkin-title">
             <div class="card__header"><h2 class="card__title" id="walkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Register a walk-in</h2></div>
-            <form class="card__body form" data-preview="Preview only — desk registration is connected in the next phase.">
+            <form class="card__body form" data-walkin>
               <div class="form-grid">
                 <div class="field span-2"><label class="field__label" for="w-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="w-name" required maxlength="80"></div>
                 <div class="field"><label class="field__label" for="w-phone">Mobile<span class="opt">(optional)</span></label><input class="input ltr" id="w-phone" type="tel" placeholder="+973 3xxx xxxx"></div>
@@ -78,24 +83,24 @@
         </div>
 
         <!-- Result after a desk registration: shown once -->
-        <section class="card" aria-labelledby="created-title">
-          <div class="card__header"><h2 class="card__title" id="created-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Guest registered</h2><span class="badge badge--ok">Checked in</span></div>
+        <section class="card" aria-labelledby="created-title" data-created>
+          <div class="card__header"><h2 class="card__title" id="created-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Guest registered</h2><span class="badge badge--ok" data-created-badge>Checked in</span></div>
           <div class="card__body cluster" style="gap:var(--s-6);align-items:center">
             <dl class="kv" style="flex:1">
-              <dt>Name</dt><dd>Khalid Mansoor</dd>
-              <dt>Guest ID</dt><dd><span class="code-tag" style="font-size:1.1rem">G-1188</span></dd>
-              <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem">kP7mRt4x</span> <span class="small muted">— shown only once; ask the guest to change it</span></dd>
+              <dt>Name</dt><dd data-created-name>Khalid Mansoor</dd>
+              <dt>Guest ID</dt><dd><span class="code-tag" style="font-size:1.1rem" data-created-id>G-1188</span></dd>
+              <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem" data-created-pass>kP7mRt4x</span> <span class="small muted">— shown only once; ask the guest to change it</span></dd>
             </dl>
           </div>
           <div class="card__footer">
-            <button class="btn btn--sea" type="button">Register another</button>
+            <button class="btn btn--sea" type="button" data-another>Register another</button>
           </div>
         </section>
 
         <!-- Most recent guests -->
         <section class="card" aria-labelledby="recent-title">
           <div class="card__header"><h2 class="card__title" id="recent-title">Recent guests</h2><span class="small muted">Last 8</span></div>
-          <ul class="list-plain">
+          <ul class="list-plain" data-recent>
             <li class="list-row"><span class="code-tag">G-1188</span><div class="list-row__main"><strong>Khalid Mansoor</strong><small>Visitor · <span class="ltr">+973 3355 1020</span></small></div><span class="badge badge--ok">Checked in</span></li>
             <li class="list-row"><span class="code-tag">G-1187</span><div class="list-row__main"><strong>Zainab Ebrahim</strong><small>Visitor · no contact details</small></div><span class="badge badge--ok">Checked in</span></li>
             <li class="list-row"><span class="code-tag">G-1186</span><div class="list-row__main"><strong>Ali Hassan</strong><small>Child of G-1184</small></div><span class="badge">Not checked in</span></li>

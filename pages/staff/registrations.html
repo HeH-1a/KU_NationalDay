@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/registrations.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="registrations">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,7 +48,7 @@
           <form class="card__body toolbar" role="search" method="get">
             <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>
               <input class="input" type="search" name="q" placeholder="Name, email, phone, student ID, Guest ID or child's name" aria-label="Search applications"></div>
-            <select class="select" name="type" aria-label="Registration type"><option value="">All types</option><option>Student</option><option>Visitor</option><option>Graduate</option><option>University staff</option></select>
+            <select class="select" name="type" aria-label="Registration type"><option value="">All types</option><option value="student">Student</option><option value="visitor">Visitor</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select>
             <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</button>
           </form>
 

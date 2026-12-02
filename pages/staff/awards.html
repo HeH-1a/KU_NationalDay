@@ -15,6 +15,11 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/admin/staff-session.js" defer></script>
+  <script src="../../js/admin/pages/awards.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="awards">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -73,11 +78,11 @@
 
   <dialog class="dialog" id="collect-dialog" aria-labelledby="collect-title">
     <div class="dialog__header"><div><h2 id="collect-title">Hand over an award?</h2><p>Hussain Jaffar · G-1078 · 80%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-dialog-close>Mark as collected</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-collect-confirm>Mark as collected</button></div>
   </dialog>
   <dialog class="dialog" id="undo-dialog" aria-labelledby="undo-title">
     <div class="dialog__header"><div><h2 id="undo-title">Undo this collection?</h2><p>Maryam Yusuf will appear in "To collect" again. The change is recorded in the activity log.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-dialog-close>Undo collection</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-undo-confirm>Undo collection</button></div>
   </dialog>
 </body>
 </html>
