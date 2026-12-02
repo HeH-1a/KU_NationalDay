@@ -552,8 +552,9 @@
   overflow: hidden;
   box-shadow: var(--shadow-1);
 }
+.photo-tile { grid-template-rows: auto 1fr; }   /* image always the same height; body fills the rest */
 .photo-tile__img { aspect-ratio: 4 / 3; display: block; width: 100%; border: 0; padding: 0; cursor: pointer; }
-.photo-tile__body { display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4) var(--s-4); }
+.photo-tile__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-4) var(--s-4); min-width: 0; }
 .photo-tile__title { font: 600 .95rem var(--font-display); }
 .photo-tile__select {
   position: absolute;
@@ -562,7 +563,11 @@
   width: 22px; height: 22px;
   accent-color: var(--c-sea-700);
 }
-.photo-tile__actions { display: flex; gap: var(--s-2); margin-top: var(--s-1); }
+/* Actions sit at the bottom of every card and always fit: Approve / Reject share the width,
+   the delete icon keeps its size, and they wrap onto a second line on very narrow cards */
+.photo-tile__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: auto; padding-top: var(--s-1); }
+.photo-tile__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: .6rem; }
+.photo-tile__actions .icon-btn { flex: none; }
 
 /* Album card (collection) */
 .album-card {

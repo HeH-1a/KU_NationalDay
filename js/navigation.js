@@ -92,4 +92,33 @@
       filterStaffNav(input);
     }
   });
+
+  /* ---------- Staff menu keeps its scroll position between pages ---------- */
+  // Each menu click loads a new page; remember how far the sidebar was scrolled and
+  // restore it, then make sure the chosen (active) item is in view.
+  var SCROLL_KEY = "kund-sidebar-scroll";
+  function saveSidebarScroll() {
+    var sidebar = document.querySelector(".staff-sidebar");
+    if (!sidebar) return;
+    try { window.sessionStorage.setItem(SCROLL_KEY, String(sidebar.scrollTop)); } catch (e) { /* ignore */ }
+  }
+  document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest(".staff-sidebar a")) saveSidebarScroll();
+  });
+  window.addEventListener("pagehide", saveSidebarScroll);
+
+  function restoreSidebarScroll() {
+    var sidebar = document.querySelector(".staff-sidebar");
+    if (!sidebar) return;
+    var saved = null;
+    try { saved = window.sessionStorage.getItem(SCROLL_KEY); } catch (e) { /* ignore */ }
+    if (saved !== null) sidebar.scrollTop = parseInt(saved, 10) || 0;
+    var active = sidebar.querySelector(".staff-nav a.is-active");
+    if (active) {
+      var a = active.getBoundingClientRect(), s = sidebar.getBoundingClientRect();
+      if (a.top < s.top || a.bottom > s.bottom) active.scrollIntoView({ block: "center" });
+    }
+  }
+  if (window.KUND_COMPONENTS_READY) restoreSidebarScroll();
+  else document.addEventListener("components:ready", restoreSidebarScroll);
 })();
