@@ -246,7 +246,7 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 Every button in the staff pages works on a **test database stored in the browser** (`js/admin/db.js`, localStorage `kund-db`), so the control panel can be tried end to end before the server exists.
 - `js/admin/db.js` — the test database and ALL the sample data; records every action in the activity log.
 - `js/admin/kit.js` — small helpers shared by the page scripts.
-- `js/admin/staff-session.js` — staff sign-in for testing (any active username; the password is not checked), role-based menu, live menu badges.
+- `js/admin/staff-session.js` — staff sign-in for testing: **Sign in always opens the portal** (a staff username signs in as that person, otherwise as the Event Administrator); role-based menu, live menu badges. Phase 2: real password check, and 5 failed attempts lock sign-in for **1 minute**.
 - `js/admin/pages/*.js` — one script per staff page.
 - **Event settings → Reset test data** puts the sample data back.
 Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls to the PHP API; the page scripts and the rules they enforce stay.

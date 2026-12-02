@@ -33,10 +33,10 @@
         <div><p class="eyebrow">Staff portal</p><h1 id="page-title" style="font-size:1.5rem">KU National Day 2026</h1></div>
       </div>
 
-      <!-- Error example (phase 2): invalid credentials / account locked for 15 minutes -->
+      <!-- Phase 2: shown for wrong credentials, or after 5 failed attempts (locked for 1 minute). Not used in phase 1. -->
       <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden data-login-error>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
-        <p>Too many attempts. Try again in 15 minutes.</p>
+        <p>Too many attempts. Try again in 1 minute.</p>
       </div>
 
       <!-- On success: redirect to ?next= or the role's home (admin → Dashboard, reception → Reception, itdesk → IT Desk) -->
@@ -45,14 +45,14 @@
           <label class="field__label" for="staff-user">Username</label>
           <div class="input-group">
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>
-            <input class="input ltr" id="staff-user" name="username" autocomplete="username" required>
+            <input class="input ltr" id="staff-user" name="username" autocomplete="username">
           </div>
         </div>
         <div class="field">
           <label class="field__label" for="staff-password">Password</label>
           <div class="input-group">
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>
-            <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password" required>
+            <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password">
           </div>
         </div>
         <button class="btn btn--primary btn--lg btn--block" type="submit">Sign in</button>

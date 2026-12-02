@@ -551,7 +551,7 @@ window.KUND_AR = {
 
   /* ===================== Staff sign-in ===================== */
   "Staff sign in": "دخول الموظفين",
-  "Too many attempts. Try again in 15 minutes.": "محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة.",
+  "Too many attempts. Try again in 1 minute.": "محاولات كثيرة. حاول مرة أخرى بعد دقيقة واحدة.",
   "← Back to the public site": "→ العودة إلى الموقع العام",
 
   /* ===================== Dashboard ===================== */

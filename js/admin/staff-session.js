@@ -2,10 +2,10 @@
  * staff-session.js — who is signed in to the staff portal (phase 1 stand-in for the server session).
  * Loaded on every staff page after db.js and kit.js.
  *
- *  - Staff sign-in (pages/staff/login.html, form[data-staff-login]): any ACTIVE username from
- *    Staff accounts signs in; the password is not checked in phase 1 (phase 2: the server checks
- *    the hashed password). Unknown or inactive usernames are refused; 5 failed attempts lock
- *    sign-in for 15 minutes. The form never puts the username or password in the address.
+ *  - Staff sign-in (pages/staff/login.html, form[data-staff-login]): phase 1 has no checks —
+ *    Sign in always opens the portal (as the named staff member, or as the Event Administrator).
+ *    Phase 2: the server checks the hashed password, and 5 failed attempts lock sign-in for
+ *    1 minute. The form never puts the username or password in the address.
  *  - Once signed in, the test database records actions under that person's name, and the menu
  *    shows only the pages for their role ([data-roles] on each menu item).
  *  - Not signed in: pages still work as "Event Administrator" so everything can be tested.
@@ -31,27 +31,19 @@
   window.KUND_STAFF = { current: me };
 
   /* ---------- Sign-in page ---------- */
+  // Phase 1: no checks and no lock — Sign in always opens the staff portal.
+  //   - username of an active staff member → signed in as that person (their role's menu)
+  //   - empty / unknown username            → the Event Administrator (full menu)
+  // Phase 2 (server): real password check; after 5 failed attempts sign-in is locked for 1 MINUTE.
   var form = document.querySelector("form[data-staff-login]");
   if (form) {
-    var alertBox = document.querySelector("[data-login-error]");
-    function fail(msg) { alertBox.hidden = false; alertBox.querySelector("p").textContent = msg; }
+    write(LOCK, null);                       // clear any lock left by an earlier version
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      var lock = read(LOCK) || { fails: 0, until: 0 };
-      if (lock.until && Date.now() < lock.until) { fail("Too many attempts. Try again in 15 minutes."); return; }
       var username = form.querySelector("#staff-user").value.trim().toLowerCase();
-      var staff = DB.all("staff").filter(function (s) { return s.username === username; })[0];
-      if (!staff || !staff.active) {
-        lock.fails = (lock.fails || 0) + 1;
-        if (lock.fails >= 5) { lock.until = Date.now() + 15 * 60 * 1000; lock.fails = 0; }
-        write(LOCK, lock);
-        DB.actor = "System";   // nobody is signed in yet
-        DB.log("staff.sign_in_failed", username || "—", staff ? "Account inactive" : "Unknown username");
-        fail(lock.until && Date.now() < lock.until ? "Too many attempts. Try again in 15 minutes." : "The username or password is not correct.");
-        return;
-      }
-      write(LOCK, null);
+      var staff = DB.all("staff").filter(function (s) { return s.username === username && s.active; })[0] ||
+                  DB.all("staff").filter(function (s) { return s.role === "admin" && s.active; })[0];
+      if (!staff) { window.location.href = "dashboard.html"; return; }
       write(KEY, { id: staff.id });
       DB.actor = staff.name;
       DB.log("staff.signed_in", staff.username, window.KUND_KIT ? window.KUND_KIT.ROLE[staff.role] : staff.role);
