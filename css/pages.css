@@ -315,6 +315,12 @@ html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   .is-spinning .prize-wheel__bulb, .prize-wheel__pointer.is-ticking, .is-revealed .draw-stage__code { animation: none; }
 }
+/* No scroll bars while a full-screen view is open (wheel, grand prize pop-up):
+   the page behind stops scrolling, and the stage hides its own bar */
+html:has(dialog.draw-stage[open]), html:has(dialog.grand-pop[open]) { overflow: hidden; }
+.draw-stage, .draw-stage__inner, .grand-pop, .grand-pop__inner { scrollbar-width: none; }
+.draw-stage::-webkit-scrollbar, .draw-stage__inner::-webkit-scrollbar,
+.grand-pop::-webkit-scrollbar, .grand-pop__inner::-webkit-scrollbar { display: none; }
 .draw-stage__close { position: absolute; top: var(--s-4); inset-inline-end: var(--s-4); z-index: 5; } /* above the stage content */
 
 /* ---------- Award pop-up (75% award): light card, green, medal ---------- */
