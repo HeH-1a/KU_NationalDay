@@ -188,11 +188,12 @@
       var copy = clone(row); copy.touched = tick();
       data[table] = data[table] || []; data[table].unshift(copy); save(); return clone(copy);
     },
-    update: function (table, id, changes) {
+    // keepOrder: change the row without moving it up the "recent" lists (e.g. a password reset)
+    update: function (table, id, changes, keepOrder) {
       var row = (data[table] || []).filter(function (r) { return r.id === id; })[0];
       if (!row) return null;
       for (var k in changes) row[k] = changes[k];
-      row.touched = tick();
+      if (!keepOrder) row.touched = tick();
       save();
       return clone(row);
     },

@@ -61,7 +61,8 @@
       <!-- Password change: signs out the guest's other devices -->
       <section class="card" aria-labelledby="password-title">
         <div class="card__header"><h2 class="card__title" id="password-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>Change password</h2></div>
-        <form class="card__body form" data-preview="Preview only — password changes are connected in the next phase.">
+        <form class="card__body form" data-password-form data-preview="Preview only — password changes are connected in the next phase.">
+          <div class="alert alert--warn" role="alert" data-must-change hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><div><p class="alert__title">Choose a new password to continue.</p><p>Your password was reset by an event administrator. Enter the temporary password, then your new one.</p></div></div>
           <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><p>Registered at a desk? Replace the temporary password you were given.</p></div>
           <div class="field"><label class="field__label" for="pw-current">Current password</label><input class="input" id="pw-current" type="password" autocomplete="current-password" required></div>
           <div class="field"><label class="field__label" for="pw-new">New password</label><input class="input" id="pw-new" type="password" autocomplete="new-password" minlength="8" required><p class="field__hint">At least 8 characters, with a letter and a digit.</p></div>

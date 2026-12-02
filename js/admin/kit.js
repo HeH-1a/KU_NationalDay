@@ -48,6 +48,22 @@
       return m ? "G-" + m[1] : "";
     },
     /** Temporary password shown once (letters and digits, no look-alikes). */
+    /** Password rule: at least 8 characters, with a letter and a digit. */
+    strongPassword: function (p) { return String(p || "").length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); },
+    /**
+     * Phase 1 stand-in for the server's password_hash(): salted SHA-256, "sha256:<salt>:<hex>".
+     * Only the hash is stored, never the password. Same format as js/session.js (guest sign-in).
+     * Phase 2 replaces this with PHP password_hash() / password_verify().
+     */
+    hashPassword: function (pass, salt) {
+      if (!salt) {
+        var b = new Uint8Array(16); window.crypto.getRandomValues(b);
+        salt = Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+      }
+      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pass)).then(function (buf) {
+        return "sha256:" + salt + ":" + Array.prototype.map.call(new Uint8Array(buf), function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+      });
+    },
     tempPassword: function () {
       var chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
       var buf = new Uint32Array(8);

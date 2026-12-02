@@ -1140,4 +1140,18 @@ window.KUND_AR = {
   "Photo rejected. The guest sees the reason in My photos.": "تم رفض الصورة. سيرى الضيف السبب في صفحة صوري.",
   "Guest photo deleted.": "تم حذف صورة الضيف.",
   "Approved — it now appears in the Guest photos album (without the guest's name).": "تم القبول — تظهر الآن في ألبوم صور الضيوف (دون اسم الضيف).",
+
+  /* Reception desk: reset a guest's password (administrators) + guest sign-in / forced change */
+  "Generate a temporary password": "إنشاء كلمة مرور مؤقتة",
+  "8 letters and digits": "8 أحرف وأرقام",
+  "Type it yourself": "اكتبها بنفسك",
+  "The guest is signed out on all devices and must change this password after signing in.": "يُسجَّل خروج الضيف من جميع الأجهزة، ويجب عليه تغيير كلمة المرور هذه بعد تسجيل الدخول.",
+  "The password couldn't be reset. Try again.": "تعذّرت إعادة تعيين كلمة المرور. حاول مرة أخرى.",
+  "The Guest ID or password is not correct.": "رقم الضيف أو كلمة المرور غير صحيحة.",
+  "Choose a new password to continue.": "اختر كلمة مرور جديدة للمتابعة.",
+  "Your password was reset by an event administrator. Enter the temporary password, then your new one.": "أعاد أحد مديري الفعالية تعيين كلمة المرور الخاصة بك. أدخل كلمة المرور المؤقتة، ثم كلمة المرور الجديدة.",
+  "The new passwords don't match.": "كلمتا المرور الجديدتان غير متطابقتين.",
+  "Choose a password that is different from the temporary one.": "اختر كلمة مرور مختلفة عن كلمة المرور المؤقتة.",
+  "The current password is not correct.": "كلمة المرور الحالية غير صحيحة.",
+  "Your password has been changed.": "تم تغيير كلمة المرور الخاصة بك.",
 };

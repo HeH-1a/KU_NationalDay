@@ -45,6 +45,12 @@
         </div>
       </div>
 
+      <!-- Wrong password after an administrator's reset (js/session.js) -->
+      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" data-login-error hidden>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg>
+        <div><p class="alert__title">The Guest ID or password is not correct.</p></div>
+      </div>
+
       <!-- On success: redirect to ?next= (same-site paths only) or to My pass -->
       <form class="form" action="../guest/pass.html" method="post" data-guest-login>
         <div class="field">

@@ -1,4 +1,4 @@
-/** Reception desk — find & check in, register walk-ins, recent guests (phase 1: test database). */
+/** Reception desk — find & check in, reset a guest's password (administrators), register walk-ins, recent guests (phase 1: test database). */
 (function () {
   "use strict";
   var DB = window.KUND_DB, K = window.KUND_KIT;
@@ -45,7 +45,15 @@
     card.innerHTML = '<div class="card__body stack-sm"><div class="cluster cluster--between"><div class="cell-main"><span class="avatar">' +
       K.esc(K.initials(x.name)) + "</span><span><strong>" + K.esc(x.name) + '</strong><small class="code-tag">' + x.id + "</small></span></div>" + status +
       '</div><div class="meta"><span>' + K.esc(K.category(x.category)) + "</span><span>" + K.RANK_LABEL[rank] + (rank !== "none" ? " rank" : "") +
-      "</span><span>" + (x.parent ? "Child of " + x.parent : SOURCE[x.source] || "") + "</span></div>" + button + "</div>";
+      "</span><span>" + (x.parent ? "Child of " + x.parent : SOURCE[x.source] || "") + "</span></div>" + button +
+      (isAdmin() ? '<button class="btn btn--outline btn--block" type="button" data-reset-guest-pass><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</button>' : "") +
+      "</div>";
+  }
+
+  // Only administrators may reset a guest's password (not signed in = Event Administrator in phase 1)
+  function isAdmin() {
+    var me = window.KUND_STAFF && window.KUND_STAFF.current;
+    return !me || me.role === "admin";
   }
 
   findForm.addEventListener("submit", function (event) {
@@ -65,6 +73,70 @@
     showCard(DB.get("guests", x.id));
     renderRecent();
     K.toast(x.name + " checked in for " + DB.YEAR + ".");
+  });
+
+  // Reset password (administrators): for the guest shown in the lookup card only.
+  // Generate a temporary password or type one; only its hash is saved, the guest is signed out
+  // and must change it after signing in. Phase 2: password_hash() on the server.
+  var resetDialog = document.getElementById("guest-reset-dialog");
+  var resetAsk = resetDialog.querySelector("[data-guest-reset-ask]");
+  var resetDone = resetDialog.querySelector("[data-guest-reset-done]");
+  var resetField = resetDialog.querySelector("[data-guest-reset-field]");
+  var resetInput = resetDialog.querySelector("#guest-reset-new");
+  var resetFor = null; // the one guest this reset applies to
+
+  card.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-reset-guest-pass]") || !current || !isAdmin()) return;
+    var x = DB.get("guests", current);
+    if (!x) return;
+    resetFor = x.id;
+    resetDialog.querySelector("[data-guest-reset-name]").textContent = x.name;
+    resetDialog.querySelector("[data-guest-reset-id]").textContent = x.id;
+    K.open("guest-reset-dialog");
+  });
+
+  resetAsk.addEventListener("change", function () {
+    var set = resetAsk.querySelector("input[name=reset-mode]:checked").value === "set";
+    resetField.hidden = !set;
+    resetInput.required = set;
+    if (set) resetInput.focus();
+  });
+
+  resetAsk.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!isAdmin() || !resetFor) return;
+    var x = DB.get("guests", resetFor);
+    if (!x) return;
+    var set = resetAsk.querySelector("input[name=reset-mode]:checked").value === "set";
+    var pass = set ? resetInput.value.trim() : K.tempPassword();
+    if (set && !K.strongPassword(pass)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); resetInput.focus(); return; }
+    K.hashPassword(pass).then(function (hash) {
+      DB.update("guests", x.id, { passwordHash: hash, mustChangePassword: true }, true);
+      DB.log("guest.password_reset", x.id, set ? "New password set by an administrator" : "Temporary password issued");
+      // Signed out on all devices: in phase 1 that is this browser's guest session
+      try {
+        if (window.localStorage.getItem("kund-guest-id") === x.id) {
+          window.localStorage.removeItem("kund-guest");
+          window.localStorage.removeItem("kund-guest-id");
+        }
+      } catch (e) { /* ignore */ }
+      resetDialog.querySelector("[data-guest-reset-done-id]").textContent = x.id;
+      resetDialog.querySelector("[data-guest-reset-pass]").textContent = pass;
+      resetAsk.hidden = true;
+      resetDone.hidden = false;
+    }, function () {
+      K.toast("The password couldn't be reset. Try again.");
+    });
+  });
+
+  resetDialog.addEventListener("close", function () {
+    resetAsk.reset();
+    resetField.hidden = true;
+    resetInput.required = false;
+    resetAsk.hidden = false;
+    resetDone.hidden = true;
+    resetDialog.querySelector("[data-guest-reset-pass]").textContent = "";
+    resetFor = null;
   });
 
   // Walk-in registration

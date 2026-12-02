@@ -111,5 +111,35 @@
     </div>
   </div>
 
+  <!-- Reset a guest's password (administrators only): the old password is never shown -->
+  <dialog class="dialog" id="guest-reset-dialog" aria-labelledby="guest-reset-title">
+    <form data-guest-reset-ask>
+      <div class="dialog__header"><div><h2 id="guest-reset-title">Reset this guest's password?</h2><p><strong data-guest-reset-name></strong> <span class="code-tag" data-guest-reset-id></span></p></div></div>
+      <div class="dialog__body stack">
+        <div class="choice-grid">
+          <label class="choice"><input type="radio" name="reset-mode" value="generate" checked><span class="choice__title">Generate a temporary password</span><span class="choice__text">8 letters and digits</span></label>
+          <label class="choice"><input type="radio" name="reset-mode" value="set"><span class="choice__title">Set a new password</span><span class="choice__text">Type it yourself</span></label>
+        </div>
+        <div class="field" data-guest-reset-field hidden>
+          <label class="field__label" for="guest-reset-new">New password</label>
+          <input class="input ltr" id="guest-reset-new" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+          <p class="field__hint">At least 8 characters, with a letter and a digit.</p>
+        </div>
+        <p class="small muted">The guest is signed out on all devices and must change this password after signing in.</p>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="submit">Reset password</button></div>
+    </form>
+    <div data-guest-reset-done hidden>
+      <div class="dialog__header"><div><h2>Password reset</h2><p>Give this temporary password to the guest. It is shown only once.</p></div></div>
+      <div class="dialog__body">
+        <dl class="kv">
+          <dt>Guest ID</dt><dd><span class="code-tag" data-guest-reset-done-id></span></dd>
+          <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.3rem" data-guest-reset-pass></span></dd>
+        </dl>
+      </div>
+      <div class="dialog__footer"><button class="btn btn--sea" type="button" data-dialog-close>Done</button></div>
+    </div>
+  </dialog>
+
 </body>
 </html>
