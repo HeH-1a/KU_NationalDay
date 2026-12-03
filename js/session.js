@@ -22,6 +22,9 @@
  * checks that password, and the guest must change it on Profile before using the guest pages.
  * Guests without a reset keep the phase 1 behaviour (no password check).
  * Phase 2: the server checks password_hash() and keeps the "must change" flag.
+ *
+ * [data-active-year] elements show the active event year (Event settings → Event years).
+ * Phase 2: the server writes the active year into the page.
  */
 (function () {
   "use strict";
@@ -78,6 +81,18 @@
   function checkPassword(pass, stored) {
     return hashPassword(pass, String(stored).split(":")[1]).then(function (h) { return h === stored; });
   }
+  // The active event year; null when the test database has none yet (the page's own year stays)
+  function activeYear() {
+    var db = readDB();
+    var e = db && (db.events || []).filter(function (x) { return x.status === "active"; })[0];
+    return e ? e.year : null;
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var year = activeYear();
+    if (!year) return;
+    document.querySelectorAll("[data-active-year]").forEach(function (el) { el.textContent = year; });
+  });
+
   function nowIso() {
     var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());

@@ -9,6 +9,7 @@ window.KUND_AR = {
   "KU National Day 2026": "اليوم الوطني 2026",
   "KU National Day 2026 · Kingdom University": "اليوم الوطني 2026 · جامعة المملكة",
   "Kingdom University": "جامعة المملكة",
+  "Bahrain National Day": "اليوم الوطني البحريني",
   "Kingdom University · 2026": "جامعة المملكة · 2026",
   "Kingdom University · Bahrain": "جامعة المملكة · البحرين",
   "Kingdom University campus": "حرم جامعة المملكة",
