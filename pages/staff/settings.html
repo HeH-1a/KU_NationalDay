@@ -40,7 +40,7 @@
         <section class="card" aria-labelledby="years-title">
           <div class="card__header"><h2 class="card__title" id="years-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Event years</h2></div>
           <div class="card__body stack">
-            <p class="small muted" style="max-width:70ch">New registrations, check-ins, game results, awards, draws, winners and guest photos are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same.</p>
+            <p class="small muted" style="max-width:70ch">New registrations, check-ins, game results, awards, draws and winners are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same. The gallery and guest photos from every year always stay visible.</p>
             <ul class="list-plain" data-years-list></ul>
             <form class="cluster" data-add-year novalidate>
               <label class="field__label" for="new-year" style="margin:0">New event year</label>
@@ -91,7 +91,7 @@
         <dt>Active now</dt><dd><span class="code-tag" data-activate-from></span></dd>
         <dt>New active year</dt><dd><span class="code-tag" data-activate-to></span></dd>
       </dl>
-      <div class="alert alert--warn" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong> · <span>Pending guest photos</span> <strong class="tabular" data-pending-photos></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
+      <div class="alert alert--warn" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
     </div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-activate-confirm>Activate</button></div>
   </dialog>

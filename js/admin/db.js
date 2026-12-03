@@ -21,9 +21,11 @@
  *    all("guests") / get("guests") add the viewed year's checkIn, played, won and award to
  *    each guest, and update("guests") saves those four fields in the active year's row, so
  *    the page scripts keep working unchanged.
- *  - Year tables (registrations, draws, winners, guestPhotos, participation, consents):
+ *  - Year tables (registrations, draws, winners, participation, consents):
  *    every row has a "year"; all() returns the viewed year only, and insert() stamps the
  *    active year.
+ *  - The gallery does not follow the active year: albums, gallery photos and guest photos
+ *    from every year always show. A guest photo only keeps its year as a label.
  *  - Staff can view a past year (Event settings → View records). While they do, every
  *    insert / update / remove is refused: past events are read-only.
  *  - Version 1 data (from before event years) is converted once: a copy is kept first in
@@ -42,7 +44,9 @@
   var YEAR = 2026;                         // the event all sample (and version 1) records belong to
   var READ_ONLY = "KUND_READ_ONLY";       // error message when a past year is changed
   // Tables whose rows belong to one event year
-  var SCOPED = { registrations: 1, draws: 1, winners: 1, guestPhotos: 1, participation: 1, consents: 1 };
+  var SCOPED = { registrations: 1, draws: 1, winners: 1, participation: 1, consents: 1 };
+  // Tables that keep the year as a label only (every year's rows always show)
+  var LABELLED = { guestPhotos: 1 };
   // A guest's per-year fields (kept in "participation", not on the guest)
   var PART = ["checkIn", "played", "won", "award"];
   // Photo consent text version (js/pages/photos.js shows the same version)
@@ -347,7 +351,7 @@
       if (v2()) guard();
       var copy = clone(row);
       if (v2() && table === "guestPhotos") requireConsent(copy);
-      if (v2() && SCOPED[table]) copy.year = activeYear();
+      if (v2() && (SCOPED[table] || LABELLED[table])) copy.year = activeYear();
       if (v2() && table === "guests") { var s = splitGuest(copy); copy = s.rest; writePart(copy.id, s.part); }
       copy.touched = tick();
       data[table] = data[table] || []; data[table].unshift(copy); save();
@@ -360,7 +364,7 @@
       if (!row) return null;
       var c = changes;
       if (v2() && table === "guests") { var s = splitGuest(changes); c = s.rest; writePart(id, s.part); }
-      if (v2() && SCOPED[table]) { c = clone(c); delete c.year; }       // a record never moves to another year
+      if (v2() && (SCOPED[table] || LABELLED[table])) { c = clone(c); delete c.year; }   // a record never moves to another year
       for (var k in c) row[k] = c[k];
       if (!keepOrder) row.touched = tick();
       save();

@@ -79,10 +79,9 @@
     activateDialog.querySelector("[data-activate-to]").textContent = pendingYear;
     // Items of the current active year still waiting for a decision
     function waiting(t) { return DB.allYears(t).filter(function (r) { return r.year === DB.ACTIVE_YEAR && r.status === "pending"; }).length; }
-    var regs = waiting("registrations"), photos = waiting("guestPhotos");
-    activateDialog.querySelector("[data-activate-pending]").hidden = !(regs || photos);
+    var regs = waiting("registrations");
+    activateDialog.querySelector("[data-activate-pending]").hidden = !regs;
     activateDialog.querySelector("[data-pending-regs]").textContent = regs;
-    activateDialog.querySelector("[data-pending-photos]").textContent = photos;
     K.open("activate-dialog");
   });
 

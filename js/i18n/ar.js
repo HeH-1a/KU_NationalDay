@@ -1158,7 +1158,7 @@ window.KUND_AR = {
   /* Event years (Event settings, past-year view, guest history, returning guests) */
   "Shown across the public site. The active event year decides where new records are saved.": "تظهر في الموقع العام. تحدد سنة الفعالية النشطة مكان حفظ السجلات الجديدة.",
   "Event years": "سنوات الفعالية",
-  "New registrations, check-ins, game results, awards, draws, winners and guest photos are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same.": "تُحفظ طلبات التسجيل الجديدة وتسجيلات الحضور ونتائج الألعاب والجوائز والسحوبات والفائزون وصور الضيوف في السنة النشطة. تغيير السنة النشطة لا يحذف سجلات أي سنة أخرى ولا يغيّرها، وتبقى أرقام الضيوف كما هي.",
+  "New registrations, check-ins, game results, awards, draws and winners are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same. The gallery and guest photos from every year always stay visible.": "تُحفظ طلبات التسجيل الجديدة وتسجيلات الحضور ونتائج الألعاب والجوائز والسحوبات والفائزون في السنة النشطة. تغيير السنة النشطة لا يحذف سجلات أي سنة أخرى ولا يغيّرها، وتبقى أرقام الضيوف كما هي. يبقى المعرض وصور الضيوف من جميع السنوات ظاهرة دائمًا.",
   "New event year": "سنة فعالية جديدة",
   "Add year": "إضافة سنة",
   "Only administrators can change event years.": "يمكن لمديري الفعالية فقط تغيير سنوات الفعالية.",
@@ -1174,7 +1174,6 @@ window.KUND_AR = {
   "New active year": "السنة النشطة الجديدة",
   "The current year still has items waiting for review": "لا تزال في السنة الحالية عناصر بانتظار المراجعة",
   "Pending registrations": "طلبات تسجيل قيد المراجعة",
-  "Pending guest photos": "صور ضيوف قيد المراجعة",
   "After the switch they stay saved but become read-only. Review them first if they need a decision.": "بعد التبديل تبقى محفوظة لكنها تصبح للقراءة فقط. راجعها أولًا إذا كانت تحتاج إلى قرار.",
   "Event year added. It stays inactive until you activate it.": "تمت إضافة سنة الفعالية. تبقى غير نشطة حتى تفعّلها.",
   "The active event year has been changed. The previous year's records are kept.": "تم تغيير سنة الفعالية النشطة. سجلات السنة السابقة محفوظة.",
