@@ -845,7 +845,7 @@ window.KUND_AR = {
   "Bulk upload": "رفع متعدد",
   "Add photo": "إضافة صورة",
   "3 photos are not in any album": "3 صور ليست في أي ألبوم",
-  "Their album was deleted. They stay hidden from album pages until you assign them.": "حُذف ألبومها. تبقى مخفية من صفحات الألبومات حتى تُسندها.",
+  "They stay hidden from album pages until you assign them to an album.": "تبقى مخفية من صفحات الألبومات حتى تُسندها إلى ألبوم.",
   "4 photos have no category": "4 صور بلا فئة",
   "Their category was deleted. Choose a new one when you edit them.": "حُذفت فئتها. اختر فئة جديدة عند تعديلها.",
   "Their category was deleted. Open them to choose a new one.": "حُذفت فئتها. افتحها لاختيار فئة جديدة.",
