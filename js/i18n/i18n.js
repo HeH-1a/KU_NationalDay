@@ -44,7 +44,17 @@
   function lookup(en) {
     var key = norm(en);
     if (!key) return null;
-    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : arabicDate(key);
+    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : arabicDate(key) || otherYear(key);
+  }
+
+  // Event-year labels ("KU National Day 2027", "Check in for 2027"): the dictionary has them
+  // for 2026, so a text with one other year uses that entry with its own year.
+  function otherYear(text) {
+    var years = text.match(/\b20\d\d\b/g);
+    if (!years || years.length !== 1 || years[0] === "2026") return null;
+    var key = text.replace(years[0], "2026");
+    if (!Object.prototype.hasOwnProperty.call(AR, key) || AR[key].indexOf("2026") === -1) return null;
+    return AR[key].replace("2026", years[0]);
   }
 
   // Dates written by the pages ("1 Dec, 23:07", "16 Dec 2026, 20:10", "26 Nov 2026")

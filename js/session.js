@@ -23,8 +23,9 @@
  * Guests without a reset keep the phase 1 behaviour (no password check).
  * Phase 2: the server checks password_hash() and keeps the "must change" flag.
  *
- * [data-active-year] elements show the active event year (Event settings → Event years).
- * Phase 2: the server writes the active year into the page.
+ * [data-year-text="… {year} …"] elements (and <title>) show the active event year
+ * (Event settings → Event years), also inside the shared header. Staff pages do the same in
+ * js/admin/staff-session.js. Phase 2: the server writes the active year into the page.
  */
 (function () {
   "use strict";
@@ -87,11 +88,19 @@
     var e = db && (db.events || []).filter(function (x) { return x.status === "active"; })[0];
     return e ? e.year : null;
   }
-  document.addEventListener("DOMContentLoaded", function () {
+  function fillYears() {
     var year = activeYear();
     if (!year) return;
-    document.querySelectorAll("[data-active-year]").forEach(function (el) { el.textContent = year; });
-  });
+    document.querySelectorAll("[data-year-text]").forEach(function (el) {
+      var text = el.getAttribute("data-year-text").replace("{year}", year);
+      if (el.getAttribute("data-year-shown") !== text) {     // set once; i18n then translates it
+        el.setAttribute("data-year-shown", text);
+        el.textContent = text;
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", fillYears);
+  document.addEventListener("components:ready", fillYears);   // shared header
 
   function nowIso() {
     var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };

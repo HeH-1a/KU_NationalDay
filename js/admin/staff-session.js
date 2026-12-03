@@ -11,6 +11,8 @@
  *  - Not signed in: pages still work as "Event Administrator" so everything can be tested.
  *  - Sign out (sidebar icon) ends the staff session.
  *  - Menu badges: pending registrations and pending guest photos, live.
+ *  - Year labels: [data-year-text="… {year} …"] shows the active event year (sidebar, sign-in
+ *    page); [data-view-year-text] shows the year the page is showing (a past year while viewing).
  *  - Viewing a past event year (Event settings → View records): a banner says so, with a
  *    button back to the active year; any change is refused by the test database (read-only).
  */
@@ -31,6 +33,21 @@
   if (me) DB.actor = me.name;
 
   window.KUND_STAFF = { current: me };
+
+  /* ---------- Year labels ---------- */
+  function fillYears() {
+    [["data-year-text", DB.ACTIVE_YEAR], ["data-view-year-text", DB.YEAR]].forEach(function (pair) {
+      document.querySelectorAll("[" + pair[0] + "]").forEach(function (el) {
+        var text = el.getAttribute(pair[0]).replace("{year}", pair[1]);
+        if (el.getAttribute("data-year-shown") !== text) {   // set once; i18n then translates it
+          el.setAttribute("data-year-shown", text);
+          el.textContent = text;
+        }
+      });
+    });
+  }
+  fillYears();                                           // this page's own labels
+  document.addEventListener("components:ready", fillYears); // the sidebar
 
   /* ---------- Sign-in page ---------- */
   // Phase 1: no checks and no lock — Sign in always opens the staff portal.
