@@ -172,6 +172,7 @@
 .phone-field { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: var(--s-2); }
 
 .check { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
+.consent-list { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--s-2); list-style: disc; }
 .check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--c-sea-700); }
 
 .switch { display: inline-flex; align-items: center; gap: .7rem; cursor: pointer; font-weight: 500; }

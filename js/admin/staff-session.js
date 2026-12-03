@@ -11,6 +11,8 @@
  *  - Not signed in: pages still work as "Event Administrator" so everything can be tested.
  *  - Sign out (sidebar icon) ends the staff session.
  *  - Menu badges: pending registrations and pending guest photos, live.
+ *  - Viewing a past event year (Event settings → View records): a banner says so, with a
+ *    button back to the active year; any change is refused by the test database (read-only).
  */
 (function () {
   "use strict";
@@ -72,7 +74,41 @@
       write(KEY, null);
     });
     badges();
+    yearBanner();
   }
+
+  // Viewing a past event year: say so on every staff page
+  function yearBanner() {
+    var content = document.querySelector(".staff-content");
+    if (!content || !DB.readOnly || !DB.readOnly()) return;
+    var box = document.createElement("div");
+    box.className = "alert alert--warn";
+    box.setAttribute("role", "status");
+    box.setAttribute("data-viewing-year", "");
+    box.style.marginBottom = "var(--s-4)";
+    box.style.alignItems = "center";
+    box.style.flexWrap = "wrap";
+    box.innerHTML = '<svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>' +
+      '<div style="flex:1 1 16rem"><p class="alert__title">Viewing a past event: <span class="code-tag">' + DB.YEAR + "</span></p>" +
+      "<p>Its records are read-only. New records are saved in the active year.</p></div>" +
+      '<button class="btn btn--sea btn--sm" type="button" data-view-active>Back to the active event <span class="code-tag">' + DB.ACTIVE_YEAR + "</span></button>";
+    content.insertBefore(box, content.firstChild);
+    box.querySelector("[data-view-active]").addEventListener("click", function () {
+      DB.setViewYear(null);
+      window.location.reload();
+    });
+  }
+
+  // A change attempted while viewing a past year is refused by the test database
+  function readOnlyMessage(message) {
+    if (String(message || "").indexOf(DB.READ_ONLY) === -1) return false;
+    if (window.KUND && window.KUND.toast) window.KUND.toast("You're viewing a past event. Its records can't be changed.");
+    return true;
+  }
+  window.addEventListener("error", function (event) { if (readOnlyMessage(event.message)) event.preventDefault(); });
+  window.addEventListener("unhandledrejection", function (event) {
+    if (readOnlyMessage(event.reason && event.reason.message)) event.preventDefault();
+  });
 
   function badges() {
     var pendingRegs = DB.all("registrations").filter(function (r) { return r.status === "pending"; }).length;

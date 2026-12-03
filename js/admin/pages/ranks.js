@@ -33,11 +33,12 @@
     });
 
     // Attendance per year: check-ins (this year) vs added by an administrator
-    var years = {};
+    var years = {}, checkedIn = {};
+    DB.allYears("participation").forEach(function (p) { if (p.checkIn) checkedIn[p.guest + "@" + p.year] = true; });
     DB.all("guests").forEach(function (x) {
       (x.attendance || []).forEach(function (y) {
         years[y] = years[y] || { checkins: 0, admin: 0 };
-        if (y === DB.YEAR && x.checkIn) years[y].checkins++; else years[y].admin++;
+        if (checkedIn[x.id + "@" + y]) years[y].checkins++; else years[y].admin++;
       });
     });
     var list = Object.keys(years).sort().reverse();

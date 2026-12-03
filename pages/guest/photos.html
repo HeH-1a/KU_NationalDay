@@ -18,6 +18,9 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/notices.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/pages/photos.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="photos">
   <div data-include="guest-header"></div>
@@ -43,7 +46,8 @@
       <!-- Uploader: up to 10 photos per batch, resized in the browser, JPG / PNG / WebP up to 4 MB -->
       <section class="card" aria-labelledby="upload-title">
         <div class="card__header"><h2 class="card__title" id="upload-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Upload photos</h2><span class="small muted">Up to 10 at a time</span></div>
-        <form class="card__body form" data-preview="Upload preview — photos are sent for approval in the next phase.">
+        <!-- Sending opens the photo consent (#consent-dialog); nothing is sent without agreeing -->
+        <form class="card__body form" data-upload-form>
           <label class="dropzone" for="guest-files">
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#image"/></svg>
             <strong>Choose photos or drag them here</strong>
@@ -51,35 +55,18 @@
             <input class="visually-hidden" id="guest-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
           </label>
 
-          <!-- Selected files: optional title (≤100) and caption (≤300) each -->
-          <ul class="list-plain card card--soft" aria-label="Selected photos">
-            <li class="list-row" style="align-items:start">
-              <span class="ph" style="width:88px;aspect-ratio:4/3;border-radius:10px;flex:none" role="img" aria-label="Selected photo preview"></span>
-              <div class="list-row__main form-grid">
-                <div class="field"><label class="field__label" for="t1">Title<span class="opt">(optional)</span></label><input class="input" id="t1" maxlength="100" value="Family at the heritage village"></div>
-                <div class="field"><label class="field__label" for="c1">Caption<span class="opt">(optional)</span></label><input class="input" id="c1" maxlength="300"></div>
-              </div>
-              <button class="icon-btn" type="button" aria-label="Remove photo"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
-            </li>
-          </ul>
+          <!-- Selected files: optional title (≤100) and caption (≤300) each (js/pages/photos.js) -->
+          <ul class="list-plain card card--soft" aria-label="Selected photos" data-selected hidden></ul>
 
-          <div class="stack-sm">
-            <div class="cluster cluster--between small"><span>Uploading 1 of 1</span><span class="tabular">60%</span></div>
-            <div class="progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><div class="progress__bar" style="width:60%"></div></div>
-          </div>
+          <p class="small muted">Before your photos are sent, you'll be asked to read and agree to how they may be used.</p>
           <div class="form-actions"><button class="btn btn--primary" type="submit">Send for approval</button></div>
         </form>
       </section>
 
       <!-- Own submissions -->
       <section class="card" aria-labelledby="mine-title">
-        <div class="card__header"><h2 class="card__title" id="mine-title">My submissions</h2><span class="badge">4 photos</span></div>
-        <div class="card__body photo-grid">
-          <article class="photo-tile"><span class="photo-tile__img ph ph--2" role="img" aria-label="Family at the heritage village"></span><div class="photo-tile__body"><span class="photo-tile__title">Family at the heritage village</span><span class="badge badge--warn badge--dot">Pending review</span><div class="photo-tile__actions"><button class="btn btn--danger btn--sm" type="button" data-dialog-open="withdraw-dialog">Withdraw</button></div></div></article>
-          <article class="photo-tile"><span class="photo-tile__img ph ph--4" role="img" aria-label="Fireworks"></span><div class="photo-tile__body"><span class="photo-tile__title">Fireworks</span><span class="badge badge--ok badge--dot">Approved</span></div></article>
-          <article class="photo-tile"><span class="photo-tile__img ph" role="img" aria-label="Flag parade"></span><div class="photo-tile__body"><span class="photo-tile__title">Flag parade</span><span class="badge badge--ok badge--dot">Approved</span></div></article>
-          <article class="photo-tile"><span class="photo-tile__img ph ph--5" role="img" aria-label="Untitled photo"></span><div class="photo-tile__body"><span class="photo-tile__title">Untitled</span><span class="badge badge--danger badge--dot">Not approved</span><p class="small muted">Reason: the photo is too blurry.</p></div></article>
-        </div>
+        <div class="card__header"><h2 class="card__title" id="mine-title">My submissions</h2><span class="badge"><span class="tabular" data-my-count>0</span> <span>photos</span></span></div>
+        <div class="card__body photo-grid" data-my-photos></div>
       </section>
     </div>
   </main>
@@ -88,8 +75,30 @@
     <div class="dialog__header"><div><h2 id="withdraw-title">Withdraw this photo?</h2><p>It will be removed before anyone reviews it. Only pending photos can be withdrawn.</p></div></div>
     <div class="dialog__footer">
       <button class="btn btn--ghost" type="button" data-dialog-close>Keep it</button>
-      <button class="btn btn--danger-solid" type="button" data-dialog-close>Withdraw</button>
+      <button class="btn btn--danger-solid" type="button" data-dialog-close data-withdraw-confirm>Withdraw</button>
     </div>
+  </dialog>
+
+  <!-- Photo consent: shown every time photos are sent; the box is never ticked in advance -->
+  <dialog class="dialog" id="consent-dialog" aria-labelledby="consent-title">
+    <form data-consent-form>
+      <div class="dialog__header"><div><h2 id="consent-title">Before you share your photos</h2><p>Please read how your photos may be used.</p></div></div>
+      <div class="dialog__body stack-sm">
+        <p>By sending photos to the KU National Day System, you understand that:</p>
+        <ul class="consent-list">
+          <li>Your photos may be published and displayed in the KU National Day System.</li>
+          <li>They may be seen by other users and by anyone who visits the system.</li>
+          <li>Kingdom University may also share or publish them on its official social media accounts.</li>
+          <li>If your photos show other people, you must have their permission to share them, and for children, the permission of their parent or guardian.</li>
+        </ul>
+        <p class="small muted">Your name is never shown with your photos. Photos appear only after the organisers approve them.</p>
+        <label class="check"><input type="checkbox" data-consent-check> <span>I have read and understood the above, and I agree.</span></label>
+      </div>
+      <div class="dialog__footer">
+        <button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button>
+        <button class="btn btn--primary" type="submit" data-consent-agree disabled>Agree and send</button>
+      </div>
+    </form>
   </dialog>
 
   <div data-include="winner-celebration"></div>

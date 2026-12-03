@@ -211,6 +211,8 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 - **Ranks:** come from the number of National Days attended. Default thresholds are Silver 1, Gold 2, Platinum 3, Crystal 5.
 - **Guest photos:** private until an admin approves them. The public gallery never shows who shared a photo.
 - **Activity log:** every change is recorded.
+- **Event years:** each National Day is one event year. Exactly one year is **active** and receives new registrations, check-ins, game results, awards, draws, winners and guest photos. Activating another year (admins only, with confirmation) makes the old one inactive in one step; it never deletes or changes any year's records. Past years can be viewed read-only (Event settings → View records). Guest IDs are permanent: a guest's per-year records (check-in, results, award) are kept per year under the same Guest ID.
+- **Photo consent:** every guest upload first shows the consent (published in the system, seen by others, may be shared on the university's social media, permission needed from people shown / parents of children). The box is never pre-ticked; closing or cancelling sends nothing. Each upload saves a consent record (Guest ID, agreed, time, consent version, event year) and every photo carries that consent's ID; a photo without the uploader's own agreed consent is refused.
 
 ### Problems from the audit of the original, fixed in this structure
 - Check-in is per year ("Check in for 2026"), so returning guests can check in again.
@@ -249,6 +251,8 @@ Every button in the staff pages works on a **test database stored in the browser
 - `js/admin/staff-session.js` — staff sign-in for testing: **Sign in always opens the portal** (a staff username signs in as that person, otherwise as the Event Administrator); role-based menu, live menu badges. Phase 2: real password check, and 5 failed attempts lock sign-in for **1 minute**.
 - `js/admin/pages/*.js` — one script per staff page.
 - **Event settings → Reset test data** puts the sample data back.
+- `js/pages/photos.js` — My photos: consent dialog, then the photos go to Photo approval (placeholder pictures; no image files are kept in Phase 1).
+- **Event years in the test database:** data version 2 (`events`, `participation`, `consents`, and a `year` on registrations, draws, winners and guest photos). Older saved test data is converted once, after a copy is saved in localStorage `kund-db-backup-v1`, and every value is checked; if a check fails the old data is left as it was.
 Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls to the PHP API; the page scripts and the rules they enforce stay.
 
 ## Next phase
@@ -258,3 +262,5 @@ Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls 
 3. Handle image upload and resizing.
 4. Translate data from the database, such as activities and announcements, which have their own Arabic fields. Add server-side validation and the activity log.
 5. Add tests for the business rules above.
+6. **Event years on the server:** an `event_years` table (one active year, switched inside a transaction), `participation` (guest_id + year, UNIQUE, foreign key to guests), and `year` on registrations, draws, winners and guest photos. Every write checks the active year and admin role on the server, not just in the page.
+7. **Photo consent on the server:** a `photo_consents` table (guest_id, agreed, agreed_at, consent_version, year). The upload API refuses any request without a valid consent ID for that guest, so it can't be skipped by calling the API directly.

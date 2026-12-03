@@ -32,9 +32,24 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>Event settings</h1>
-            <p>Shown across the public site. The event date also decides the current attendance year.</p>
+            <p>Shown across the public site. The active event year decides where new records are saved.</p>
           </div>
         </header>
+
+        <!-- Event years: one active year; other years keep all their records and can be viewed -->
+        <section class="card" aria-labelledby="years-title">
+          <div class="card__header"><h2 class="card__title" id="years-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Event years</h2></div>
+          <div class="card__body stack">
+            <p class="small muted" style="max-width:70ch">New registrations, check-ins, game results, awards, draws, winners and guest photos are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same.</p>
+            <ul class="list-plain" data-years-list></ul>
+            <form class="cluster" data-add-year novalidate>
+              <label class="field__label" for="new-year" style="margin:0">New event year</label>
+              <input class="input input--code ltr" id="new-year" type="number" inputmode="numeric" min="2000" max="2100" step="1" placeholder="2027" style="flex:0 1 9rem">
+              <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add year</button>
+            </form>
+            <p class="small muted" data-years-admin-note hidden>Only administrators can change event years.</p>
+          </div>
+        </section>
 
         <form class="stack" data-settings>
           <section class="card" aria-labelledby="event-title">
@@ -69,6 +84,17 @@
       </main>
     </div>
   </div>
+  <dialog class="dialog" id="activate-dialog" aria-labelledby="activate-title">
+    <div class="dialog__header"><div><h2 id="activate-title">Change the active event year?</h2><p>The current active year becomes inactive. Its registrations, attendance, results, prizes, draws and photos are kept and can still be viewed. Guest IDs don't change. New records will be saved in the year you activate.</p></div></div>
+    <div class="dialog__body">
+      <dl class="kv">
+        <dt>Active now</dt><dd><span class="code-tag" data-activate-from></span></dd>
+        <dt>New active year</dt><dd><span class="code-tag" data-activate-to></span></dd>
+      </dl>
+      <div class="alert alert--warn" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong> · <span>Pending guest photos</span> <strong class="tabular" data-pending-photos></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
+    </div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-activate-confirm>Activate</button></div>
+  </dialog>
   <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
     <div class="dialog__header"><div><h2 id="reset-title">Reset all test data?</h2><p>All changes made while testing are lost and the sample data comes back. This only affects this browser.</p></div></div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-reset-confirm>Reset test data</button></div>

@@ -11,12 +11,42 @@
  * Storage: localStorage "kund-db". KUND_DB.reset() restores the sample data.
  * Tables are added per batch; a table missing from saved data is filled from the seed,
  * without touching tables that already hold test changes.
+ *
+ * EVENT YEARS (data version 2)
+ *  - "events": one row per National Day year { year, status: active | inactive }. Exactly one
+ *    year is active; it decides where new records go. Changing it never deletes or edits
+ *    the records of other years.
+ *  - Guests (and their permanent Guest IDs) belong to no year. What a guest does in one
+ *    year — check-in, game results, award — is a "participation" row { guest, year, ... }.
+ *    all("guests") / get("guests") add the viewed year's checkIn, played, won and award to
+ *    each guest, and update("guests") saves those four fields in the active year's row, so
+ *    the page scripts keep working unchanged.
+ *  - Year tables (registrations, draws, winners, guestPhotos, participation, consents):
+ *    every row has a "year"; all() returns the viewed year only, and insert() stamps the
+ *    active year.
+ *  - Staff can view a past year (Event settings → View records). While they do, every
+ *    insert / update / remove is refused: past events are read-only.
+ *  - Version 1 data (from before event years) is converted once: a copy is kept first in
+ *    "kund-db-backup-v1", every value is checked after converting, and if anything does not
+ *    match the saved data is left exactly as it was.
+ *
+ * Phase 2: the same design as MySQL tables (event_years, participation with a foreign key to
+ * guests and a UNIQUE (guest_id, year)); year switching in one transaction on the server.
  */
 (function () {
   "use strict";
 
   var KEY = "kund-db";
-  var YEAR = 2026;
+  var BACKUP_KEY = "kund-db-backup-v1";
+  var VIEW_KEY = "kund-view-year";         // sessionStorage: a past year staff are viewing
+  var YEAR = 2026;                         // the event all sample (and version 1) records belong to
+  var READ_ONLY = "KUND_READ_ONLY";       // error message when a past year is changed
+  // Tables whose rows belong to one event year
+  var SCOPED = { registrations: 1, draws: 1, winners: 1, guestPhotos: 1, participation: 1, consents: 1 };
+  // A guest's per-year fields (kept in "participation", not on the guest)
+  var PART = ["checkIn", "played", "won", "award"];
+  // Photo consent text version (js/pages/photos.js shows the same version)
+  var CONSENT_VERSION = "photo-consent-2026-1";
 
   /* ---------- Sample data (DELETE IN PHASE 2) ---------- */
   function g(id, name, category, extra) {
@@ -149,22 +179,138 @@
     };
   }
 
+  /* ---------- Version 2: event years (convert version 1 data once, safely) ---------- */
+  function partOf(g) {
+    return { checkIn: g.checkIn || null, played: g.played || 0, won: g.won || 0, award: g.award || null };
+  }
+  function migrateV2(src) {
+    var d = JSON.parse(JSON.stringify(src));
+    if ((d.version || 1) >= 2) return d;
+    d.events = d.events || [{ id: String(YEAR), year: YEAR, status: "active", created: "2026-11-20T10:00" }];
+    d.participation = d.participation || [];
+    (d.guests || []).forEach(function (g) {
+      var p = partOf(g);
+      if (p.checkIn || p.played || p.won || p.award) {
+        d.participation.push({ id: g.id + "@" + YEAR, guest: g.id, year: YEAR, checkIn: p.checkIn, played: p.played, won: p.won, award: p.award });
+      }
+      PART.forEach(function (f) { delete g[f]; });
+    });
+    ["registrations", "draws", "winners", "guestPhotos"].forEach(function (t) {
+      (d[t] || []).forEach(function (r) { if (r.year == null) r.year = YEAR; });   // all existing records are the 2026 event's
+    });
+    d.consents = d.consents || [];
+    d.version = 2;
+    verifyV2(src, d);
+    return d;
+  }
+  // Every record and value must survive the conversion; throws if anything differs
+  function verifyV2(before, after) {
+    function fail(msg) { throw new Error("Event-year conversion check failed: " + msg); }
+    function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+    Object.keys(before).forEach(function (t) {
+      if (!Array.isArray(before[t])) return;
+      if (!Array.isArray(after[t]) || after[t].length !== before[t].length) fail(t + " count");
+    });
+    (before.guests || []).forEach(function (g, i) {
+      var a = after.guests[i], rest = {};
+      Object.keys(g).forEach(function (k) { if (PART.indexOf(k) === -1) rest[k] = g[k]; });
+      if (!same(rest, a)) fail("guest " + g.id);
+      var row = after.participation.filter(function (p) { return p.guest === g.id && p.year === YEAR; })[0];
+      var got = row ? partOf(row) : partOf({});
+      if (!same(got, partOf(g))) fail("results of " + g.id);
+    });
+    ["registrations", "draws", "winners", "guestPhotos"].forEach(function (t) {
+      (before[t] || []).forEach(function (r, i) {
+        var a = JSON.parse(JSON.stringify(after[t][i]));
+        if (r.year == null) delete a.year;
+        if (!same(r, a)) fail(t + " " + r.id);
+      });
+    });
+  }
+  function fresh() { return migrateV2(seed()); }
+
   /* ---------- Storage ---------- */
   var data;
   function load() {
-    var fresh = seed();
-    try { data = JSON.parse(window.localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
-    if (!data || typeof data !== "object") { data = fresh; save(); return; }
-    var changed = false;
-    Object.keys(fresh).forEach(function (t) {           // tables added in later batches
-      if (!(t in data)) { data[t] = fresh[t]; changed = true; }
+    var raw = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+    try { data = JSON.parse(raw || "null"); } catch (e) { data = null; }
+    if (!data || typeof data !== "object") { data = fresh(); save(); return; }
+    if ((data.version || 1) < 2) {
+      try {
+        // 1. keep a copy of the saved data first; no copy → no conversion
+        window.localStorage.setItem(BACKUP_KEY, raw);
+        if (window.localStorage.getItem(BACKUP_KEY) !== raw) throw new Error("backup not saved");
+        // 2. convert a copy and check every value; only then replace the saved data
+        var converted = migrateV2(data);
+        window.localStorage.setItem(KEY, JSON.stringify(converted));
+        data = converted;
+      } catch (e) {
+        if (window.console) window.console.error("Test database left unchanged (version 1):", e);
+        return;                                          // version 1 data stays exactly as it was
+      }
+    }
+    var seedData = fresh(), changed = false;
+    Object.keys(seedData).forEach(function (t) {        // tables added in later batches
+      if (!(t in data)) { data[t] = seedData[t]; changed = true; }
     });
     if (changed) save();
   }
   function save() {
     try { window.localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage full or blocked */ }
   }
+  // Save that reports failure (used where a failed save must undo the change)
+  function saveStrict() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
+  }
   load();
+
+  /* ---------- Event years ---------- */
+  function v2() { return (data.version || 1) >= 2; }
+  function activeYear() {
+    var a = (data.events || []).filter(function (e) { return e.status === "active"; })[0];
+    return a ? a.year : YEAR;
+  }
+  // Staff pages may view a past year (sessionStorage); guest pages always use the active year
+  var STAFF_PAGE = !!(document.body && document.body.classList.contains("layout-staff"));
+  function viewYear() {
+    if (!STAFF_PAGE || !v2()) return activeYear();
+    var v = null;
+    try { v = parseInt(window.sessionStorage.getItem(VIEW_KEY), 10); } catch (e) { v = null; }
+    var known = (data.events || []).some(function (e) { return e.year === v; });
+    return known ? v : activeYear();
+  }
+  function readOnly() { return viewYear() !== activeYear(); }
+  function guard() { if (readOnly()) throw new Error(READ_ONLY); }
+  function isAdmin() {
+    var s = window.KUND_STAFF, me = s && s.current;
+    return !me || me.role === "admin";            // phase 1: not signed in = Event Administrator
+  }
+  function partRow(guestId, year) {
+    return (data.participation || []).filter(function (p) { return p.guest === guestId && p.year === year; })[0] || null;
+  }
+  function decorate(g, year) {
+    var p = partRow(g.id, year) || {};
+    g.checkIn = p.checkIn || null; g.played = p.played || 0; g.won = p.won || 0; g.award = p.award || null;
+    return g;
+  }
+  // Save a guest's per-year fields in the ACTIVE year's participation row
+  function writePart(guestId, changes) {
+    var y = activeYear(), p = partRow(guestId, y);
+    var has = PART.some(function (f) { return f in changes; });
+    if (!has) return;
+    if (!p) {
+      p = { id: guestId + "@" + y, guest: guestId, year: y, checkIn: null, played: 0, won: 0, award: null };
+      data.participation = data.participation || [];
+      data.participation.push(p);
+    }
+    PART.forEach(function (f) { if (f in changes) p[f] = changes[f]; });
+  }
+  function splitGuest(row) {
+    var rest = {}, part = {};
+    Object.keys(row).forEach(function (k) { if (PART.indexOf(k) === -1) rest[k] = row[k]; else part[k] = row[k]; });
+    return { rest: rest, part: part };
+  }
 
   /* ---------- Helpers ---------- */
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
@@ -175,31 +321,127 @@
   }
 
   var api = {
-    YEAR: YEAR,
     actor: "Event Administrator",           // phase 1: the signed-in admin
-    all: function (table) { return clone(data[table] || []); },
+    /** Rows of a table; year tables return the viewed year only, guests get that year's results. */
+    all: function (table) {
+      var rows = data[table] || [];
+      if (!v2()) return clone(rows);
+      var y = viewYear();
+      if (SCOPED[table]) rows = rows.filter(function (r) { return r.year === y; });
+      var out = clone(rows);
+      if (table === "guests") out.forEach(function (g) { decorate(g, y); });
+      return out;
+    },
+    /** Every year's rows of a year table (history views). */
+    allYears: function (table) { return clone(data[table] || []); },
     get: function (table, id) {
       var row = (data[table] || []).filter(function (r) { return r.id === id; })[0];
-      return row ? clone(row) : null;
+      if (!row) return null;
+      var out = clone(row);
+      if (table === "guests" && v2()) decorate(out, viewYear());
+      return out;
     },
     // Every insert/update stamps "touched" (an increasing number), so lists can show
     // the most recent activity first even though sample times are on event day.
     insert: function (table, row) {
-      var copy = clone(row); copy.touched = tick();
-      data[table] = data[table] || []; data[table].unshift(copy); save(); return clone(copy);
+      if (v2()) guard();
+      var copy = clone(row);
+      if (v2() && table === "guestPhotos") requireConsent(copy);
+      if (v2() && SCOPED[table]) copy.year = activeYear();
+      if (v2() && table === "guests") { var s = splitGuest(copy); copy = s.rest; writePart(copy.id, s.part); }
+      copy.touched = tick();
+      data[table] = data[table] || []; data[table].unshift(copy); save();
+      return table === "guests" && v2() ? decorate(clone(copy), activeYear()) : clone(copy);
     },
     // keepOrder: change the row without moving it up the "recent" lists (e.g. a password reset)
     update: function (table, id, changes, keepOrder) {
+      if (v2()) guard();
       var row = (data[table] || []).filter(function (r) { return r.id === id; })[0];
       if (!row) return null;
-      for (var k in changes) row[k] = changes[k];
+      var c = changes;
+      if (v2() && table === "guests") { var s = splitGuest(changes); c = s.rest; writePart(id, s.part); }
+      if (v2() && SCOPED[table]) { c = clone(c); delete c.year; }       // a record never moves to another year
+      for (var k in c) row[k] = c[k];
       if (!keepOrder) row.touched = tick();
       save();
-      return clone(row);
+      return api.get(table, id);
     },
     remove: function (table, id) {
+      if (v2()) guard();
       data[table] = (data[table] || []).filter(function (r) { return r.id !== id; });
+      // Deleting a guest also deletes their results in every year (as before event years)
+      if (v2() && table === "guests") data.participation = (data.participation || []).filter(function (p) { return p.guest !== id; });
       save();
+    },
+
+    /* ----- Event years ----- */
+    /** All event years, newest first: { year, status }. */
+    events: function () { return clone(data.events || []).sort(function (a, b) { return b.year - a.year; }); },
+    get ACTIVE_YEAR() { return activeYear(); },
+    /** The year pages show (a past year while staff view its records, else the active year). */
+    get YEAR() { return viewYear(); },
+    readOnly: readOnly,
+    READ_ONLY: READ_ONLY,
+    /** View a past year's records (staff); null or the active year = back to the active year. */
+    setViewYear: function (year) {
+      try {
+        if (year && year !== activeYear()) window.sessionStorage.setItem(VIEW_KEY, String(year));
+        else window.sessionStorage.removeItem(VIEW_KEY);
+      } catch (e) { /* ignore */ }
+    },
+    /** Add an event year (inactive). Administrators only. → { ok, error } */
+    addYear: function (year) {
+      if (!isAdmin()) return { ok: false, error: "Only administrators can change event settings." };
+      if (!v2()) return { ok: false, error: "The test database could not be updated for event years." };
+      if (typeof year !== "number" || year % 1 !== 0 || year < 2000 || year > 2100) return { ok: false, error: "Enter a year between 2000 and 2100." };
+      if ((data.events || []).some(function (e) { return e.year === year; })) return { ok: false, error: "That event year already exists." };
+      var before = clone(data.events || []);
+      data.events = before.concat({ id: String(year), year: year, status: "inactive", created: nowIso() });
+      if (!saveStrict()) { data.events = before; return { ok: false, error: "The year couldn't be saved. Nothing was changed." }; }
+      api.log("event.year_added", String(year), "Inactive");
+      return { ok: true };
+    },
+    /** Make one year active and every other year inactive, all at once. Administrators only. */
+    activateYear: function (year) {
+      if (!isAdmin()) return { ok: false, error: "Only administrators can change event settings." };
+      if (!v2()) return { ok: false, error: "The test database could not be updated for event years." };
+      var before = clone(data.events || []);
+      if (!before.some(function (e) { return e.year === year; })) return { ok: false, error: "That event year doesn't exist." };
+      var previous = activeYear();
+      if (previous === year) return { ok: false, error: "That year is already the active event." };
+      var next = before.map(function (e) { var c = clone(e); c.status = e.year === year ? "active" : "inactive"; return c; });
+      if (next.filter(function (e) { return e.status === "active"; }).length !== 1) return { ok: false, error: "Nothing was changed." };
+      data.events = next;
+      if (!saveStrict()) { data.events = before; return { ok: false, error: "The change couldn't be saved. Nothing was changed." }; }
+      api.setViewYear(null);
+      api.log("event.year_activated", String(year), previous + " is now inactive");
+      return { ok: true, previous: previous };
+    },
+    /** Record counts for one year (Event settings). Reads only. */
+    yearSummary: function (year) {
+      function n(t, f) { return (data[t] || []).filter(function (r) { return r.year === year && (!f || f(r)); }).length; }
+      return {
+        registrations: n("registrations"),
+        checkIns: n("participation", function (p) { return !!p.checkIn; }),
+        results: n("participation", function (p) { return p.played > 0; }),
+        awards: n("participation", function (p) { return !!p.award; }),
+        winners: n("winners"),
+        draws: n("draws"),
+        photos: n("guestPhotos")
+      };
+    },
+    /** One guest's records in every year, newest first (guest history). */
+    participation: function (guestId) {
+      return clone((data.participation || []).filter(function (p) { return p.guest === guestId; })).sort(function (a, b) { return b.year - a.year; });
+    },
+
+    /* ----- Photo consent ----- */
+    CONSENT_VERSION: CONSENT_VERSION,
+    /** Record that a guest agreed to the photo consent (only ever called after they agreed). */
+    recordConsent: function (guestId) {
+      guard();
+      if (!guestId) throw new Error("No guest");
+      return api.insert("consents", { id: api.nextId("consents", "C-"), guest: guestId, agreed: true, version: CONSENT_VERSION, at: nowIso() });
     },
     /** Next free Guest ID (G-1001, G-1002 …). */
     nextGuestId: function () {
@@ -230,9 +472,17 @@
     },
     /** Rank thresholds (National Days attended) — set on the Ranks page. */
     thresholds: function () { return api.setting("ranks", { silver: 1, gold: 2, platinum: 3, crystal: 5 }); },
-    /** Put all the sample data back. */
-    reset: function () { data = seed(); save(); }
+    /** Put all the sample data back (also clears a past year being viewed). */
+    reset: function () { data = fresh(); save(); api.setViewYear(null); }
   };
+
+  // A guest photo is only saved with the uploader's own, agreed, current-version consent
+  function requireConsent(row) {
+    var c = (data.consents || []).filter(function (x) { return x.id === row.consent; })[0];
+    if (!c || c.agreed !== true || c.guest !== row.guest || c.version !== CONSENT_VERSION || c.year !== activeYear()) {
+      throw new Error("Photo not saved: the guest has not agreed to the photo consent.");
+    }
+  }
 
   window.KUND_DB = api;
 })();

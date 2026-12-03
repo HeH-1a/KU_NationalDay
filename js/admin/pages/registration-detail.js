@@ -52,6 +52,17 @@
     main.querySelector("section.card .list-plain").innerHTML =
       person(r.name, "Account holder", 0) + kids.map(function (c, i) { return person(c, "Child", i + 1); }).join("");
 
+    // Same mobile number or email as an existing guest → probably a returning guest
+    var email = (r.email || "").trim().toLowerCase(), phone = (r.phone || "").replace(/\D/g, "");
+    var existing = r.status !== "pending" ? [] : DB.all("guests").filter(function (g) {
+      return (email && (g.email || "").toLowerCase() === email) || (phone.length >= 8 && (g.phone || "").replace(/\D/g, "") === phone);
+    });
+    var box = document.querySelector("#approve-dialog [data-existing]");
+    box.hidden = !existing.length;
+    box.querySelector("[data-existing-ids]").innerHTML = existing.map(function (g) {
+      return '<span class="code-tag">' + g.id + "</span> " + K.esc(g.name);
+    }).join(", ");
+
     document.querySelector("#approve-dialog .dialog__header p").textContent =
       people === 1 ? "1 Guest ID will be created. The applicant can then sign in."
                    : people + " Guest IDs will be created (the applicant and " + kids.length + (kids.length === 1 ? " child" : " children") + "). The applicant can then sign in.";

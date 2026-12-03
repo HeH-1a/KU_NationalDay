@@ -1,4 +1,4 @@
-/** Event settings — save event details; reset the phase 1 test data (phase 1: test database). */
+/** Event settings — event years (add, activate, view records), event details; reset the phase 1 test data (phase 1: test database). */
 (function () {
   "use strict";
   var DB = window.KUND_DB, K = window.KUND_KIT;
@@ -26,14 +26,88 @@
     K.toast("Settings saved.");
   });
 
+  // ----- Event years -----
+  var me = window.KUND_STAFF && window.KUND_STAFF.current;
+  var admin = !me || me.role === "admin";
+  var yearsList = document.querySelector("[data-years-list]");
+  var addForm = document.querySelector("[data-add-year]");
+  var activateDialog = document.getElementById("activate-dialog");
+  var pendingYear = null;
+
+  function renderYears() {
+    var viewing = DB.YEAR;
+    yearsList.innerHTML = DB.events().map(function (e) {
+      var s = DB.yearSummary(e.year), isActive = e.status === "active";
+      var counts = [["Registrations", s.registrations], ["Check-ins", s.checkIns], ["Game results", s.results], ["Awards", s.awards],
+        ["Draws", s.draws], ["Winners", s.winners], ["Guest photos", s.photos]].map(function (c) {
+        return "<span>" + c[0] + ' <strong class="tabular">' + c[1] + "</strong></span>";
+      }).join("");
+      var actions = '<button class="btn btn--ghost btn--sm" type="button" data-view-year="' + e.year + '">' +
+        (e.year === viewing && !isActive ? "Viewing" : "View records") + "</button>" +
+        (!isActive && admin ? '<button class="btn btn--outline btn--sm" type="button" data-activate-year="' + e.year + '">Activate</button>' : "");
+      return '<li class="list-row"><strong class="code-tag" style="font-size:1rem">' + e.year + '</strong><div class="list-row__main"><span>' +
+        (isActive ? '<span class="badge badge--ok">Active</span>' : '<span class="badge">Inactive</span>') +
+        '</span><small class="meta">' + counts + '</small></div><div class="cluster" style="gap:var(--s-2)">' + actions + "</div></li>";
+    }).join("") || '<li class="list-row"><div class="list-row__main"><small class="muted">No event years yet.</small></div></li>';
+    addForm.hidden = !admin;
+    document.querySelector("[data-years-admin-note]").hidden = admin;
+  }
+
+  addForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var input = addForm.querySelector("#new-year");
+    var text = input.value.trim();
+    var year = /^\d{4}$/.test(text) ? parseInt(text, 10) : NaN;
+    var result = DB.addYear(year);
+    if (!result.ok) { K.toast(result.error); input.focus(); return; }
+    input.value = "";
+    renderYears();
+    K.toast("Event year added. It stays inactive until you activate it.");
+  });
+
+  yearsList.addEventListener("click", function (event) {
+    var view = event.target.closest("[data-view-year]");
+    if (view) {
+      DB.setViewYear(parseInt(view.getAttribute("data-view-year"), 10));
+      window.location.href = "dashboard.html";
+      return;
+    }
+    var act = event.target.closest("[data-activate-year]");
+    if (!act || !admin) return;
+    pendingYear = parseInt(act.getAttribute("data-activate-year"), 10);
+    activateDialog.querySelector("[data-activate-from]").textContent = DB.ACTIVE_YEAR;
+    activateDialog.querySelector("[data-activate-to]").textContent = pendingYear;
+    // Items of the current active year still waiting for a decision
+    function waiting(t) { return DB.allYears(t).filter(function (r) { return r.year === DB.ACTIVE_YEAR && r.status === "pending"; }).length; }
+    var regs = waiting("registrations"), photos = waiting("guestPhotos");
+    activateDialog.querySelector("[data-activate-pending]").hidden = !(regs || photos);
+    activateDialog.querySelector("[data-pending-regs]").textContent = regs;
+    activateDialog.querySelector("[data-pending-photos]").textContent = photos;
+    K.open("activate-dialog");
+  });
+
+  activateDialog.querySelector("[data-activate-confirm]").addEventListener("click", function () {
+    if (pendingYear == null) return;
+    var result = DB.activateYear(pendingYear);
+    K.close("activate-dialog");
+    if (!result.ok) { K.toast(result.error); renderYears(); return; }
+    K.toast("The active event year has been changed. The previous year's records are kept.");
+    pendingYear = null;
+    // Reload so every part of the page (and the menu badges) shows the new active year
+    setTimeout(function () { window.location.reload(); }, 1200);
+  });
+  activateDialog.addEventListener("close", function () { pendingYear = null; });
+
   // Reset all test data back to the sample data
   document.querySelector("[data-reset-confirm]").addEventListener("click", function () {
     DB.reset();
     ["kund-notices", "kund-draw", "kund-draw-decisions"].forEach(function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } });
     K.close("reset-dialog");
     fill();
+    renderYears();
     K.toast("Test data reset to the sample data.");
   });
 
   fill();
+  renderYears();
 })();

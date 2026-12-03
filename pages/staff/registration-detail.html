@@ -85,6 +85,9 @@
 
   <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
     <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p>4 Guest IDs will be created (the applicant and 3 children). The applicant can then sign in.</p></div></div>
+    <div class="dialog__body" data-existing hidden>
+      <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
+    </div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-approve>Approve</button></div>
   </dialog>
   <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">

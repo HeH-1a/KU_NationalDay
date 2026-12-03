@@ -56,9 +56,14 @@
     main.querySelector("[data-rank]").innerHTML =
       '<span class="rank-emblem rank-emblem--sm' + (rank !== "silver" && rank !== "none" ? " rank-emblem--" + rank : rank === "none" ? " rank-emblem--none" : "") +
       '" aria-hidden="true"></span>' + K.RANK_LABEL[rank];
+    var byYear = {};                                       // this guest's own record in each event year
+    DB.participation(x.id).forEach(function (p) { byYear[p.year] = p; });
     main.querySelector("[data-years]").innerHTML = years.length ? years.map(function (y) {
-      var how = y === DB.YEAR && x.checkIn ? "Check-in" : "Added by an administrator";
-      return '<li class="list-row"><div class="list-row__main"><strong>' + y + "</strong><small>" + how +
+      var p = byYear[y] || {};
+      var how = p.checkIn ? "Check-in" : "Added by an administrator";
+      var extra = (p.played ? ' · <span>Results</span> <span class="tabular">' + p.won + "/" + p.played + "</span>" : "") +
+        (p.award ? " · <span>Award collected</span>" : "");
+      return '<li class="list-row"><div class="list-row__main"><strong>' + y + "</strong><small><span>" + how + "</span>" + extra +
         '</small></div><button class="btn btn--ghost btn--sm" type="button" data-remove-year="' + y + '">Remove</button></li>';
     }).join("") : '<li class="list-row"><div class="list-row__main"><small class="muted">No National Days attended yet.</small></div></li>';
 
