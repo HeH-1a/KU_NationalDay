@@ -17,6 +17,9 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/notices.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2): the Guest photos album -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/pages/gallery.js" defer></script>
 </head>
 <body data-nav="gallery">
   <div data-include="site-header" data-include-guest="guest-header"></div>
@@ -27,14 +30,14 @@
         <a class="btn btn--ghost btn--sm" href="gallery.html" style="margin-inline-start:-.8rem">
           <svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#arrow-left"/></svg>All albums
         </a>
-        <h1 style="margin-top:var(--s-2)">National Day 2025</h1>
-        <p>44 photos from the 2025 celebration.</p>
+        <h1 style="margin-top:var(--s-2)" data-album-title>National Day 2025</h1>
+        <p data-album-intro>44 photos from the 2025 celebration.</p>
       </div>
     </header>
 
     <!-- Category filter: shown only when the album has more than one category.
          Photos whose category was deleted appear under "All" only. -->
-    <nav class="chips" aria-label="Filter by category">
+    <nav class="chips" aria-label="Filter by category" data-album-chips>
       <a class="chip is-active" href="#" aria-current="true">All <span class="badge">44</span></a>
       <a class="chip" href="#">Ceremony <span class="badge">14</span></a>
       <a class="chip" href="#">Heritage <span class="badge">11</span></a>
@@ -43,7 +46,7 @@
     </nav>
 
     <!-- Photo grid: each tile opens the lightbox -->
-    <section class="photo-grid" aria-label="Photos">
+    <section class="photo-grid" aria-label="Photos" data-album-grid>
       <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph" type="button" data-dialog-open="lightbox" aria-label="Open photo: Flag raising at the opening"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Flag raising at the opening</span><span class="badge">Ceremony</span></figcaption></figure>
       <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--2" type="button" data-dialog-open="lightbox" aria-label="Open photo: Pottery workshop"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Pottery workshop</span><span class="badge">Heritage</span></figcaption></figure>
       <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--3" type="button" data-dialog-open="lightbox" aria-label="Open photo: Students in the flag parade"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Students in the flag parade</span><span class="badge">Ceremony</span></figcaption></figure>
@@ -56,13 +59,13 @@
   <!-- Lightbox: Escape closes; previous/next (arrow keys and swipe) are added in phase 2 -->
   <dialog class="dialog lightbox" id="lightbox" aria-label="Photo viewer">
     <div class="lightbox__bar">
-      <span class="small">3 / 44 · Students in the flag parade</span>
+      <span class="small" data-lightbox-bar>3 / 44 · Students in the flag parade</span>
       <button class="icon-btn icon-btn--dark" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
     </div>
     <div class="lightbox__img ph ph--3" role="img" aria-label="Students in the flag parade"></div>
     <div class="lightbox__bar">
       <button class="btn btn--light btn--sm" type="button"><svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#chevron-left"/></svg>Previous</button>
-      <span class="small" style="color:#a9c5d1">Ceremony</span>
+      <span class="small" style="color:#a9c5d1" data-lightbox-caption>Ceremony</span>
       <button class="btn btn--light btn--sm" type="button">Next<svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#chevron-right"/></svg></button>
     </div>
   </dialog>

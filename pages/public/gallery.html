@@ -17,6 +17,9 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/notices.js" defer></script>
+  <!-- Phase 1 test database (delete in phase 2): the Guest photos album -->
+  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/pages/gallery.js" defer></script>
 </head>
 <body data-nav="gallery">
   <div data-include="site-header" data-include-guest="guest-header"></div>
@@ -62,11 +65,12 @@
             <p class="muted small">The 2025 evening light installation across campus.</p>
           </div>
         </a>
-        <a class="album-card" href="album.html?album=guests">
+        <!-- Guest photos: approved photos from every year except the active one (js/pages/gallery.js) -->
+        <a class="album-card" href="album.html?album=guests" data-guest-album>
           <div class="album-card__cover"><span class="ph ph--6"></span><span class="ph ph--2"></span><span class="ph"></span></div>
           <div class="album-card__body">
-            <h2 class="album-card__title">Guest photos <span class="badge badge--info">27 photos</span></h2>
-            <p class="muted small">Shared by guests and approved by the organisers. Sharers are never shown.</p>
+            <h2 class="album-card__title">Guest photos <span class="badge badge--info" data-guest-count>27 photos</span></h2>
+            <p class="muted small" data-guest-text>Shared by guests and approved by the organisers. Sharers are never shown.</p>
           </div>
         </a>
       </div>

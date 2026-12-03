@@ -353,6 +353,9 @@ window.KUND_AR = {
   "Lumière — light show": "لوميير — عرض الأضواء",
   "The 2025 evening light installation across campus.": "عرض الأضواء المسائي لعام 2025 في أرجاء الحرم.",
   "Guest photos": "صور الضيوف",
+  "No guest photos yet.": "لا توجد صور ضيوف بعد.",
+  "Guest photos · Gallery · KU National Day": "صور الضيوف · المعرض · اليوم الوطني – جامعة المملكة",
+  "photo": "صورة",
   "Shared by guests and approved by the organisers. Sharers are never shown.": "شاركها الضيوف واعتمدها المنظمون. لا تُعرض أسماء من شاركوها أبدًا.",
   "All albums": "كل الألبومات",
   "44 photos from the 2025 celebration.": "44 صورة من احتفال 2025.",
@@ -1158,7 +1161,7 @@ window.KUND_AR = {
   /* Event years (Event settings, past-year view, guest history, returning guests) */
   "Shown across the public site. The active event year decides where new records are saved.": "تظهر في الموقع العام. تحدد سنة الفعالية النشطة مكان حفظ السجلات الجديدة.",
   "Event years": "سنوات الفعالية",
-  "New registrations, check-ins, game results, awards, draws and winners are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same. The gallery and guest photos from every year always stay visible.": "تُحفظ طلبات التسجيل الجديدة وتسجيلات الحضور ونتائج الألعاب والجوائز والسحوبات والفائزون في السنة النشطة. تغيير السنة النشطة لا يحذف سجلات أي سنة أخرى ولا يغيّرها، وتبقى أرقام الضيوف كما هي. يبقى المعرض وصور الضيوف من جميع السنوات ظاهرة دائمًا.",
+  "New registrations, check-ins, game results, awards, draws and winners are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same. Official albums always stay visible. Guest photos appear in the public gallery only once their year is no longer active.": "تُحفظ طلبات التسجيل الجديدة وتسجيلات الحضور ونتائج الألعاب والجوائز والسحوبات والفائزون في السنة النشطة. تغيير السنة النشطة لا يحذف سجلات أي سنة أخرى ولا يغيّرها، وتبقى أرقام الضيوف كما هي. تبقى الألبومات الرسمية ظاهرة دائمًا، أما صور الضيوف فلا تظهر في المعرض العام إلا بعد أن تصبح سنتها غير نشطة.",
   "New event year": "سنة فعالية جديدة",
   "Add year": "إضافة سنة",
   "Only administrators can change event years.": "يمكن لمديري الفعالية فقط تغيير سنوات الفعالية.",
