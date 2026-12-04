@@ -3,12 +3,15 @@
  *
  * Staff side (IT Desk, grand prize draw) sends a notice to a Guest ID:
  *   KUND_NOTICES.send({ to: "G-1042", type: "award" })   — results reach 75% or more
- *   KUND_NOTICES.send({ to: "G-1063", type: "grand" })   — selected in the grand prize draw
- *   KUND_NOTICES.withdraw("G-1063", "grand")             — draw cancelled before the guest saw it
+ *   KUND_NOTICES.send({ to: "G-1063", type: "grand" })   — confirmed grand prize winner
+ *   KUND_NOTICES.withdraw("G-1042", "award")             — results fell below 75% before the guest saw it
  *
  * Guest side: on every guest page (and shared pages while signed in) the pop-up opens for
  * the signed-in guest's unseen notices — #award-dialog and #grand-dialog have separate designs — — on load and live,
  * the moment a notice arrives. "Awesome!" marks it as seen.
+ *
+ * One notice per guest, type and EVENT YEAR: a guest who won the 2026 award is congratulated
+ * again for 2027. The year is the active event year (KUND_DB) unless one is given.
  *
  * Phase 1 stand-in: notices are kept in this browser (localStorage) and reach other tabs
  * of the same browser instantly. Phase 2: the server stores them, the guest's phone
@@ -28,20 +31,28 @@
     try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
   }
 
+  // The event year a notice belongs to (older notices without one count as no year)
+  function yearOf(y) {
+    if (y) return y;
+    return window.KUND_DB ? window.KUND_DB.ACTIVE_YEAR : null;
+  }
+  function same(n, to, type, year) { return n.to === to && n.type === type && (n.year || null) === (year || null); }
+
   var api = {
-    /** One notice per guest and type: sending again does nothing. */
+    /** One notice per guest, type and event year: sending again does nothing. */
     send: function (notice) {
       if (!notice || !notice.to || !DIALOGS[notice.type]) return false;
+      var year = yearOf(notice.year);
       var list = load();
-      var exists = list.some(function (n) { return n.to === notice.to && n.type === notice.type; });
-      if (exists) return false;
-      list.push({ to: notice.to, type: notice.type, at: new Date().toISOString(), seen: false });
+      if (list.some(function (n) { return same(n, notice.to, notice.type, year); })) return false;
+      list.push({ to: notice.to, type: notice.type, year: year, at: new Date().toISOString(), seen: false });
       save(list);
       return true;
     },
-    /** Remove a notice the guest has not opened yet (e.g. a cancelled draw). */
-    withdraw: function (to, type) {
-      save(load().filter(function (n) { return !(n.to === to && n.type === type && !n.seen); }));
+    /** Remove a notice (of the event year) the guest has not opened yet. */
+    withdraw: function (to, type, year) {
+      var y = yearOf(year);
+      save(load().filter(function (n) { return !(same(n, to, type, y) && !n.seen); }));
     },
     list: load
   };
@@ -75,7 +86,7 @@
     if (!current) return;
     var list = load();
     list.forEach(function (n) {
-      if (n.to === current.to && n.type === current.type) n.seen = true;
+      if (same(n, current.to, current.type, current.year)) n.seen = true;
     });
     save(list);
     current = null;

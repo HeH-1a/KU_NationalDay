@@ -34,6 +34,26 @@
 
   window.KUND_STAFF = { current: me };
 
+  /* ---------- Page access by role ---------- */
+  // Hiding a menu item is not enough: a page opened by its address is checked too.
+  // Same lists as data-roles in components/staff-sidebar.html (page = body data-nav).
+  // Phase 2: the server refuses every request the role may not make.
+  var ACCESS = { reception: "admin reception itdesk", "it-desk": "admin itdesk", awards: "admin itdesk" };
+  var NOTICE_KEY = "kund-staff-denied";
+  var pageId = document.body && document.body.getAttribute("data-nav");
+  if (me && pageId && (ACCESS[pageId] || "admin").split(" ").indexOf(me.role) === -1) {
+    try { window.sessionStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* ignore */ }
+    DB.log("staff.access_denied", me.username, pageId);
+    window.location.replace(HOME[me.role] || "reception.html");
+    return;
+  }
+  var denied = false;
+  try { denied = window.sessionStorage.getItem(NOTICE_KEY) === "1"; window.sessionStorage.removeItem(NOTICE_KEY); } catch (e) { /* ignore */ }
+  if (denied) {
+    var sayDenied = function () { if (window.KUND && window.KUND.toast) window.KUND.toast("Your role doesn't have access to that page."); };
+    if (window.KUND_COMPONENTS_READY) sayDenied(); else document.addEventListener("components:ready", sayDenied);
+  }
+
   /* ---------- Year labels ---------- */
   function fillYears() {
     [["data-year-text", DB.ACTIVE_YEAR], ["data-view-year-text", DB.YEAR]].forEach(function (pair) {

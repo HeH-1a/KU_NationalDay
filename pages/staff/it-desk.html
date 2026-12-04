@@ -34,7 +34,7 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>IT Desk results</h1>
-            <p>Games are played at the stations; record each guest's total games played and won here. 75% or more qualifies for an award.</p>
+            <p>Games are played at the stations; record each game here as it finishes, one at a time. 75% or more qualifies for an award.</p>
           </div>
           <div class="page-header__actions"><a class="btn btn--outline" href="awards.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Awards list</a></div>
         </header>
@@ -63,36 +63,31 @@
               <h2 class="card__title" id="record-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</h2>
               <span class="cell-main" data-selected><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
             </div>
-            <form class="card__body form" id="recorder" data-guest="G-1042">
+            <div class="card__body form" id="recorder" data-guest="G-1042">
               <div class="grid-2">
-                <div class="field">
-                  <label class="field__label" for="played">Games played</label>
-                  <div class="stepper" data-stepper>
-                    <button type="button" data-step="-1" aria-label="One less played"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#minus"/></svg></button>
-                    <input id="played" type="number" min="0" max="500" value="8" inputmode="numeric">
-                    <button type="button" data-step="1" aria-label="One more played"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg></button>
-                  </div>
-                </div>
-                <div class="field">
-                  <label class="field__label" for="won">Games won</label>
-                  <div class="stepper" data-stepper>
-                    <button type="button" data-step="-1" aria-label="One less won"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#minus"/></svg></button>
-                    <input id="won" type="number" min="0" max="500" value="6" inputmode="numeric">
-                    <button type="button" data-step="1" aria-label="One more won"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg></button>
-                  </div>
-                </div>
+                <div class="stat"><p class="stat__label">Games played</p><p class="stat__value tabular" data-total-played>8</p></div>
+                <div class="stat"><p class="stat__label">Games won</p><p class="stat__value tabular" data-total-won>6</p></div>
               </div>
 
               <div class="stack-sm" aria-live="polite">
                 <div class="cluster cluster--between"><span>Win rate</span><strong class="tabular" data-win-rate>75%</strong></div>
                 <div class="progress" style="margin-top:var(--s-4)"><div class="progress__bar progress__bar--ok" data-win-bar style="width:75%"></div><span class="progress__marker" style="inset-inline-start:75%" data-label="75%"></span></div>
                 <p data-eligibility><span class="badge badge--ok">Qualifies for an award</span></p>
-                <p class="field__error" data-won-error hidden><svg class="icon icon--sm" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>Games won can't be more than games played.</p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="button" data-add-game="win"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a won game</button>
+                <button class="btn btn--outline" type="button" data-add-game="loss"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a lost game</button>
+              </div>
+              <p class="small muted">Record each game as it finishes. A wrong entry can be undone below.</p>
+
+              <div class="stack-sm">
+                <h3 class="field__label">This year's games</h3>
+                <ul class="list-plain" data-game-list></ul>
               </div>
 
               <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><p data-lock-note>Once the award is collected, only an administrator can change this guest's results.</p></div>
-              <div class="form-actions"><button class="btn btn--primary" type="submit" data-save>Save results</button></div>
-            </form>
+            </div>
           </section>
         </div>
 

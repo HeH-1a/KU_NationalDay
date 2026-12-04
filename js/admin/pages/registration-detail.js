@@ -55,43 +55,71 @@
     // Same mobile number or email as an existing guest → probably a returning guest
     var email = (r.email || "").trim().toLowerCase(), phone = (r.phone || "").replace(/\D/g, "");
     var existing = r.status !== "pending" ? [] : DB.all("guests").filter(function (g) {
-      return (email && (g.email || "").toLowerCase() === email) || (phone.length >= 8 && (g.phone || "").replace(/\D/g, "") === phone);
+      return !g.parent && ((email && (g.email || "").toLowerCase() === email) || (phone.length >= 8 && (g.phone || "").replace(/\D/g, "") === phone));
     });
     var box = document.querySelector("#approve-dialog [data-existing]");
     box.hidden = !existing.length;
     box.querySelector("[data-existing-ids]").innerHTML = existing.map(function (g) {
       return '<span class="code-tag">' + g.id + "</span> " + K.esc(g.name);
     }).join(", ");
-
-    document.querySelector("#approve-dialog .dialog__header p").textContent =
-      people === 1 ? "1 Guest ID will be created. The applicant can then sign in."
-                   : people + " Guest IDs will be created (the applicant and " + kids.length + (kids.length === 1 ? " child" : " children") + "). The applicant can then sign in.";
+    // Choose: the same person (keep that Guest ID, the default) or a different person (new Guest ID)
+    box.querySelector("[data-link-choice]").innerHTML = existing.map(function (g, i) {
+      return '<label class="check"><input type="radio" name="link-to" value="' + g.id + '"' + (i === 0 ? " checked" : "") + '> <span><span>The same person: keep</span> <span class="code-tag">' +
+        g.id + "</span> " + K.esc(g.name) + (g.active ? "" : ' <span class="badge badge--danger">Inactive</span>') + "</span></label>";
+    }).join("") + (existing.length ? '<label class="check"><input type="radio" name="link-to" value="new"> <span>A different person: create a new Guest ID</span></label>' : "");
+    headerText();
   }
 
-  // Approve: create a Guest ID for the applicant and each child
+  // The approve dialog says what will happen for the chosen option
+  function linkTarget() {
+    var c = document.querySelector('#approve-dialog input[name="link-to"]:checked');
+    return c && c.value !== "new" ? c.value : null;
+  }
+  function headerText() {
+    var r = DB.get("registrations", id);
+    if (!r) return;
+    var kids = r.children || [], people = 1 + kids.length;
+    document.querySelector("#approve-dialog .dialog__header p").textContent = linkTarget()
+      ? (kids.length ? "The applicant keeps their Guest ID. Children already on that account keep theirs; any other child gets a new Guest ID."
+                     : "The applicant keeps their Guest ID. No new Guest ID is created.")
+      : people === 1 ? "1 Guest ID will be created. The applicant can then sign in."
+      : people + " Guest IDs will be created (the applicant and " + kids.length + (kids.length === 1 ? " child" : " children") + "). The applicant can then sign in.";
+  }
+  document.querySelector("#approve-dialog").addEventListener("change", headerText);
+
+  // Approve: a returning applicant keeps their Guest ID (and so do children already on that
+  // account, matched by name); everyone else gets a new Guest ID
   document.querySelector("#approve-dialog [data-approve]").addEventListener("click", function () {
     var r = DB.get("registrations", id);
     if (!r || r.status !== "pending") return;
-    var holderId = DB.nextGuestId();
-    var created = [];
-    DB.insert("guests", {
+    var linked = linkTarget();
+    if (linked && !DB.get("guests", linked)) linked = null;
+    var holderId = linked || DB.nextGuestId();
+    var created = [], kept = [];
+    if (linked) kept.push(holderId);
+    else DB.insert("guests", {
       id: holderId, name: r.name, category: r.type, phone: r.phone || "", email: r.email || "", notes: "",
       parent: null, source: "online", active: true, attendance: [], checkIn: null, played: 0, won: 0, award: null, created: DB.now()
     });
-    created.push(holderId);
+    if (!linked) created.push(holderId);
+    var ownKids = linked ? DB.all("guests").filter(function (g) { return g.parent === holderId; }) : [];
+    var ids = [holderId];
     (r.children || []).forEach(function (child) {
+      var same = ownKids.filter(function (k) { return k.name.trim().toLowerCase() === String(child).trim().toLowerCase() && kept.indexOf(k.id) === -1; })[0];
+      if (same) { kept.push(same.id); ids.push(same.id); return; }
       var cid = DB.nextGuestId();
       DB.insert("guests", {
         id: cid, name: child, category: r.type, phone: "", email: "", notes: "",
         parent: holderId, source: "online", active: true, attendance: [], checkIn: null, played: 0, won: 0, award: null, created: DB.now()
       });
-      created.push(cid);
+      created.push(cid); ids.push(cid);
     });
-    DB.update("registrations", id, { status: "approved", reviewedBy: DB.actor, reviewedAt: DB.now(), guestIds: created });
-    DB.log("registration.approved", id, created.length + " Guest ID" + (created.length > 1 ? "s" : "") + " created (" + created[0] + (created.length > 1 ? " to " + created[created.length - 1] : "") + ")");
+    DB.update("registrations", id, { status: "approved", reviewedBy: DB.actor, reviewedAt: DB.now(), guestIds: ids });
+    DB.log("registration.approved", id, (kept.length ? "Kept " + kept.join(", ") + (created.length ? " · " : "") : "") +
+      (created.length ? created.length + " Guest ID" + (created.length > 1 ? "s" : "") + " created (" + created.join(", ") + ")" : ""));
     K.close("approve-dialog");
     render();
-    K.toast("Application approved — " + created.join(", ") + " created.");
+    K.toast("Application approved. The Guest IDs are listed under People on this application.");
   });
 
   // Reject with an optional reason

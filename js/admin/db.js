@@ -21,7 +21,7 @@
  *    all("guests") / get("guests") add the viewed year's checkIn, played, won and award to
  *    each guest, and update("guests") saves those four fields in the active year's row, so
  *    the page scripts keep working unchanged.
- *  - Year tables (registrations, draws, winners, participation, consents):
+ *  - Year tables (registrations, draws, winners, participation, consents, games):
  *    every row has a "year"; all() returns the viewed year only, and insert() stamps the
  *    active year.
  *  - The gallery does not follow the active year: albums, gallery photos and guest photos
@@ -31,6 +31,15 @@
  *  - Version 1 data (from before event years) is converted once: a copy is kept first in
  *    "kund-db-backup-v1", every value is checked after converting, and if anything does not
  *    match the saved data is left exactly as it was.
+ *
+ * GAME RESULTS (IT Desk) are recorded one game at a time: addGame() adds one won or lost game
+ * to the guest's totals for the active year and keeps it as its own "games" row, so two desks
+ * never overwrite each other and a wrong entry can be undone (undoGame). Only checked-in guests
+ * can have results; once the award is collected only an administrator can add or undo games.
+ *
+ * GUEST IDs are permanent and never given to anyone else: "lastGuestId" remembers the highest
+ * number ever issued, so deleting the newest guest doesn't free their number. A guest can only
+ * be deleted while nothing is recorded for them (guestLinks); otherwise they are deactivated.
  *
  * Phase 2: the same design as MySQL tables (event_years, participation with a foreign key to
  * guests and a UNIQUE (guest_id, year)); year switching in one transaction on the server.
@@ -44,7 +53,7 @@
   var YEAR = 2026;                         // the event all sample (and version 1) records belong to
   var READ_ONLY = "KUND_READ_ONLY";       // error message when a past year is changed
   // Tables whose rows belong to one event year
-  var SCOPED = { registrations: 1, draws: 1, winners: 1, participation: 1, consents: 1 };
+  var SCOPED = { registrations: 1, draws: 1, winners: 1, participation: 1, consents: 1, games: 1 };
   // Tables that keep the year as a label only (every year's rows always show)
   var LABELLED = { guestPhotos: 1 };
   // A guest's per-year fields (kept in "participation", not on the guest)
@@ -165,6 +174,8 @@
         { id: "P-0013", title: "Volunteers' team photo", caption: "", album: null, category: null, deletedCategory: "Behind the scenes", deletedAt: "2026-11-30T12:00", ph: 2, size: "2400 × 1600 · JPG", uploaded: "2025-12-16T21:30", by: "Event Administrator" }
       ],
       // Photos shared by guests (private until approved)
+      // Game results, one row per game (IT Desk); the sample guests' totals predate this table
+      games: [],
       guestPhotos: [
         { id: "S-0008", guest: "G-1042", name: "Maryam Yusuf", title: "Family at the heritage village", caption: "", ph: 2, at: "2026-12-16T19:40", status: "pending" },
         { id: "S-0007", guest: "G-1078", name: "Hussain Jaffar", title: "", caption: "", ph: 3, at: "2026-12-16T19:22", status: "pending" },
@@ -296,7 +307,18 @@
   function decorate(g, year) {
     var p = partRow(g.id, year) || {};
     g.checkIn = p.checkIn || null; g.played = p.played || 0; g.won = p.won || 0; g.award = p.award || null;
+    if (p.resultsAt) g.resultsAt = p.resultsAt;
+    g.attendance = attendedYears(g);
     return g;
+  }
+  // National Days attended = years added by an administrator + every year with a check-in record.
+  // One source for ranks (Ranks page, Reception, Guest detail) so they always agree.
+  function attendedYears(g) {
+    var years = (g.attendance || []).slice();
+    (data.participation || []).forEach(function (r) {
+      if (r.guest === g.id && r.checkIn && years.indexOf(r.year) === -1) years.push(r.year);
+    });
+    return years.sort(function (a, b) { return a - b; });
   }
   // Save a guest's per-year fields in the ACTIVE year's participation row
   function writePart(guestId, changes) {
@@ -318,6 +340,11 @@
 
   /* ---------- Helpers ---------- */
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function idNumber(id) { return parseInt(String(id || "").replace(/\D/g, ""), 10) || 0; }
+  // Highest Guest ID number ever issued (kept even when that guest is deleted)
+  function issuedMax() {
+    return (data.guests || []).reduce(function (m, r) { return Math.max(m, idNumber(r.id)); }, Math.max(1000, data.lastGuestId || 0));
+  }
   function tick() { data.seq = (data.seq || 0) + 1; return data.seq; }
   function nowIso() {
     var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
@@ -353,6 +380,7 @@
       if (v2() && table === "guestPhotos") requireConsent(copy);
       if (v2() && (SCOPED[table] || LABELLED[table])) copy.year = activeYear();
       if (v2() && table === "guests") { var s = splitGuest(copy); copy = s.rest; writePart(copy.id, s.part); }
+      if (table === "guests") data.lastGuestId = Math.max(issuedMax(), idNumber(copy.id));
       copy.touched = tick();
       data[table] = data[table] || []; data[table].unshift(copy); save();
       return table === "guests" && v2() ? decorate(clone(copy), activeYear()) : clone(copy);
@@ -363,7 +391,16 @@
       var row = (data[table] || []).filter(function (r) { return r.id === id; })[0];
       if (!row) return null;
       var c = changes;
-      if (v2() && table === "guests") { var s = splitGuest(changes); c = s.rest; writePart(id, s.part); }
+      if (v2() && table === "guests") {
+        // A year with a check-in record stays attended (only this year's check-in can be undone)
+        if (changes.attendance) {
+          attendedYears(row).forEach(function (y) {
+            var p = partRow(id, y), undoing = y === activeYear() && changes.checkIn === null;
+            if (changes.attendance.indexOf(y) === -1 && p && p.checkIn && !undoing) throw new Error("Year " + y + " has a check-in record and can't be removed.");
+          });
+        }
+        var s = splitGuest(changes); c = s.rest; writePart(id, s.part);
+      }
       if (v2() && (SCOPED[table] || LABELLED[table])) { c = clone(c); delete c.year; }   // a record never moves to another year
       for (var k in c) row[k] = c[k];
       if (!keepOrder) row.touched = tick();
@@ -372,6 +409,8 @@
     },
     remove: function (table, id) {
       if (v2()) guard();
+      // A guest with anything recorded is never deleted (deactivate instead)
+      if (table === "guests" && api.guestLinks(id).length) throw new Error("This guest has records and can't be deleted.");
       data[table] = (data[table] || []).filter(function (r) { return r.id !== id; });
       // Deleting a guest also deletes their results in every year (as before event years)
       if (v2() && table === "guests") data.participation = (data.participation || []).filter(function (p) { return p.guest !== id; });
@@ -435,8 +474,53 @@
       };
     },
     /** One guest's records in every year, newest first (guest history). */
+    /** National Days a guest attended (added years + years with a check-in), oldest first. */
+    attendedYears: function (guestId) {
+      var g = (data.guests || []).filter(function (r) { return r.id === guestId; })[0];
+      return g ? attendedYears(g) : [];
+    },
     participation: function (guestId) {
       return clone((data.participation || []).filter(function (p) { return p.guest === guestId; })).sort(function (a, b) { return b.year - a.year; });
+    },
+
+    /* ----- Game results (IT Desk): one game at a time ----- */
+    /**
+     * Add one game (won or lost) for a guest in the active year. → { ok, error }
+     * Refused when: viewing a past year, the guest is inactive or not checked in this year,
+     * or the award is collected and the user is not an administrator.
+     */
+    addGame: function (guestId, won) {
+      guard();
+      var check = gameCheck(guestId);
+      if (check.error) return { ok: false, error: check.error };
+      var p = check.part, at = nowIso();
+      data.games = data.games || [];
+      data.games.unshift({ id: api.nextId("games", "M-"), guest: guestId, year: activeYear(), won: !!won, at: at, by: api.actor, touched: tick() });
+      p.played = (p.played || 0) + 1;
+      if (won) p.won = (p.won || 0) + 1;
+      p.resultsAt = at;
+      check.guest.touched = tick();
+      save();
+      api.log("results.game_added", guestId, (won ? "Won" : "Lost") + " · " + p.won + " won of " + p.played + " played");
+      return { ok: true };
+    },
+    /** Undo one recorded game (same rules as addGame). → { ok, error } */
+    undoGame: function (gameId) {
+      guard();
+      var row = (data.games || []).filter(function (m) { return m.id === gameId; })[0];
+      if (!row || row.year !== activeYear()) return { ok: false, error: "That game is no longer recorded." };
+      var check = gameCheck(row.guest, true);
+      if (check.error) return { ok: false, error: check.error };
+      var p = check.part;
+      data.games = data.games.filter(function (m) { return m.id !== gameId; });
+      p.played = Math.max(0, (p.played || 0) - 1);
+      if (row.won) p.won = Math.max(0, (p.won || 0) - 1);
+      p.won = Math.min(p.won, p.played);
+      p.resultsAt = nowIso();
+      check.guest.touched = tick();
+      save();
+      api.log("results.game_undone", row.guest, (row.won ? "Won" : "Lost") + " game removed · " + p.won + " won of " + p.played + " played");
+      return { ok: true };
     },
 
     /* ----- Photo consent ----- */
@@ -447,10 +531,27 @@
       if (!guestId) throw new Error("No guest");
       return api.insert("consents", { id: api.nextId("consents", "C-"), guest: guestId, agreed: true, version: CONSENT_VERSION, at: nowIso() });
     },
-    /** Next free Guest ID (G-1001, G-1002 …). */
-    nextGuestId: function () {
-      var max = (data.guests || []).reduce(function (m, r) { return Math.max(m, parseInt(r.id.slice(2), 10) || 0); }, 1000);
-      return "G-" + (max + 1);
+    /** Next Guest ID (G-1001, G-1002 …). A number is never issued twice, even after a delete. */
+    nextGuestId: function () { return "G-" + (issuedMax() + 1); },
+    /**
+     * What is recorded for a guest, in any year (empty = the guest may be deleted):
+     * check-ins and results, attendance years, awards, prizes, draws, photos, consents,
+     * an approved application and family children.
+     */
+    guestLinks: function (id) {
+      var out = [];
+      function has(t, f) { return (data[t] || []).some(f); }
+      var g = (data.guests || []).filter(function (r) { return r.id === id; })[0] || {};
+      if (has("participation", function (p) { return p.guest === id && (p.checkIn || p.played > 0); })) out.push("Check-ins or game results");
+      if ((g.attendance || []).length) out.push("Attendance years");
+      if (has("participation", function (p) { return p.guest === id && p.award; })) out.push("Collected awards");
+      if (has("winners", function (w) { return w.guest === id; })) out.push("Announced prizes");
+      if (has("draws", function (d) { return d.guest === id; })) out.push("Grand prize draws");
+      if (has("guestPhotos", function (p) { return p.guest === id; })) out.push("Shared photos");
+      if (has("consents", function (c) { return c.guest === id; })) out.push("Photo consents");
+      if (has("registrations", function (r) { return (r.guestIds || []).indexOf(id) !== -1; })) out.push("An approved application");
+      if (has("guests", function (c) { return c.parent === id; })) out.push("Family children");
+      return out;
     },
     nextId: function (table, prefix) {
       var max = (data[table] || []).reduce(function (m, r) { return Math.max(m, parseInt(String(r.id).replace(/\D/g, ""), 10) || 0); }, 0);
@@ -469,6 +570,7 @@
       return row ? clone(row.value) : fallback;
     },
     setSetting: function (id, value) {
+      if (v2()) guard();                     // read-only while viewing a past year, like every other change
       data.settings = data.settings || [];
       var row = data.settings.filter(function (r) { return r.id === id; })[0];
       if (row) row.value = clone(value); else data.settings.push({ id: id, value: clone(value) });
@@ -479,6 +581,18 @@
     /** Put all the sample data back (also clears a past year being viewed). */
     reset: function () { data = fresh(); save(); api.setViewYear(null); }
   };
+
+  // Rules shared by addGame / undoGame; returns { guest, part } or { error }
+  function gameCheck(guestId, undo) {
+    var g = (data.guests || []).filter(function (r) { return r.id === guestId; })[0];
+    if (!g) return { error: "No guest with that Guest ID." };
+    if (!g.active) return { error: "This guest is inactive — results can't be recorded." };
+    var p = partRow(guestId, activeYear());
+    if (!undo && (!p || !p.checkIn)) return { error: "Check this guest in at Reception first. Results are recorded for checked-in guests only." };
+    if (!p) return { error: "That game is no longer recorded." };
+    if (p.award && !isAdmin()) return { error: "This guest already collected their award. Only an administrator can change these results." };
+    return { guest: g, part: p };
+  }
 
   // A guest photo is only saved with the uploader's own, agreed, current-version consent
   function requireConsent(row) {

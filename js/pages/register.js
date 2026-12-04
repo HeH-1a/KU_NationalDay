@@ -1,7 +1,10 @@
 /**
- * register.js — structural preview of the online registration flow.
- * Shows only the fields that apply to the chosen registration type and the
- * confirmation step. Validation and saving are added in phase 2.
+ * register.js — online registration form (phase 1: checked in the browser, not saved yet).
+ *  - Shows only the fields that apply to the chosen registration type (data-for="<types>").
+ *  - Family: every type can register their children (up to 12); "Add a child" / remove work.
+ *  - Checks before the confirmation step: university email (@ku.edu.bh) for students and staff,
+ *    password strength (8+ characters, a letter and a digit) and matching confirmation.
+ * Phase 2: the server repeats every check and saves the application as "pending".
  */
 (function () {
   "use strict";
@@ -10,6 +13,13 @@
   if (!form) return;
 
   var LABELS = { student: "Student", visitor: "Visitor", graduate: "Graduate", staff: "University staff" };
+  var MAX_CHILDREN = 12;
+  var list = form.querySelector("[data-family-list]");
+  var toggle = form.querySelector("[data-family-toggle]");
+  var addBtn = list.querySelector("button:not(.icon-btn)");
+
+  // Messages are shown by the browser, so translate them here (js/i18n/i18n.js)
+  function t(s) { return window.KUND_I18N && window.KUND_I18N.t ? window.KUND_I18N.t(s) : s; }
 
   function applyType(type) {
     form.querySelectorAll("[data-for]").forEach(function (el) {
@@ -22,24 +32,79 @@
     syncFamily();
   }
 
+  /* ---------- Family ---------- */
+  function rows() { return list.querySelectorAll(".child-row"); }
   function syncFamily() {
-    var toggle = form.querySelector("[data-family-toggle]");
-    var list = form.querySelector("[data-family-list]");
     var on = toggle && !toggle.disabled && toggle.checked;
     list.hidden = !on;
     list.querySelectorAll("input").forEach(function (input) { input.disabled = !on; });
+    renumber();
   }
+  // Keep "Child 1 … Child n" labels in order and stop at 12 children
+  function renumber() {
+    rows().forEach(function (row, i) {
+      row.querySelector("input").setAttribute("aria-label", "Child " + (i + 1) + " full name");
+      row.querySelector("button").setAttribute("aria-label", "Remove child " + (i + 1));
+    });
+    addBtn.disabled = rows().length >= MAX_CHILDREN || list.hidden;
+  }
+  function childNames() {
+    if (!toggle.checked || toggle.disabled) return [];
+    return Array.prototype.map.call(rows(), function (r) { return r.querySelector("input").value.trim(); })
+      .filter(function (n) { return n; });
+  }
+  addBtn.addEventListener("click", function () {
+    if (rows().length >= MAX_CHILDREN) return;
+    var row = rows()[0].cloneNode(true);
+    row.querySelector("input").value = "";
+    addBtn.parentNode.insertBefore(row, addBtn);
+    renumber();
+    row.querySelector("input").focus();
+  });
+  list.addEventListener("click", function (event) {
+    var b = event.target.closest(".child-row .icon-btn");
+    if (!b) return;
+    var row = b.closest(".child-row");
+    if (rows().length > 1) row.remove(); else row.querySelector("input").value = "";   // keep one row
+    renumber();
+  });
 
   form.addEventListener("change", function (event) {
     if (event.target.name === "type") applyType(event.target.value);
     if (event.target.hasAttribute("data-family-toggle")) syncFamily();
   });
 
+  /* ---------- Checks ---------- */
+  var uniEmail = form.querySelector("#reg-uni-email");
+  var pass = form.querySelector("#reg-password"), pass2 = form.querySelector("#reg-password2");
+  function check() {
+    var type = form.querySelector("input[name=type]:checked").value;
+    var uni = (type === "student" || type === "staff");
+    uniEmail.required = uni;
+    uniEmail.setCustomValidity(uni && uniEmail.value.trim() && !/@ku\.edu\.bh$/i.test(uniEmail.value.trim())
+      ? t("Use your university email ending with @ku.edu.bh.") : "");
+    var p = pass.value;
+    pass.setCustomValidity(p && !(p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p))
+      ? t("At least 8 characters, with a letter and a digit.") : "");
+    pass2.setCustomValidity(pass2.value && pass2.value !== p ? t("The passwords don't match.") : "");
+    var first = rows()[0].querySelector("input");
+    first.setCustomValidity(toggle.checked && !toggle.disabled && !childNames().length
+      ? t("Add at least one child's name, or turn off Register my family.") : "");
+  }
+  form.addEventListener("input", function (event) {
+    if (event.target === uniEmail || event.target === pass || event.target === pass2 || event.target.closest(".child-row")) check();
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    check();
+    if (!form.reportValidity()) return;
     var type = form.querySelector("input[name=type]:checked").value;
     document.querySelector("[data-signin-id]").textContent =
       type === "student" || type === "staff" ? "your university email" : "your mobile number";
+    var people = childNames().length + 1;
+    document.querySelector("[data-family-note]").hidden = people === 1;
+    document.querySelector("[data-family-size]").textContent = people + " people";
     form.hidden = true;
     document.getElementById("done-step").hidden = false;
     document.querySelectorAll("[data-flow-step]").forEach(function (step) {

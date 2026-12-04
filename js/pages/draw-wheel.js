@@ -16,9 +16,8 @@
  * Next draw: after a decision, Start spin asks window.KUND_DRAW (draw-service.js) for the next
  * winner — it never returns an already-drawn Guest ID — then spins to it.
  *
- * Guest pop-up: the moment the wheel stops, the selected guest is sent a "you won the grand
- * prize" notice (js/notices.js). Cancelling the draw (winner absent) withdraws it if the
- * guest has not opened it yet.
+ * Guest pop-up: the "you won the grand prize" notice (js/notices.js) is sent when the winner is
+ * confirmed, never when the wheel stops: a guest never sees a win that is then cancelled.
  *
  * Draw records (draw-records.js): every winner the wheel stops on is recorded as "waiting for
  * a decision" — the page then shows the waiting message with Show again, even after the
@@ -247,7 +246,6 @@
     var slot = svg.querySelector(".is-winner-slot");
     if (slot) slot.classList.add("is-winner");
     statusEl.textContent = "Winner";
-    if (window.KUND_NOTICES) window.KUND_NOTICES.send({ to: winner, type: "grand" });
     if (records) records.record(winner, wheel.getAttribute("data-winner-name") || "", drawNo);
     codeEl.hidden = false;
     nameEl.hidden = false;
@@ -275,7 +273,7 @@
     decisionBtns.forEach(function (btn) { btn.disabled = true; });
     statusEl.textContent = kind === "confirm" ? "Winner confirmed" : "Draw cancelled · winner absent";
     stage.classList.toggle("is-cancelled", kind === "cancel");
-    if (kind === "cancel" && window.KUND_NOTICES) window.KUND_NOTICES.withdraw(winner, "grand");
+    if (kind === "confirm" && window.KUND_NOTICES) window.KUND_NOTICES.send({ to: winner, type: "grand" });
     spinBtn.disabled = false;
   }
 

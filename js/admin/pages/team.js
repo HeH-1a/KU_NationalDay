@@ -77,6 +77,8 @@
       if (!strong(pass)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); return; }
       var id = "S-" + (staff.reduce(function (m, s) { return Math.max(m, parseInt(s.id.slice(2), 10) || 0); }, 0) + 1);
       DB.insert("staff", { id: id, name: name, username: username, role: role, active: active });
+      // Only the hash is kept (phase 1 sign-in still doesn't check it; phase 2: password_hash())
+      K.hashPassword(pass).then(function (hash) { DB.update("staff", id, { passwordHash: hash }, true); });
       DB.log("staff.created", username, K.ROLE[role]);
       K.toast(name + " added as " + K.ROLE[role] + ".");
     }
@@ -90,7 +92,9 @@
     var pass = passForm.querySelector("#sp-new").value;
     if (!strong(pass)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); return; }
     var who = DB.get("staff", passFor);
-    DB.log("staff.password_set", who ? who.username : "", "Signed out everywhere");
+    if (!who) return;
+    K.hashPassword(pass).then(function (hash) { DB.update("staff", who.id, { passwordHash: hash }, true); });
+    DB.log("staff.password_set", who.username, "Signed out everywhere");
     passDialog.close();
     K.toast("New password set" + (who ? " for " + who.name : "") + ".");
   });

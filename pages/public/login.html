@@ -45,10 +45,10 @@
         </div>
       </div>
 
-      <!-- Wrong password after an administrator's reset (js/session.js) -->
+      <!-- Sign-in refused: wrong password, inactive account, or a child's Guest ID (js/session.js) -->
       <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" data-login-error hidden>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg>
-        <div><p class="alert__title">The Guest ID or password is not correct.</p></div>
+        <div><p class="alert__title" data-login-error-text>The Guest ID or password is not correct.</p></div>
       </div>
 
       <!-- On success: redirect to ?next= (same-site paths only) or to My pass -->

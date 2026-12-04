@@ -5,7 +5,9 @@
  * confirm / cancel) — in the "draws" table, and shows it on the page:
  *   - Draw history (tbody[data-draw-history]), newest first.
  *   - Waiting message ([data-pending-draw]) while a drawn winner has no decision yet.
- *   - Counters: registered guests, eligible entries, winners.
+ *   - Counters: registered guests, eligible entries, winners; the entry pool card.
+ * Entry pool: active guests checked in for the event year, not family children, never drawn
+ * before this year.
  * Confirming a draw also announces "Grand prize" to the winner (Winners page).
  * Also sets the wheel's entry sample (data-entries) and already-drawn list (data-drawn).
  *
@@ -30,10 +32,15 @@
   function find(id) { return draws().filter(function (d) { return d.guest === id; })[0] || null; }
   function drawnIds() { return draws().map(function (d) { return d.guest; }); }
 
-  /** Active guests who have never been drawn — the entry pool. */
+  /**
+   * The entry pool: active guests checked in for the event year, not family children,
+   * and not drawn before this year (confirmed or cancelled).
+   */
   function pool() {
     var drawn = drawnIds();
-    return DB.all("guests").filter(function (g) { return g.active && drawn.indexOf(g.guest || g.id) === -1; });
+    return DB.all("guests").filter(function (g) {
+      return g.active && !g.parent && !!g.checkIn && drawn.indexOf(g.id) === -1;
+    });
   }
 
   function esc(s) { return K ? K.esc(s) : String(s); }
@@ -65,6 +72,14 @@
         banner.querySelector("[data-pending-name]").textContent = p.name;
         banner.querySelector("[data-pending-time]").textContent = time(p.at);
       }
+    }
+
+    // Entry pool card: count and Guest IDs (first 30)
+    var countEl = document.querySelector("[data-pool-count]"), listEl = document.querySelector("[data-pool-list]");
+    if (countEl || listEl) {
+      var ids = pool().map(function (g) { return g.id; });
+      if (countEl) countEl.textContent = ids.length;
+      if (listEl) listEl.textContent = ids.length ? ids.slice(0, 30).join(" · ") + (ids.length > 30 ? " · …" : "") : "—";
     }
 
     // The wheel's segments show a sample of the real entry pool; decided draws never appear

@@ -87,6 +87,11 @@
     <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p>4 Guest IDs will be created (the applicant and 3 children). The applicant can then sign in.</p></div></div>
     <div class="dialog__body" data-existing hidden>
       <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
+      <!-- Returning guest: approve onto the existing Guest ID instead of creating a second one (js/admin/pages/registration-detail.js) -->
+      <fieldset class="stack-sm" style="border:0;padding:0;margin:var(--s-3) 0 0">
+        <legend class="field__label">Who is this applicant?</legend>
+        <div class="stack-sm" data-link-choice></div>
+      </fieldset>
     </div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-approve>Approve</button></div>
   </dialog>

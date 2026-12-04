@@ -61,10 +61,12 @@
     main.querySelector("[data-years]").innerHTML = years.length ? years.map(function (y) {
       var p = byYear[y] || {};
       var how = p.checkIn ? "Check-in" : "Added by an administrator";
+      // A past year with a check-in record can't be removed (this year's check-in can be undone)
+      var fixed = !!p.checkIn && y !== DB.ACTIVE_YEAR;
       var extra = (p.played ? ' · <span>Results</span> <span class="tabular">' + p.won + "/" + p.played + "</span>" : "") +
         (p.award ? " · <span>Award collected</span>" : "");
       return '<li class="list-row"><div class="list-row__main"><strong>' + y + "</strong><small><span>" + how + "</span>" + extra +
-        '</small></div><button class="btn btn--ghost btn--sm" type="button" data-remove-year="' + y + '">Remove</button></li>';
+        "</small></div>" + (fixed ? "" : '<button class="btn btn--ghost btn--sm" type="button" data-remove-year="' + y + '">Remove</button>') + "</li>";
     }).join("") : '<li class="list-row"><div class="list-row__main"><small class="muted">No National Days attended yet.</small></div></li>';
 
     // Awards & draws
@@ -73,8 +75,13 @@
       : K.eligible(x)
         ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>Win rate ' + K.winRate(x) + ' · collect at the IT Desk</small></div><span class="badge badge--warn">To collect</span></li>'
         : '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + (x.played ? "Win rate " + K.winRate(x) + " · needs 75%" : "No results yet") + '</small></div><span class="badge">Not yet</span></li>';
-    var drawRow = '<li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>' +
-      (x.active ? "In the entry pool" : "Not in the entry pool (inactive)") + '</small></div><span class="badge ' + (x.active ? "badge--info" : "") + '">' + (x.active ? "Entered" : "Not entered") + "</span></li>";
+    // Same rule as the draw page (js/pages/draw-records.js)
+    var drawn = DB.all("draws").some(function (d) { return d.guest === x.id; });
+    var poolNote = !x.active ? "Not in the entry pool (inactive)" : x.parent ? "Family children are not in the draw"
+      : drawn ? "Already drawn this year" : !x.checkIn ? "Enters the draw once checked in this year" : "In the entry pool";
+    var inPool = poolNote === "In the entry pool";
+    var drawRow = '<li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>' + poolNote +
+      '</small></div><span class="badge ' + (inPool ? "badge--info" : "") + '">' + (inPool ? "Entered" : "Not entered") + "</span></li>";
     main.querySelector("[data-awards]").innerHTML = awardRow + drawRow;
 
     // Family
@@ -92,9 +99,12 @@
     // Account status
     main.querySelector("[data-toggle-active]").textContent = x.active ? "Deactivate" : "Reactivate";
     document.querySelector("#delete-title").textContent = "Delete " + x.name + " (" + x.id + ")?";
-    document.querySelector("[data-delete-kids]").textContent = kids.length
-      ? "Kept: the " + kids.length + " family " + (kids.length === 1 ? "child" : "children") + " as separate guests."
-      : "Kept: other guests are not affected.";
+    // Only a guest with nothing recorded can be deleted; the dialog says what is recorded
+    var links = DB.guestLinks(x.id);
+    document.querySelector("[data-delete-ok]").hidden = links.length > 0;
+    document.querySelector("[data-delete-blocked]").hidden = !links.length;
+    document.querySelector("[data-delete]").hidden = links.length > 0;
+    document.querySelector("[data-delete-reasons]").innerHTML = links.map(function (l) { return "<li>" + K.esc(l) + "</li>"; }).join("");
   }
 
   // Save details
@@ -157,6 +167,8 @@
   document.querySelector("[data-remove-year-confirm]").addEventListener("click", function () {
     var x = guest();
     if (!x || pendingYear == null) return;
+    var rec = DB.participation(id).filter(function (p) { return p.year === pendingYear; })[0];
+    if (rec && rec.checkIn && pendingYear !== DB.ACTIVE_YEAR) { K.close("remove-year-dialog"); K.toast("A year with a check-in record can't be removed."); return; }
     var changes = { attendance: (x.attendance || []).filter(function (y) { return y !== pendingYear; }) };
     if (pendingYear === DB.YEAR) changes.checkIn = null;
     DB.update("guests", id, changes);
@@ -186,11 +198,11 @@
     K.toast(x.active ? "Guest deactivated." : "Guest reactivated.");
   });
 
-  // Delete (children stay as separate guests)
+  // Delete: only a guest with nothing recorded (no children either); the data layer checks again
   document.querySelector("[data-delete]").addEventListener("click", function () {
     var x = guest();
     if (!x) return;
-    DB.all("guests").forEach(function (c) { if (c.parent === x.id) DB.update("guests", c.id, { parent: null }); });
+    if (DB.guestLinks(x.id).length) { K.close("delete-dialog"); render(); K.toast("This guest has records and can't be deleted. Deactivate them instead."); return; }
     DB.remove("guests", x.id);
     DB.log("guest.deleted", x.id, x.name);
     K.close("delete-dialog");

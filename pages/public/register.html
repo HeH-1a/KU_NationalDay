@@ -33,7 +33,7 @@
     <ol class="flow-steps" aria-label="Registration steps">
       <li class="is-current" data-flow-step="1"><b>1</b>Choose a type</li>
       <li data-flow-step="2"><b>2</b>Your details</li>
-      <li data-flow-step="3"><b>3</b>Submitted</li>
+      <li data-flow-step="3"><b>3</b>Application sent</li>
     </ol>
 
     <form class="form" id="register-form" novalidate>
@@ -110,7 +110,7 @@
 
             <div class="field" data-for="graduate" hidden>
               <label class="field__label" for="reg-student-id">Previous student ID<span class="req" aria-hidden="true">*</span></label>
-              <input class="input input--code" id="reg-student-id" name="studentId" maxlength="20" pattern="[A-Za-z0-9-]{4,20}" disabled>
+              <input class="input input--code" id="reg-student-id" name="studentId" maxlength="20" pattern="[A-Za-z0-9\-]{4,20}" disabled>
               <p class="field__hint">4–20 letters, digits or dashes.</p>
             </div>
 
@@ -120,8 +120,8 @@
             </div>
           </div>
 
-          <!-- Family: visitors only, up to 12 children -->
-          <fieldset class="form-section" data-for="visitor" hidden>
+          <!-- Family: every registration type, up to 12 children -->
+          <fieldset class="form-section" data-for="student visitor graduate staff">
             <legend class="form-section__title">Family</legend>
             <label class="switch"><input type="checkbox" name="family" role="switch" data-family-toggle disabled> Register my family</label>
             <div class="stack-sm" data-family-list hidden>
@@ -165,7 +165,7 @@
       <div class="card__body empty-state" style="color:inherit">
         <svg class="icon" style="color:var(--c-ok)" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>
         <h2 id="done-title">Application received — pending approval</h2>
-        <p class="muted" style="max-width:52ch">We'll review it shortly. Once approved, sign in with <strong data-signin-id>your university email</strong> and your password. Your family (<span data-family-size>1 person</span>) will receive Guest IDs at the same time.</p>
+        <p class="muted" style="max-width:52ch">We'll review it shortly. Once approved, sign in with <strong data-signin-id>your university email</strong> and your password.<span data-family-note hidden> Your family (<span data-family-size>2 people</span>) will receive Guest IDs at the same time.</span></p>
         <a class="btn btn--sea" href="login.html">Go to sign in</a>
       </div>
     </section>

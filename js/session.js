@@ -17,10 +17,13 @@
  * sign-in form [data-guest-login]; pages opened without signing in use the sample guest
  * G-1042. The form never sends the password in the page address.
  *
- * Password reset by an administrator (Reception desk): the guest's record in the phase 1 test
+ * Temporary passwords (an administrator's reset on Reception desk or Guest detail, a walk-in at
+ * Reception, a guest added by an administrator): the guest's record in the phase 1 test
  * database (localStorage "kund-db") gets a password hash and "mustChangePassword". Sign-in then
  * checks that password, and the guest must change it on Profile before using the guest pages.
- * Guests without a reset keep the phase 1 behaviour (no password check).
+ * Guests with no saved password keep the phase 1 behaviour (no password check).
+ * Inactive accounts can't sign in, and a family child's Guest ID can't sign in on its own:
+ * children sign in through their parent's account. A guest who becomes inactive is signed out.
  * Phase 2: the server checks password_hash() and keeps the "must change" flag.
  *
  * [data-year-text="… {year} …"] elements (and <title>) show the active event year
@@ -122,6 +125,14 @@
   // After an administrator's password reset, the guest must choose a new password first
   var page = location.pathname.split("/").pop();
   var me = signedIn ? findGuest(readDB(), window.KUND_SESSION.guestId) : null;
+  // Deactivated (or a child's Guest ID from an older sign-in): signed out
+  if (me && (me.active === false || me.parent)) {
+    write(false);
+    if (access === "guest") { location.replace(root + "pages/public/login.html"); return; }
+    window.KUND_SESSION = { signedIn: false, guestId: null };
+    html.classList.remove("is-guest-signed-in");
+    me = null;
+  }
   if (access === "guest" && me && me.mustChangePassword && page !== "profile.html") {
     location.replace(root + "pages/guest/profile.html");
     return;
@@ -170,11 +181,19 @@
       window.location.href = guest && guest.mustChangePassword ? root + "pages/guest/profile.html"
         : nextPage() ? root + "pages/guest/" + nextPage() : form.getAttribute("action");
     }
-    // Only a password set by an administrator's reset is checked in phase 1
+    function refuse(message) {
+      if (!error) return;
+      var text = error.querySelector("[data-login-error-text]");
+      if (text) text.textContent = message;
+      error.hidden = false;
+    }
+    if (guest && guest.active === false) { refuse("This account is not active. Please ask at the IT Desk."); return; }
+    if (guest && guest.parent) { refuse("Children sign in through their parent's account. Use the parent's Guest ID."); return; }
+    // Only a password saved by the system (a reset, walk-in or added guest) is checked in phase 1
     if (!guest || !guest.passwordHash) { signIn(); return; }
     checkPassword((form.querySelector("[name=password]") || {}).value || "", guest.passwordHash).then(function (ok) {
       if (ok) { signIn(); return; }
-      if (error) error.hidden = false;
+      refuse("The Guest ID or password is not correct.");
       var pw = form.querySelector("[name=password]");
       if (pw) { pw.value = ""; pw.focus(); }
     });

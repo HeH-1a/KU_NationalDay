@@ -36,8 +36,10 @@ if (preg_match($blocked, $path) || preg_match('#/\.[^/]+#', $path)) {
 
 $file = realpath($root . $path);
 
-// Missing file, or a path that escapes the project folder
-if ($file === false || strpos($file, $root) !== 0 || !is_file($file)) {
+// Missing file, or a path that escapes the project folder.
+// Inside the project folder only: "C:\site" must not match "C:\site-other\..."
+$inside = $file !== false && ($file === $root || strpos($file, $root . DIRECTORY_SEPARATOR) === 0);
+if (!$inside || !is_file($file)) {
     http_response_code(404);
     $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
     if ($ext === '' || $ext === 'html') {

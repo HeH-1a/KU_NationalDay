@@ -99,7 +99,7 @@
     var x = DB.get("guests", current);
     if (!x || x.checkIn || !x.active) return;
     var years = (x.attendance || []).indexOf(DB.YEAR) === -1 ? (x.attendance || []).concat(DB.YEAR) : x.attendance;
-    DB.update("guests", x.id, { checkIn: { at: DB.now(), by: "Reception" }, attendance: years });
+    DB.update("guests", x.id, { checkIn: { at: DB.now(), by: DB.actor }, attendance: years });
     DB.log("guest.checked_in", x.id, x.name);
     showCard(DB.get("guests", x.id));
     renderRecent();
@@ -174,6 +174,9 @@
   walkin.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!walkin.reportValidity()) return;
+    // Same mobile or email as an existing guest: ask once before creating a second Guest ID
+    var wPhone = walkin.querySelector("#w-phone").value.trim(), wEmail = walkin.querySelector("#w-email").value.trim();
+    if (!K.confirmNew(walkin, K.sameContact(DB.all("guests"), wPhone, wEmail), wPhone + "|" + wEmail)) return;
     var id = DB.nextGuestId(), pass = K.tempPassword();
     var checkIn = walkin.querySelector("input[type=checkbox]").checked;
     var name = walkin.querySelector("#w-name").value.trim();
@@ -181,10 +184,11 @@
       id: id, name: name, category: walkin.querySelector("#w-category").value,
       phone: walkin.querySelector("#w-phone").value.trim(), email: walkin.querySelector("#w-email").value.trim(),
       notes: walkin.querySelector("#w-notes").value.trim(), parent: null, source: "reception", active: true,
-      attendance: checkIn ? [DB.YEAR] : [], checkIn: checkIn ? { at: DB.now(), by: "Reception" } : null,
+      attendance: checkIn ? [DB.YEAR] : [], checkIn: checkIn ? { at: DB.now(), by: DB.actor } : null,
       played: 0, won: 0, award: null, created: DB.now()
     });
     DB.log("guest.created", id, "Walk-in registered" + (checkIn ? " and checked in" : ""));
+    savePassword(id, pass);
     created.hidden = false;
     created.querySelector("[data-created-badge]").hidden = !checkIn;
     created.querySelector("[data-created-name]").textContent = name;
@@ -199,6 +203,13 @@
     created.hidden = true;
     walkin.querySelector("#w-name").focus();
   });
+
+  // The password shown once is saved as a hash; the guest must change it after signing in
+  function savePassword(guestId, pass) {
+    K.hashPassword(pass).then(function (hash) {
+      DB.update("guests", guestId, { passwordHash: hash, mustChangePassword: true }, true);
+    }, function () { K.toast("The password couldn't be saved. Reset it from the guest's record."); });
+  }
 
   // Most recent 8 guests (registered or checked in)
   function renderRecent() {

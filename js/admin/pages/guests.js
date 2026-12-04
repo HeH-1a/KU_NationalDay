@@ -55,6 +55,9 @@
   addForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!addForm.reportValidity()) return;
+    // Same mobile or email as an existing guest: ask once before creating a second Guest ID
+    var gPhone = addForm.querySelector("#g-phone").value.trim(), gEmail = addForm.querySelector("#g-email").value.trim();
+    if (!K.confirmNew(addForm, K.sameContact(DB.all("guests"), gPhone, gEmail), gPhone + "|" + gEmail)) return;
     var id = DB.nextGuestId(), pass = K.tempPassword();
     var checkIn = addForm.querySelector("input[type=checkbox]").checked;
     var name = addForm.querySelector("#g-name").value.trim();
@@ -66,6 +69,10 @@
       played: 0, won: 0, award: null, created: DB.now()
     });
     DB.log("guest.created", id, name + (checkIn ? " · checked in" : ""));
+    // The password shown once is saved as a hash; the guest must change it after signing in
+    K.hashPassword(pass).then(function (hash) {
+      DB.update("guests", id, { passwordHash: hash, mustChangePassword: true }, true);
+    }, function () { K.toast("The password couldn't be saved. Reset it from the guest's record."); });
     K.close("add-guest-dialog");
     addForm.reset();
     var done = document.getElementById("guest-created-dialog");

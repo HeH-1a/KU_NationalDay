@@ -1,5 +1,6 @@
-/** IT Desk — find & select a guest, record results, results table (phase 1: test database).
- *  The live win-rate preview and the guest's award pop-up stay in js/pages/it-desk.js. */
+/** IT Desk — find & select a guest, record games one at a time, results table (phase 1: test database).
+ *  Each game is added with DB.addGame / removed with DB.undoGame, so two desks never overwrite
+ *  each other's totals. The win-rate display is in js/pages/it-desk.js (KUND_ITDESK.show). */
 (function () {
   "use strict";
   var DB = window.KUND_DB, K = window.KUND_KIT;
@@ -8,51 +9,106 @@
   var findForm = document.querySelector("[data-find-form]");
   var matches = document.querySelector("[data-matches]");
   var recorder = document.getElementById("recorder");
-  var played = recorder.querySelector("#played"), won = recorder.querySelector("#won");
+  var gameList = recorder.querySelector("[data-game-list]");
+  var addButtons = recorder.querySelectorAll("[data-add-game]");
   var chips = document.querySelectorAll("nav.chips .chip");
   var tableSearch = document.querySelector('[aria-labelledby="records-title"] input[type="search"]');
   var filter = "all";
-  var selected = K.param("id") || "G-1042";
-
-  function select(id) {
-    var x = DB.get("guests", id);
-    if (!x) return;
-    selected = id;
-    recorder.setAttribute("data-guest", id);              // used by the award pop-up (js/pages/it-desk.js)
-    var head = document.querySelector("[data-selected]");
-    head.innerHTML = "<strong>" + K.esc(x.name) + '</strong><span class="code-tag">' + x.id + "</span>";
-    played.value = x.played; won.value = x.won;
-    played.dispatchEvent(new Event("input", { bubbles: true })); // refresh the live preview
-    // Award lock: once the award is collected, only an administrator can change the results
-    var locked = isLocked(x);
-    recorder.toggleAttribute("data-locked", locked);        // js/pages/it-desk.js keeps Save disabled
-    recorder.querySelectorAll("[data-stepper] input, [data-stepper] button").forEach(function (el) { el.disabled = locked; });
-    var note = document.querySelector("[data-lock-note]");
-    note.textContent = !x.active ? "This guest is inactive — results can't be recorded."
-      : locked ? "This guest already collected their award. Only an administrator can change these results."
-      : x.award ? "This guest already collected their award. As an administrator, you can still change the results."
-      : "Once the award is collected, only an administrator can change this guest's results.";
-    recorder.querySelector("[data-save]").disabled = !x.active || locked;
-  }
+  var selected = "";
+  var busy = false;
 
   // Not signed in = Event Administrator in phase 1 (same rule as the test database)
   function isAdmin() {
     var me = window.KUND_STAFF && window.KUND_STAFF.current;
     return !me || me.role === "admin";
   }
-  function isLocked(x) { return !!(x && x.award) && !isAdmin(); }
+  function readOnly() { return !!(DB.readOnly && DB.readOnly()); }
+  function show(played, won) { return window.KUND_ITDESK ? window.KUND_ITDESK.show(played, won) : K.eligible({ played: played, won: won }); }
 
-  // Checked again when saving (the award may have been collected at another desk meanwhile).
-  // Runs before every other submit handler, so a refused save sends no award pop-up either.
-  document.addEventListener("submit", function (event) {
-    if (event.target !== recorder) return;
-    var x = DB.get("guests", selected);
-    if (!isLocked(x)) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    select(x.id);
-    K.toast("This guest already collected their award. Only an administrator can change these results.");
-  }, true);
+  // Why games can't be added for this guest right now ("" = they can)
+  function blockedReason(x) {
+    if (!x) return "Find a guest to record their games.";
+    if (readOnly()) return "You're viewing a past event. Its records can't be changed.";
+    if (!x.active) return "This guest is inactive — results can't be recorded.";
+    if (x.award && !isAdmin()) return "This guest already collected their award. Only an administrator can change these results.";
+    if (!x.checkIn) return "Check this guest in at Reception first. Results are recorded for checked-in guests only.";
+    return "";
+  }
+
+  function select(id) {
+    var x = id ? DB.get("guests", id) : null;
+    selected = x ? x.id : "";
+    recorder.setAttribute("data-guest", selected);
+    var head = document.querySelector("[data-selected]");
+    head.innerHTML = x ? "<strong>" + K.esc(x.name) + '</strong><span class="code-tag">' + x.id + "</span>"
+      : '<span class="muted">No guest selected</span>';
+    show(x ? x.played : 0, x ? x.won : 0);
+
+    var reason = blockedReason(x);
+    addButtons.forEach(function (b) { b.disabled = !!reason || busy; });
+    var note = document.querySelector("[data-lock-note]");
+    note.textContent = reason || (x.award
+      ? "This guest already collected their award. As an administrator, you can still change the results."
+      : "Once the award is collected, only an administrator can change this guest's results.");
+    renderGames(x);
+  }
+
+  // This guest's games in the year being viewed, newest first, each with Undo
+  function renderGames(x) {
+    if (!x) { gameList.innerHTML = ""; return; }
+    var games = DB.all("games").filter(function (m) { return m.guest === x.id; })
+      .sort(function (a, b) { return (b.touched || 0) - (a.touched || 0); });
+    // Locked, inactive or a past year: no Undo. Not checked in still allows Undo of a wrong entry.
+    var canUndo = !readOnly() && x.active && !(x.award && !isAdmin());
+    var rows = games.map(function (m) {
+      return '<li class="list-row"><div class="list-row__main"><strong>' +
+        (m.won ? '<span class="badge badge--ok">Won</span>' : '<span class="badge">Lost</span>') +
+        '</strong><small><span class="tabular">' + K.esc(K.when(m.at)) + "</span> · <span>" + K.esc(m.by || "") + "</span></small></div>" +
+        (canUndo ? '<button class="btn btn--ghost btn--sm" type="button" data-undo-game="' + K.esc(m.id) + '">Undo</button>' : "") + "</li>";
+    });
+    var earlier = Math.max(0, (x.played || 0) - games.length);
+    if (earlier) {
+      rows.push('<li class="list-row"><div class="list-row__main"><small class="muted"><span>Recorded earlier as totals (no game-by-game history):</span> <span class="tabular">' +
+        earlier + "</span></small></div></li>");
+    }
+    gameList.innerHTML = rows.length ? rows.join("")
+      : '<li class="list-row"><div class="list-row__main"><small class="muted">No games recorded this year.</small></div></li>';
+  }
+
+  // After every change: refresh, and send or withdraw the guest's award pop-up
+  function afterChange(id, message) {
+    var y = DB.get("guests", id);
+    var qualifies = y && K.eligible(y);
+    if (window.KUND_NOTICES && y) {
+      if (qualifies) window.KUND_NOTICES.send({ to: y.id, type: "award" });
+      else window.KUND_NOTICES.withdraw(y.id, "award");
+    }
+    select(id);
+    renderTable();
+    K.toast(qualifies && !y.award ? message.replace(".", " — this guest qualifies for an award.") : message);
+  }
+
+  // Add one game (won or lost)
+  addButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (busy || !selected) return;
+      busy = true;                                         // one click = one game
+      var won = b.getAttribute("data-add-game") === "win";
+      var res = DB.addGame(selected, won);
+      busy = false;
+      if (!res.ok) { select(selected); K.toast(res.error); return; }
+      afterChange(selected, won ? "Won game recorded." : "Lost game recorded.");
+    });
+  });
+
+  // Undo one game
+  gameList.addEventListener("click", function (event) {
+    var b = event.target.closest("[data-undo-game]");
+    if (!b || busy) return;
+    var res = DB.undoGame(b.getAttribute("data-undo-game"));
+    if (!res.ok) { select(selected); K.toast(res.error); return; }
+    afterChange(selected, "Game removed.");
+  });
 
   // Find: an exact Guest ID selects the guest; otherwise up to 8 matches are listed
   findForm.addEventListener("submit", function (event) {
@@ -74,21 +130,6 @@
   matches.addEventListener("click", function (event) {
     var b = event.target.closest("[data-select]");
     if (b) { select(b.getAttribute("data-select")); recorder.scrollIntoView({ behavior: "smooth", block: "center" }); }
-  });
-
-  // Save results
-  recorder.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var x = DB.get("guests", selected);
-    if (!x || !x.active) return;
-    var p = Math.max(0, parseInt(played.value, 10) || 0), w = Math.max(0, parseInt(won.value, 10) || 0);
-    if (w > p) return;
-    var had = !!x.played;
-    DB.update("guests", x.id, { played: p, won: w, resultsAt: DB.now() });
-    DB.log(had ? "results.updated" : "results.recorded", x.id, w + " won of " + p + " played");
-    var y = DB.get("guests", x.id);
-    renderTable();
-    K.toast("Results saved for " + x.name + (K.eligible(y) && !y.award ? " — qualifies for an award." : "."));
   });
 
   // Recorded results table
@@ -123,6 +164,7 @@
   tableSearch.addEventListener("input", renderTable);
 
   matches.innerHTML = ""; matches.hidden = true;
-  select(DB.get("guests", selected) ? selected : "G-1042");
+  var start = K.param("id");
+  select(start && DB.get("guests", start) ? start : DB.get("guests", "G-1042") ? "G-1042" : "");
   renderTable();
 })();

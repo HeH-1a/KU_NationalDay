@@ -77,14 +77,15 @@
           <aside class="card" aria-labelledby="pool-title">
             <div class="card__header"><h2 class="card__title" id="pool-title">Entry pool</h2></div>
             <div class="card__body stack">
-              <fieldset class="stack-sm">
-                <legend class="field__label" style="margin-bottom:var(--s-2)">Who can be drawn</legend>
-                <label class="choice"><input type="radio" name="pool" value="all" checked><span class="choice__title">All registered guests</span><span class="choice__text">483 entries, including family children</span></label>
-                <label class="choice"><input type="radio" name="pool" value="checked-in"><span class="choice__title">Checked in this year only</span><span class="choice__text">309 entries</span></label>
-              </fieldset>
+              <!-- The rule is fixed: active guests checked in for the active event year; family children
+                   and guests already drawn this year are not entered (js/pages/draw-records.js) -->
               <div class="stack-sm">
-                <p class="field__label">Entries (by Guest ID)</p>
-                <p class="mono small muted" style="line-height:2">G-1001 · G-1002 · G-1003 · G-1004 · G-1005 · G-1006 · G-1007 · G-1008 · G-1010 · …</p>
+                <p class="field__label">Who can be drawn</p>
+                <p>Guests checked in this year. Family children, inactive guests and Guest IDs already drawn this year are not entered.</p>
+              </div>
+              <div class="stack-sm">
+                <p class="field__label"><span>Entries (by Guest ID)</span> · <span class="tabular" data-pool-count>0</span></p>
+                <p class="mono small muted" style="line-height:2" data-pool-list translate="no"></p>
               </div>
             </div>
           </aside>

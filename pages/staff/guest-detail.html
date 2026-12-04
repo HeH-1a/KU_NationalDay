@@ -101,7 +101,7 @@
         <section class="card" aria-labelledby="danger-title" style="border-color:var(--c-flag-100)">
           <div class="card__header"><h2 class="card__title" id="danger-title">Account status</h2></div>
           <div class="card__body cluster cluster--between">
-            <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results, win or be drawn. Deleting also removes their results, attendance and awards.</p>
+            <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results, win or be drawn. A guest can only be deleted while nothing is recorded for them, and their Guest ID is never given to anyone else.</p>
             <div class="cluster">
               <button class="btn btn--outline" type="button" data-toggle-active>Deactivate</button>
               <button class="btn btn--danger" type="button" data-dialog-open="delete-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Delete guest</button>
@@ -129,12 +129,17 @@
   </dialog>
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog__header"><div><h2 id="delete-title">Delete Maryam Yusuf (G-1042)?</h2><p>This can't be undone.</p></div></div>
-    <div class="dialog__body">
+    <!-- Only a guest with nothing recorded can be deleted (KUND_DB.guestLinks); otherwise deactivate -->
+    <div class="dialog__body" data-delete-ok>
       <ul class="consequences">
-        <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Deleted: the guest, their game results, attendance, awards and photo submissions.</li>
-        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Kept: past grand-prize draw records (name snapshot) and the activity log.</li>
-        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg><span data-delete-kids>Kept: the 2 family children as separate guests.</span></li>
+        <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Deleted: the guest's account. Nothing else is recorded for them.</li>
+        <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Kept: the activity log. The Guest ID is never given to anyone else.</li>
       </ul>
+    </div>
+    <div class="dialog__body stack-sm" data-delete-blocked hidden>
+      <p>This guest can't be deleted because these are recorded for them:</p>
+      <ul class="consent-list" data-delete-reasons></ul>
+      <p class="small muted">Deactivate them instead: their records stay, and they can't sign in, check in, record results or be drawn.</p>
     </div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete>Delete guest</button></div>
   </dialog>

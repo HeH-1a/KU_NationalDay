@@ -7,6 +7,12 @@
   var search = document.querySelector('.card__body input[type="search"]');
   var pending = null; // Guest ID in the open dialog
 
+  // Undoing a collection is for administrators only (not signed in = Event Administrator in phase 1)
+  function isAdmin() {
+    var me = window.KUND_STAFF && window.KUND_STAFF.current;
+    return !me || me.role === "admin";
+  }
+
   function row(x, right) {
     return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" +
       right.sub + "</small></div>" + right.action + "</li>";
@@ -15,9 +21,10 @@
 
   function render() {
     var q = (search.value || "").trim().toLowerCase();
-    var eligible = DB.all("guests").filter(function (x) { return x.active && K.eligible(x); })
-      .sort(function (a, b) { return a.id < b.id ? -1 : 1; });
-    var collected = eligible.filter(function (x) { return x.award; });
+    var guests = DB.all("guests").sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+    var eligible = guests.filter(function (x) { return x.active && K.eligible(x); });
+    // Every collected award is listed, even if an administrator later lowered the results
+    var collected = guests.filter(function (x) { return x.award; });
     var toCollect = eligible.filter(function (x) { return !x.award; });
 
     var stats = document.querySelectorAll(".stat-grid .stat__value");
@@ -34,7 +41,7 @@
 
     document.querySelector("#panel-collected ul").innerHTML = collected.filter(match).map(function (x) {
       return row(x, { sub: "Collected " + K.esc(K.time(x.award.at)) + " · by " + K.esc(x.award.by),
-        action: '<button class="btn btn--danger btn--sm" type="button" data-undo="' + x.id + '">Undo</button>' });
+        action: isAdmin() ? '<button class="btn btn--danger btn--sm" type="button" data-undo="' + x.id + '">Undo</button>' : "" });
     }).join("") || empty(q ? "No guests match." : "No awards collected yet.");
 
     document.querySelector("#panel-eligible ul").innerHTML = eligible.filter(match).map(function (x) {
@@ -51,7 +58,7 @@
         x.name + " · " + x.id + " · " + K.winRate(x) + ". If another desk already marked this guest, you'll be told and nothing changes.";
       K.open("collect-dialog");
     }
-    if (u) {
+    if (u && isAdmin()) {
       pending = u.getAttribute("data-undo");
       var y = DB.get("guests", pending);
       document.querySelector("#undo-dialog .dialog__header p").textContent =
@@ -66,6 +73,7 @@
     if (!x) return;
     if (x.award) { K.toast(x.name + " already collected an award (" + K.time(x.award.at) + ", " + x.award.by + ")."); render(); return; }
     if (!K.eligible(x)) { K.toast(x.name + " doesn't qualify (needs 75%)."); return; }
+    if (!x.active) { K.toast("This guest is inactive — the award can't be collected."); render(); return; }
     DB.update("guests", x.id, { award: { at: DB.now(), by: DB.actor } });
     DB.log("award.collected", x.id, x.name);
     render();
@@ -75,7 +83,7 @@
   document.querySelector("[data-undo-confirm]").addEventListener("click", function () {
     var x = DB.get("guests", pending);
     K.close("undo-dialog");
-    if (!x || !x.award) return;
+    if (!x || !x.award || !isAdmin()) return;
     DB.update("guests", x.id, { award: null });
     DB.log("award.undone", x.id, x.name);
     render();

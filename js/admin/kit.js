@@ -72,6 +72,45 @@
       return /\d/.test(out) ? out : out.slice(0, 7) + "7";
     },
     toast: function (msg) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg); },
+    /**
+     * Guests (account holders) with the same email, or the same mobile number (last 8 digits).
+     * Used before creating a Guest ID: a returning guest must keep their permanent Guest ID.
+     */
+    sameContact: function (guests, phone, email) {
+      var e = String(email || "").trim().toLowerCase(), p = String(phone || "").replace(/\D/g, "").slice(-8);
+      return (guests || []).filter(function (g) {
+        if (g.parent) return false;
+        return (e && (g.email || "").toLowerCase() === e) || (p.length === 8 && (g.phone || "").replace(/\D/g, "").slice(-8) === p);
+      });
+    },
+    /**
+     * Ask once before creating a second Guest ID for someone who may already have one: the first
+     * submit shows the matching guests in the form; submitting again with the same details goes
+     * ahead. Returns true when the form may create the guest.
+     */
+    confirmNew: function (form, matches, key) {
+      var box = form.querySelector("[data-same-contact]");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "alert alert--warn";
+        box.setAttribute("data-same-contact", "");
+        box.setAttribute("role", "alert");
+        var at = form.querySelector(".form-actions"), body = form.querySelector(".dialog__body");
+        if (at) at.parentNode.insertBefore(box, at); else (body || form).appendChild(box);
+      }
+      if (!matches.length || form.getAttribute("data-same-ok") === key) {
+        box.hidden = true;
+        form.removeAttribute("data-same-ok");
+        return true;
+      }
+      form.setAttribute("data-same-ok", key);
+      box.hidden = false;
+      box.innerHTML = '<svg class="icon" aria-hidden="true"><use href="' + root + 'assets/icons/icons.svg#info"/></svg><div>' +
+        '<p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> ' +
+        matches.map(function (g) { return '<span class="code-tag">' + g.id + "</span> " + kit.esc(g.name); }).join(", ") + "</p>" +
+        "<p>Guest IDs are permanent: use the existing Guest ID if it is the same person. If it is a different person, submit again to create a new Guest ID.</p></div>";
+      return false;
+    },
     /** Award rule: played > 0 and won × 100 ≥ 75 × played. */
     eligible: function (guest) { return guest.played > 0 && guest.won * 100 >= 75 * guest.played; },
     winRate: function (guest) { return guest.played > 0 ? Math.round((guest.won / guest.played) * 1000) / 10 + "%" : "—"; },
