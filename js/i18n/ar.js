@@ -635,6 +635,8 @@ window.KUND_AR = {
   "Below 75% — does not qualify yet": "أقل من 75% — غير مؤهَّل بعد",
   "Games won can't be more than games played.": "لا يمكن أن تزيد الألعاب الفائزة عن الألعاب الملعوبة.",
   "Once the award is collected, only an administrator can change this guest's results.": "بعد استلام الجائزة، لا يمكن تعديل نتائج هذا الضيف إلا من قِبل مدير.",
+  "This guest already collected their award. Only an administrator can change these results.": "استلم هذا الضيف جائزته بالفعل. لا يمكن تعديل هذه النتائج إلا من قِبل مدير.",
+  "This guest already collected their award. As an administrator, you can still change the results.": "استلم هذا الضيف جائزته بالفعل. بصفتك مديرًا، لا يزال بإمكانك تعديل النتائج.",
   "Save results": "حفظ النتائج",
   "Preview only — results are saved in the next phase.": "معاينة فقط — يُفعَّل حفظ النتائج في المرحلة القادمة.",
   "Recorded results": "النتائج المسجَّلة",

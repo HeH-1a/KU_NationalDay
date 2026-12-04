@@ -23,12 +23,36 @@
     head.innerHTML = "<strong>" + K.esc(x.name) + '</strong><span class="code-tag">' + x.id + "</span>";
     played.value = x.played; won.value = x.won;
     played.dispatchEvent(new Event("input", { bubbles: true })); // refresh the live preview
+    // Award lock: once the award is collected, only an administrator can change the results
+    var locked = isLocked(x);
+    recorder.toggleAttribute("data-locked", locked);        // js/pages/it-desk.js keeps Save disabled
+    recorder.querySelectorAll("[data-stepper] input, [data-stepper] button").forEach(function (el) { el.disabled = locked; });
     var note = document.querySelector("[data-lock-note]");
     note.textContent = !x.active ? "This guest is inactive — results can't be recorded."
-      : x.award ? "This guest already collected their award (" + K.time(x.award.at) + "). As an administrator you can still change the results."
+      : locked ? "This guest already collected their award. Only an administrator can change these results."
+      : x.award ? "This guest already collected their award. As an administrator, you can still change the results."
       : "Once the award is collected, only an administrator can change this guest's results.";
-    recorder.querySelector("[data-save]").disabled = !x.active;
+    recorder.querySelector("[data-save]").disabled = !x.active || locked;
   }
+
+  // Not signed in = Event Administrator in phase 1 (same rule as the test database)
+  function isAdmin() {
+    var me = window.KUND_STAFF && window.KUND_STAFF.current;
+    return !me || me.role === "admin";
+  }
+  function isLocked(x) { return !!(x && x.award) && !isAdmin(); }
+
+  // Checked again when saving (the award may have been collected at another desk meanwhile).
+  // Runs before every other submit handler, so a refused save sends no award pop-up either.
+  document.addEventListener("submit", function (event) {
+    if (event.target !== recorder) return;
+    var x = DB.get("guests", selected);
+    if (!isLocked(x)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    select(x.id);
+    K.toast("This guest already collected their award. Only an administrator can change these results.");
+  }, true);
 
   // Find: an exact Guest ID selects the guest; otherwise up to 8 matches are listed
   findForm.addEventListener("submit", function (event) {

@@ -37,7 +37,8 @@
       : '<span class="badge">Below 75% — does not qualify yet</span>';
     form.querySelector("[data-won-error]").hidden = !invalid;
     won.setAttribute("aria-invalid", String(invalid));
-    form.querySelector("[data-save]").disabled = invalid;
+    // data-locked: award collected, results locked for this user (js/admin/pages/it-desk.js)
+    form.querySelector("[data-save]").disabled = invalid || form.hasAttribute("data-locked");
   }
 
   form.addEventListener("input", update);
