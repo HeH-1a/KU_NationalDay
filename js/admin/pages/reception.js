@@ -11,18 +11,47 @@
   var current = null; // Guest ID shown in the lookup card
   var SOURCE = { online: "Registered online", reception: "Registered at reception", admin: "Added by an administrator" };
 
+  // Every guest that matches: an exact Guest ID or email is one guest; a name or part of a
+  // mobile number can match several, and the desk then chooses (never the first one silently)
   function find(text) {
     var t = String(text || "").trim();
-    if (!t) return null;
+    if (!t) return [];
     var all = DB.all("guests");
     var id = K.normaliseGuestId(t);
-    if (id) return all.filter(function (x) { return x.id === id; })[0] || null;
+    if (id) {
+      var exact = all.filter(function (x) { return x.id === id; });
+      // Digits only and no such Guest ID ("33551020"): search mobile numbers instead
+      if (exact.length || !/^\d+$/.test(t)) return exact;
+    }
     var low = t.toLowerCase(), digits = t.replace(/\D/g, "");
+    var byEmail = all.filter(function (x) { return x.email && x.email.toLowerCase() === low; });
+    if (byEmail.length) return byEmail;
     return all.filter(function (x) {
-      return x.name.toLowerCase().indexOf(low) !== -1 || (digits.length >= 4 && (x.phone || "").replace(/\D/g, "").indexOf(digits) !== -1) ||
-        (x.email && x.email.toLowerCase() === low);
-    })[0] || null;
+      return x.name.toLowerCase().indexOf(low) !== -1 || (digits.length >= 4 && (x.phone || "").replace(/\D/g, "").indexOf(digits) !== -1);
+    }).sort(function (a, b) { return a.id < b.id ? -1 : 1; });
   }
+
+  // Several matches: list them (up to 8) so the right guest is chosen before checking in
+  var MAX_MATCHES = 8;
+  function showMatches(list) {
+    current = null;
+    card.hidden = false;
+    card.innerHTML = '<div class="card__body stack-sm"><p><strong>More than one guest matches. Choose the right one before checking in.</strong></p>' +
+      '<ul class="list-plain">' + list.slice(0, MAX_MATCHES).map(function (x) {
+        var who = x.parent ? '<span>Child of</span> <span class="code-tag">' + x.parent + "</span>"
+          : "<span>" + K.esc(K.category(x.category)) + "</span>" + (x.phone ? ' · <span class="ltr">' + K.esc(x.phone) + "</span>" : "");
+        var badge = !x.active ? '<span class="badge badge--danger">Inactive</span>'
+          : x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not checked in</span>';
+        return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" + who +
+          "</small></div>" + badge + '<button class="btn btn--outline btn--sm" type="button" data-pick="' + x.id + '">Select</button></li>';
+      }).join("") + "</ul>" +
+      (list.length > MAX_MATCHES ? '<p class="small muted">Showing the first 8. Type more of the name, or the Guest ID.</p>' : "") +
+      "</div>";
+  }
+  card.addEventListener("click", function (event) {
+    var b = event.target.closest("[data-pick]");
+    if (b) showCard(DB.get("guests", b.getAttribute("data-pick")));
+  });
 
   function showCard(x, searched) {
     card.hidden = false;
@@ -60,7 +89,9 @@
     event.preventDefault();
     var text = findForm.querySelector("#checkin-code").value;
     if (!text.trim()) return;
-    showCard(find(text), text);
+    var list = find(text);
+    if (list.length > 1) showMatches(list);
+    else showCard(list[0] || null, text);
   });
 
   card.addEventListener("click", function (event) {
