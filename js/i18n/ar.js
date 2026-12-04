@@ -1380,4 +1380,9 @@ window.KUND_AR = {
   "Register family members": "تسجيل أفراد العائلة",
   "Add each family member's full name (up to 12). Each one gets their own Guest ID and signs in through this guest's account.": "أضف الاسم الكامل لكل فرد من العائلة (حتى 12). يحصل كل فرد على رقم ضيف خاص به ويسجّل الدخول عبر حساب هذا الضيف.",
   "Add at least one family member's name, or turn off Register family members.": "أضف اسم فرد واحد على الأقل من العائلة، أو أوقف خيار «تسجيل أفراد العائلة».",
+
+  /* ===================== Reception: family member of an inactive account holder ===================== */
+  "Account holder inactive": "صاحب الحساب غير نشط",
+  "The account holder is inactive, so this family member can't be checked in. An administrator can reactivate the account holder:": "صاحب الحساب غير نشط، لذلك لا يمكن تسجيل حضور فرد العائلة هذا. يمكن للمسؤول إعادة تفعيل صاحب الحساب:",
+  "The account holder is inactive, so this family member can't be checked in.": "صاحب الحساب غير نشط، لذلك لا يمكن تسجيل حضور فرد العائلة هذا.",
 };
