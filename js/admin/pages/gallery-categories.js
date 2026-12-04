@@ -22,7 +22,7 @@
     var none = DB.all("photos").filter(function (p) { return !p.category; }).length;
     var alert = document.querySelector("[data-no-category-alert]");
     alert.hidden = !none;
-    alert.querySelector(".alert__title").textContent = none + (none === 1 ? " photo has" : " photos have") + " no category";
+    alert.querySelector(".alert__title").innerHTML = K.count("Photos with no category:", none);
   }
 
   document.addEventListener("click", function (event) {
@@ -41,10 +41,10 @@
       deleting = d.getAttribute("data-delete");
       var x = DB.get("categories", deleting), n = count(deleting);
       var dlg = K.open("delete-category-dialog");
-      dlg.querySelector("#delete-category-title").textContent = "Delete the category “" + x.nameEn + "”?";
+      dlg.querySelector("#delete-category-title").innerHTML = "<span>Delete this category?</span> “" + K.esc(x.nameEn) + "”";
       var items = dlg.querySelectorAll(".consequences li span");
-      items[0].innerHTML = "<strong>Deleted:</strong> the category “" + K.esc(x.nameEn) + "”.";
-      items[1].innerHTML = n ? "<strong>Kept:</strong> its " + n + (n === 1 ? " photo" : " photos") + ", in their current albums." : "<strong>Kept:</strong> no photos use this category.";
+      items[0].innerHTML = "<strong>Deleted:</strong> <span>the category</span> “" + K.esc(x.nameEn) + "”.";
+      items[1].innerHTML = n ? "<strong>Kept:</strong> " + K.count("its photos, in their current albums:", n) : "<strong>Kept:</strong> no photos use this category.";
     }
   });
 
@@ -81,7 +81,7 @@
     DB.remove("categories", c.id);
     DB.log("category.deleted", c.id, c.nameEn + " · " + n + " photo" + (n === 1 ? "" : "s") + " kept without a category");
     render();
-    K.toast("Category deleted. " + n + (n === 1 ? " photo was" : " photos were") + " kept without a category.");
+    K.toast("Category deleted. Photos kept without a category:", n);
   });
 
   render();

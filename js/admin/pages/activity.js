@@ -32,5 +32,5 @@
     return '<tr><td class="small nowrap">' + K.esc(K.when(a.at)) + "</td><td" + (a.actor === "System" ? ' class="muted"' : "") + ">" + K.esc(a.actor) +
       '</td><td><span class="code-tag">' + K.esc(a.action) + '</span></td><td class="small">' + K.esc([a.target, a.detail].filter(Boolean).join(" · ")) + "</td></tr>";
   }).join("") : '<tr><td colspan="4" class="muted" style="text-align:center;padding:var(--s-6)">No activity recorded' + (filter ? " for this action" : "") + ".</td></tr>";
-  document.querySelector(".pagination").innerHTML = "<span>Showing " + rows.length + " of " + log.length + " entries</span>";
+  document.querySelector(".pagination").innerHTML = K.count("Entries shown:", rows.length + " / " + log.length);
 })();

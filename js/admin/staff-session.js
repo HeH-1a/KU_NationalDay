@@ -157,7 +157,6 @@
       if (!b[1]) { if (count) count.remove(); return; }
       if (!count) { count = document.createElement("span"); count.className = "staff-nav__count"; link.appendChild(count); }
       count.textContent = b[1];
-      count.setAttribute("aria-label", b[1] + " pending");
     });
   }
   window.KUND_STAFF.refreshBadges = badges;

@@ -2,7 +2,8 @@
  * register.js — online registration form (phase 1: checked in the browser, not saved yet).
  *  - Shows only the fields that apply to the chosen registration type (data-for="<types>").
  *  - Family: every type can register family members (up to 12); "Add a family member" / remove work.
- *  - Checks before the confirmation step: university email (@ku.edu.bh) for students and staff,
+ *  - Checks before the confirmation step: a university email for students and staff (the domains
+ *    in Event settings, default ku.edu.bh; subdomains allowed),
  *    password strength (8+ characters, a letter and a digit) and matching confirmation.
  * Phase 2: the server repeats every check and saves the application as "pending".
  */
@@ -17,6 +18,21 @@
   var list = form.querySelector("[data-family-list]");
   var toggle = form.querySelector("[data-family-toggle]");
   var addBtn = list.querySelector("button:not(.icon-btn)");
+
+  // University email domains from Event settings (phase 1: the browser test database)
+  function domains() {
+    try {
+      var d = JSON.parse(window.localStorage.getItem("kund-db") || "null");
+      var row = d && (d.settings || []).filter(function (s) { return s.id === "event"; })[0];
+      var list = String(row && row.value && row.value.domains || "ku.edu.bh").split(",")
+        .map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
+      return list.length ? list : ["ku.edu.bh"];
+    } catch (e) { return ["ku.edu.bh"]; }
+  }
+  function universityEmail(email) {
+    var host = String(email).trim().toLowerCase().split("@")[1] || "";
+    return domains().some(function (d) { return host === d || host.slice(-(d.length + 1)) === "." + d; });
+  }
 
   // Messages are shown by the browser, so translate them here (js/i18n/i18n.js)
   function t(s) { return window.KUND_I18N && window.KUND_I18N.t ? window.KUND_I18N.t(s) : s; }
@@ -81,8 +97,8 @@
     var type = form.querySelector("input[name=type]:checked").value;
     var uni = (type === "student" || type === "staff");
     uniEmail.required = uni;
-    uniEmail.setCustomValidity(uni && uniEmail.value.trim() && !/@ku\.edu\.bh$/i.test(uniEmail.value.trim())
-      ? t("Use your university email ending with @ku.edu.bh.") : "");
+    uniEmail.setCustomValidity(uni && uniEmail.value.trim() && !universityEmail(uniEmail.value)
+      ? t("Use your university email address.") : "");
     var p = pass.value;
     pass.setCustomValidity(p && !(p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p))
       ? t("At least 8 characters, with a letter and a digit.") : "");
@@ -117,5 +133,7 @@
     var radio = form.querySelector('input[name=type][value="' + preset + '"]');
     if (radio) radio.checked = true;
   }
+  var hint = form.querySelector("[data-uni-domain]");
+  if (hint) hint.textContent = "@" + domains()[0];
   applyType(form.querySelector("input[name=type]:checked").value);
 })();

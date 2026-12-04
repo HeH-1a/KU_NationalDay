@@ -103,7 +103,7 @@
     DB.log("guest.checked_in", x.id, x.name);
     showCard(DB.get("guests", x.id));
     renderRecent();
-    K.toast(x.name + " checked in for " + DB.YEAR + ".");
+    K.toast("Checked in:", x.name);
   });
 
   // Reset password (administrators): for the guest shown in the lookup card only.
@@ -222,7 +222,7 @@
     }).slice(0, 8);
     document.querySelector("[data-recent]").innerHTML = list.map(function (x) {
       var who = x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>"
-        : K.category(x.category) + " · " + (x.phone ? '<span class="ltr">' + K.esc(x.phone) + "</span>" : x.email ? '<span class="ltr">' + K.esc(x.email) + "</span>" : "no contact details");
+        : "<span>" + K.esc(K.category(x.category)) + "</span> · " + (x.phone ? '<span class="ltr">' + K.esc(x.phone) + "</span>" : x.email ? '<span class="ltr">' + K.esc(x.email) + "</span>" : "<span>no contact details</span>");
       return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" + who +
         "</small></div>" + (x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not checked in</span>') + "</li>";
     }).join("");

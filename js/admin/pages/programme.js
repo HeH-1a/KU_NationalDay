@@ -22,7 +22,7 @@
     var dates = [];
     list.forEach(function (a) { if (dates.indexOf(a.date) === -1) dates.push(a.date); });
     document.querySelector("#day-title").lastChild.textContent = dates.length === 1 ? dayLabel(dates[0]) : dates.length ? dates.length + " days" : "No activities yet";
-    document.querySelector("[data-activity-count]").textContent = list.length + (list.length === 1 ? " activity" : " activities");
+    document.querySelector("[data-activity-count]").innerHTML = K.count("Activities:", list.length);
     var html = "", lastDate = null;
     list.forEach(function (a) {
       if (dates.length > 1 && a.date !== lastDate) {

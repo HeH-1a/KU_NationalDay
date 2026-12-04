@@ -20,11 +20,11 @@
     var winners = DB.all("draws").filter(function (d) { return d.status === "confirm"; }).length;
 
     var v = document.querySelectorAll(".stat-grid .stat__value"), m = document.querySelectorAll(".stat-grid .stat__meta");
-    v[0].textContent = guests.length; m[0].textContent = online + " online · " + (guests.length - online) + " at desks";
-    v[1].textContent = checked; m[1].textContent = (guests.length ? Math.round(checked * 100 / guests.length) : 0) + "% of guests";
+    v[0].textContent = guests.length; m[0].innerHTML = '<span class="tabular">' + online + "</span> <span>online</span> · " + '<span class="tabular">' + (guests.length - online) + "</span> <span>at desks</span>";
+    v[1].textContent = checked; m[1].innerHTML = '<span class="tabular">' + (guests.length ? Math.round(checked * 100 / guests.length) : 0) + "%</span> <span>of guests</span>";
     v[2].textContent = results;
     v[3].textContent = qualified.length;
-    v[4].textContent = collected; m[4].textContent = (qualified.length - collected) + " still to collect";
+    v[4].textContent = collected; m[4].innerHTML = K.count("Still to collect:", qualified.length - collected);
     v[5].textContent = winners;
 
     // Registration statistics by category
@@ -44,7 +44,7 @@
     var total = guests.length || 1;
     var bar = document.querySelector(".share-bar");
     bar.innerHTML = stats.map(function (s) { return '<span class="' + CLASS[s.c] + '" style="--v:' + Math.round(s.approved * 100 / total) + '"></span>'; }).join("");
-    bar.setAttribute("aria-label", stats.map(function (s) { return LABEL[s.c] + " " + Math.round(s.approved * 100 / total) + "%"; }).join(", "));
+    bar.setAttribute("aria-hidden", "true");             // the legend below gives the same figures as text
     document.querySelector(".legend").innerHTML = stats.map(function (s) {
       // Every registration type can have family members
       return '<li><i class="' + CLASS[s.c] + '"></i><span><span>' + LABEL[s.c] + '</span> · <span class="tabular">' + s.approved + "</span>" +

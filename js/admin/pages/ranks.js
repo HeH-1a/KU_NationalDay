@@ -61,7 +61,7 @@
         (x.attendance || []).slice().sort().join(", ") + '</td><td class="actions"><a class="btn btn--ghost btn--sm" href="' + K.staffUrl("guest-detail.html", x.id) + '">Open</a></td></tr>';
     }).join("") : '<tr><td colspan="5" class="muted" style="text-align:center;padding:var(--s-6)">No guests match.</td></tr>';
     var pag = document.querySelector('[aria-labelledby="ranked-title"] .pagination');
-    if (pag) pag.innerHTML = "<span>Showing " + ranked.length + (rankFilter ? " · " + K.RANK_LABEL[rankFilter] : " ranked") + " guests</span>";
+    if (pag) pag.innerHTML = K.count("Ranked guests shown:", ranked.length) + (rankFilter ? " · <span>" + K.RANK_LABEL[rankFilter] + "</span>" : "");
   }
 
   // Save thresholds: whole numbers 1–100, each higher than the one before

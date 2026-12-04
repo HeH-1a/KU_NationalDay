@@ -34,8 +34,8 @@
     var all = DB.all("photos");
     var noAlbum = all.filter(function (p) { return !p.album; }).length, noCat = all.filter(function (p) { return !p.category; }).length;
     var a1 = document.querySelector("[data-no-album-alert]"), a2 = document.querySelector("[data-no-category-alert]");
-    a1.hidden = !noAlbum; a1.querySelector(".alert__title").textContent = noAlbum + (noAlbum === 1 ? " photo is" : " photos are") + " not in any album";
-    a2.hidden = !noCat; a2.querySelector(".alert__title").textContent = noCat + (noCat === 1 ? " photo has" : " photos have") + " no category";
+    a1.hidden = !noAlbum; a1.querySelector(".alert__title").innerHTML = K.count("Photos not in any album:", noAlbum);
+    a2.hidden = !noCat; a2.querySelector(".alert__title").innerHTML = K.count("Photos with no category:", noCat);
 
     var rows = all.filter(function (p) {
       if (albumF === "none" ? p.album : albumF && p.album !== albumF) return false;
@@ -54,7 +54,7 @@
         K.esc(p.title) + "</strong><small>" + K.esc(p.size || "") + "</small></span></div></td><td>" + album + "</td><td>" + cat + '</td><td class="small">' +
         K.esc(K.when(p.uploaded, true).split(",")[0]) + '</td><td class="actions">' + actions + "</td></tr>";
     }).join("") : '<tr><td colspan="6" class="muted" style="text-align:center;padding:var(--s-6)">No photos match.</td></tr>';
-    document.querySelector(".pagination").innerHTML = "<span>Showing " + rows.length + " of " + all.length + " photos</span>";
+    document.querySelector(".pagination").innerHTML = K.count("Photos shown:", rows.length + " / " + all.length);
     // Drop selections that are no longer visible
     Object.keys(selected).forEach(function (id) { if (!rows.some(function (p) { return p.id === id; })) delete selected[id]; });
     updateBulk(rows);
@@ -64,7 +64,7 @@
   function plural(n) { return n + (n === 1 ? " photo" : " photos"); }
   function updateBulk(rows) {
     var n = picked().length;
-    document.querySelector(".bulk-bar__count").textContent = n ? n + (n === 1 ? " photo selected" : " photos selected") : "Select photos to organise them";
+    document.querySelector(".bulk-bar__count").innerHTML = n ? K.count("Photos selected:", n) : "<span>Select photos to organise them</span>";
     document.querySelectorAll(".bulk-bar button").forEach(function (b) { b.disabled = !n; });
     var all = document.querySelector("thead input[type=checkbox]");
     all.checked = !!rows && rows.length > 0 && n === rows.length;
@@ -90,43 +90,44 @@
   document.addEventListener("click", function (event) {
     var o = event.target.closest(".bulk-bar [data-dialog-open]");
     if (o) {
-      var n = picked().length, word = n + (n === 1 ? " photo" : " photos");
-      document.getElementById("assign-title").textContent = "Assign " + word + " to an album";
-      document.getElementById("unassign-title").textContent = "Remove " + word + " from their album?";
-      document.getElementById("setcat-title").textContent = "Set the category of " + word;
+      var n = '<span class="tabular">(' + picked().length + ")</span>";
+      document.getElementById("assign-title").innerHTML = "<span>Assign the selected photos to an album</span> " + n;
+      document.getElementById("unassign-title").innerHTML = "<span>Remove the selected photos from their album?</span> " + n;
+      document.getElementById("setcat-title").innerHTML = "<span>Set the category of the selected photos</span> " + n;
     }
     var d = event.target.closest("[data-delete]");
     if (d) {
       deleting = d.getAttribute("data-delete");
-      K.open("delete-photo-dialog").querySelector("#delete-photo-title").textContent = "Delete “" + DB.get("photos", deleting).title + "”?";
+      K.open("delete-photo-dialog").querySelector("#delete-photo-title").innerHTML = "<span>Delete this photo?</span> “" + K.esc(DB.get("photos", deleting).title) + "”";
     }
   });
 
-  function bulk(changes, action, message) {
+  // message goes to the activity log; toast is the (translatable) message shown to the user
+  function bulk(changes, action, message, toast) {
     var ids = picked();
     ids.forEach(function (id) { DB.update("photos", id, changes); });
     DB.log(action, plural(ids.length), message);
     selected = {};
     render();
-    K.toast(message);
+    K.toast(toast, ids.length);
   }
   document.querySelector("#assign-album-dialog form").addEventListener("submit", function (event) {
     event.preventDefault();
     var album = document.getElementById("assign-album").value;
     if (!album) return;
     K.close("assign-album-dialog");
-    bulk({ album: album }, "photos.assigned", plural(picked().length) + " moved to “" + albumName(album) + "”.");
+    bulk({ album: album }, "photos.assigned", plural(picked().length) + " moved to “" + albumName(album) + "”.", "Photos moved to the album:");
   });
   document.querySelector("[data-unassign-confirm]").addEventListener("click", function () {
     K.close("unassign-album-dialog");
-    bulk({ album: null }, "photos.unassigned", plural(picked().length) + (picked().length === 1 ? " is" : " are") + " now unassigned.");
+    bulk({ album: null }, "photos.unassigned", plural(picked().length) + (picked().length === 1 ? " is" : " are") + " now unassigned.", "Photos now unassigned:");
   });
   document.querySelector("#set-category-dialog form").addEventListener("submit", function (event) {
     event.preventDefault();
     var cat = document.getElementById("setcat").value;
     if (!cat) return;
     K.close("set-category-dialog");
-    bulk({ category: cat, deletedCategory: null }, "photos.category_set", plural(picked().length) + " set to “" + catName(cat) + "”.");
+    bulk({ category: cat, deletedCategory: null }, "photos.category_set", plural(picked().length) + " set to “" + catName(cat) + "”.", "Category set. Photos changed:");
   });
 
   // Bulk upload (simulated): one photo record per chosen file
@@ -155,8 +156,9 @@
     upload.reset();
     upload.querySelector(".dropzone strong").textContent = "Drop photos here or choose files";
     render();
-    K.toast(ok.length + (ok.length === 1 ? " photo uploaded." : " photos uploaded.") + (tooBig.length ? " " + tooBig.length + " skipped (over 4 MB)." : "") +
-      (files.length - ok.length - tooBig.length > 0 ? " Some files were not JPG, PNG or WebP." : ""));
+    K.toast("Photos uploaded:", ok.length);
+    if (tooBig.length) K.toast("Skipped (over 4 MB):", tooBig.length);
+    if (files.length - ok.length - tooBig.length > 0) K.toast("Some files were not JPG, PNG or WebP.");
   });
 
   document.querySelector("[data-delete-confirm]").addEventListener("click", function () {

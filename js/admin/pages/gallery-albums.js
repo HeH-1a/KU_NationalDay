@@ -21,10 +21,10 @@
       var cover = photos.length
         ? '<div class="album-card__cover">' + photos.slice(0, 3).map(function (p) { return '<span class="' + K.ph(p.ph) + '"></span>'; }).join("") + "</div>"
         : '<div class="album-card__cover album-card__cover--empty">' + ICON + "</div>";
-      var meta = "Year " + a.year + " · " + (a.themed ? "themed album" : "public") + " · " +
-        (photos.length ? cats.length + (cats.length === 1 ? " category" : " categories") : 'shown as "No photos yet"');
+      var meta = K.count("Year:", a.year) + " · <span>" + (a.themed ? "themed album" : "public") + "</span> · " +
+        (photos.length ? K.count("Categories:", cats.length) : "<span>shown as “No photos yet”</span>");
       return '<article class="album-card">' + cover + '<div class="album-card__body"><h2 class="album-card__title">' + K.esc(a.nameEn) +
-        ' <span class="badge">' + photos.length + (photos.length === 1 ? " photo" : " photos") + "</span></h2>" +
+        ' <span class="badge">' + K.count("Photos:", photos.length) + "</span></h2>" +
         (a.nameAr ? '<p class="small muted" lang="ar" dir="rtl">' + K.esc(a.nameAr) + "</p>" : "") + '<p class="small muted">' + meta + "</p></div>" +
         '<div class="album-card__footer"><a class="btn btn--outline btn--sm" href="gallery-photos.html?album=' + encodeURIComponent(a.id) + '">Open photos</a>' +
         '<button class="btn btn--ghost btn--sm" type="button" data-dialog-open="album-dialog" data-edit="' + a.id + '">Edit</button>' +
@@ -32,7 +32,7 @@
     }).join("");
     var loose = DB.all("photos").filter(function (p) { return !p.album; }).length;
     html += '<article class="album-card album-card--unassigned"><div class="album-card__cover album-card__cover--empty" style="background:transparent">' + ICON + "</div>" +
-      '<div class="album-card__body"><h2 class="album-card__title">Unassigned photos <span class="badge' + (loose ? " badge--warn" : "") + '">' + loose + (loose === 1 ? " photo" : " photos") + "</span></h2>" +
+      '<div class="album-card__body"><h2 class="album-card__title">Unassigned photos <span class="badge' + (loose ? " badge--warn" : "") + '">' + K.count("Photos:", loose) + "</span></h2>" +
       '<p class="small muted">Photos without an album — for example after their album was deleted. Not shown on the public gallery until assigned.</p></div>' +
       '<div class="album-card__footer"><a class="btn btn--outline btn--sm" href="gallery-photos.html?album=none">Assign to an album</a></div></article>';
     document.querySelector("[data-albums]").innerHTML = html;
@@ -59,10 +59,10 @@
       return;
     }
     var dlg = K.open("delete-album-dialog");
-    dlg.querySelector("#delete-album-title").textContent = "Delete the album “" + x.nameEn + "”?";
+    dlg.querySelector("#delete-album-title").innerHTML = "<span>Delete this album?</span> “" + K.esc(x.nameEn) + "”";
     var items = dlg.querySelectorAll(".consequences li span");
-    items[0].innerHTML = "<strong>Deleted:</strong> the album “" + K.esc(x.nameEn) + "”.";
-    items[1].innerHTML = "<strong>Kept:</strong> its " + photos.length + (photos.length === 1 ? " photo" : " photos") + " — " +
+    items[0].innerHTML = "<strong>Deleted:</strong> <span>the album</span> “" + K.esc(x.nameEn) + "”.";
+    items[1].innerHTML = "<strong>Kept:</strong> " + K.count("its photos:", photos.length) + " — " +
       K.esc(photos.slice(0, 4).map(function (p) { return p.title; }).join(", ")) + (photos.length > 4 ? "…" : "") + ".";
     var confirm = dlg.querySelector("#confirm-album");
     confirm.value = ""; confirm.placeholder = x.nameEn;
@@ -99,7 +99,7 @@
     DB.log("album.deleted", a.id, a.nameEn + (n ? " · " + n + " photo" + (n === 1 ? "" : "s") + " now unassigned" : " · empty"));
     K.close(dialogId);
     render();
-    K.toast(n ? "Album deleted. " + n + (n === 1 ? " photo is" : " photos are") + " now unassigned." : "Album deleted.");
+    K.toast(n ? "Album deleted. Its photos are now unassigned:" : "Album deleted.", n ? n : null);
   }
   document.querySelector("[data-delete-album-confirm]").addEventListener("click", function () {
     var a = DB.get("albums", deleting);

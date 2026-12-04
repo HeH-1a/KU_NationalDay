@@ -55,5 +55,5 @@
   }).join("") : '<tr><td colspan="7" class="muted" style="text-align:center;padding:var(--s-6)">No applications match.</td></tr>';
 
   var showing = document.querySelector(".pagination span");
-  if (showing) showing.textContent = rows.length ? "Showing 1–" + rows.length + " of " + rows.length : "Showing 0 of 0";
+  if (showing) showing.innerHTML = K.count("Applications shown:", rows.length);
 })();

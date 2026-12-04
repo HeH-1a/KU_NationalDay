@@ -4,7 +4,8 @@
  *  - Tabs:      [data-tabs] containing [role=tab][aria-controls] buttons
  *  - Steppers:  [data-stepper] with [data-step="1|-1"] buttons around an input
  *  - Preview forms: <form data-preview> shows a toast instead of submitting
- *  - Toasts:    window.KUND.toast(message)
+ *  - Toasts:    window.KUND.toast(message[, detail]) — the detail (a name, Guest ID or number)
+ *                follows the message in its own text, so each is translated like the lists show it
  */
 (function () {
   "use strict";
@@ -12,7 +13,7 @@
   var root = document.documentElement.getAttribute("data-root") || "./";
 
   /* ---------- Toasts ---------- */
-  function toast(message) {
+  function toast(message, detail) {
     var region = document.querySelector(".toast-region");
     if (!region) {
       region = document.createElement("div");
@@ -25,7 +26,16 @@
     item.className = "toast";
     item.innerHTML =
       '<svg class="icon" aria-hidden="true"><use href="' + root + 'assets/icons/icons.svg#info"/></svg>';
-    item.appendChild(document.createTextNode(message));
+    // One text block, so the message and its detail wrap together
+    var text = document.createElement("span");
+    text.appendChild(document.createTextNode(message));
+    if (detail != null && detail !== "") {
+      var extra = document.createElement("span");
+      extra.textContent = detail;
+      text.appendChild(document.createTextNode(" "));
+      text.appendChild(extra);
+    }
+    item.appendChild(text);
     region.appendChild(item);
     setTimeout(function () { item.remove(); }, 4000);
   }

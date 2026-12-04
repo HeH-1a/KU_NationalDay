@@ -30,8 +30,8 @@
         : status === "rejected" ? '<button class="btn btn--success btn--sm" type="button" data-approve="' + p.id + '">Approve instead</button>'
         : '<button class="btn btn--ghost btn--sm" type="button" data-reject="' + p.id + '">Reject instead</button>';
       return '<article class="photo-tile"><button class="' + K.ph(p.ph) + ' photo-tile__img" type="button" data-view="' + p.id + '" aria-label="View large: ' + K.esc(p.title || "Untitled photo") + '"></button>' +
-        '<div class="photo-tile__body">' + title + '<p class="small muted">' + K.esc(p.name) + ' · <span class="code-tag">' + p.guest + "</span><br>Uploaded " +
-        K.esc(K.when(p.at)) + note + '</p><div class="photo-tile__actions">' + actions +
+        '<div class="photo-tile__body">' + title + '<p class="small muted">' + K.esc(p.name) + ' · <span class="code-tag">' + p.guest + "</span><br><span>Uploaded</span> <span>" +
+        K.esc(K.when(p.at)) + "</span>" + note + '</p><div class="photo-tile__actions">' + actions +
         '<button class="icon-btn" type="button" data-delete="' + p.id + '" aria-label="Delete">' +
         '<svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div></div></article>';
     }).join("") : '<p class="muted">' + EMPTY[status] + "</p>";

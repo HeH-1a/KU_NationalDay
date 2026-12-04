@@ -23,7 +23,7 @@
     Object.keys(FIELDS).forEach(function (k) { v[k] = form.querySelector(FIELDS[k]).value.trim(); });
     var bad = v.domains.split(",").map(function (d) { return d.trim(); }).filter(function (d) { return d && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(d); });
     if (!v.name || !v.date) { K.toast("The event name and date are required."); return; }
-    if (bad.length) { K.toast("Check the email domains: " + bad.join(", ")); return; }
+    if (bad.length) { K.toast("Check the email domains:", bad.join(", ")); return; }
     // Game limits (active year): saved first, so a wrong number saves nothing
     var g = DB.gameRules(DB.ACTIVE_YEAR);
     var maxGames = form.querySelector("#set-max-games").value, wins = form.querySelector("#set-wins").value;

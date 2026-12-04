@@ -80,7 +80,7 @@
       // Only the hash is kept (phase 1 sign-in still doesn't check it; phase 2: password_hash())
       K.hashPassword(pass).then(function (hash) { DB.update("staff", id, { passwordHash: hash }, true); });
       DB.log("staff.created", username, K.ROLE[role]);
-      K.toast(name + " added as " + K.ROLE[role] + ".");
+      K.toast("Staff member added:", name);
     }
     dialog.close();
     render();
@@ -96,7 +96,7 @@
     K.hashPassword(pass).then(function (hash) { DB.update("staff", who.id, { passwordHash: hash }, true); });
     DB.log("staff.password_set", who.username, "Signed out everywhere");
     passDialog.close();
-    K.toast("New password set" + (who ? " for " + who.name : "") + ".");
+    K.toast("New password set:", who ? who.name : null);
   });
 
   render();

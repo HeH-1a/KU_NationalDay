@@ -71,7 +71,10 @@
       for (var i = 0; i < 8; i++) out += chars[buf[i] % chars.length];
       return /\d/.test(out) ? out : out.slice(0, 7) + "7";
     },
-    toast: function (msg) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg); },
+    /** Toast: the message is translated; detail (a name, ID or number) is shown as it is. */
+    toast: function (msg, detail) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg, detail); },
+    /** "Label: N" with the number apart, so the label translates in Arabic (js/i18n). */
+    count: function (label, n) { return "<span>" + label + '</span> <span class="tabular">' + n + "</span>"; },
     /**
      * Guests (account holders) with the same email, or the same mobile number (last 8 digits).
      * Used before creating a Guest ID: a returning guest must keep their permanent Guest ID.

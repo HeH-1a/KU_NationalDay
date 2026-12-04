@@ -47,7 +47,7 @@
     }).join("") : '<tr><td colspan="7" class="muted" style="text-align:center;padding:var(--s-6)">No guests match.</td></tr>';
 
     var showing = document.querySelector(".pagination");
-    if (showing) showing.innerHTML = "<span>Showing " + rows.length + " of " + all.length + " guests</span>";
+    if (showing) showing.innerHTML = K.count("Guests shown:", rows.length + " / " + all.length);
   }
 
   // Add guest → new Guest ID + temporary password, shown once

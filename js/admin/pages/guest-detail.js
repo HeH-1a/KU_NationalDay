@@ -38,10 +38,10 @@
     stats[1].textContent = x.won;
     stats[2].textContent = K.winRate(x);
     var awardMeta = main.querySelector("[data-award-meta]");
-    awardMeta.textContent = x.award ? "Award collected " + K.time(x.award.at)
+    awardMeta.innerHTML = x.award ? "<span>Award collected</span> <span>" + K.esc(K.time(x.award.at)) + "</span>"
       : K.eligible(x) ? "Qualifies — not collected yet" : x.played ? "Not enough wins yet" : "No results yet";
     stats[3].textContent = x.checkIn ? K.when(x.checkIn.at) : "Not yet";
-    main.querySelector("[data-checkin-meta]").textContent = x.checkIn ? "by " + x.checkIn.by : "Not checked in this year";
+    main.querySelector("[data-checkin-meta]").innerHTML = x.checkIn ? "<span>by</span> <span>" + K.esc(x.checkIn.by) + "</span>" : "Not checked in this year";
 
     // Edit form
     main.querySelector("#e-name").value = x.name;
@@ -72,7 +72,7 @@
     // Awards & draws: wins so far against the wins needed (Event settings)
     var wins = '<span>Wins:</span> <span class="tabular">' + x.won + " / " + K.gameRules().wins + "</span>";
     var awardRow = x.award
-      ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>Collected ' + K.esc(K.when(x.award.at)) + " · by " + K.esc(x.award.by) + '</small></div><span class="badge badge--ok">Collected</span></li>'
+      ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small><span>Collected</span> <span>' + K.esc(K.when(x.award.at)) + "</span> · <span>by</span> <span>" + K.esc(x.award.by) + '</span></small></div><span class="badge badge--ok">Collected</span></li>'
       : K.eligible(x)
         ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + wins + ' · <span>collect at the IT Desk</span></small></div><span class="badge badge--warn">To collect</span></li>'
         : '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + (x.played ? wins : "No results yet") + '</small></div><span class="badge">Not yet</span></li>';
@@ -99,7 +99,7 @@
 
     // Account status
     main.querySelector("[data-toggle-active]").textContent = x.active ? "Deactivate" : "Reactivate";
-    document.querySelector("#delete-title").textContent = "Delete " + x.name + " (" + x.id + ")?";
+    document.querySelector("#delete-title").innerHTML = "<span>Delete this guest?</span> " + K.esc(x.name) + ' <span class="code-tag">' + x.id + "</span>";
     // Only a guest with nothing recorded can be deleted; the dialog says what is recorded
     var links = DB.guestLinks(x.id);
     document.querySelector("[data-delete-ok]").hidden = links.length > 0;
@@ -176,18 +176,18 @@
     DB.log("attendance.removed", id, "Year " + pendingYear);
     K.close("remove-year-dialog");
     render();
-    K.toast("Attendance year " + pendingYear + " removed.");
+    K.toast("Attendance year removed:", pendingYear);
   });
   var yearForm = main.querySelector("[data-year-form]");
   yearForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!yearForm.reportValidity()) return;
     var year = parseInt(yearForm.querySelector("#add-year").value, 10), x = guest();
-    if ((x.attendance || []).indexOf(year) !== -1) { K.toast("Year " + year + " is already recorded."); return; }
+    if ((x.attendance || []).indexOf(year) !== -1) { K.toast("This year is already recorded:", year); return; }
     DB.update("guests", id, { attendance: (x.attendance || []).concat(year) });
     DB.log("attendance.added", id, "Year " + year);
     render();
-    K.toast("Attendance year " + year + " added.");
+    K.toast("Attendance year added:", year);
   });
 
   // Deactivate / reactivate

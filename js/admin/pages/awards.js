@@ -40,7 +40,7 @@
     }).join("") || empty(q ? "No guests match." : "Nobody is waiting to collect an award.");
 
     document.querySelector("#panel-collected ul").innerHTML = collected.filter(match).map(function (x) {
-      return row(x, { sub: "Collected " + K.esc(K.time(x.award.at)) + " · by " + K.esc(x.award.by),
+      return row(x, { sub: "<span>Collected</span> <span>" + K.esc(K.time(x.award.at)) + "</span> · <span>by</span> <span>" + K.esc(x.award.by) + "</span>",
         action: isAdmin() ? '<button class="btn btn--danger btn--sm" type="button" data-undo="' + x.id + '">Undo</button>' : "" });
     }).join("") || empty(q ? "No guests match." : "No awards collected yet.");
 
@@ -71,13 +71,13 @@
     var x = DB.get("guests", pending);
     K.close("collect-dialog");
     if (!x) return;
-    if (x.award) { K.toast(x.name + " already collected an award (" + K.time(x.award.at) + ", " + x.award.by + ")."); render(); return; }
+    if (x.award) { K.toast("This guest already collected an award.", x.name); render(); return; }
     if (!K.eligible(x)) { K.toast("This guest doesn't have enough wins for an award yet."); render(); return; }
     if (!x.active) { K.toast("This guest is inactive — the award can't be collected."); render(); return; }
     DB.update("guests", x.id, { award: { at: DB.now(), by: DB.actor } });
     DB.log("award.collected", x.id, x.name);
     render();
-    K.toast("Award collected — " + x.name + ".");
+    K.toast("Award collected:", x.name);
   });
 
   document.querySelector("[data-undo-confirm]").addEventListener("click", function () {
@@ -87,7 +87,7 @@
     DB.update("guests", x.id, { award: null });
     DB.log("award.undone", x.id, x.name);
     render();
-    K.toast("Collection undone — " + x.name + " is back in “To collect”.");
+    K.toast("Collection undone. The guest is back in “To collect”:", x.name);
   });
 
   search.addEventListener("input", render);

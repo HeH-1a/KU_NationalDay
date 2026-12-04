@@ -137,7 +137,7 @@
   function renderTable() {
     var q = (tableSearch.value || "").trim().toLowerCase();
     var rows = DB.all("guests").filter(function (x) { return x.played > 0; });
-    document.querySelector("[data-records-count]").textContent = rows.length + (rows.length === 1 ? " guest" : " guests");
+    document.querySelector("[data-records-count]").innerHTML = K.count("Guests:", rows.length);
     rows = rows.filter(function (x) {
       var el = K.eligible(x);
       if (filter === "eligible" && !el) return false;
