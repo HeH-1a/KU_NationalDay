@@ -29,7 +29,7 @@
       (x.active ? '<span class="badge badge--ok">Active</span>' : '<span class="badge badge--danger">Inactive</span>') +
       '<span class="badge">' + K.esc(SOURCE[x.source] || "Online registration") + "</span>" +
       '<span class="badge">' + K.esc(K.category(x.category)) + "</span>" +
-      (x.parent ? '<span class="badge badge--info">Child of ' + x.parent + "</span>" : kids.length ? '<span class="badge badge--info">Account holder</span>' : "");
+      (x.parent ? '<span class="badge badge--info"><span>Family member of</span> <span class="code-tag">' + x.parent + "</span></span>" : kids.length ? '<span class="badge badge--info">Account holder</span>' : "");
     main.querySelector("[data-open-itdesk]").href = K.staffUrl("it-desk.html", x.id);
 
     // Figures
@@ -39,7 +39,7 @@
     stats[2].textContent = K.winRate(x);
     var awardMeta = main.querySelector("[data-award-meta]");
     awardMeta.textContent = x.award ? "Award collected " + K.time(x.award.at)
-      : K.eligible(x) ? "Qualifies — not collected yet" : x.played ? "Below 75% — not eligible yet" : "No results yet";
+      : K.eligible(x) ? "Qualifies — not collected yet" : x.played ? "Not enough wins yet" : "No results yet";
     stats[3].textContent = x.checkIn ? K.when(x.checkIn.at) : "Not yet";
     main.querySelector("[data-checkin-meta]").textContent = x.checkIn ? "by " + x.checkIn.by : "Not checked in this year";
 
@@ -69,15 +69,16 @@
         "</small></div>" + (fixed ? "" : '<button class="btn btn--ghost btn--sm" type="button" data-remove-year="' + y + '">Remove</button>') + "</li>";
     }).join("") : '<li class="list-row"><div class="list-row__main"><small class="muted">No National Days attended yet.</small></div></li>';
 
-    // Awards & draws
+    // Awards & draws: wins so far against the wins needed (Event settings)
+    var wins = '<span>Wins:</span> <span class="tabular">' + x.won + " / " + K.gameRules().wins + "</span>";
     var awardRow = x.award
       ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>Collected ' + K.esc(K.when(x.award.at)) + " · by " + K.esc(x.award.by) + '</small></div><span class="badge badge--ok">Collected</span></li>'
       : K.eligible(x)
-        ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>Win rate ' + K.winRate(x) + ' · collect at the IT Desk</small></div><span class="badge badge--warn">To collect</span></li>'
-        : '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + (x.played ? "Win rate " + K.winRate(x) + " · needs 75%" : "No results yet") + '</small></div><span class="badge">Not yet</span></li>';
+        ? '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + wins + ' · <span>collect at the IT Desk</span></small></div><span class="badge badge--warn">To collect</span></li>'
+        : '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + (x.played ? wins : "No results yet") + '</small></div><span class="badge">Not yet</span></li>';
     // Same rule as the draw page (js/pages/draw-records.js)
     var drawn = DB.all("draws").some(function (d) { return d.guest === x.id; });
-    var poolNote = !x.active ? "Not in the entry pool (inactive)" : x.parent ? "Family children are not in the draw"
+    var poolNote = !x.active ? "Not in the entry pool (inactive)" : x.parent ? "Family members are not in the draw"
       : drawn ? "Already drawn this year" : !x.checkIn ? "Enters the draw once checked in this year" : "In the entry pool";
     var inPool = poolNote === "In the entry pool";
     var drawRow = '<li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>' + poolNote +
@@ -90,7 +91,7 @@
       var p = all.filter(function (c) { return c.id === x.parent; })[0];
       if (p) family.push({ g: p, role: "Account holder" });
     }
-    kids.forEach(function (c) { family.push({ g: c, role: "Child" }); });
+    kids.forEach(function (c) { family.push({ g: c, role: "Family member" }); });
     main.querySelector("[data-family]").innerHTML = family.length ? family.map(function (f) {
       return '<li class="list-row"><span class="code-tag">' + f.g.id + '</span><div class="list-row__main"><strong>' + K.esc(f.g.name) + "</strong><small>" + f.role +
         '</small></div><a class="btn btn--ghost btn--sm" href="' + K.staffUrl("guest-detail.html", f.g.id) + '">Open</a></li>';
@@ -198,7 +199,7 @@
     K.toast(x.active ? "Guest deactivated." : "Guest reactivated.");
   });
 
-  // Delete: only a guest with nothing recorded (no children either); the data layer checks again
+  // Delete: only a guest with nothing recorded (no family members either); the data layer checks again
   document.querySelector("[data-delete]").addEventListener("click", function () {
     var x = guest();
     if (!x) return;

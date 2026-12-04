@@ -50,7 +50,7 @@
                 <dt>Full name</dt><dd>Saeed Al-Mannai</dd>
                 <dt>Mobile</dt><dd class="ltr">+973 3900 1122</dd>
                 <dt>Email</dt><dd class="ltr">saeed.mannai@example.com</dd>
-                <dt>Family</dt><dd>Yes — 3 children (4 people)</dd>
+                <dt>Family</dt><dd><span>Yes</span> · <span>Family members:</span> <span class="tabular">3</span></dd>
                 <dt>Signs in with</dt><dd>Mobile number</dd>
               </dl>
             </div>
@@ -69,14 +69,14 @@
           </aside>
         </div>
 
-        <!-- Holder and children; Guest IDs appear after approval -->
+        <!-- Account holder and family members; Guest IDs appear after approval -->
         <section class="card" aria-labelledby="members-title">
           <div class="card__header"><h2 class="card__title" id="members-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>People on this application</h2></div>
           <ul class="list-plain">
             <li class="list-row"><span class="avatar">SA</span><div class="list-row__main"><strong>Saeed Al-Mannai</strong><small>Account holder</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">1</span><div class="list-row__main"><strong>Hamad Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">2</span><div class="list-row__main"><strong>Shaikha Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">3</span><div class="list-row__main"><strong>Rashid Saeed Al-Mannai</strong><small>Child</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">1</span><div class="list-row__main"><strong>Hamad Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">2</span><div class="list-row__main"><strong>Shaikha Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
+            <li class="list-row"><span class="avatar">3</span><div class="list-row__main"><strong>Rashid Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
           </ul>
         </section>
       </main>
@@ -84,7 +84,7 @@
   </div>
 
   <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
-    <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p>4 Guest IDs will be created (the applicant and 3 children). The applicant can then sign in.</p></div></div>
+    <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p><span>Guest IDs to be created:</span> <span class="tabular">4</span> <span>(the applicant and their family members). The applicant can then sign in.</span></p></div></div>
     <div class="dialog__body" data-existing hidden>
       <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
       <!-- Returning guest: approve onto the existing Guest ID instead of creating a second one (js/admin/pages/registration-detail.js) -->

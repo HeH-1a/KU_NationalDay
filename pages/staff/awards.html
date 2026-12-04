@@ -18,6 +18,7 @@
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/game-rules.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/awards.js" defer></script>
 </head>
@@ -32,7 +33,7 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>Awards</h1>
-            <p>Guests with a win rate of 75% or more collect one award. Each guest can only be marked once, even across several desks.</p>
+            <p><span>Guests who win at least</span> <strong class="tabular" data-game-wins>4</strong> <span>games collect one award. Each guest can only be marked once, even across several desks.</span></p>
           </div>
         </header>
 
@@ -54,8 +55,8 @@
 
           <div id="panel-collect" role="tabpanel" aria-labelledby="tab-collect">
             <ul class="list-plain" style="margin-top:var(--s-3)">
-              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>8 of 10 won · 80%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
-              <li class="list-row"><span class="code-tag">G-1150</span><div class="list-row__main"><strong>Yousif Abdulla</strong><small>3 of 4 won · 75%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
+              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>5 of 6 won · 83.3%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
+              <li class="list-row"><span class="code-tag">G-1150</span><div class="list-row__main"><strong>Yousif Abdulla</strong><small>4 of 5 won · 80%</small></div><button class="btn btn--success btn--sm" type="button" data-dialog-open="collect-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Mark as collected</button></li>
             </ul>
           </div>
           <div id="panel-collected" role="tabpanel" aria-labelledby="tab-collected" hidden>
@@ -67,8 +68,8 @@
           </div>
           <div id="panel-eligible" role="tabpanel" aria-labelledby="tab-eligible" hidden>
             <ul class="list-plain" style="margin-top:var(--s-3)">
-              <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>6 of 8 won · 75%</small></div><span class="badge badge--ok">Collected</span></li>
-              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>8 of 10 won · 80%</small></div><span class="badge badge--warn">To collect</span></li>
+              <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>4 of 6 won · 66.7%</small></div><span class="badge badge--ok">Collected</span></li>
+              <li class="list-row"><span class="code-tag">G-1078</span><div class="list-row__main"><strong>Hussain Jaffar</strong><small>5 of 6 won · 83.3%</small></div><span class="badge badge--warn">To collect</span></li>
             </ul>
           </div>
         </section>
@@ -77,7 +78,7 @@
   </div>
 
   <dialog class="dialog" id="collect-dialog" aria-labelledby="collect-title">
-    <div class="dialog__header"><div><h2 id="collect-title">Hand over an award?</h2><p>Hussain Jaffar · G-1078 · 80%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
+    <div class="dialog__header"><div><h2 id="collect-title">Hand over an award?</h2><p>Hussain Jaffar · G-1078 · 83.3%. If another desk already marked this guest, you'll be told and nothing changes.</p></div></div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-collect-confirm>Mark as collected</button></div>
   </dialog>
   <dialog class="dialog" id="undo-dialog" aria-labelledby="undo-title">

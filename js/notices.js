@@ -2,9 +2,9 @@
  * notices.js — congratulations pop-ups for guests (award and grand prize).
  *
  * Staff side (IT Desk, grand prize draw) sends a notice to a Guest ID:
- *   KUND_NOTICES.send({ to: "G-1042", type: "award" })   — results reach 75% or more
+ *   KUND_NOTICES.send({ to: "G-1042", type: "award" })   — results reach the wins needed for an award
  *   KUND_NOTICES.send({ to: "G-1063", type: "grand" })   — confirmed grand prize winner
- *   KUND_NOTICES.withdraw("G-1042", "award")             — results fell below 75% before the guest saw it
+ *   KUND_NOTICES.withdraw("G-1042", "award")             — results fell below the wins needed before the guest saw it
  *
  * Guest side: on every guest page (and shared pages while signed in) the pop-up opens for
  * the signed-in guest's unseen notices — #award-dialog and #grand-dialog have separate designs — — on load and live,

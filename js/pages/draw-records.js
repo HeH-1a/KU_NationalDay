@@ -6,7 +6,7 @@
  *   - Draw history (tbody[data-draw-history]), newest first.
  *   - Waiting message ([data-pending-draw]) while a drawn winner has no decision yet.
  *   - Counters: registered guests, eligible entries, winners; the entry pool card.
- * Entry pool: active guests checked in for the event year, not family children, never drawn
+ * Entry pool: active guests checked in for the event year, not family members, never drawn
  * before this year.
  * Confirming a draw also announces "Grand prize" to the winner (Winners page).
  * Also sets the wheel's entry sample (data-entries) and already-drawn list (data-drawn).
@@ -33,7 +33,7 @@
   function drawnIds() { return draws().map(function (d) { return d.guest; }); }
 
   /**
-   * The entry pool: active guests checked in for the event year, not family children,
+   * The entry pool: active guests checked in for the event year, not family members,
    * and not drawn before this year (confirmed or cancelled).
    */
   function pool() {

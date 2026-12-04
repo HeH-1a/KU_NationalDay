@@ -1,6 +1,6 @@
 <!-- Component: congratulations pop-ups for the signed-in guest (js/notices.js opens them).
      Two separate designs:
-       #award-dialog  — the 75% award, sent when the IT Desk saves a qualifying result
+       #award-dialog  — the award, sent when the IT Desk records the wins needed (Event settings)
        #grand-dialog  — the grand prize, sent automatically when the draw selects the guest
      Closing either one marks it as seen. -->
 
@@ -10,7 +10,7 @@
     <span class="award-pop__medal"><svg class="icon"><use href="{{root}}assets/icons/icons.svg#award"/></svg></span>
   </div>
   <div class="award-pop__body">
-    <span class="award-pop__tag"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#check"/></svg>75% or more</span>
+    <span class="award-pop__tag"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#check"/></svg><span class="tabular" data-game-wins>4</span> <span>wins</span></span>
     <h2 id="award-pop-title">Congratulations!</h2>
     <p class="award-pop__lead">You won the award</p>
     <p class="award-pop__text">Pick your prize from the IT Desk.</p>

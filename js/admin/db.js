@@ -49,7 +49,8 @@
 
   var KEY = "kund-db";
   var BACKUP_KEY = "kund-db-backup-v1";
-  var VIEW_KEY = "kund-view-year";         // sessionStorage: a past year staff are viewing
+  var VIEW_KEY = "kund-view-year";
+  var GAME_DEFAULTS = { max: 6, wins: 4 };  // per event year; changed in Event settings (gameRules)         // sessionStorage: a past year staff are viewing
   var YEAR = 2026;                         // the event all sample (and version 1) records belong to
   var READ_ONLY = "KUND_READ_ONLY";       // error message when a past year is changed
   // Tables whose rows belong to one event year
@@ -82,17 +83,17 @@
         g("G-1003", "Ebrahim Ali", "graduate", { phone: "+973 3311 2040", attendance: [YEAR], checkIn: CHECKIN("16:20", "Reception"), played: 6, won: 3 }),
         g("G-1005", "Reem Khalil", "visitor", { phone: "+973 3900 4512", attendance: [YEAR], checkIn: CHECKIN("16:31", "Reception") }),
         g("G-1009", "Latifa Isa", "visitor", { phone: "+973 3355 9001" }),
-        g("G-1012", "Fatima Ahmed", "student", { email: "f.ahmed@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("16:40", "Reception"), played: 10, won: 7 }),
+        g("G-1012", "Fatima Ahmed", "student", { email: "f.ahmed@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("16:40", "Reception"), played: 6, won: 3 }),
         g("G-1017", "Amina Hasan", "staff", { email: "a.hasan@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("16:05", "Reception") }),
         g("G-1031", "Salman Rashed", "graduate", { phone: "+973 3988 0012", active: false, notes: "Deactivated at the guest's request" }),
-        g("G-1042", "Maryam Yusuf", "visitor", { phone: "+973 3612 4410", email: "maryam.yusuf@example.com", attendance: [YEAR], checkIn: CHECKIN("16:12", "Reception"), played: 8, won: 6, award: { at: "2026-12-16T19:02", by: "IT Desk 1" } }),
+        g("G-1042", "Maryam Yusuf", "visitor", { phone: "+973 3612 4410", email: "maryam.yusuf@example.com", attendance: [YEAR], checkIn: CHECKIN("16:12", "Reception"), played: 6, won: 4, award: { at: "2026-12-16T19:02", by: "IT Desk 1" } }),
         g("G-1043", "Ahmed Yusuf", "visitor", { parent: "G-1042", attendance: [YEAR], checkIn: CHECKIN("16:12", "Reception") }),
         g("G-1044", "Sara Yusuf", "visitor", { parent: "G-1042", attendance: [YEAR], checkIn: CHECKIN("16:12", "Reception") }),
         g("G-1063", "Noora Saleh", "student", { email: "n.saleh@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("17:02", "Reception") }),
-        g("G-1078", "Hussain Jaffar", "student", { email: "h.jaffar@ku.edu.bh", played: 10, won: 8 }),
+        g("G-1078", "Hussain Jaffar", "student", { email: "h.jaffar@ku.edu.bh", played: 6, won: 5 }),
         g("G-1104", "Maryam Saleh", "visitor", { phone: "+973 3400 7788" }),
         g("G-1121", "Ahmed Mahdi", "graduate", { phone: "+973 3700 1290", attendance: [YEAR], checkIn: CHECKIN("17:30", "Reception") }),
-        g("G-1150", "Yousif Abdulla", "student", { email: "y.abdulla@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("17:44", "Reception"), played: 4, won: 3 }),
+        g("G-1150", "Yousif Abdulla", "student", { email: "y.abdulla@ku.edu.bh", attendance: [YEAR], checkIn: CHECKIN("17:44", "Reception"), played: 5, won: 4 }),
         g("G-1184", "Hassan Ali", "visitor", { phone: "+973 3200 6655", source: "online" }),
         g("G-1185", "Noora Hassan", "visitor", { parent: "G-1184" }),
         g("G-1186", "Ali Hassan", "visitor", { parent: "G-1184" }),
@@ -485,6 +486,25 @@
 
     /* ----- Game results (IT Desk): one game at a time ----- */
     /**
+     * Game limits for an event year (Event settings): the most games a guest can play, and the
+     * wins needed for an award. Defaults: 6 games, 4 wins. → { max, wins }
+     */
+    gameRules: function (year) {
+      var r = api.setting("games:" + (year || viewYear()), null) || {};
+      return { max: r.max > 0 ? r.max : GAME_DEFAULTS.max, wins: r.wins > 0 ? r.wins : GAME_DEFAULTS.wins };
+    },
+    /** Save the active year's game limits (administrators only). → { ok, error } */
+    setGameRules: function (max, wins) {
+      guard();
+      if (!isAdmin()) return { ok: false, error: "Only an administrator can change the game limits." };
+      max = parseInt(max, 10); wins = parseInt(wins, 10);
+      if (!(max >= 1 && max <= 50)) return { ok: false, error: "Maximum games must be a whole number from 1 to 50." };
+      if (!(wins >= 1 && wins <= max)) return { ok: false, error: "Wins needed can't be more than the maximum games." };
+      api.setSetting("games:" + activeYear(), { max: max, wins: wins });
+      api.log("settings.games", String(activeYear()), "Up to " + max + " games · " + wins + " wins for an award");
+      return { ok: true };
+    },
+    /**
      * Add one game (won or lost) for a guest in the active year. → { ok, error }
      * Refused when: viewing a past year, the guest is inactive or not checked in this year,
      * or the award is collected and the user is not an administrator.
@@ -536,7 +556,7 @@
     /**
      * What is recorded for a guest, in any year (empty = the guest may be deleted):
      * check-ins and results, attendance years, awards, prizes, draws, photos, consents,
-     * an approved application and family children.
+     * an approved application and family members.
      */
     guestLinks: function (id) {
       var out = [];
@@ -550,7 +570,7 @@
       if (has("guestPhotos", function (p) { return p.guest === id; })) out.push("Shared photos");
       if (has("consents", function (c) { return c.guest === id; })) out.push("Photo consents");
       if (has("registrations", function (r) { return (r.guestIds || []).indexOf(id) !== -1; })) out.push("An approved application");
-      if (has("guests", function (c) { return c.parent === id; })) out.push("Family children");
+      if (has("guests", function (c) { return c.parent === id; })) out.push("Family members");
       return out;
     },
     nextId: function (table, prefix) {
@@ -589,6 +609,7 @@
     if (!g.active) return { error: "This guest is inactive — results can't be recorded." };
     var p = partRow(guestId, activeYear());
     if (!undo && (!p || !p.checkIn)) return { error: "Check this guest in at Reception first. Results are recorded for checked-in guests only." };
+    if (!undo && (p.played || 0) >= api.gameRules(activeYear()).max) return { error: "This guest has played the maximum number of games." };
     if (!p) return { error: "That game is no longer recorded." };
     if (p.award && !isAdmin()) return { error: "This guest already collected their award. Only an administrator can change these results." };
     return { guest: g, part: p };

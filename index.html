@@ -17,6 +17,7 @@
   <script src="js/include.js" defer></script>
   <script src="js/navigation.js" defer></script>
   <script src="js/ui.js" defer></script>
+  <script src="js/game-rules.js" defer></script>
 </head>
 <body data-nav="home">
   <div data-include="site-header"></div>
@@ -79,7 +80,7 @@
           </li>
           <li>
             <h3>Win prizes</h3>
-            <p>Win 75% or more of your games to get your prize, and every adult guest who checks in on the day enters the grand prize draw at the closing ceremony.</p>
+            <p><span>Each guest can play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games. Win</span> <strong class="tabular" data-game-wins>4</strong> <span>of them to get your prize, and every adult guest who checks in on the day enters the grand prize draw at the closing ceremony.</span></p>
           </li>
         </ol>
       </div>
@@ -145,14 +146,14 @@
         </div>
         <div class="grid-2">
           <article class="card">
-            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#award"/></svg>Awards</h3><span class="badge badge--info">75% or more</span></div>
+            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#award"/></svg>Awards</h3><span class="badge badge--info"><span class="tabular" data-game-wins>4</span> <span>wins</span></span></div>
             <div class="card__body stack">
-              <p>Win at least 75% of the games you play and collect one award from the IT Desk. Each guest can collect one award.</p>
-              <ul class="prize-examples">
-                <li><span>3 won of 4 played</span><span class="badge badge--ok">75% · Qualifies</span></li>
-                <li><span>6 won of 8 played</span><span class="badge badge--ok">75% · Qualifies</span></li>
-                <li><span>8 won of 10 played</span><span class="badge badge--ok">80% · Qualifies</span></li>
-                <li><span>7 won of 10 played</span><span class="badge">70% · Not yet</span></li>
+              <p><span>Play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games and win</span> <strong class="tabular" data-game-wins>4</strong> <span>of them to collect an award from the IT Desk. Each guest can collect one award.</span></p>
+              <!-- Examples are rebuilt from the year's game limits by js/game-rules.js -->
+              <ul class="prize-examples" data-game-examples>
+                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">4</span></span><span class="badge badge--ok">Qualifies</span></li>
+                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge badge--ok">Qualifies</span></li>
+                <li><span><span>Won</span> <span class="tabular">3</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge">Not yet</span></li>
               </ul>
             </div>
           </article>

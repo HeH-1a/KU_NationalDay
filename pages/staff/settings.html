@@ -18,6 +18,7 @@
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
+  <script src="../../js/game-rules.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/settings.js" defer></script>
 </head>
@@ -58,6 +59,16 @@
               <div class="field span-2"><label class="field__label" for="set-name">Event name</label><input class="input" id="set-name" value="Bahrain National Day 2026"></div>
               <div class="field"><label class="field__label" for="set-date">Event date</label><input class="input" id="set-date" type="date" value="2026-12-16"></div>
               <div class="field"><label class="field__label" for="set-venue">Venue</label><input class="input" id="set-venue" value="Kingdom University campus"></div>
+            </div>
+          </section>
+
+          <!-- Game limits for the ACTIVE event year (KUND_DB.gameRules); defaults 6 games, 4 wins -->
+          <section class="card" aria-labelledby="games-title">
+            <div class="card__header"><h2 class="card__title" id="games-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Games &amp; awards</h2><span class="code-tag" data-year-text="{year}">2026</span></div>
+            <div class="card__body form-grid">
+              <div class="field"><label class="field__label" for="set-max-games">Maximum games per guest</label><input class="input input--code" id="set-max-games" type="number" inputmode="numeric" min="1" max="50" step="1" value="6" required></div>
+              <div class="field"><label class="field__label" for="set-wins">Wins needed for an award</label><input class="input input--code" id="set-wins" type="number" inputmode="numeric" min="1" max="50" step="1" value="4" required></div>
+              <p class="field__hint span-2">For the active event year. The IT Desk can't record more games than the maximum. Changing these numbers doesn't remove results already recorded or awards already collected.</p>
             </div>
           </section>
 

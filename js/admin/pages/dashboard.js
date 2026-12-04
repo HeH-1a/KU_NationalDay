@@ -46,7 +46,9 @@
     bar.innerHTML = stats.map(function (s) { return '<span class="' + CLASS[s.c] + '" style="--v:' + Math.round(s.approved * 100 / total) + '"></span>'; }).join("");
     bar.setAttribute("aria-label", stats.map(function (s) { return LABEL[s.c] + " " + Math.round(s.approved * 100 / total) + "%"; }).join(", "));
     document.querySelector(".legend").innerHTML = stats.map(function (s) {
-      return '<li><i class="' + CLASS[s.c] + '"></i>' + LABEL[s.c] + " · " + s.approved + (s.c === "visitor" && s.children ? " (incl. " + s.children + " children)" : "") + "</li>";
+      // Every registration type can have family members
+      return '<li><i class="' + CLASS[s.c] + '"></i><span><span>' + LABEL[s.c] + '</span> · <span class="tabular">' + s.approved + "</span>" +
+        (s.children ? ' (<span>family members:</span> <span class="tabular">' + s.children + "</span>)" : "") + "</span></li>";
     }).join("");
     var only = picker.value;
     document.querySelector('[aria-labelledby="regstats-title"] tbody').innerHTML = stats.filter(function (s) { return !only || s.c === only; }).map(function (s) {

@@ -11,12 +11,12 @@
   form.querySelector("[name=category]").value = category;
 
   function subtitle(gst, all) {
-    if (!gst.active) return "Deactivated";
-    if (gst.parent) return "Child of " + gst.parent;
+    if (!gst.active) return "<span>Deactivated</span>";
+    if (gst.parent) return '<span>Family member of</span> <span class="code-tag">' + K.esc(gst.parent) + "</span>";
     var kids = all.filter(function (x) { return x.parent === gst.id; }).length;
-    if (kids) return "Account holder · family of " + (kids + 1);
-    if (gst.source === "reception") return "Walk-in";
-    return K.category(gst.category);
+    if (kids) return '<span>Account holder</span> · <span>family of</span> <span class="tabular">' + (kids + 1) + "</span>";
+    if (gst.source === "reception") return "<span>Walk-in</span>";
+    return "<span>" + K.esc(K.category(gst.category)) + "</span>";
   }
   var SOURCE = { online: ["Online", ""], reception: ["Reception", "badge--info"], admin: ["Added by admin", "badge--sea"] };
 
@@ -35,13 +35,13 @@
     document.querySelector("table tbody").innerHTML = rows.length ? rows.map(function (x) {
       var contact = x.phone || x.email
         ? '<td class="small ltr">' + K.esc(x.phone || x.email) + "</td>"
-        : '<td class="small muted">' + (x.parent ? "Signs in through parent" : "—") + "</td>";
+        : '<td class="small muted">' + (x.parent ? "Signs in through the account holder" : "—") + "</td>";
       var src = SOURCE[x.source] || SOURCE.online;
       var results = x.played ? '<td class="small">' + x.won + " / " + x.played + " · " + K.winRate(x) + "</td>" : '<td class="small muted">—</td>';
       var year = !x.active ? '<span class="badge badge--danger">Inactive</span>'
         : x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not yet</span>';
       return '<tr><td><div class="cell-main"><span class="code-tag">' + x.id + "</span><span><strong>" + K.esc(x.name) + "</strong><small>" +
-        K.esc(subtitle(x, all)) + "</small></span></div></td><td>" + K.esc(K.category(x.category)) + "</td>" + contact +
+        subtitle(x, all) + "</small></span></div></td><td>" + K.esc(K.category(x.category)) + "</td>" + contact +
         '<td><span class="badge ' + src[1] + '">' + src[0] + "</span></td>" + results + "<td>" + year +
         '</td><td class="actions"><a class="btn btn--ghost btn--sm" href="' + K.staffUrl("guest-detail.html", x.id) + '">Open</a></td></tr>';
     }).join("") : '<tr><td colspan="7" class="muted" style="text-align:center;padding:var(--s-6)">No guests match.</td></tr>';

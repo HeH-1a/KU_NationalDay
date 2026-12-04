@@ -38,7 +38,7 @@
     card.hidden = false;
     card.innerHTML = '<div class="card__body stack-sm"><p><strong>More than one guest matches. Choose the right one before checking in.</strong></p>' +
       '<ul class="list-plain">' + list.slice(0, MAX_MATCHES).map(function (x) {
-        var who = x.parent ? '<span>Child of</span> <span class="code-tag">' + x.parent + "</span>"
+        var who = x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>"
           : "<span>" + K.esc(K.category(x.category)) + "</span>" + (x.phone ? ' · <span class="ltr">' + K.esc(x.phone) + "</span>" : "");
         var badge = !x.active ? '<span class="badge badge--danger">Inactive</span>'
           : x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not checked in</span>';
@@ -74,7 +74,7 @@
     card.innerHTML = '<div class="card__body stack-sm"><div class="cluster cluster--between"><div class="cell-main"><span class="avatar">' +
       K.esc(K.initials(x.name)) + "</span><span><strong>" + K.esc(x.name) + '</strong><small class="code-tag">' + x.id + "</small></span></div>" + status +
       '</div><div class="meta"><span>' + K.esc(K.category(x.category)) + "</span><span>" + K.RANK_LABEL[rank] + (rank !== "none" ? " rank" : "") +
-      "</span><span>" + (x.parent ? "Child of " + x.parent : SOURCE[x.source] || "") + "</span></div>" + button +
+      "</span><span>" + (x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>" : SOURCE[x.source] || "") + "</span></div>" + button +
       (isAdmin() ? '<button class="btn btn--outline btn--block" type="button" data-reset-guest-pass><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</button>' : "") +
       "</div>";
   }
@@ -221,7 +221,7 @@
       return latest(a) < latest(b) ? 1 : -1;
     }).slice(0, 8);
     document.querySelector("[data-recent]").innerHTML = list.map(function (x) {
-      var who = x.parent ? "Child of " + x.parent
+      var who = x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>"
         : K.category(x.category) + " · " + (x.phone ? '<span class="ltr">' + K.esc(x.phone) + "</span>" : x.email ? '<span class="ltr">' + K.esc(x.email) + "</span>" : "no contact details");
       return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" + who +
         "</small></div>" + (x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not checked in</span>') + "</li>";

@@ -33,7 +33,7 @@
       "<dt>Type</dt><dd>" + K.esc(K.category(r.type)) + "</dd><dt>Full name</dt><dd>" + K.esc(r.name) + "</dd>" +
       '<dt>Mobile</dt><dd class="ltr">' + K.esc(r.phone || "—") + '</dd><dt>Email</dt><dd class="ltr">' + K.esc(r.email || "—") + "</dd>" +
       (r.note ? "<dt>Details</dt><dd>" + K.esc(r.note) + "</dd>" : "") +
-      "<dt>Family</dt><dd>" + (kids.length ? "Yes — " + kids.length + " children (" + people + " people)" : "No") + "</dd>" +
+      "<dt>Family</dt><dd>" + (kids.length ? '<span>Yes</span> · <span>Family members:</span> <span class="tabular">' + kids.length + "</span>" : "No") + "</dd>" +
       "<dt>Signs in with</dt><dd>" + (r.signIn === "email" ? "Email" : "Mobile number") + "</dd>";
     kv[1].innerHTML =
       "<dt>Status</dt><dd>" + LABEL[r.status] + "</dd>" +
@@ -50,7 +50,7 @@
         K.esc(name) + "</strong><small>" + role + "</small></div>" + tag + "</li>";
     }
     main.querySelector("section.card .list-plain").innerHTML =
-      person(r.name, "Account holder", 0) + kids.map(function (c, i) { return person(c, "Child", i + 1); }).join("");
+      person(r.name, "Account holder", 0) + kids.map(function (c, i) { return person(c, "Family member", i + 1); }).join("");
 
     // Same mobile number or email as an existing guest → probably a returning guest
     var email = (r.email || "").trim().toLowerCase(), phone = (r.phone || "").replace(/\D/g, "");
@@ -79,15 +79,15 @@
     var r = DB.get("registrations", id);
     if (!r) return;
     var kids = r.children || [], people = 1 + kids.length;
-    document.querySelector("#approve-dialog .dialog__header p").textContent = linkTarget()
-      ? (kids.length ? "The applicant keeps their Guest ID. Children already on that account keep theirs; any other child gets a new Guest ID."
+    document.querySelector("#approve-dialog .dialog__header p").innerHTML = linkTarget()
+      ? (kids.length ? "The applicant keeps their Guest ID. Family members already on that account keep theirs; any other family member gets a new Guest ID."
                      : "The applicant keeps their Guest ID. No new Guest ID is created.")
       : people === 1 ? "1 Guest ID will be created. The applicant can then sign in."
-      : people + " Guest IDs will be created (the applicant and " + kids.length + (kids.length === 1 ? " child" : " children") + "). The applicant can then sign in.";
+      : '<span>Guest IDs to be created:</span> <span class="tabular">' + people + "</span> <span>(the applicant and their family members). The applicant can then sign in.</span>";
   }
   document.querySelector("#approve-dialog").addEventListener("change", headerText);
 
-  // Approve: a returning applicant keeps their Guest ID (and so do children already on that
+  // Approve: a returning applicant keeps their Guest ID (and so do family members already on that
   // account, matched by name); everyone else gets a new Guest ID
   document.querySelector("#approve-dialog [data-approve]").addEventListener("click", function () {
     var r = DB.get("registrations", id);

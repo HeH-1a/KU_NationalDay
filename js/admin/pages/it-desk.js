@@ -32,6 +32,7 @@
     if (!x.active) return "This guest is inactive — results can't be recorded.";
     if (x.award && !isAdmin()) return "This guest already collected their award. Only an administrator can change these results.";
     if (!x.checkIn) return "Check this guest in at Reception first. Results are recorded for checked-in guests only.";
+    if ((x.played || 0) >= K.gameRules().max) return "This guest has played the maximum number of games.";
     return "";
   }
 

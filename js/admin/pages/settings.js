@@ -11,6 +11,9 @@
   function fill() {
     var s = DB.setting("event", DEFAULTS);
     Object.keys(FIELDS).forEach(function (k) { form.querySelector(FIELDS[k]).value = s[k] || ""; });
+    var g = DB.gameRules(DB.ACTIVE_YEAR);
+    form.querySelector("#set-max-games").value = g.max;
+    form.querySelector("#set-wins").value = g.wins;
   }
 
   form.addEventListener("submit", function (event) {
@@ -21,6 +24,13 @@
     var bad = v.domains.split(",").map(function (d) { return d.trim(); }).filter(function (d) { return d && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(d); });
     if (!v.name || !v.date) { K.toast("The event name and date are required."); return; }
     if (bad.length) { K.toast("Check the email domains: " + bad.join(", ")); return; }
+    // Game limits (active year): saved first, so a wrong number saves nothing
+    var g = DB.gameRules(DB.ACTIVE_YEAR);
+    var maxGames = form.querySelector("#set-max-games").value, wins = form.querySelector("#set-wins").value;
+    if (String(g.max) !== maxGames || String(g.wins) !== wins) {
+      var res = DB.setGameRules(maxGames, wins);
+      if (!res.ok) { K.toast(res.error); return; }
+    }
     DB.setSetting("event", v);
     DB.log("settings.updated", "", v.name + " · " + v.date);
     K.toast("Settings saved.");

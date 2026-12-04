@@ -72,7 +72,7 @@
     K.close("collect-dialog");
     if (!x) return;
     if (x.award) { K.toast(x.name + " already collected an award (" + K.time(x.award.at) + ", " + x.award.by + ")."); render(); return; }
-    if (!K.eligible(x)) { K.toast(x.name + " doesn't qualify (needs 75%)."); return; }
+    if (!K.eligible(x)) { K.toast("This guest doesn't have enough wins for an award yet."); render(); return; }
     if (!x.active) { K.toast("This guest is inactive — the award can't be collected."); render(); return; }
     DB.update("guests", x.id, { award: { at: DB.now(), by: DB.actor } });
     DB.log("award.collected", x.id, x.name);
