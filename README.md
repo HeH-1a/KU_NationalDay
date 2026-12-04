@@ -140,7 +140,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `map.html` | Event Map — empty area reserved for the interactive venue map (to be provided) |
 | `album.html` | Category chips, photo grid, lightbox |
 | `register.html` | Type chooser (student, visitor, graduate, staff) → fields for that type, family children, honeypot → confirmation |
-| `login.html` | Guest sign-in (Guest ID, phone or email) and a "New here?" panel |
+| `login.html` | Guest sign-in (Guest ID, phone or email) and an "Are you part of our family?" panel for new guests |
 | `not-found.html` | 404 page |
 
 ### Guest portal: `pages/guest/`
