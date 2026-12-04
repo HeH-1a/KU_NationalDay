@@ -381,6 +381,7 @@ html:has(dialog.draw-stage[open]), html:has(dialog.grand-pop[open]) { overflow: 
 .award-pop h2 { color: var(--c-sea-950); font-size: 1.7rem; }
 .award-pop__lead { font: 600 1.25rem var(--font-display); color: var(--c-ok); }
 .award-pop__text { color: var(--c-muted); }
+.award-pop__who { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-2); }
 .award-pop__footer { padding: 0 var(--s-5) var(--s-5); }
 .award-pop::backdrop { background: rgba(6, 27, 39, .45); backdrop-filter: blur(3px); }
 @keyframes award-pop-in { from { opacity: 0; transform: translateY(24px) scale(.92); } to { opacity: 1; transform: none; } }

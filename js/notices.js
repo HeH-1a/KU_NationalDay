@@ -64,18 +64,48 @@
 
   var current = null; // notice on screen
 
+  // The signed-in guest's family members (Guest ID → name). They can't sign in on their own,
+  // so their award pop-ups are shown to the account holder.
+  // Phase 1: read from the test database; phase 2: from the server session.
+  function family() {
+    var out = {};
+    try {
+      var d = JSON.parse(window.localStorage.getItem("kund-db") || "null");
+      ((d && d.guests) || []).forEach(function (g) { if (g.parent === session.guestId) out[g.id] = g.name; });
+    } catch (e) { /* no test database */ }
+    return out;
+  }
+
+  // Show the award pop-up for the guest themself, or for one of their family members
+  function setAwardFor(dialog, to, fam) {
+    var isFamily = to !== session.guestId;
+    dialog.querySelectorAll("[data-award-own]").forEach(function (el) { el.hidden = isFamily; });
+    dialog.querySelectorAll("[data-award-family]").forEach(function (el) { el.hidden = !isFamily; });
+    var name = dialog.querySelector("[data-award-family-name]"), id = dialog.querySelector("[data-award-family-id]");
+    if (name) name.textContent = isFamily ? fam[to] || "" : "";
+    if (id) id.textContent = isFamily ? to : "";
+  }
+
   function check() {
     var openNow = Object.keys(DIALOGS).some(function (t) {
       var d = document.getElementById(DIALOGS[t]);
       return d && d.open;
     });
     if (openNow) return;
-    // Grand prize first, then the award
-    var next = load().filter(function (n) { return n.to === session.guestId && !n.seen; })
-      .sort(function (a, b) { return a.type === "grand" ? -1 : b.type === "grand" ? 1 : 0; })[0];
+    // The guest's own pop-ups (grand prize first, then the award), then their family members'
+    // awards (family members are not in the draw)
+    var fam = family();
+    var mine = function (n) { return n.to === session.guestId; };
+    var next = load().filter(function (n) {
+      return !n.seen && (mine(n) || (n.type === "award" && Object.prototype.hasOwnProperty.call(fam, n.to)));
+    }).sort(function (a, b) {
+      var rank = function (n) { return mine(n) ? (n.type === "grand" ? 0 : 1) : 2; };
+      return rank(a) - rank(b);
+    })[0];
     if (!next) return;
     var dialog = document.getElementById(DIALOGS[next.type]);
     if (!dialog) return;
+    if (next.type === "award") setAwardFor(dialog, next.to, fam);
     var idEl = dialog.querySelector("[data-notice-guest]");
     if (idEl) idEl.textContent = next.to;
     current = next;
@@ -109,6 +139,7 @@
     var dialog = document.getElementById(DIALOGS[btn.getAttribute("data-test-popup")]);
     if (!dialog || dialog.open) return;
     current = null; // closing a preview must not mark a real notice as seen
+    if (btn.getAttribute("data-test-popup") === "award") setAwardFor(dialog, session.guestId, {});
     var idEl = dialog.querySelector("[data-notice-guest]");
     if (idEl) idEl.textContent = session.guestId;
     dialog.showModal();

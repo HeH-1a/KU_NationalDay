@@ -1386,4 +1386,7 @@ window.KUND_AR = {
 
   /* ===================== Photo labels: fixed words before a photo title (js/i18n/i18n.js) ===================== */
   "View large:": "عرض بحجم كبير:",
+
+  /* ===================== Award pop-up for a family member ===================== */
+  "Your family member won the award": "فاز أحد أفراد عائلتك بالجائزة",
 };
