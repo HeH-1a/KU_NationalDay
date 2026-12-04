@@ -79,7 +79,9 @@
     // Same rule as the draw page (js/pages/draw-records.js)
     var drawn = DB.all("draws").some(function (d) { return d.guest === x.id; });
     var poolNote = x.parent ? "Family members are not in the draw"
-      : drawn ? "Already drawn this year" : !x.checkIn ? "Enters the draw once checked in this year" : "In the entry pool";
+      : drawn ? "Already drawn this year"
+      : !x.checkIn ? (x.active ? "Enters the draw once checked in this year" : "Not in the entry pool (inactive and not checked in)")
+      : "In the entry pool";
     var inPool = poolNote === "In the entry pool";
     var drawRow = '<li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>' + poolNote +
       '</small></div><span class="badge ' + (inPool ? "badge--info" : "") + '">' + (inPool ? "Entered" : "Not entered") + "</span></li>";

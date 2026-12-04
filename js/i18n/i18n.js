@@ -82,6 +82,21 @@
     }).join(" · ");
   }
 
+  // Screen-reader labels built from fixed words and a photo title ("View large: Fireworks",
+  // "Select Fireworks"): the fixed words are translated and the title is kept as it is.
+  var LABEL_PREFIXES = ["View large:", "Select"];
+  function labelWithData(text) {
+    var key = norm(text);
+    for (var i = 0; i < LABEL_PREFIXES.length; i++) {
+      var pre = LABEL_PREFIXES[i];
+      if (key.indexOf(pre + " ") === 0 && Object.prototype.hasOwnProperty.call(AR, pre)) {
+        var rest = key.slice(pre.length + 1), restAr = lookup(rest);
+        return AR[pre] + " " + (restAr === null ? rest : restAr);
+      }
+    }
+    return null;
+  }
+
   function t(en) {
     if (locale !== "ar") return en;
     var ar = lookup(en);
@@ -121,9 +136,11 @@
 
   function applyAttr(el, name) {
     if (!el.hasAttribute(name) || !translatable(el, name)) return;
-    // aria-label/title on a skipped element still belong to the UI, except data/code elements
+    // aria-label/title on a skipped element still belong to the UI, except data/code elements.
+    // An element's own translate="no" keeps its content as it is, not its label (the draw wheel).
     if (name !== "aria-label" && name !== "title" && isSkipped(el)) return;
-    if ((name === "aria-label" || name === "title") && el.closest("script,style,[translate=\"no\"]")) return;
+    if ((name === "aria-label" || name === "title") &&
+        (el.closest("script,style") || (el.parentElement && el.parentElement.closest("[translate=\"no\"]")))) return;
 
     var records = attrOriginals.get(el) || {};
     var record = records[name];
@@ -132,6 +149,7 @@
     if (locale === "ar") {
       if (record && current === record.ar) return;
       var ar = lookup(current);
+      if (ar === null && name === "aria-label") ar = labelWithData(current);
       if (ar === null) return;
       records[name] = { en: current, ar: ar };
       attrOriginals.set(el, records);

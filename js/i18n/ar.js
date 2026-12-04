@@ -1380,4 +1380,10 @@ window.KUND_AR = {
   "No change. These are already the saved results.": "لا يوجد تغيير. هذه هي النتائج المحفوظة بالفعل.",
   "Results saved.": "تم حفظ النتائج.",
   "Results saved — this guest qualifies for an award.": "تم حفظ النتائج — هذا الضيف مؤهَّل لجائزة.",
+
+  /* ===================== Guest page: draw note ===================== */
+  "Not in the entry pool (inactive and not checked in)": "ليس ضمن قائمة السحب (غير نشط ولم يُسجَّل حضوره)",
+
+  /* ===================== Photo labels: fixed words before a photo title (js/i18n/i18n.js) ===================== */
+  "View large:": "عرض بحجم كبير:",
 };
