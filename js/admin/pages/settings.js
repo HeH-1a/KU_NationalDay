@@ -16,6 +16,23 @@
     form.querySelector("#set-wins").value = g.wins;
   }
 
+  // New game limits: send or withdraw award pop-ups for every guest of the active year, by the
+  // same rule as the IT Desk (a pop-up the guest has already opened is never taken back).
+  // Returns how many guests' pop-ups changed.
+  function syncAwardNotices() {
+    var N = window.KUND_NOTICES;
+    if (!N) return 0;
+    var key = function () { return JSON.stringify(N.list()); };
+    var changed = 0;
+    DB.all("guests").forEach(function (x) {
+      var before = key();
+      if (K.eligible(x)) N.send({ to: x.id, type: "award" });
+      else N.withdraw(x.id, "award");
+      if (key() !== before) changed++;
+    });
+    return changed;
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -27,13 +44,16 @@
     // Game limits (active year): saved first, so a wrong number saves nothing
     var g = DB.gameRules(DB.ACTIVE_YEAR);
     var maxGames = form.querySelector("#set-max-games").value, wins = form.querySelector("#set-wins").value;
+    var popups = null;
     if (String(g.max) !== maxGames || String(g.wins) !== wins) {
       var res = DB.setGameRules(maxGames, wins);
       if (!res.ok) { K.toast(res.error); return; }
+      popups = syncAwardNotices();
     }
     DB.setSetting("event", v);
     DB.log("settings.updated", "", v.name + " · " + v.date);
     K.toast("Settings saved.");
+    if (popups) K.toast("Award pop-ups updated for the new limits. Guests affected:", popups);
   });
 
   // ----- Event years -----

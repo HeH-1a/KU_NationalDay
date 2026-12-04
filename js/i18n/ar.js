@@ -1380,4 +1380,7 @@ window.KUND_AR = {
   "Register family members": "تسجيل أفراد العائلة",
   "Add each family member's full name (up to 12). Each one gets their own Guest ID and signs in through this guest's account.": "أضف الاسم الكامل لكل فرد من العائلة (حتى 12). يحصل كل فرد على رقم ضيف خاص به ويسجّل الدخول عبر حساب هذا الضيف.",
   "Add at least one family member's name, or turn off Register family members.": "أضف اسم فرد واحد على الأقل من العائلة، أو أوقف خيار «تسجيل أفراد العائلة».",
+
+  /* ===================== Event settings: award pop-ups after new game limits ===================== */
+  "Award pop-ups updated for the new limits. Guests affected:": "تم تحديث رسائل الجوائز وفق الحدود الجديدة. عدد الضيوف المعنيين:",
 };
