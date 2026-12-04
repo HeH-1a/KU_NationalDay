@@ -112,18 +112,39 @@
     K.toast("Guest details saved.");
   });
 
-  // Reset password → new temporary password shown once
-  document.querySelector("[data-reset]").addEventListener("click", function () {
+  // Reset password → new temporary password shown once (same as the Reception desk reset).
+  // Only its hash is saved; the guest is signed out and must change it after signing in.
+  // Phase 2: password_hash() on the server.
+  var resetBtn = document.querySelector("[data-reset]");
+  resetBtn.addEventListener("click", function () {
+    var me = window.KUND_STAFF && window.KUND_STAFF.current;
+    if (me && me.role !== "admin") return;                  // administrators only
+    var x = guest();
+    if (!x) return;
     var pass = K.tempPassword();
-    DB.log("guest.password_reset", id, "Temporary password issued");
-    var d = document.getElementById("reset-dialog");
-    d.querySelector("[data-reset-ask]").hidden = true;
-    d.querySelector("[data-reset-done]").hidden = false;
-    d.querySelector("[data-reset-pass]").textContent = pass;
+    resetBtn.disabled = true;
+    K.hashPassword(pass).then(function (hash) {
+      DB.update("guests", x.id, { passwordHash: hash, mustChangePassword: true }, true);
+      DB.log("guest.password_reset", x.id, "Temporary password issued");
+      // Signed out on all devices: in phase 1 that is this browser's guest session
+      try {
+        if (window.localStorage.getItem("kund-guest-id") === x.id) {
+          window.localStorage.removeItem("kund-guest");
+          window.localStorage.removeItem("kund-guest-id");
+        }
+      } catch (e) { /* ignore */ }
+      var d = document.getElementById("reset-dialog");
+      d.querySelector("[data-reset-ask]").hidden = true;
+      d.querySelector("[data-reset-done]").hidden = false;
+      d.querySelector("[data-reset-pass]").textContent = pass;
+    }, function () {
+      K.toast("The password couldn't be reset. Try again.");
+    }).then(function () { resetBtn.disabled = false; });
   });
   document.getElementById("reset-dialog").addEventListener("close", function () {
     this.querySelector("[data-reset-ask]").hidden = false;
     this.querySelector("[data-reset-done]").hidden = true;
+    this.querySelector("[data-reset-pass]").textContent = "";
   });
 
   // Attendance: remove a year (with confirmation) or add one
