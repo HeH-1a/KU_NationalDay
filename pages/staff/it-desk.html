@@ -35,7 +35,7 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>IT Desk results</h1>
-            <p><span>Games are played at the stations; record each game here as it finishes, one at a time.</span> <span>Each guest can play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games;</span> <strong class="tabular" data-game-wins>4</strong> <span>wins qualify for an award.</span></p>
+            <p><span>Games are played at the stations. Count each guest's game tickets and enter their totals here.</span> <span>Each guest can play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games;</span> <strong class="tabular" data-game-wins>4</strong> <span>wins qualify for an award.</span></p>
           </div>
           <div class="page-header__actions"><a class="btn btn--outline" href="awards.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Awards list</a></div>
         </header>
@@ -76,16 +76,17 @@
                 <p data-eligibility><span class="badge badge--ok">Qualifies for an award</span></p>
               </div>
 
-              <div class="form-actions">
-                <button class="btn btn--primary" type="button" data-add-game="win"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a won game</button>
-                <button class="btn btn--outline" type="button" data-add-game="loss"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a lost game</button>
-              </div>
-              <p class="small muted">Record each game as it finishes. A wrong entry can be undone below.</p>
-
-              <div class="stack-sm">
-                <h3 class="field__label">This year's games</h3>
-                <ul class="list-plain" data-game-list></ul>
-              </div>
+              <!-- Totals counted from the guest's physical game tickets (DB.setResults) -->
+              <form class="stack-sm" data-totals-form novalidate>
+                <div class="form-grid">
+                  <div class="field"><label class="field__label" for="t-played">Games played<span class="req" aria-hidden="true">*</span></label>
+                    <input class="input tabular" id="t-played" type="number" inputmode="numeric" min="0" max="6" step="1" required></div>
+                  <div class="field"><label class="field__label" for="t-won">Games won<span class="req" aria-hidden="true">*</span></label>
+                    <input class="input tabular" id="t-won" type="number" inputmode="numeric" min="0" max="6" step="1" required></div>
+                </div>
+                <div class="form-actions"><button class="btn btn--primary" type="submit" data-save-totals><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Save results</button></div>
+                <p class="small muted">Count the guest's game tickets and enter the totals for this year. Saving replaces the totals shown above.</p>
+              </form>
 
               <div class="alert alert--info"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><p data-lock-note>Once the award is collected, only an administrator can change this guest's results.</p></div>
             </div>

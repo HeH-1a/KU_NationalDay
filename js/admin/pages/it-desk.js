@@ -1,6 +1,7 @@
-/** IT Desk — find & select a guest, record games one at a time, results table (phase 1: test database).
- *  Each game is added with DB.addGame / removed with DB.undoGame, so two desks never overwrite
- *  each other's totals. The win-rate display is in js/pages/it-desk.js (KUND_ITDESK.show). */
+/** IT Desk — find & select a guest, enter their totals, results table (phase 1: test database).
+ *  Totals (games played, games won) are counted from the guest's physical game tickets and saved
+ *  with DB.setResults. The desk sends the totals it showed, so a save is refused if another desk
+ *  changed them in the meantime. The win-rate display is in js/pages/it-desk.js (KUND_ITDESK.show). */
 (function () {
   "use strict";
   var DB = window.KUND_DB, K = window.KUND_KIT;
@@ -9,13 +10,14 @@
   var findForm = document.querySelector("[data-find-form]");
   var matches = document.querySelector("[data-matches]");
   var recorder = document.getElementById("recorder");
-  var gameList = recorder.querySelector("[data-game-list]");
-  var addButtons = recorder.querySelectorAll("[data-add-game]");
+  var totalsForm = recorder.querySelector("[data-totals-form]");
+  var playedIn = totalsForm.querySelector("#t-played"), wonIn = totalsForm.querySelector("#t-won");
+  var saveBtn = totalsForm.querySelector("[data-save-totals]");
   var chips = document.querySelectorAll("nav.chips .chip");
   var tableSearch = document.querySelector('[aria-labelledby="records-title"] input[type="search"]');
   var filter = "all";
   var selected = "";
-  var busy = false;
+  var shown = null; // { played, won } as last shown for the selected guest
 
   // Not signed in = Event Administrator in phase 1 (same rule as the test database)
   function isAdmin() {
@@ -24,57 +26,50 @@
   }
   function readOnly() { return !!(DB.readOnly && DB.readOnly()); }
   function show(played, won) { return window.KUND_ITDESK ? window.KUND_ITDESK.show(played, won) : K.eligible({ played: played, won: won }); }
+  // The browser shows field messages itself, so translate them here (js/i18n/i18n.js)
+  function tr(s) { return window.KUND_I18N && window.KUND_I18N.t ? window.KUND_I18N.t(s) : s; }
 
-  // Why games can't be added for this guest right now ("" = they can)
+  // Why results can't be entered for this guest right now ("" = they can)
   function blockedReason(x) {
-    if (!x) return "Find a guest to record their games.";
+    if (!x) return "Find a guest to enter their results.";
     if (readOnly()) return "You're viewing a past event. Its records can't be changed.";
     if (!x.active) return "This guest is inactive — results can't be recorded.";
     if (x.award && !isAdmin()) return "This guest already collected their award. Only an administrator can change these results.";
     if (!x.checkIn) return "Check this guest in at Reception first. Results are recorded for checked-in guests only.";
-    if ((x.played || 0) >= K.gameRules().max) return "This guest has played the maximum number of games.";
     return "";
   }
 
   function select(id) {
     var x = id ? DB.get("guests", id) : null;
     selected = x ? x.id : "";
+    shown = x ? { played: x.played || 0, won: x.won || 0 } : null;
     recorder.setAttribute("data-guest", selected);
     var head = document.querySelector("[data-selected]");
     head.innerHTML = x ? "<strong>" + K.esc(x.name) + '</strong><span class="code-tag">' + x.id + "</span>"
       : '<span class="muted">No guest selected</span>';
     show(x ? x.played : 0, x ? x.won : 0);
 
-    var reason = blockedReason(x);
-    addButtons.forEach(function (b) { b.disabled = !!reason || busy; });
+    var reason = blockedReason(x), max = K.gameRules().max;
+    playedIn.max = max; wonIn.max = max;
+    playedIn.value = x ? x.played || 0 : ""; wonIn.value = x ? x.won || 0 : "";
+    [playedIn, wonIn, saveBtn].forEach(function (el) { el.disabled = !!reason; });
+    checkTotals();
     var note = document.querySelector("[data-lock-note]");
     note.textContent = reason || (x.award
       ? "This guest already collected their award. As an administrator, you can still change the results."
       : "Once the award is collected, only an administrator can change this guest's results.");
-    renderGames(x);
   }
 
-  // This guest's games in the year being viewed, newest first, each with Undo
-  function renderGames(x) {
-    if (!x) { gameList.innerHTML = ""; return; }
-    var games = DB.all("games").filter(function (m) { return m.guest === x.id; })
-      .sort(function (a, b) { return (b.touched || 0) - (a.touched || 0); });
-    // Locked, inactive or a past year: no Undo. Not checked in still allows Undo of a wrong entry.
-    var canUndo = !readOnly() && x.active && !(x.award && !isAdmin());
-    var rows = games.map(function (m) {
-      return '<li class="list-row"><div class="list-row__main"><strong>' +
-        (m.won ? '<span class="badge badge--ok">Won</span>' : '<span class="badge">Lost</span>') +
-        '</strong><small><span class="tabular">' + K.esc(K.when(m.at)) + "</span> · <span>" + K.esc(m.by || "") + "</span></small></div>" +
-        (canUndo ? '<button class="btn btn--ghost btn--sm" type="button" data-undo-game="' + K.esc(m.id) + '">Undo</button>' : "") + "</li>";
-    });
-    var earlier = Math.max(0, (x.played || 0) - games.length);
-    if (earlier) {
-      rows.push('<li class="list-row"><div class="list-row__main"><small class="muted"><span>Recorded earlier as totals (no game-by-game history):</span> <span class="tabular">' +
-        earlier + "</span></small></div></li>");
-    }
-    gameList.innerHTML = rows.length ? rows.join("")
-      : '<li class="list-row"><div class="list-row__main"><small class="muted">No games recorded this year.</small></div></li>';
+  // Field messages: whole numbers, played within the maximum games, won no more than played
+  function checkTotals() {
+    var max = K.gameRules().max, p = Number(playedIn.value), w = Number(wonIn.value);
+    var whole = function (el, n) { return el.value !== "" && n >= 0 && Math.floor(n) === n; };
+    playedIn.setCustomValidity(!whole(playedIn, p) ? tr("Enter whole numbers of 0 or more.")
+      : p > max ? tr("Games played can't be more than the maximum games.") : "");
+    wonIn.setCustomValidity(!whole(wonIn, w) ? tr("Enter whole numbers of 0 or more.")
+      : whole(playedIn, p) && w > p ? tr("Games won can't be more than games played.") : "");
   }
+  totalsForm.addEventListener("input", checkTotals);
 
   // After every change: refresh, and send or withdraw the guest's award pop-up
   function afterChange(id, message) {
@@ -89,26 +84,16 @@
     K.toast(qualifies && !y.award ? message.replace(".", " — this guest qualifies for an award.") : message);
   }
 
-  // Add one game (won or lost)
-  addButtons.forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (busy || !selected) return;
-      busy = true;                                         // one click = one game
-      var won = b.getAttribute("data-add-game") === "win";
-      var res = DB.addGame(selected, won);
-      busy = false;
-      if (!res.ok) { select(selected); K.toast(res.error); return; }
-      afterChange(selected, won ? "Won game recorded." : "Lost game recorded.");
-    });
-  });
-
-  // Undo one game
-  gameList.addEventListener("click", function (event) {
-    var b = event.target.closest("[data-undo-game]");
-    if (!b || busy) return;
-    var res = DB.undoGame(b.getAttribute("data-undo-game"));
-    if (!res.ok) { select(selected); K.toast(res.error); return; }
-    afterChange(selected, "Game removed.");
+  // Save the totals counted from the guest's tickets
+  totalsForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!selected) return;
+    checkTotals();
+    if (!totalsForm.reportValidity()) return;
+    var res = DB.setResults(selected, playedIn.value, wonIn.value, shown);
+    if (!res.ok) { select(selected); renderTable(); K.toast(res.error); return; }
+    if (res.unchanged) { K.toast("No change. These are already the saved results."); return; }
+    afterChange(selected, "Results saved.");
   });
 
   // Find: an exact Guest ID selects the guest; otherwise up to 8 matches are listed

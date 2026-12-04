@@ -32,10 +32,11 @@
  *    "kund-db-backup-v1", every value is checked after converting, and if anything does not
  *    match the saved data is left exactly as it was.
  *
- * GAME RESULTS (IT Desk) are recorded one game at a time: addGame() adds one won or lost game
- * to the guest's totals for the active year and keeps it as its own "games" row, so two desks
- * never overwrite each other and a wrong entry can be undone (undoGame). Only checked-in guests
- * can have results; once the award is collected only an administrator can add or undo games.
+ * GAME RESULTS (IT Desk) are entered as totals counted from the guest's physical game tickets:
+ * setResults() saves games played and games won for the active year. The desk sends the totals
+ * it showed, and the save is refused if another desk changed them in the meantime, so desks
+ * never overwrite each other unseen. Only checked-in guests can have results; once the award is
+ * collected only an administrator can change them. Older one-game rows in "games" are kept.
  *
  * GUEST IDs are permanent and never given to anyone else: "lastGuestId" remembers the highest
  * number ever issued, so deleting the newest guest doesn't free their number. A guest can only
@@ -505,41 +506,35 @@
       return { ok: true };
     },
     /**
-     * Add one game (won or lost) for a guest in the active year. → { ok, error }
-     * Refused when: viewing a past year, the guest is inactive or not checked in this year,
-     * or the award is collected and the user is not an administrator.
+     * Save a guest's totals for the active year: games played and games won, counted from their
+     * physical game tickets. "expected" is { played, won } as the desk last showed them: if
+     * another desk changed them since, nothing is saved. → { ok, error, unchanged }
+     * Refused when: viewing a past year, the guest is inactive or not checked in this year, the
+     * numbers are not whole numbers within the year's maximum games, or the award is collected
+     * and the user is not an administrator.
      */
-    addGame: function (guestId, won) {
+    setResults: function (guestId, played, won, expected) {
       guard();
-      var check = gameCheck(guestId);
-      if (check.error) return { ok: false, error: check.error };
-      var p = check.part, at = nowIso();
-      data.games = data.games || [];
-      data.games.unshift({ id: api.nextId("games", "M-"), guest: guestId, year: activeYear(), won: !!won, at: at, by: api.actor, touched: tick() });
-      p.played = (p.played || 0) + 1;
-      if (won) p.won = (p.won || 0) + 1;
-      p.resultsAt = at;
-      check.guest.touched = tick();
+      var g = (data.guests || []).filter(function (r) { return r.id === guestId; })[0];
+      if (!g) return { ok: false, error: "No guest with that Guest ID." };
+      if (!g.active) return { ok: false, error: "This guest is inactive — results can't be recorded." };
+      var p = partRow(guestId, activeYear());
+      if (!p || !p.checkIn) return { ok: false, error: "Check this guest in at Reception first. Results are recorded for checked-in guests only." };
+      if (p.award && !isAdmin()) return { ok: false, error: "This guest already collected their award. Only an administrator can change these results." };
+      played = Number(played); won = Number(won);
+      var whole = function (n) { return n >= 0 && Math.floor(n) === n; };
+      if (!whole(played) || !whole(won)) return { ok: false, error: "Enter whole numbers of 0 or more." };
+      if (played > api.gameRules(activeYear()).max) return { ok: false, error: "Games played can't be more than the maximum games." };
+      if (won > played) return { ok: false, error: "Games won can't be more than games played." };
+      var was = { played: p.played || 0, won: p.won || 0 };
+      if (expected && (Number(expected.played) !== was.played || Number(expected.won) !== was.won)) {
+        return { ok: false, error: "Another desk changed this guest's results. Check the new totals and enter them again." };
+      }
+      if (played === was.played && won === was.won) return { ok: true, unchanged: true };
+      p.played = played; p.won = won; p.resultsAt = nowIso();
+      g.touched = tick();
       save();
-      api.log("results.game_added", guestId, (won ? "Won" : "Lost") + " · " + p.won + " won of " + p.played + " played");
-      return { ok: true };
-    },
-    /** Undo one recorded game (same rules as addGame). → { ok, error } */
-    undoGame: function (gameId) {
-      guard();
-      var row = (data.games || []).filter(function (m) { return m.id === gameId; })[0];
-      if (!row || row.year !== activeYear()) return { ok: false, error: "That game is no longer recorded." };
-      var check = gameCheck(row.guest, true);
-      if (check.error) return { ok: false, error: check.error };
-      var p = check.part;
-      data.games = data.games.filter(function (m) { return m.id !== gameId; });
-      p.played = Math.max(0, (p.played || 0) - 1);
-      if (row.won) p.won = Math.max(0, (p.won || 0) - 1);
-      p.won = Math.min(p.won, p.played);
-      p.resultsAt = nowIso();
-      check.guest.touched = tick();
-      save();
-      api.log("results.game_undone", row.guest, (row.won ? "Won" : "Lost") + " game removed · " + p.won + " won of " + p.played + " played");
+      api.log("results.set", guestId, won + " won of " + played + " played (was " + was.won + " of " + was.played + ")");
       return { ok: true };
     },
 
@@ -601,19 +596,6 @@
     /** Put all the sample data back (also clears a past year being viewed). */
     reset: function () { data = fresh(); save(); api.setViewYear(null); }
   };
-
-  // Rules shared by addGame / undoGame; returns { guest, part } or { error }
-  function gameCheck(guestId, undo) {
-    var g = (data.guests || []).filter(function (r) { return r.id === guestId; })[0];
-    if (!g) return { error: "No guest with that Guest ID." };
-    if (!g.active) return { error: "This guest is inactive — results can't be recorded." };
-    var p = partRow(guestId, activeYear());
-    if (!undo && (!p || !p.checkIn)) return { error: "Check this guest in at Reception first. Results are recorded for checked-in guests only." };
-    if (!undo && (p.played || 0) >= api.gameRules(activeYear()).max) return { error: "This guest has played the maximum number of games." };
-    if (!p) return { error: "That game is no longer recorded." };
-    if (p.award && !isAdmin()) return { error: "This guest already collected their award. Only an administrator can change these results." };
-    return { guest: g, part: p };
-  }
 
   // A guest photo is only saved with the uploader's own, agreed, current-version consent
   function requireConsent(row) {

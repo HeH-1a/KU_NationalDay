@@ -3,9 +3,9 @@
  * Award rule (same as the server will use): a guest qualifies with at least the year's
  * "wins needed" (default 4), and can play at most the year's "maximum games" (default 6).
  * The limits are set in Event settings (KUND_DB.gameRules).
- * Games are recorded one at a time by js/admin/pages/it-desk.js, which calls
+ * Totals (games played, games won) are saved by js/admin/pages/it-desk.js, which calls
  * window.KUND_ITDESK.show(played, won) after each change. That script also sends or
- * withdraws the guest's award pop-up (js/notices.js), only after the game is saved.
+ * withdraws the guest's award pop-up (js/notices.js), only after the totals are saved.
  */
 (function () {
   "use strict";
