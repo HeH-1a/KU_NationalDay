@@ -33,12 +33,6 @@
 
   // Several matches: list them (up to 8) so the right guest is chosen before checking in
   var MAX_MATCHES = 8;
-  // A family member can't be checked in while their account holder is inactive
-  function holderInactive(x) {
-    var holder = x && x.parent ? DB.get("guests", x.parent) : null;
-    return !!(holder && !holder.active);
-  }
-
   function showMatches(list) {
     current = null;
     card.hidden = false;
@@ -47,9 +41,7 @@
         var who = x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>"
           : "<span>" + K.esc(K.category(x.category)) + "</span>" + (x.phone ? ' · <span class="ltr">' + K.esc(x.phone) + "</span>" : "");
         var badge = !x.active ? '<span class="badge badge--danger">Inactive</span>'
-          : x.checkIn ? '<span class="badge badge--ok">Checked in</span>'
-          : holderInactive(x) ? '<span class="badge badge--danger">Account holder inactive</span>'
-          : '<span class="badge">Not checked in</span>';
+          : x.checkIn ? '<span class="badge badge--ok">Checked in</span>' : '<span class="badge">Not checked in</span>';
         return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" + who +
           "</small></div>" + badge + '<button class="btn btn--outline btn--sm" type="button" data-pick="' + x.id + '">Select</button></li>';
       }).join("") + "</ul>" +
@@ -74,12 +66,8 @@
     var status = !x.active ? '<span class="badge badge--danger">Inactive</span>'
       : x.checkIn ? '<span class="badge badge--ok">Checked in ' + K.esc(K.time(x.checkIn.at)) + "</span>"
       : '<span class="badge badge--warn">Not checked in this year</span>';
-    var blocked = !x.checkIn && holderInactive(x);
-    if (blocked) status = '<span class="badge badge--danger">Account holder inactive</span>';
     var button = !x.active
       ? '<p class="small muted">This guest is inactive and can\'t be checked in. An administrator can reactivate them.</p>'
-      : blocked
-        ? '<p class="small muted"><span>The account holder is inactive, so this family member can\'t be checked in. An administrator can reactivate the account holder:</span> <span class="code-tag">' + x.parent + "</span></p>"
       : x.checkIn
         ? '<button class="btn btn--outline btn--lg btn--block" type="button" disabled>Already checked in for ' + DB.YEAR + "</button>"
         : '<button class="btn btn--success btn--lg btn--block" type="button" data-checkin>Check in for ' + DB.YEAR + "</button>";
@@ -110,7 +98,6 @@
     if (!event.target.closest("[data-checkin]") || !current) return;
     var x = DB.get("guests", current);
     if (!x || x.checkIn || !x.active) return;
-    if (holderInactive(x)) { showCard(x); K.toast("The account holder is inactive, so this family member can't be checked in."); return; }
     var years = (x.attendance || []).indexOf(DB.YEAR) === -1 ? (x.attendance || []).concat(DB.YEAR) : x.attendance;
     DB.update("guests", x.id, { checkIn: { at: DB.now(), by: DB.actor }, attendance: years });
     DB.log("guest.checked_in", x.id, x.name);
