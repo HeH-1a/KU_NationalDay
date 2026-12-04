@@ -4,7 +4,7 @@
  * The wheel (draw-wheel.js) never chooses a winner; it asks this service for the next draw
  * and animates to the Guest ID it returns.
  *
- * Phase 1: a random pick from the entry pool in the test database (active guests never drawn
+ * Phase 1: a random pick from the entry pool in the test database (checked-in guests never drawn
  * before — see draw-records.js), skipping any Guest ID passed in "excluded".
  * Phase 2: replace next() with a call to the draw API; the server does the random pick from
  * the real entry pool and records it in the database.

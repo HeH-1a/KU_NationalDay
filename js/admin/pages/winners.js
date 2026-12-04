@@ -29,7 +29,6 @@
     var guest = id ? DB.get("guests", id) : null;
     var prize = form.querySelector("#a-prize").value.trim();
     if (!guest) { K.toast("No guest with that Guest ID."); return; }
-    if (!guest.active) { K.toast("This guest is inactive and can't receive prizes:", guest.name); return; }
     var dup = DB.all("winners").some(function (w) { return w.guest === id && w.prize.toLowerCase() === prize.toLowerCase(); });
     if (dup) { K.toast("This guest was already announced for this prize:", guest.name); return; }
     draft = { guest: id, name: guest.name, prize: prize, message: form.querySelector("#a-msg").value.trim() };

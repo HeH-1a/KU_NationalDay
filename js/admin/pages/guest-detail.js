@@ -78,7 +78,7 @@
         : '<li class="list-row"><div class="list-row__main"><strong>Award</strong><small>' + (x.played ? wins : "No results yet") + '</small></div><span class="badge">Not yet</span></li>';
     // Same rule as the draw page (js/pages/draw-records.js)
     var drawn = DB.all("draws").some(function (d) { return d.guest === x.id; });
-    var poolNote = !x.active ? "Not in the entry pool (inactive)" : x.parent ? "Family members are not in the draw"
+    var poolNote = x.parent ? "Family members are not in the draw"
       : drawn ? "Already drawn this year" : !x.checkIn ? "Enters the draw once checked in this year" : "In the entry pool";
     var inPool = poolNote === "In the entry pool";
     var drawRow = '<li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>' + poolNote +

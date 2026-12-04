@@ -76,7 +76,17 @@
                   <select class="select" id="w-category" required><option value="visitor" selected>Visitor</option><option value="student">Student</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select></div>
                 <div class="field"><label class="field__label" for="w-notes">Notes</label><input class="input" id="w-notes" maxlength="300"></div>
               </div>
-              <label class="switch"><input type="checkbox" checked> Check in now</label>
+              <!-- Family: up to 12 family members, each with their own Guest ID linked to this guest
+                   (they sign in through this guest's account and are not in the draw) -->
+              <div class="stack-sm">
+                <label class="switch"><input type="checkbox" role="switch" data-w-family> Register family members</label>
+                <div class="stack-sm" data-w-family-list hidden>
+                  <p class="field__hint">Add each family member's full name (up to 12). Each one gets their own Guest ID and signs in through this guest's account.</p>
+                  <div class="child-row"><input class="input" aria-label="Family member 1 full name" placeholder="Family member's full name" maxlength="80" disabled><button class="icon-btn" type="button" aria-label="Remove family member 1"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div>
+                  <button class="btn btn--outline btn--sm" type="button" style="justify-self:start" data-w-family-add><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a family member</button>
+                </div>
+              </div>
+              <label class="switch"><input type="checkbox" checked data-w-checkin> Check in now</label>
               <div class="form-actions"><button class="btn btn--primary" type="submit">Register guest</button></div>
             </form>
           </section>
@@ -89,6 +99,7 @@
             <dl class="kv" style="flex:1">
               <dt>Name</dt><dd data-created-name>Khalid Mansoor</dd>
               <dt>Guest ID</dt><dd><span class="code-tag" style="font-size:1.1rem" data-created-id>G-1188</span></dd>
+              <dt data-created-family-label hidden>Family members</dt><dd data-created-family hidden></dd>
               <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem" data-created-pass>kP7mRt4x</span> <span class="small muted">— shown only once; ask the guest to change it</span></dd>
             </dl>
           </div>

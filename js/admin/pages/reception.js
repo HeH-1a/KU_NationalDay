@@ -170,6 +170,58 @@
     resetFor = null;
   });
 
+  // Walk-in family members: up to 12 names, like the online registration form
+  var MAX_FAMILY = 12;
+  var famToggle = walkin.querySelector("[data-w-family]"), famList = walkin.querySelector("[data-w-family-list]");
+  var famAdd = walkin.querySelector("[data-w-family-add]");
+  function famRows() { return famList.querySelectorAll(".child-row"); }
+  function syncFamily() {
+    famList.hidden = !famToggle.checked;
+    famList.querySelectorAll("input").forEach(function (input) { input.disabled = !famToggle.checked; });
+    famRows().forEach(function (row, i) {
+      row.querySelector("input").setAttribute("aria-label", "Family member " + (i + 1) + " full name");
+      row.querySelector("button").setAttribute("aria-label", "Remove family member " + (i + 1));
+    });
+    famAdd.disabled = famRows().length >= MAX_FAMILY || famList.hidden;
+    checkFamily();
+  }
+  function familyNames() {
+    if (!famToggle.checked) return [];
+    return Array.prototype.map.call(famRows(), function (r) { return r.querySelector("input").value.trim(); })
+      .filter(function (n) { return n; });
+  }
+  // The browser shows this message itself, so translate it here (js/i18n/i18n.js)
+  function tr(s) { return window.KUND_I18N && window.KUND_I18N.t ? window.KUND_I18N.t(s) : s; }
+  function checkFamily() {
+    var first = famRows()[0].querySelector("input");
+    first.setCustomValidity(famToggle.checked && !familyNames().length
+      ? tr("Add at least one family member's name, or turn off Register family members.") : "");
+  }
+  function clearFamily() {
+    Array.prototype.slice.call(famRows(), 1).forEach(function (row) { row.remove(); });
+    famRows()[0].querySelector("input").value = "";
+    famToggle.checked = false;
+    syncFamily();
+  }
+  famToggle.addEventListener("change", syncFamily);
+  famList.addEventListener("input", checkFamily);
+  famAdd.addEventListener("click", function () {
+    if (famRows().length >= MAX_FAMILY) return;
+    var row = famRows()[0].cloneNode(true);
+    row.querySelector("input").value = "";
+    famAdd.parentNode.insertBefore(row, famAdd);
+    syncFamily();
+    row.querySelector("input").focus();
+  });
+  famList.addEventListener("click", function (event) {
+    var b = event.target.closest(".child-row .icon-btn");
+    if (!b) return;
+    var row = b.closest(".child-row");
+    if (famRows().length > 1) row.remove(); else row.querySelector("input").value = "";   // keep one row
+    syncFamily();
+  });
+  syncFamily();
+
   // Walk-in registration
   walkin.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -178,24 +230,43 @@
     var wPhone = walkin.querySelector("#w-phone").value.trim(), wEmail = walkin.querySelector("#w-email").value.trim();
     if (!K.confirmNew(walkin, K.sameContact(DB.all("guests"), wPhone, wEmail), wPhone + "|" + wEmail)) return;
     var id = DB.nextGuestId(), pass = K.tempPassword();
-    var checkIn = walkin.querySelector("input[type=checkbox]").checked;
-    var name = walkin.querySelector("#w-name").value.trim();
+    var checkIn = walkin.querySelector("[data-w-checkin]").checked;
+    var name = walkin.querySelector("#w-name").value.trim(), category = walkin.querySelector("#w-category").value;
     DB.insert("guests", {
-      id: id, name: name, category: walkin.querySelector("#w-category").value,
+      id: id, name: name, category: category,
       phone: walkin.querySelector("#w-phone").value.trim(), email: walkin.querySelector("#w-email").value.trim(),
       notes: walkin.querySelector("#w-notes").value.trim(), parent: null, source: "reception", active: true,
       attendance: checkIn ? [DB.YEAR] : [], checkIn: checkIn ? { at: DB.now(), by: DB.actor } : null,
       played: 0, won: 0, award: null, created: DB.now()
     });
-    DB.log("guest.created", id, "Walk-in registered" + (checkIn ? " and checked in" : ""));
+    // Family members: their own Guest IDs, linked to this guest, checked in with them
+    var family = familyNames().map(function (familyName) {
+      var fid = DB.nextGuestId();
+      DB.insert("guests", {
+        id: fid, name: familyName, category: category, phone: "", email: "", notes: "", parent: id, source: "reception", active: true,
+        attendance: checkIn ? [DB.YEAR] : [], checkIn: checkIn ? { at: DB.now(), by: DB.actor } : null,
+        played: 0, won: 0, award: null, created: DB.now()
+      });
+      return { id: fid, name: familyName };
+    });
+    DB.log("guest.created", id, "Walk-in registered" + (checkIn ? " and checked in" : "") +
+      (family.length ? " · family: " + family.map(function (f) { return f.id; }).join(", ") : ""));
+    family.forEach(function (f) { DB.log("guest.created", f.id, "Walk-in family member of " + id + (checkIn ? ", checked in" : "")); });
     savePassword(id, pass);
     created.hidden = false;
     created.querySelector("[data-created-badge]").hidden = !checkIn;
     created.querySelector("[data-created-name]").textContent = name;
     created.querySelector("[data-created-id]").textContent = id;
     created.querySelector("[data-created-pass]").textContent = pass;
+    created.querySelector("[data-created-family-label]").hidden = !family.length;
+    var famOut = created.querySelector("[data-created-family]");
+    famOut.hidden = !family.length;
+    famOut.innerHTML = family.map(function (f) {
+      return '<span class="code-tag">' + f.id + "</span> " + K.esc(f.name);
+    }).join("<br>");
     created.scrollIntoView({ behavior: "smooth", block: "center" });
     walkin.reset();
+    clearFamily();
     renderRecent();
   });
 
