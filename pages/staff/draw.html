@@ -95,20 +95,19 @@
 
   <!-- Full-screen draw ceremony: prize wheel, reveal, then confirm or cancel.
        Confirm / Cancel record the decision and keep the ceremony open; only the X button (or Esc) leaves it.
-       The wheel never picks a winner. data-winner is the Guest ID chosen by the server's
-       draw (phase 2: filled from the draw API); the wheel only animates to land on it.
-       data-entries is a sample of the entry pool shown on the segments (the winner is always added).
-       data-drawn lists grand prize Guest IDs already drawn (see Draw history); they never appear on the wheel. -->
+       The wheel never picks a winner. data-winner is the Guest ID chosen by the draw (phase 1:
+       js/pages/draw-service.js; phase 2: the draw API); the wheel only animates to land on it.
+       The page never sets a winner itself: data-winner is filled only from a draw that is waiting
+       for a decision, or by a new draw when Start spin is pressed (js/pages/draw-wheel.js).
+       data-entries (a sample of the entry pool shown on the segments) and data-drawn (Guest IDs
+       already drawn, never shown on the wheel) are filled from the draw records (js/pages/draw-records.js). -->
   <dialog class="dialog draw-stage" id="draw-stage" aria-labelledby="stage-title">
     <button class="icon-btn icon-btn--dark draw-stage__close" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
     <div class="draw-stage__inner">
       <div class="pearl-field" aria-hidden="true"></div>
 
       <div class="draw-stage__wheel">
-        <div class="prize-wheel" data-wheel
-             data-winner="G-1063" data-winner-name="Noora Saleh"
-             data-drawn="G-1121 G-1009"
-             data-entries="G-1001 G-1002 G-1003 G-1004 G-1005 G-1006 G-1007 G-1008 G-1010 G-1012 G-1015 G-1018 G-1024 G-1031 G-1042 G-1056 G-1078 G-1090 G-1104 G-1133 G-1150 G-1172 G-1188">
+        <div class="prize-wheel" data-wheel>
           <div class="prize-wheel__disc" data-wheel-disc>
             <svg class="prize-wheel__svg" viewBox="-250 -250 500 500" data-wheel-svg role="img" aria-label="Prize wheel of Guest IDs" translate="no"></svg>
           </div>
@@ -119,7 +118,7 @@
       </div>
 
       <div class="draw-stage__panel">
-        <p class="eyebrow" style="color:#ffb3bc">Grand prize · Draw <span class="ltr" data-draw-number>#5</span></p>
+        <p class="eyebrow" style="color:#ffb3bc">Grand prize · Draw <span class="ltr" data-draw-number>#1</span></p>
         <h2 id="stage-title" class="visually-hidden">Draw result</h2>
         <div class="draw-stage__result" aria-live="assertive">
           <p class="draw-stage__status" data-wheel-status>Ready to spin</p>

@@ -63,14 +63,16 @@
   var records = window.KUND_DRAW_RECORDS || null;
   if (records) {
     records.decidedIds().forEach(function (id) { drawn[id] = true; });
-    drawNo = Math.max(drawNo, records.lastNo());
+    // Draw numbers come from this year's draw records only (a new year starts at #1)
+    drawNo = records.lastNo();
     var waiting = records.pending();
     if (waiting) {
       wheel.setAttribute("data-winner", waiting.id);
       wheel.setAttribute("data-winner-name", waiting.name);
       if (waiting.no) drawNo = waiting.no;
     }
-    if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
+    // Shows the draw waiting for a decision, otherwise the number the next draw will get
+    if (drawNoEl) drawNoEl.textContent = "#" + (waiting ? drawNo : drawNo + 1);
   }
 
   var ids = [];             // Guest IDs in segment order (clockwise from the top)
