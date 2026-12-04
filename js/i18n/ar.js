@@ -477,7 +477,7 @@ window.KUND_AR = {
   "Choose how you're joining the celebration and register online.": "اختر صفة مشاركتك في الاحتفال وسجّل عبر الإنترنت.",
   "Register with your university email": "سجّل ببريدك الجامعي",
   "Visitor or family": "زائر أو عائلة",
-  "Bring your children along on one account": "أحضر أطفالك بحساب واحد",
+  "Bring your family members along on one account": "أحضر أفراد عائلتك بحساب واحد",
   "Register with your previous student ID": "سجّل برقمك الجامعي السابق",
 
   /* ===================== 404 ===================== */
@@ -1191,7 +1191,7 @@ window.KUND_AR = {
   "The password couldn't be reset. Try again.": "تعذّرت إعادة تعيين كلمة المرور. حاول مرة أخرى.",
   "The Guest ID or password is not correct.": "رقم الضيف أو كلمة المرور غير صحيحة.",
   "This account is not active. Please ask at the IT Desk.": "هذا الحساب غير نشط. يُرجى السؤال في مكتب تقنية المعلومات.",
-  "Children sign in through their parent's account. Use the parent's Guest ID.": "يسجّل الأطفال الدخول عبر حساب ولي الأمر. استخدم رقم الضيف الخاص بولي الأمر.",
+  "Family members sign in through the main account. Use the account holder's Guest ID.": "يسجّل أفراد العائلة الدخول عبر الحساب الرئيسي. استخدم رقم الضيف الخاص بصاحب الحساب.",
   "Choose a new password to continue.": "اختر كلمة مرور جديدة للمتابعة.",
   "Your password was reset by an event administrator. Enter the temporary password, then your new one.": "أعاد أحد مديري الفعالية تعيين كلمة المرور الخاصة بك. أدخل كلمة المرور المؤقتة، ثم كلمة المرور الجديدة.",
   "The new passwords don't match.": "كلمتا المرور الجديدتان غير متطابقتين.",
@@ -1265,7 +1265,6 @@ window.KUND_AR = {
 
   /* ===================== Family members (staff pages) ===================== */
   "Family member": "فرد من العائلة",
-  "Child": "طفل",
   "Yes": "نعم",
   "Family member of": "فرد من عائلة",
   "Family members": "أفراد العائلة",

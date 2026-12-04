@@ -22,8 +22,8 @@
  * database (localStorage "kund-db") gets a password hash and "mustChangePassword". Sign-in then
  * checks that password, and the guest must change it on Profile before using the guest pages.
  * Guests with no saved password keep the phase 1 behaviour (no password check).
- * Inactive accounts can't sign in, and a family child's Guest ID can't sign in on its own:
- * children sign in through their parent's account. A guest who becomes inactive is signed out.
+ * Inactive accounts can't sign in, and a family member's Guest ID can't sign in on its own:
+ * family members sign in through the account holder's account. A guest who becomes inactive is signed out.
  * Phase 2: the server checks password_hash() and keeps the "must change" flag.
  *
  * [data-year-text="… {year} …"] elements (and <title>) show the active event year
@@ -125,7 +125,7 @@
   // After an administrator's password reset, the guest must choose a new password first
   var page = location.pathname.split("/").pop();
   var me = signedIn ? findGuest(readDB(), window.KUND_SESSION.guestId) : null;
-  // Deactivated (or a child's Guest ID from an older sign-in): signed out
+  // Deactivated (or a family member's Guest ID from an older sign-in): signed out
   if (me && (me.active === false || me.parent)) {
     write(false);
     if (access === "guest") { location.replace(root + "pages/public/login.html"); return; }
@@ -188,7 +188,7 @@
       error.hidden = false;
     }
     if (guest && guest.active === false) { refuse("This account is not active. Please ask at the IT Desk."); return; }
-    if (guest && guest.parent) { refuse("Children sign in through their parent's account. Use the parent's Guest ID."); return; }
+    if (guest && guest.parent) { refuse("Family members sign in through the main account. Use the account holder's Guest ID."); return; }
     // Only a password saved by the system (a reset, walk-in or added guest) is checked in phase 1
     if (!guest || !guest.passwordHash) { signIn(); return; }
     checkPassword((form.querySelector("[name=password]") || {}).value || "", guest.passwordHash).then(function (ok) {
