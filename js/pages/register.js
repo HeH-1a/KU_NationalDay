@@ -1,7 +1,7 @@
 /**
  * register.js — online registration form (phase 1: checked in the browser, not saved yet).
  *  - Shows only the fields that apply to the chosen registration type (data-for="<types>").
- *  - Family: every type can register their children (up to 12); "Add a child" / remove work.
+ *  - Family: every type can register family members (up to 12); "Add a family member" / remove work.
  *  - Checks before the confirmation step: university email (@ku.edu.bh) for students and staff,
  *    password strength (8+ characters, a letter and a digit) and matching confirmation.
  * Phase 2: the server repeats every check and saves the application as "pending".
@@ -40,11 +40,11 @@
     list.querySelectorAll("input").forEach(function (input) { input.disabled = !on; });
     renumber();
   }
-  // Keep "Child 1 … Child n" labels in order and stop at 12 children
+  // Keep "Family member 1 … n" labels in order and stop at 12
   function renumber() {
     rows().forEach(function (row, i) {
-      row.querySelector("input").setAttribute("aria-label", "Child " + (i + 1) + " full name");
-      row.querySelector("button").setAttribute("aria-label", "Remove child " + (i + 1));
+      row.querySelector("input").setAttribute("aria-label", "Family member " + (i + 1) + " full name");
+      row.querySelector("button").setAttribute("aria-label", "Remove family member " + (i + 1));
     });
     addBtn.disabled = rows().length >= MAX_CHILDREN || list.hidden;
   }
@@ -89,7 +89,7 @@
     pass2.setCustomValidity(pass2.value && pass2.value !== p ? t("The passwords don't match.") : "");
     var first = rows()[0].querySelector("input");
     first.setCustomValidity(toggle.checked && !toggle.disabled && !childNames().length
-      ? t("Add at least one child's name, or turn off Register my family.") : "");
+      ? t("Add at least one family member's name, or turn off Register my family.") : "");
   }
   form.addEventListener("input", function (event) {
     if (event.target === uniEmail || event.target === pass || event.target === pass2 || event.target.closest(".child-row")) check();

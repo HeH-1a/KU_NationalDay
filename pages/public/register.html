@@ -85,12 +85,12 @@
             </div>
 
             <div class="field" data-for="visitor" hidden>
-              <label class="field__label" for="reg-email">Email<span class="opt">(optional)</span></label>
+              <label class="field__label" for="reg-email">Email</label>
               <input class="input ltr" id="reg-email" name="email" type="email" autocomplete="email" disabled>
             </div>
 
             <div class="field">
-              <label class="field__label" for="reg-phone">Mobile number<span class="opt" data-for="student staff">(optional)</span><span class="req" data-for="visitor graduate" hidden aria-hidden="true">*</span></label>
+              <label class="field__label" for="reg-phone">Mobile number<span class="req" data-for="visitor graduate" hidden aria-hidden="true">*</span></label>
               <div class="phone-field">
                 <select class="select" aria-label="Country code" name="country">
                   <option value="BH" selected>🇧🇭 Bahrain +973</option>
@@ -120,15 +120,15 @@
             </div>
           </div>
 
-          <!-- Family: every registration type, up to 12 children -->
+          <!-- Family: every registration type, up to 12 family members -->
           <fieldset class="form-section" data-for="student visitor graduate staff">
             <legend class="form-section__title">Family</legend>
             <label class="switch"><input type="checkbox" name="family" role="switch" data-family-toggle disabled> Register my family</label>
             <div class="stack-sm" data-family-list hidden>
-              <p class="field__hint">Add each child's full name (up to 12). Each child gets their own Guest ID after approval but signs in through your account.</p>
-              <div class="child-row"><input class="input" name="child[]" aria-label="Child 1 full name" placeholder="Child's full name" disabled><button class="icon-btn" type="button" aria-label="Remove child 1"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div>
-              <div class="child-row"><input class="input" name="child[]" aria-label="Child 2 full name" placeholder="Child's full name" disabled><button class="icon-btn" type="button" aria-label="Remove child 2"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div>
-              <button class="btn btn--outline btn--sm" type="button" style="justify-self:start"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a child</button>
+              <p class="field__hint">Add each family member's full name (up to 12). Each family member gets their own Guest ID after approval but signs in through your account.</p>
+              <div class="child-row"><input class="input" name="child[]" aria-label="Family member 1 full name" placeholder="Family member's full name" disabled><button class="icon-btn" type="button" aria-label="Remove family member 1"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div>
+              <div class="child-row"><input class="input" name="child[]" aria-label="Family member 2 full name" placeholder="Family member's full name" disabled><button class="icon-btn" type="button" aria-label="Remove family member 2"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div>
+              <button class="btn btn--outline btn--sm" type="button" style="justify-self:start"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add a family member</button>
             </div>
           </fieldset>
 
