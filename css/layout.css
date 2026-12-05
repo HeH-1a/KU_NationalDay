@@ -56,6 +56,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s-3);
+  flex-shrink: 0;            /* never squeezed under the menu (the Arabic title is longer) */
   color: inherit;
   text-decoration: none;
 }
@@ -68,8 +69,9 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: var(--s-5);
+  gap: var(--s-4);
   flex: 1;
+  min-width: 0;
 }
 .site-nav__list {
   display: flex;
@@ -80,7 +82,7 @@
 .site-nav__list a {
   display: block;
   white-space: nowrap;
-  padding: .5rem .8rem;
+  padding: .5rem .65rem;
   border-radius: var(--radius-pill);
   color: var(--c-ink);
   font-weight: 500;
