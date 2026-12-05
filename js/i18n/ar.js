@@ -1146,10 +1146,10 @@ window.KUND_AR = {
   "Announcement saved.": "تم حفظ الإعلان.",
   "Saved as a draft.": "حُفظ كمسودة.",
   "Announcement deleted.": "تم حذف الإعلان.",
-  "No categories yet.": "لا توجد تصنيفات بعد.",
-  "Edit category": "تعديل التصنيف",
-  "A category with that name already exists.": "يوجد تصنيف بهذا الاسم بالفعل.",
-  "Category added.": "تمت إضافة التصنيف.",
+  "No categories yet.": "لا توجد فئات بعد.",
+  "Edit category": "تعديل الفئة",
+  "A category with that name already exists.": "توجد فئة بهذا الاسم بالفعل.",
+  "Category added.": "تمت إضافة الفئة.",
   "Edit album": "تعديل الألبوم",
   "An album with that name already exists.": "يوجد ألبوم بهذا الاسم بالفعل.",
   "Album saved.": "تم حفظ الألبوم.",
@@ -1159,7 +1159,7 @@ window.KUND_AR = {
   "Select photos to organise them": "حدّد صورًا لتنظيمها",
   "Choose at least one photo to upload.": "اختر صورة واحدة على الأقل لرفعها.",
   "Photo deleted.": "تم حذف الصورة.",
-  "Pick a new category, or leave it empty for now.": "اختر تصنيفًا جديدًا، أو اتركه فارغًا الآن.",
+  "Pick a new category, or leave it empty for now.": "اختر فئة جديدة، أو اتركها فارغة الآن.",
   "That photo no longer exists — you can add a new one.": "هذه الصورة لم تعد موجودة — يمكنك إضافة صورة جديدة.",
   "The image must be JPG, PNG or WebP, up to 4 MB.": "يجب أن تكون الصورة بصيغة JPG أو PNG أو WebP وبحجم 4 ميغابايت كحد أقصى.",
   "Approve instead": "قبول بدلًا من ذلك",
@@ -1397,4 +1397,7 @@ window.KUND_AR = {
 
   /* ===================== Staff sign-in: unknown or inactive username ===================== */
   "No active staff account has that username. Check it, or ask an administrator.": "لا يوجد حساب موظف نشط بهذا اسم المستخدم. تحقّق منه، أو تواصل مع المسؤول.",
+
+  /* ===================== Gallery categories: saved ===================== */
+  "Category saved — every photo using it shows the new name.": "تم حفظ الفئة — تظهر كل صورة تستخدمها بالاسم الجديد.",
 };

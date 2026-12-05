@@ -35,8 +35,8 @@
  * GAME RESULTS (IT Desk) are entered as totals counted from the guest's physical game tickets:
  * setResults() saves games played and games won for the active year. The desk sends the totals
  * it showed, and the save is refused if another desk changed them in the meantime, so desks
- * never overwrite each other unseen. Only checked-in guests can have results; once the award is
- * collected only an administrator can change them. Older one-game rows in "games" are kept.
+ * never overwrite each other unseen. Only checked-in guests can have results; only the Event desks
+ * roles (administrators and IT Desk) can save them. Older one-game rows in "games" are kept.
  *
  * GUEST IDs are permanent and never given to anyone else: "lastGuestId" remembers the highest
  * number ever issued, so deleting the newest guest doesn't free their number. A guest can only
@@ -604,8 +604,8 @@
      * physical game tickets. "expected" is { played, won } as the desk last showed them: if
      * another desk changed them since, nothing is saved. → { ok, error, unchanged }
      * Refused when: viewing a past year, the guest is inactive or not checked in this year, the
-     * numbers are not whole numbers within the year's maximum games, or the award is collected
-     * and the user is not an administrator.
+     * numbers are not whole numbers within the year's maximum games, or the role is not
+     * administrator or IT Desk.
      */
     setResults: function (guestId, played, won, expected) {
       guard();

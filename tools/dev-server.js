@@ -6,6 +6,7 @@
  *
  * - Serves the project folder at http://127.0.0.1:5500 (this computer only).
  * - If port 5500 is busy (for example Live Server is running), it uses the next free port.
+ * - Never serves private folders (.git, .vscode, .claude, storage, tools, server) or dotfiles.
  * - No dependencies: plain Node.js.
  */
 "use strict";
@@ -47,6 +48,11 @@ function handler(req, res) {
     return send(res, 400, "Bad request");
   }
   if (urlPath.endsWith("/")) urlPath += "index.html";
+
+  // Never serve private or internal folders/files (same list as server/router.php)
+  if (/^\/(\.git|\.vscode|\.claude|\.env|storage|tools|server)(\/|$)/i.test(urlPath) || /\/\.[^/]+/.test(urlPath)) {
+    return send(res, 403, "Forbidden");
+  }
 
   // Stay inside the project folder
   const filePath = path.resolve(ROOT, "." + urlPath);

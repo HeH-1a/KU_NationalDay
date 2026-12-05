@@ -21,7 +21,9 @@
  * Reception, a guest added by an administrator): the guest's record in the phase 1 test
  * database (localStorage "kund-db") gets a password hash and "mustChangePassword". Sign-in then
  * checks that password, and the guest must change it on Profile before using the guest pages.
- * Guests with no saved password keep the phase 1 behaviour (no password check).
+ * Guests with no saved password keep the phase 1 behaviour (no password check). A Guest ID,
+ * email or mobile number that matches no guest in the test database is refused (with no test
+ * database yet — a browser that never opened the system — the sample guest G-1042 is used).
  * Inactive accounts can't sign in, and a family member's Guest ID can't sign in on its own:
  * family members sign in through the account holder's account. A guest who becomes inactive is signed out.
  * Phase 2: the server checks password_hash() and keeps the "must change" flag.
@@ -173,7 +175,8 @@
     event.preventDefault();
     var identifier = (form.querySelector("[name=identifier]") || {}).value;
     var id = normaliseId(identifier);
-    var guest = findGuest(readDB(), identifier);
+    var db = readDB();
+    var guest = findGuest(db, identifier);
     var error = form.parentNode.querySelector("[data-login-error]");
     function signIn() {
       write(true);
@@ -187,6 +190,7 @@
       if (text) text.textContent = message;
       error.hidden = false;
     }
+    if (db && !guest) { refuse("The Guest ID or password is not correct."); return; }
     if (guest && guest.active === false) { refuse("This account is not active. Please ask at the IT Desk."); return; }
     if (guest && guest.parent) { refuse("Family members sign in through the main account. Use the account holder's Guest ID."); return; }
     // Only a password saved by the system (a reset, walk-in or added guest) is checked in phase 1

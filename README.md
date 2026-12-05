@@ -257,6 +257,7 @@ Every button in the staff pages works on a **test database stored in the browser
 - `js/admin/kit.js` — small helpers shared by the page scripts.
 - `js/admin/staff-session.js` — staff sign-in for testing: **the username only** (an active staff member's username signs in as that person; an unknown, empty or inactive username is refused and logged; no password check yet); role-based menu and page access, live menu badges. Phase 2: real password check, and 5 failed attempts lock sign-in for **1 minute**.
 - `js/admin/pages/*.js` — one script per staff page.
+- `js/session.js` — guest sign-in for testing: a Guest ID, email or mobile number must match a guest in the test database (otherwise "The Guest ID or password is not correct."); inactive accounts and family members' own IDs are refused; the password is checked only for guests given one by the system (reset, walk-in, added by staff). Phase 2: the server checks every guest's password.
 - **Event settings → Reset test data** puts the sample data back.
 - `js/pages/photos.js` — My photos: consent dialog, then the photos go to Photo approval (placeholder pictures; no image files are kept in Phase 1).
 - **Event years in the test database:** data version 2 (`events`, `participation`, `consents`, `games`, and a `year` on registrations, draws and winners; guest photos keep their year only as a label). Older saved test data is converted once, after a copy is saved in localStorage `kund-db-backup-v1`, and every value is checked; if a check fails the old data is left as it was.
