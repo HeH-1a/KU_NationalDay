@@ -4,7 +4,11 @@
   var DB = window.KUND_DB, K = window.KUND_KIT;
   if (!DB || !K) return;
 
-  var ME = "S-1"; // phase 1: the signed-in administrator
+  // The signed-in staff member (null when not signed in: phase 1 testing as Event Administrator).
+  // The test database also refuses a change to your own role or status, and removing the last
+  // active administrator (js/admin/db.js, "Staff permissions").
+  var signedIn = window.KUND_STAFF && window.KUND_STAFF.current;
+  var ME = signedIn ? signedIn.id : null;
   var dialog = document.getElementById("staff-dialog");
   var form = dialog.querySelector("form");
   var passDialog = document.getElementById("password-dialog");

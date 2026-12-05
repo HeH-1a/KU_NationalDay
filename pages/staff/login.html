@@ -39,6 +39,12 @@
         <p>Too many attempts. Try again in 1 minute.</p>
       </div>
 
+      <!-- Phase 1: the username isn't an active staff account (no password check yet) -->
+      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden data-login-unknown>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
+        <p>No active staff account has that username. Check it, or ask an administrator.</p>
+      </div>
+
       <!-- On success: redirect to ?next= or the role's home (admin → Dashboard, reception → Reception, itdesk → IT Desk) -->
       <form class="form" action="dashboard.html" method="post" data-staff-login>
         <div class="field">

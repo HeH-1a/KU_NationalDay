@@ -1389,4 +1389,12 @@ window.KUND_AR = {
 
   /* ===================== Award pop-up for a family member ===================== */
   "Your family member won the award": "فاز أحد أفراد عائلتك بالجائزة",
+
+  /* ===================== Staff permissions (js/admin/db.js) ===================== */
+  "Your role can't make this change.": "لا تسمح صلاحيات دورك بهذا التغيير.",
+  "Your staff account is no longer active. Sign in again.": "لم يعد حساب الموظف الخاص بك نشطًا. سجّل الدخول مرة أخرى.",
+  "Your staff account is no longer active. Ask an administrator.": "لم يعد حساب الموظف الخاص بك نشطًا. تواصل مع المسؤول.",
+
+  /* ===================== Staff sign-in: unknown or inactive username ===================== */
+  "No active staff account has that username. Check it, or ask an administrator.": "لا يوجد حساب موظف نشط بهذا اسم المستخدم. تحقّق منه، أو تواصل مع المسؤول.",
 };

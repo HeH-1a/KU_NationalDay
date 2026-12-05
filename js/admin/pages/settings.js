@@ -57,8 +57,7 @@
   });
 
   // ----- Event years -----
-  var me = window.KUND_STAFF && window.KUND_STAFF.current;
-  var admin = !me || me.role === "admin";
+  var admin = DB.isAdmin();
   var yearsList = document.querySelector("[data-years-list]");
   var addForm = document.querySelector("[data-add-year]");
   var activateDialog = document.getElementById("activate-dialog");

@@ -80,10 +80,8 @@
   }
 
   // Only administrators may reset a guest's password (not signed in = Event Administrator in phase 1)
-  function isAdmin() {
-    var me = window.KUND_STAFF && window.KUND_STAFF.current;
-    return !me || me.role === "admin";
-  }
+  // The Event desks section (administrators and IT Desk) has full control of this page
+  function isAdmin() { return DB.canOpen("reception"); }
 
   findForm.addEventListener("submit", function (event) {
     event.preventDefault();

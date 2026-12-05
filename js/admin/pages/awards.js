@@ -8,10 +8,8 @@
   var pending = null; // Guest ID in the open dialog
 
   // Undoing a collection is for administrators only (not signed in = Event Administrator in phase 1)
-  function isAdmin() {
-    var me = window.KUND_STAFF && window.KUND_STAFF.current;
-    return !me || me.role === "admin";
-  }
+  // The Event desks section (administrators and IT Desk) has full control of this page
+  function isAdmin() { return DB.canOpen("awards"); }
 
   function row(x, right) {
     return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" +

@@ -20,10 +20,8 @@
   var shown = null; // { played, won } as last shown for the selected guest
 
   // Not signed in = Event Administrator in phase 1 (same rule as the test database)
-  function isAdmin() {
-    var me = window.KUND_STAFF && window.KUND_STAFF.current;
-    return !me || me.role === "admin";
-  }
+  // The Event desks section (administrators and IT Desk) has full control of this page
+  function isAdmin() { return DB.canOpen("it-desk"); }
   function readOnly() { return !!(DB.readOnly && DB.readOnly()); }
   function show(played, won) { return window.KUND_ITDESK ? window.KUND_ITDESK.show(played, won) : K.eligible({ played: played, won: won }); }
   // The browser shows field messages itself, so translate them here (js/i18n/i18n.js)

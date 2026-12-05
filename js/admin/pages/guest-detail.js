@@ -130,8 +130,7 @@
   // Phase 2: password_hash() on the server.
   var resetBtn = document.querySelector("[data-reset]");
   resetBtn.addEventListener("click", function () {
-    var me = window.KUND_STAFF && window.KUND_STAFF.current;
-    if (me && me.role !== "admin") return;                  // administrators only
+    if (!DB.canOpen("guests")) return;                      // the People section (administrators and Reception)
     var x = guest();
     if (!x) return;
     var pass = K.tempPassword();

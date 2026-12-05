@@ -1,6 +1,7 @@
 <!-- Component: staff portal sidebar.
-     data-roles lists the staff roles allowed to see each item (admin, reception, itdesk).
-     Phase 2 renders only the signed-in role's items. The search box filters the menu (js/navigation.js). -->
+     Each item shows only to roles that may open its page: one list in js/admin/db.js ("Staff
+     permissions"), applied by js/admin/staff-session.js. Phase 2 renders only the signed-in
+     role's items. The search box filters the menu (js/navigation.js). -->
 <aside class="staff-sidebar no-print" id="staff-sidebar" aria-label="Staff navigation">
   <a class="staff-sidebar__brand" href="{{root}}pages/staff/dashboard.html">
     <img src="{{root}}assets/images/brand-mark.svg" alt="" width="38" height="38">
@@ -21,60 +22,60 @@
     <div class="staff-nav__group">
       <p class="staff-nav__label">Overview</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="dashboard" href="{{root}}pages/staff/dashboard.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#dashboard"/></svg>Dashboard</a></li>
+        <li><a data-nav-id="dashboard" href="{{root}}pages/staff/dashboard.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#dashboard"/></svg>Dashboard</a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">Event desks</p>
       <ul>
-        <li data-roles="admin reception itdesk"><a data-nav-id="reception" href="{{root}}pages/staff/reception.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#user-check"/></svg>Reception desk</a></li>
-        <li data-roles="admin itdesk"><a data-nav-id="it-desk" href="{{root}}pages/staff/it-desk.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#bar-chart"/></svg>IT Desk results</a></li>
-        <li data-roles="admin itdesk"><a data-nav-id="awards" href="{{root}}pages/staff/awards.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#award"/></svg>Awards</a></li>
+        <li><a data-nav-id="reception" href="{{root}}pages/staff/reception.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#user-check"/></svg>Reception desk</a></li>
+        <li><a data-nav-id="it-desk" href="{{root}}pages/staff/it-desk.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#bar-chart"/></svg>IT Desk results</a></li>
+        <li><a data-nav-id="awards" href="{{root}}pages/staff/awards.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#award"/></svg>Awards</a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">Ceremony &amp; ranks</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="draw" href="{{root}}pages/staff/draw.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#shuffle"/></svg>Grand prize draw</a></li>
-        <li data-roles="admin"><a data-nav-id="winners" href="{{root}}pages/staff/winners.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#trophy"/></svg>Winners</a></li>
-        <li data-roles="admin"><a data-nav-id="ranks" href="{{root}}pages/staff/ranks.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#crown"/></svg>Ranks &amp; attendance</a></li>
+        <li><a data-nav-id="draw" href="{{root}}pages/staff/draw.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#shuffle"/></svg>Grand prize draw</a></li>
+        <li><a data-nav-id="winners" href="{{root}}pages/staff/winners.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#trophy"/></svg>Winners</a></li>
+        <li><a data-nav-id="ranks" href="{{root}}pages/staff/ranks.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#crown"/></svg>Ranks &amp; attendance</a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">People</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="registrations" href="{{root}}pages/staff/registrations.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#inbox"/></svg>Registrations<span class="staff-nav__count" aria-label="12 pending">12</span></a></li>
-        <li data-roles="admin"><a data-nav-id="guests" href="{{root}}pages/staff/guests.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#users"/></svg>Guests</a></li>
+        <li><a data-nav-id="registrations" href="{{root}}pages/staff/registrations.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#inbox"/></svg>Registrations<span class="staff-nav__count" aria-label="12 pending">12</span></a></li>
+        <li><a data-nav-id="guests" href="{{root}}pages/staff/guests.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#users"/></svg>Guests</a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">Event content</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="programme" href="{{root}}pages/staff/programme.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#calendar"/></svg>Programme</a></li>
-        <li data-roles="admin"><a data-nav-id="announcements" href="{{root}}pages/staff/announcements.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#megaphone"/></svg>Announcements</a></li>
+        <li><a data-nav-id="programme" href="{{root}}pages/staff/programme.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#calendar"/></svg>Programme</a></li>
+        <li><a data-nav-id="announcements" href="{{root}}pages/staff/announcements.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#megaphone"/></svg>Announcements</a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">Gallery library</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="gallery-photos" href="{{root}}pages/staff/gallery-photos.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#image"/></svg>Photos</a></li>
-        <li data-roles="admin"><a data-nav-id="gallery-albums" href="{{root}}pages/staff/gallery-albums.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#layers"/></svg>Albums</a></li>
-        <li data-roles="admin"><a data-nav-id="gallery-categories" href="{{root}}pages/staff/gallery-categories.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#tag"/></svg>Categories</a></li>
-        <li data-roles="admin"><a data-nav-id="photo-approval" href="{{root}}pages/staff/photo-approval.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#check-circle"/></svg>Guest photo approval<span class="staff-nav__count" aria-label="5 pending">5</span></a></li>
+        <li><a data-nav-id="gallery-photos" href="{{root}}pages/staff/gallery-photos.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#image"/></svg>Photos</a></li>
+        <li><a data-nav-id="gallery-albums" href="{{root}}pages/staff/gallery-albums.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#layers"/></svg>Albums</a></li>
+        <li><a data-nav-id="gallery-categories" href="{{root}}pages/staff/gallery-categories.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#tag"/></svg>Categories</a></li>
+        <li><a data-nav-id="photo-approval" href="{{root}}pages/staff/photo-approval.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#check-circle"/></svg>Guest photo approval<span class="staff-nav__count" aria-label="5 pending">5</span></a></li>
       </ul>
     </div>
 
     <div class="staff-nav__group">
       <p class="staff-nav__label">System</p>
       <ul>
-        <li data-roles="admin"><a data-nav-id="team" href="{{root}}pages/staff/team.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#shield"/></svg>Staff accounts</a></li>
-        <li data-roles="admin"><a data-nav-id="activity" href="{{root}}pages/staff/activity.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#activity"/></svg>Activity log</a></li>
-        <li data-roles="admin"><a data-nav-id="settings" href="{{root}}pages/staff/settings.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#settings"/></svg>Event settings</a></li>
+        <li><a data-nav-id="team" href="{{root}}pages/staff/team.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#shield"/></svg>Staff accounts</a></li>
+        <li><a data-nav-id="activity" href="{{root}}pages/staff/activity.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#activity"/></svg>Activity log</a></li>
+        <li><a data-nav-id="settings" href="{{root}}pages/staff/settings.html"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons/icons.svg#settings"/></svg>Event settings</a></li>
       </ul>
     </div>
   </nav>

@@ -274,10 +274,14 @@
     if (changed) save();
   }
   function save() {
+    keepLatestStaff();
+    staffChanged = false;
     try { window.localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage full or blocked */ }
   }
   // Save that reports failure (used where a failed save must undo the change)
   function saveStrict() {
+    keepLatestStaff();
+    staffChanged = false;
     try { window.localStorage.setItem(KEY, JSON.stringify(data)); return true; } catch (e) { return false; }
   }
   load();
@@ -299,9 +303,90 @@
   }
   function readOnly() { return viewYear() !== activeYear(); }
   function guard() { if (readOnly()) throw new Error(READ_ONLY); }
-  function isAdmin() {
+  /* ---------- Staff permissions: ONE list for the whole staff portal ----------
+   * Roles by menu section: admin (everything), itdesk (the "Event desks" section: Reception
+   * desk, IT Desk results, Awards), reception (the "People" section: Registrations, Guests).
+   * The menu, page access (js/admin/staff-session.js) and every save in this test database
+   * check this list. Phase 2: the server checks the same list on every request.
+   *
+   * The signed-in person's role is read from the saved staff table at the moment of each
+   * check, so a role change or deactivation made in another tab counts at once.
+   * Phase 1 only: not signed in on a staff page = Event Administrator (so everything can be
+   * tested); guest pages (no staff session) may only save their own photos and consent. */
+  var PAGE_ROLES = {                                                    // others: admin only
+    reception: "admin itdesk", "it-desk": "admin itdesk", awards: "admin itdesk",   // Event desks
+    registrations: "admin reception", guests: "admin reception"                     // People
+  };
+  var HOME = { admin: "dashboard.html", reception: "registrations.html", itdesk: "reception.html" };
+  var DENIED = "Your role can't make this change.";
+  var staffChanged = false;                     // the next save carries this page's own staff change
+
+  function savedStaff() {
+    try { var d = JSON.parse(window.localStorage.getItem(KEY) || "null"); return d && d.staff ? d.staff : null; } catch (e) { return null; }
+  }
+  // A page opened before a role change must not put the old staff table back when it saves
+  function keepLatestStaff() {
+    if (staffChanged) return;
+    var latest = savedStaff();
+    if (latest) data.staff = latest;
+  }
+  // The signed-in staff member as saved now (null = not signed in)
+  function staffNow() {
     var s = window.KUND_STAFF, me = s && s.current;
-    return !me || me.role === "admin";            // phase 1: not signed in = Event Administrator
+    if (!me) return null;
+    return (savedStaff() || data.staff || []).filter(function (r) { return r.id === me.id; })[0] || { id: me.id, active: false };
+  }
+  // "admin" | "reception" | "itdesk" | "guest" (guest pages) | null (signed-in account no longer active)
+  function role() {
+    if (!STAFF_PAGE) return "guest";
+    var s = window.KUND_STAFF;
+    if (!s || !s.current) return "admin";        // phase 1: not signed in = Event Administrator
+    var me = staffNow();
+    return me && me.active ? me.role : null;
+  }
+  function isAdmin() { return role() === "admin"; }
+  function canOpen(pageId, r) {
+    r = r === undefined ? role() : r;
+    return r === "admin" || (PAGE_ROLES[pageId] || "").split(" ").indexOf(r) !== -1;
+  }
+  function only(changes, keys) {
+    var k = Object.keys(changes || {});
+    return k.length > 0 && k.every(function (x) { return keys.indexOf(x) !== -1; });
+  }
+  // May the signed-in role make this save? (op: insert | update | remove; row = the saved row)
+  function canWrite(table, op, row, changes) {
+    var r = role();
+    if (r === "admin") return true;
+    if (r === "guest") return table === "consents" || (table === "guestPhotos" && (op === "insert" || op === "remove"));
+    // People section (Registrations, Guests): full control of registrations and guests
+    if (r === "reception") return table === "registrations" || table === "guests";
+    // Event desks section (Reception desk, IT Desk results, Awards): what those desks save
+    if (r === "itdesk") {
+      if (table !== "guests") return false;
+      if (op === "insert") return !!changes && changes.source === "reception";          // walk-in and their family
+      if (op !== "update" || !row) return false;
+      // check in, passwords given at the desk, award collected or undone
+      return only(changes, ["checkIn", "attendance", "passwordHash", "mustChangePassword", "award"]);
+    }
+    return false;                                                                         // inactive or unknown role
+  }
+  function requireWrite(table, op, row, changes) {
+    if (canWrite(table, op, row, changes)) return;
+    var me = staffNow();
+    api.log("staff.access_denied", me ? me.username || me.id : "", table + "." + op);
+    throw new Error(role() === null ? "Your staff account is no longer active. Sign in again." : DENIED);
+  }
+  // Staff accounts: at least one active administrator must remain, and nobody changes their own role
+  function checkStaffChange(id, changes, removing) {
+    var rows = (data.staff || []).map(function (s) {
+      if (s.id !== id) return s;
+      return removing ? null : Object.assign({}, s, changes);
+    }).filter(Boolean);
+    if (!rows.some(function (s) { return s.role === "admin" && s.active; })) throw new Error("At least one active administrator is required.");
+    var me = staffNow();
+    if (me && me.id === id && (removing || (changes.role && changes.role !== me.role) || changes.active === false)) {
+      throw new Error("You can't deactivate yourself or remove your own administrator role.");
+    }
   }
   function partRow(guestId, year) {
     return (data.participation || []).filter(function (p) { return p.guest === guestId && p.year === year; })[0] || null;
@@ -378,6 +463,8 @@
     // the most recent activity first even though sample times are on event day.
     insert: function (table, row) {
       if (v2()) guard();
+      requireWrite(table, "insert", null, row);
+      if (table === "staff") { keepLatestStaff(); checkStaffChange(null, {}, false); staffChanged = true; }
       var copy = clone(row);
       if (v2() && table === "guestPhotos") requireConsent(copy);
       if (v2() && (SCOPED[table] || LABELLED[table])) copy.year = activeYear();
@@ -390,8 +477,11 @@
     // keepOrder: change the row without moving it up the "recent" lists (e.g. a password reset)
     update: function (table, id, changes, keepOrder) {
       if (v2()) guard();
+      if (table === "staff") keepLatestStaff();
       var row = (data[table] || []).filter(function (r) { return r.id === id; })[0];
       if (!row) return null;
+      requireWrite(table, "update", row, changes);
+      if (table === "staff") { checkStaffChange(id, changes, false); staffChanged = true; }
       var c = changes;
       if (v2() && table === "guests") {
         // A year with a check-in record stays attended (only this year's check-in can be undone)
@@ -411,6 +501,10 @@
     },
     remove: function (table, id) {
       if (v2()) guard();
+      if (table === "staff") keepLatestStaff();
+      var existing = (data[table] || []).filter(function (r) { return r.id === id; })[0];
+      requireWrite(table, "remove", existing, null);
+      if (table === "staff") { checkStaffChange(id, {}, true); staffChanged = true; }
       // A guest with anything recorded is never deleted (deactivate instead)
       if (table === "guests" && api.guestLinks(id).length) throw new Error("This guest has records and can't be deleted.");
       data[table] = (data[table] || []).filter(function (r) { return r.id !== id; });
@@ -515,12 +609,12 @@
      */
     setResults: function (guestId, played, won, expected) {
       guard();
+      if (["admin", "itdesk"].indexOf(role()) === -1) return { ok: false, error: DENIED };
       var g = (data.guests || []).filter(function (r) { return r.id === guestId; })[0];
       if (!g) return { ok: false, error: "No guest with that Guest ID." };
       if (!g.active) return { ok: false, error: "This guest is inactive — results can't be recorded." };
       var p = partRow(guestId, activeYear());
       if (!p || !p.checkIn) return { ok: false, error: "Check this guest in at Reception first. Results are recorded for checked-in guests only." };
-      if (p.award && !isAdmin()) return { ok: false, error: "This guest already collected their award. Only an administrator can change these results." };
       played = Number(played); won = Number(won);
       var whole = function (n) { return n >= 0 && Math.floor(n) === n; };
       if (!whole(played) || !whole(won)) return { ok: false, error: "Enter whole numbers of 0 or more." };
@@ -579,6 +673,12 @@
       save();
     },
     now: nowIso,
+    /** Staff permissions (one list, see "Staff permissions" above) */
+    role: role,
+    isAdmin: isAdmin,
+    canOpen: canOpen,
+    canWrite: canWrite,
+    homeFor: function (r) { return HOME[r] || "login.html"; },
     /** Settings are rows in the "settings" table: { id, value }. */
     setting: function (id, fallback) {
       var row = (data.settings || []).filter(function (r) { return r.id === id; })[0];
@@ -586,6 +686,7 @@
     },
     setSetting: function (id, value) {
       if (v2()) guard();                     // read-only while viewing a past year, like every other change
+      if (!isAdmin()) throw new Error(DENIED);
       data.settings = data.settings || [];
       var row = data.settings.filter(function (r) { return r.id === id; })[0];
       if (row) row.value = clone(value); else data.settings.push({ id: id, value: clone(value) });
