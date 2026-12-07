@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rewards · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -11,7 +22,7 @@
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -20,13 +31,14 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="rewards">
   <div data-include="guest-header"></div>
 
   <main id="main">
-    <section class="guest-band" aria-labelledby="page-title">
+    <section class="page-hero reveal-item" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">Rank, games &amp; rewards</span>
@@ -36,9 +48,9 @@
       <div class="wave-divider" aria-hidden="true"></div>
     </section>
 
-    <div class="container guest-content stack-lg">
+    <div class="container section stack-lg">
       <!-- Rank -->
-      <section class="card" id="rank" aria-labelledby="rank-title">
+      <section class="card card--level-1 reveal-item" id="rank" aria-labelledby="rank-title">
         <div class="card__body rank-card">
           <span class="rank-emblem rank-emblem--lg" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#crown"/></svg></span>
           <div class="stack-sm">
@@ -56,24 +68,24 @@
         </div>
       </section>
 
-      <div class="split--even split">
+      <div class="split--even split stagger-reveal">
         <!-- Attendance history -->
-        <section class="card" aria-labelledby="history-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="history-title">
           <div class="card__header"><h2 class="card__title" id="history-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Attendance history</h2></div>
           <ul class="list-plain">
-            <li class="list-row"><div class="list-row__main"><strong>National Day 2026</strong><small>Checked in at reception · 16 Dec, 16:12</small></div><span class="badge badge--ok">Check-in</span></li>
+            <li class="list-row"><div class="list-row__main"><strong>National Day 2026</strong><small>Checked in at reception · 16 Dec, 16:12</small></div><span class="badge badge--success">Check-in</span></li>
           </ul>
         </section>
 
         <!-- Games & rewards -->
-        <section class="card" aria-labelledby="games-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="games-title">
           <div class="card__header"><h2 class="card__title" id="games-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#gift"/></svg>Games &amp; rewards</h2><span class="code-tag">G-1042</span></div>
           <div class="card__body stack">
             <dl class="kv">
               <dt>Games played</dt><dd class="tabular">6</dd>
               <dt>Games won</dt><dd class="tabular">4</dd>
               <dt>Wins needed for an award</dt><dd class="tabular" data-game-wins>4</dd>
-              <dt>Award</dt><dd><span class="badge badge--ok">Collected · 16 Dec, 19:02</span></dd>
+              <dt>Award</dt><dd><span class="badge badge--success">Collected · 16 Dec, 19:02</span></dd>
               <dt>Grand prize draw</dt><dd><span class="badge badge--info">Entered</span></dd>
             </dl>
           </div>
@@ -81,12 +93,12 @@
       </div>
 
       <!-- Awards announced to this guest -->
-      <section class="card" aria-labelledby="awards-title">
+      <section class="card card--level-1 reveal-item" aria-labelledby="awards-title">
         <div class="card__header"><h2 class="card__title" id="awards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>My awards</h2></div>
         <ul class="list-plain">
           <li class="list-row">
             <span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span>
-            <div class="list-row__main"><strong>Smart watch</strong><small>Announced 16 Dec 2026, 20:10 · “Well played at the heritage quiz!”</small></div>
+            <div class="list-row__main"><strong>Smart watch</strong><small>Announced 16 Dec 2026, 20:10 · "Well played at the heritage quiz!"</small></div>
           </li>
         </ul>
         <!-- Empty state when there are no awards -->

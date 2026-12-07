@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dashboard · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,7 +43,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Dashboard</h1>
             <p data-view-year-text="Live overview of guests, check-ins and prizes for National Day {year}.">Live overview of guests, check-ins and prizes for National Day 2026.</p>
@@ -39,32 +51,30 @@
         </header>
 
         <!-- Key figures -->
-        <section class="grid-3 stat-grid" aria-label="Key figures">
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Guests</p><p class="stat__value">486</p><p class="stat__meta">412 online · 74 at desks</p></article>
-          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value">312</p><p class="stat__meta">64% of guests</p></article>
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Results recorded</p><p class="stat__value">198</p><p class="stat__meta">at the IT Desk</p></article>
-          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Awards qualified</p><p class="stat__value">57</p><p class="stat__meta">reached the wins needed</p></article>
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Awards collected</p><p class="stat__value">41</p><p class="stat__meta">16 still to collect</p></article>
-          <article class="card stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Grand prize winners</p><p class="stat__value">3</p><p class="stat__meta">confirmed draws</p></article>
+        <section class="grid-4 stat-grid stagger-reveal" aria-label="Key figures">
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Guests</p><p class="stat__value">486</p><p class="stat__meta">412 online · 74 at desks</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value">312</p><p class="stat__meta">64% of guests</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Results recorded</p><p class="stat__value">198</p><p class="stat__meta">at the IT Desk</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--accent" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Awards qualified</p><p class="stat__value">57</p><p class="stat__meta">reached the wins needed</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Awards collected</p><p class="stat__value">41</p><p class="stat__meta">16 still to collect</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Grand prize winners</p><p class="stat__value">3</p><p class="stat__meta">confirmed draws</p></article>
         </section>
 
         <!-- Quick actions -->
-         <!--
-        <section class="card" aria-labelledby="quick-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="quick-title">
           <div class="card__header"><h2 class="card__title" id="quick-title">Quick actions</h2></div>
-          <div class="card__body cluster">
-            <a class="btn btn--outline" href="registrations.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#inbox"/></svg>Review registrations <span class="badge badge--danger">12</span></a>
+          <div class="card__body cluster cluster--wrap">
+            <a class="btn btn--outline" href="registrations.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#inbox"/></svg>Review registrations <span class="badge badge--destructive">12</span></a>
             <a class="btn btn--outline" href="reception.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Reception desk</a>
             <a class="btn btn--outline" href="it-desk.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</a>
             <a class="btn btn--outline" href="draw.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Grand prize draw</a>
-            <a class="btn btn--outline" href="photo-approval.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Approve photos <span class="badge badge--danger">5</span></a>
+            <a class="btn btn--outline" href="photo-approval.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Approve photos <span class="badge badge--destructive">5</span></a>
           </div>
         </section>
-        -->
 
-        <div class="split">
+        <div class="split stagger-reveal">
           <!-- Registration statistics by category (approved individuals) -->
-          <section class="card" aria-labelledby="regstats-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="regstats-title">
             <div class="card__header">
               <h2 class="card__title" id="regstats-title">Registration statistics</h2>
               <select class="select" aria-label="Show category detail" style="width:auto;min-height:36px" data-category-picker>
@@ -96,7 +106,7 @@
           </section>
 
           <!-- Check-ins per hour on event day (Bahrain time) -->
-          <section class="card" aria-labelledby="hourly-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="hourly-title">
             <div class="card__header"><h2 class="card__title" id="hourly-title">Check-ins per hour</h2><span class="small muted">Event day</span></div>
             <div class="card__body">
               <div class="bars" role="img" aria-label="Check-ins per hour on event day">
@@ -114,7 +124,7 @@
         </div>
 
         <!-- Recent activity (latest audit log entries) -->
-        <section class="card" aria-labelledby="recent-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="recent-title">
           <div class="card__header"><h2 class="card__title" id="recent-title">Recent activity</h2><a class="btn btn--ghost btn--sm" href="activity.html">Full activity log</a></div>
           <ul class="list-plain">
             <li class="list-row"><span class="avatar">IT</span><div class="list-row__main"><strong>Results recorded for G-1042</strong><small>IT Desk · 4 won of 6 played</small></div><time class="small muted">19:04</time></li>

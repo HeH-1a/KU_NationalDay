@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest photo approval · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,52 +43,52 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Guest photo approval</h1>
             <p>Photos shared by guests are private until approved. Approved photos appear in the public Guest photos album without the sharer's name.</p>
           </div>
         </header>
 
-        <section class="card">
-          <nav class="tabs" aria-label="Review status" style="padding-inline:var(--s-4)">
+        <section class="card card--level-1 reveal-item">
+          <nav class="tabs" aria-label="Review status" style="padding-inline:var(--space-4)">
             <a class="tab is-active" href="?status=pending" aria-current="page">Pending <span class="tab__count">5</span></a>
             <a class="tab" href="?status=approved">Approved <span class="tab__count">27</span></a>
             <a class="tab" href="?status=rejected">Rejected <span class="tab__count">3</span></a>
           </nav>
-          <div class="card__body photo-grid">
-            <article class="photo-tile">
+          <div class="card__body photo-grid stagger-reveal">
+            <article class="photo-tile stagger-item">
               <button class="photo-tile__img ph ph--2" type="button" data-dialog-open="view-dialog" aria-label="View large: Family at the heritage village"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title">Family at the heritage village</span>
                 <p class="small muted">Maryam Yusuf · <span class="code-tag">G-1042</span><br>Uploaded 16 Dec, 19:40</p>
                 <div class="photo-tile__actions">
-                  <button class="btn btn--success btn--sm" type="button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</button>
-                  <button class="btn btn--danger btn--sm" type="button" data-dialog-open="reject-dialog">Reject</button>
+                  <button class="btn btn--success btn--sm" type="button"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</span><span class="btn__loading" aria-hidden="true"></span></button>
+                  <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="reject-dialog"><span class="btn__text">Reject</span><span class="btn__loading" aria-hidden="true"></span></button>
                   <button class="icon-btn" type="button" data-dialog-open="delete-dialog" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button>
                 </div>
               </div>
             </article>
-            <article class="photo-tile">
+            <article class="photo-tile stagger-item">
               <button class="photo-tile__img ph ph--3" type="button" data-dialog-open="view-dialog" aria-label="View large: Untitled photo"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title muted">Untitled</span>
                 <p class="small muted">Hussain Jaffar · <span class="code-tag">G-1078</span><br>Uploaded 16 Dec, 19:22</p>
                 <div class="photo-tile__actions">
-                  <button class="btn btn--success btn--sm" type="button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</button>
-                  <button class="btn btn--danger btn--sm" type="button" data-dialog-open="reject-dialog">Reject</button>
+                  <button class="btn btn--success btn--sm" type="button"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</span><span class="btn__loading" aria-hidden="true"></span></button>
+                  <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="reject-dialog"><span class="btn__text">Reject</span><span class="btn__loading" aria-hidden="true"></span></button>
                   <button class="icon-btn" type="button" data-dialog-open="delete-dialog" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button>
                 </div>
               </div>
             </article>
-            <article class="photo-tile">
+            <article class="photo-tile stagger-item">
               <button class="photo-tile__img ph ph--6" type="button" data-dialog-open="view-dialog" aria-label="View large: Traditional sweets"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title">Traditional sweets</span>
                 <p class="small muted">Fatima Ahmed · <span class="code-tag">G-1012</span><br>Uploaded 16 Dec, 18:55</p>
                 <div class="photo-tile__actions">
-                  <button class="btn btn--success btn--sm" type="button"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</button>
-                  <button class="btn btn--danger btn--sm" type="button" data-dialog-open="reject-dialog">Reject</button>
+                  <button class="btn btn--success btn--sm" type="button"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</span><span class="btn__loading" aria-hidden="true"></span></button>
+                  <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="reject-dialog"><span class="btn__text">Reject</span><span class="btn__loading" aria-hidden="true"></span></button>
                   <button class="icon-btn" type="button" data-dialog-open="delete-dialog" aria-label="Delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button>
                 </div>
               </div>
@@ -96,12 +108,12 @@
     <form>
       <div class="dialog__header"><div><h2 id="reject-title">Reject this photo?</h2><p>The guest sees the reason the next time they open My photos.</p></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="reject-reason">Reason<span class="opt">(optional)</span></label><textarea class="textarea" id="reject-reason" maxlength="300"></textarea></div></div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="submit">Reject</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="submit"><span class="btn__text">Reject</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog__header"><div><h2 id="delete-title">Delete this guest photo?</h2><p>The file is removed permanently and the guest no longer sees it.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete-confirm><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

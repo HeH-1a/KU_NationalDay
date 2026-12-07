@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ranks &amp; attendance · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,7 +43,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Ranks &amp; attendance</h1>
             <p>Ranks are based on how many National Days a guest has attended. Attendance comes from check-ins, or is added by an administrator.</p>
@@ -39,32 +51,32 @@
         </header>
 
         <!-- Count per rank — each tile filters the list below -->
-        <nav class="grid-auto" aria-label="Filter by rank" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
-          <a class="card stat" href="?rank=silver" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Silver</p><p class="stat__value">312</p></a>
-          <a class="card stat" href="?rank=gold" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--gold" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Gold</p><p class="stat__value">0</p></a>
-          <a class="card stat" href="?rank=platinum" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--platinum" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Platinum</p><p class="stat__value">0</p></a>
-          <a class="card stat" href="?rank=crystal" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--crystal" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Crystal</p><p class="stat__value">0</p></a>
-          <a class="card stat" href="?rank=none" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--none" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">No rank yet</p><p class="stat__value">174</p></a>
+        <nav class="grid-auto stagger-reveal" aria-label="Filter by rank" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+          <a class="card card--level-1 stat stagger-item" href="?rank=silver" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Silver</p><p class="stat__value">312</p></a>
+          <a class="card card--level-1 stat stagger-item" href="?rank=gold" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--gold" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Gold</p><p class="stat__value">0</p></a>
+          <a class="card card--level-1 stat stagger-item" href="?rank=platinum" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--platinum" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Platinum</p><p class="stat__value">0</p></a>
+          <a class="card card--level-1 stat stagger-item" href="?rank=crystal" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--crystal" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">Crystal</p><p class="stat__value">0</p></a>
+          <a class="card card--level-1 stat stagger-item" href="?rank=none" style="text-decoration:none;color:inherit"><span class="rank-emblem rank-emblem--sm rank-emblem--none" style="grid-row:span 2" aria-hidden="true"></span><p class="stat__label">No rank yet</p><p class="stat__value">174</p></a>
         </nav>
 
-        <div class="split--even split">
+        <div class="split--even split stagger-reveal">
           <!-- Thresholds: whole numbers 1–100, strictly increasing -->
-          <section class="card" aria-labelledby="thresholds-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="thresholds-title">
             <div class="card__header"><h2 class="card__title" id="thresholds-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#settings"/></svg>Rank thresholds</h2></div>
             <form class="card__body form" data-thresholds>
               <p class="small muted">Number of National Days attended to reach each rank. Each must be higher than the one before.</p>
-              <div class="grid-4" style="gap:var(--s-3)">
+              <div class="grid-4" style="gap:var(--space-3)">
                 <div class="field"><label class="field__label" for="th-silver">Silver</label><input class="input" id="th-silver" type="number" min="1" max="100" value="1"></div>
                 <div class="field"><label class="field__label" for="th-gold">Gold</label><input class="input" id="th-gold" type="number" min="1" max="100" value="2"></div>
                 <div class="field"><label class="field__label" for="th-platinum">Platinum</label><input class="input" id="th-platinum" type="number" min="1" max="100" value="3"></div>
                 <div class="field"><label class="field__label" for="th-crystal">Crystal</label><input class="input" id="th-crystal" type="number" min="1" max="100" value="5"></div>
               </div>
-              <div class="form-actions"><button class="btn btn--sea" type="submit">Save thresholds</button></div>
+              <div class="form-actions"><button class="btn btn--primary" type="submit"><span class="btn__text">Save thresholds</span><span class="btn__loading" aria-hidden="true"></span></button></div>
             </form>
           </section>
 
           <!-- Attendance per year -->
-          <section class="card" aria-labelledby="years-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="years-title">
             <div class="card__header"><h2 class="card__title" id="years-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Attendance per year</h2></div>
             <div class="table-wrap">
               <table class="table" style="min-width:0">
@@ -78,7 +90,7 @@
         </div>
 
         <!-- Ranked guests -->
-        <section class="card" aria-labelledby="ranked-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="ranked-title">
           <div class="card__header"><h2 class="card__title" id="ranked-title">Guests by rank</h2>
             <form class="input-group" role="search" style="min-width:min(280px,100%)"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg><input class="input" type="search" name="q" placeholder="Name or Guest ID" aria-label="Search ranked guests"></form></div>
           <div class="table-wrap">

@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Winners · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,31 +43,31 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Winner announcements</h1>
             <p>Announce a prize to a guest. They'll see a one-time congratulations pop-up the next time they open their guest pages.</p>
           </div>
         </header>
 
-        <div class="split">
+        <div class="split stagger-reveal">
           <!-- Announced winners -->
-          <section class="card" aria-labelledby="list-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="list-title">
             <div class="card__header"><h2 class="card__title" id="list-title">Announced</h2><span class="badge" data-announced-count>3</span></div>
             <div class="table-wrap">
               <table class="table">
                 <thead><tr><th scope="col">Guest</th><th scope="col">Prize</th><th scope="col">Announced</th><th scope="col">Seen</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
                 <tbody>
-                  <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td>Smart watch</td><td class="small">20:10</td><td><span class="badge badge--ok">Seen</span></td><td class="actions"><button class="btn btn--danger btn--sm" type="button" data-dialog-open="withdraw-dialog">Withdraw</button></td></tr>
-                  <tr><td><div class="cell-main"><span class="code-tag">G-1121</span><strong>Ahmed Mahdi</strong></div></td><td>Grand prize — tablet</td><td class="small">20:12</td><td><span class="badge">Not seen yet</span></td><td class="actions"><button class="btn btn--danger btn--sm" type="button" data-dialog-open="withdraw-dialog">Withdraw</button></td></tr>
-                  <tr><td><div class="cell-main"><span class="code-tag">G-1005</span><strong>Reem Khalil</strong></div></td><td>Best traditional dress</td><td class="small">19:30</td><td><span class="badge badge--ok">Seen</span></td><td class="actions"><button class="btn btn--danger btn--sm" type="button" data-dialog-open="withdraw-dialog">Withdraw</button></td></tr>
+                  <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td>Smart watch</td><td class="small">20:10</td><td><span class="badge badge--success">Seen</span></td><td class="actions"><button class="btn btn--destructive btn--sm" type="button" data-dialog-open="withdraw-dialog"><span class="btn__text">Withdraw</span><span class="btn__loading" aria-hidden="true"></span></button></td></tr>
+                  <tr><td><div class="cell-main"><span class="code-tag">G-1121</span><strong>Ahmed Mahdi</strong></div></td><td>Grand prize — tablet</td><td class="small">20:12</td><td><span class="badge badge--neutral">Not seen yet</span></td><td class="actions"><button class="btn btn--destructive btn--sm" type="button" data-dialog-open="withdraw-dialog"><span class="btn__text">Withdraw</span><span class="btn__loading" aria-hidden="true"></span></button></td></tr>
+                  <tr><td><div class="cell-main"><span class="code-tag">G-1005</span><strong>Reem Khalil</strong></div></td><td>Best traditional dress</td><td class="small">19:30</td><td><span class="badge badge--success">Seen</span></td><td class="actions"><button class="btn btn--destructive btn--sm" type="button" data-dialog-open="withdraw-dialog"><span class="btn__text">Withdraw</span><span class="btn__loading" aria-hidden="true"></span></button></td></tr>
                 </tbody>
               </table>
             </div>
           </section>
 
           <!-- Announce form (two-step: preview guest → confirm) -->
-          <aside class="card" aria-labelledby="announce-title">
+          <aside class="card card--level-1 stagger-item" aria-labelledby="announce-title">
             <div class="card__header"><h2 class="card__title" id="announce-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#megaphone"/></svg>Announce a winner</h2></div>
             <form class="card__body form" data-announce>
               <div class="field"><label class="field__label" for="a-code">Guest ID<span class="req" aria-hidden="true">*</span></label><input class="input input--code" id="a-code" placeholder="G-1001" required></div>
@@ -64,7 +76,7 @@
                 <datalist id="prize-suggestions"><option value="Grand prize"><option value="Smart watch"><option value="Best traditional dress"><option value="Heritage quiz winner"></datalist>
                 <p class="field__hint">The same prize can't be announced twice to one guest.</p></div>
               <div class="field"><label class="field__label" for="a-msg">Message<span class="opt">(optional)</span></label><textarea class="textarea" id="a-msg" maxlength="300"></textarea></div>
-              <div class="form-actions"><button class="btn btn--primary" type="submit">Continue</button></div>
+              <div class="form-actions"><button class="btn btn--primary" type="submit"><span class="btn__text">Continue</span><span class="btn__loading" aria-hidden="true"></span></button></div>
             </form>
           </aside>
         </div>
@@ -74,11 +86,11 @@
 
   <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
     <div class="dialog__header"><div><h2 id="confirm-title">Announce to Hussain Jaffar?</h2><p>G-1078 · Prize: Smart watch. The guest sees the pop-up on their next visit.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Back</button><button class="btn btn--primary" type="button" data-announce-confirm>Announce</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Back</button><button class="btn btn--primary" type="button" data-announce-confirm><span class="btn__text">Announce</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
   <dialog class="dialog" id="withdraw-dialog" aria-labelledby="withdraw-title">
     <div class="dialog__header"><div><h2 id="withdraw-title">Withdraw this announcement?</h2><p>The guest will no longer see it in their awards. This is recorded in the activity log.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-withdraw-confirm>Withdraw</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-withdraw-confirm><span class="btn__text">Withdraw</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

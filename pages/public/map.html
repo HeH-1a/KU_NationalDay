@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Event Map · KU National Day</title>
   <meta name="theme-color" content="#0a2b3d">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -19,13 +30,14 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
 </head>
 <body data-nav="map">
   <div data-include="site-header" data-include-guest="guest-header"></div>
 
   <main id="main">
-    <section class="guest-band" aria-labelledby="page-title">
+    <section class="page-hero reveal-item" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <h1 id="page-title">Event Map</h1>
@@ -33,10 +45,10 @@
       <div class="wave-divider" aria-hidden="true"></div>
     </section>
 
-    <div class="container guest-content">
+    <div class="container section">
       <!-- Reserved for the interactive venue map (to be provided later).
            Intentionally empty: no sample locations, markers or images. -->
-      <section class="map-area" aria-label="Event Map" data-map-root></section>
+      <section class="map-area card card--level-1" aria-label="Event Map" data-map-root></section>
     </div>
   </main>
 

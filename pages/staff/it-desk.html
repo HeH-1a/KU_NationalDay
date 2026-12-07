@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>IT Desk results · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -23,6 +34,7 @@
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/it-desk.js" defer></script>
 </head>
@@ -34,7 +46,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>IT Desk results</h1>
             <p><span>Games are played at the stations. Count each guest's game tickets and enter their totals here.</span> <span>Each guest can play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games;</span> <strong class="tabular" data-game-wins>4</strong> <span>wins qualify for an award.</span></p>
@@ -42,18 +54,18 @@
           <div class="page-header__actions"><a class="btn btn--outline" href="awards.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Awards list</a></div>
         </header>
 
-        <div class="split--even split">
+        <div class="split--even split stagger-reveal">
           <!-- Find a guest -->
-          <section class="card" aria-labelledby="find-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="find-title">
             <div class="card__header"><h2 class="card__title" id="find-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>Find a guest</h2></div>
             <div class="card__body stack">
               <form class="cluster" role="search" data-find-form>
                 <label class="visually-hidden" for="find-q">Guest ID or name</label>
                 <input class="input input--lg" id="find-q" placeholder="Guest ID or name" style="flex:1 1 200px">
-                <button class="btn btn--sea btn--lg" type="submit">Search</button>
+                <button class="btn btn--primary btn--lg" type="submit"><span class="btn__text">Search</span><span class="btn__loading" aria-hidden="true"></span></button>
               </form>
               <p class="field__hint">An exact Guest ID opens the guest directly; otherwise up to 8 matches are listed.</p>
-              <ul class="list-plain card" data-matches>
+              <ul class="list-plain card card--level-1" data-matches>
                 <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>8 played · 6 won</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
                 <li class="list-row"><span class="code-tag">G-1104</span><div class="list-row__main"><strong>Maryam Saleh</strong><small>No results yet</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
               </ul>
@@ -61,7 +73,7 @@
           </section>
 
           <!-- Result recorder -->
-          <section class="card" aria-labelledby="record-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="record-title">
             <div class="card__header">
               <h2 class="card__title" id="record-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</h2>
               <span class="cell-main" data-selected><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
@@ -74,8 +86,8 @@
 
               <div class="stack-sm" aria-live="polite">
                 <div class="cluster cluster--between"><span>Wins needed for an award</span><strong class="tabular"><span data-win-count>4</span> / <span data-game-wins>4</span></strong></div>
-                <div class="progress" style="margin-top:var(--s-4)"><div class="progress__bar progress__bar--ok" data-win-bar style="width:100%"></div></div>
-                <p data-eligibility><span class="badge badge--ok">Qualifies for an award</span></p>
+                <div class="progress" style="margin-top:var(--space-4)"><div class="progress__bar progress__bar--ok" data-win-bar style="width:100%"></div></div>
+                <p data-eligibility><span class="badge badge--success">Qualifies for an award</span></p>
               </div>
 
               <!-- Totals counted from the guest's physical game tickets (DB.setResults) -->
@@ -86,7 +98,7 @@
                   <div class="field"><label class="field__label" for="t-won">Games won<span class="req" aria-hidden="true">*</span></label>
                     <input class="input tabular" id="t-won" type="number" inputmode="numeric" min="0" max="6" step="1" required></div>
                 </div>
-                <div class="form-actions"><button class="btn btn--primary" type="submit" data-save-totals><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Save results</button></div>
+                <div class="form-actions"><button class="btn btn--primary" type="submit" data-save-totals><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Save results</span><span class="btn__loading" aria-hidden="true"></span></button></div>
                 <p class="small muted">Count the guest's game tickets and enter the totals for this year. Saving replaces the totals shown above.</p>
               </form>
 
@@ -96,7 +108,7 @@
         </div>
 
         <!-- Records table -->
-        <section class="card" aria-labelledby="records-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="records-title">
           <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge" data-records-count>198 guests</span></div>
           <div class="card__body stack" style="padding-bottom:0">
             <nav class="chips" aria-label="Filter results">
@@ -104,14 +116,14 @@
             </nav>
             <div class="input-group"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg><input class="input" type="search" placeholder="Search by Guest ID or name" aria-label="Search results"></div>
           </div>
-          <div class="table-wrap" style="margin-top:var(--s-4)">
+          <div class="table-wrap" style="margin-top:var(--space-4)">
             <table class="table">
               <thead><tr><th scope="col">Guest</th><th scope="col" class="num">Played</th><th scope="col" class="num">Won</th><th scope="col" class="num">Win rate</th><th scope="col">Award</th><th scope="col">Updated</th></tr></thead>
               <tbody>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td class="num">6</td><td class="num">4</td><td class="num">66.7%</td><td><span class="badge badge--ok">Collected</span></td><td class="small muted">19:04</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><strong>Hussain Jaffar</strong></div></td><td class="num">6</td><td class="num">5</td><td class="num">83.3%</td><td><span class="badge badge--warn">To collect</span></td><td class="small muted">18:52</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1012</span><strong>Fatima Ahmed</strong></div></td><td class="num">6</td><td class="num">3</td><td class="num">50%</td><td><span class="badge">Not eligible</span></td><td class="small muted">18:40</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1150</span><strong>Yousif Abdulla</strong></div></td><td class="num">5</td><td class="num">4</td><td class="num">80%</td><td><span class="badge badge--warn">To collect</span></td><td class="small muted">18:31</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td class="num">6</td><td class="num">4</td><td class="num">66.7%</td><td><span class="badge badge--success">Collected</span></td><td class="small muted">19:04</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><strong>Hussain Jaffar</strong></div></td><td class="num">6</td><td class="num">5</td><td class="num">83.3%</td><td><span class="badge badge--warning">To collect</span></td><td class="small muted">18:52</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1012</span><strong>Fatima Ahmed</strong></div></td><td class="num">6</td><td class="num">3</td><td class="num">50%</td><td><span class="badge badge--neutral">Not eligible</span></td><td class="small muted">18:40</td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1150</span><strong>Yousif Abdulla</strong></div></td><td class="num">5</td><td class="num">4</td><td class="num">80%</td><td><span class="badge badge--warning">To collect</span></td><td class="small muted">18:31</td></tr>
               </tbody>
             </table>
           </div>

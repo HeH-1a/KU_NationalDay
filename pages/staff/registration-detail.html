@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Application · Registrations · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,20 +43,20 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li><li aria-current="page">Saeed Al-Mannai</li></ol>
-            <div class="cluster"><h1>Saeed Al-Mannai</h1><span class="badge badge--warn badge--dot">Pending</span></div>
+            <div class="cluster"><h1>Saeed Al-Mannai</h1><span class="badge badge--warning badge--dot">Pending</span></div>
             <p>Visitor · family application · submitted 26 Nov 2026, 10:42</p>
           </div>
           <div class="page-header__actions">
-            <button class="btn btn--danger" type="button" data-dialog-open="reject-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Reject</button>
-            <button class="btn btn--success" type="button" data-dialog-open="approve-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</button>
+            <button class="btn btn--destructive" type="button" data-dialog-open="reject-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Reject</span><span class="btn__loading" aria-hidden="true"></span></button>
+            <button class="btn btn--success" type="button" data-dialog-open="approve-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Approve</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <div class="split">
-          <section class="card" aria-labelledby="details-title">
+        <div class="split stagger-reveal">
+          <section class="card card--level-1 stagger-item" aria-labelledby="details-title">
             <div class="card__header"><h2 class="card__title" id="details-title">Application details</h2></div>
             <div class="card__body">
               <dl class="kv">
@@ -58,7 +70,7 @@
             </div>
           </section>
 
-          <aside class="card" aria-labelledby="review-title">
+          <aside class="card card--level-1 stagger-item" aria-labelledby="review-title">
             <div class="card__header"><h2 class="card__title" id="review-title">Review</h2></div>
             <div class="card__body">
               <dl class="kv">
@@ -72,7 +84,7 @@
         </div>
 
         <!-- Account holder and family members; Guest IDs appear after approval -->
-        <section class="card" aria-labelledby="members-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="members-title">
           <div class="card__header"><h2 class="card__title" id="members-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>People on this application</h2></div>
           <ul class="list-plain">
             <li class="list-row"><span class="avatar">SA</span><div class="list-row__main"><strong>Saeed Al-Mannai</strong><small>Account holder</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
@@ -88,14 +100,14 @@
   <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
     <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p><span>Guest IDs to be created:</span> <span class="tabular">4</span> <span>(the applicant and their family members). The applicant can then sign in.</span></p></div></div>
     <div class="dialog__body" data-existing hidden>
-      <div class="alert alert--warn"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
+      <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
       <!-- Returning guest: approve onto the existing Guest ID instead of creating a second one (js/admin/pages/registration-detail.js) -->
-      <fieldset class="stack-sm" style="border:0;padding:0;margin:var(--s-3) 0 0">
+      <fieldset class="stack-sm" style="border:0;padding:0;margin:var(--space-3) 0 0">
         <legend class="field__label">Who is this applicant?</legend>
         <div class="stack-sm" data-link-choice></div>
       </fieldset>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-approve>Approve</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--success" type="button" data-approve><span class="btn__text">Approve</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
   <dialog class="dialog" id="reject-dialog" aria-labelledby="reject-title">
     <form class="form">
@@ -103,7 +115,7 @@
       <div class="dialog__body">
         <div class="field"><label class="field__label" for="reject-reason">Reason<span class="opt">(optional)</span></label><textarea class="textarea" id="reject-reason" maxlength="300"></textarea></div>
       </div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="submit">Reject</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="submit"><span class="btn__text">Reject</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
 </body>

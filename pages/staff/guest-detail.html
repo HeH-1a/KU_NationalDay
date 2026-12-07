@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest G-1042 · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,28 +43,28 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <ol class="breadcrumb"><li><a href="guests.html">Guests</a></li><li aria-current="page">G-1042</li></ol>
             <div class="cluster"><h1>Maryam Yusuf</h1><span class="code-tag" style="font-size:1rem">G-1042</span></div>
-            <div class="cluster" style="margin-top:var(--s-2)" data-guest-badges><span class="badge badge--ok">Active</span><span class="badge">Online registration</span><span class="badge">Visitor</span><span class="badge badge--info">Account holder</span></div>
+            <div class="cluster" style="margin-top:var(--space-2)" data-guest-badges><span class="badge badge--success">Active</span><span class="badge">Online registration</span><span class="badge">Visitor</span><span class="badge badge--info">Account holder</span></div>
           </div>
           <div class="page-header__actions">
-            <a class="btn btn--outline" href="it-desk.html" data-open-itdesk><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Open at IT Desk</a>
-            <button class="btn btn--outline" type="button" data-dialog-open="reset-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</button>
+            <a class="btn btn--outline" href="it-desk.html" data-open-itdesk><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Open at IT Desk</span><span class="btn__loading" aria-hidden="true"></span></a>
+            <button class="btn btn--outline" type="button" data-dialog-open="reset-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <section class="grid-4 stat-grid" aria-label="Guest figures">
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Played</p><p class="stat__value">6</p></article>
-          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Won</p><p class="stat__value">4</p></article>
-          <article class="card stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#activity"/></svg></span><p class="stat__label">Win rate</p><p class="stat__value">66.7%</p><p class="stat__meta" data-award-meta>Award collected 19:02</p></article>
-          <article class="card stat"><span class="stat__icon stat__icon--ok" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value" style="font-size:1.2rem">16 Dec, 16:12</p><p class="stat__meta" data-checkin-meta>by Reception</p></article>
+        <section class="grid-4 stat-grid stagger-reveal" aria-label="Guest figures">
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Played</p><p class="stat__value">6</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Won</p><p class="stat__value">4</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#activity"/></svg></span><p class="stat__label">Win rate</p><p class="stat__value">66.7%</p><p class="stat__meta" data-award-meta>Award collected 19:02</p></article>
+          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value" style="font-size:1.2rem">16 Dec, 16:12</p><p class="stat__meta" data-checkin-meta>by Reception</p></article>
         </section>
 
-        <div class="split--even split">
+        <div class="split--even split stagger-reveal">
           <!-- Edit details: phone is optional (family members and some students have none) -->
-          <section class="card" aria-labelledby="edit-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="edit-title">
             <div class="card__header"><h2 class="card__title" id="edit-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#edit"/></svg>Guest details</h2></div>
             <form class="card__body form" data-edit-form>
               <div class="form-grid">
@@ -62,12 +74,12 @@
                 <div class="field"><label class="field__label" for="e-category">Category</label><select class="select" id="e-category"><option value="student">Student</option><option value="visitor" selected>Visitor</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select></div>
                 <div class="field"><label class="field__label" for="e-notes">Staff notes<span class="opt">(optional)</span></label><input class="input" id="e-notes" maxlength="300"></div>
               </div>
-              <div class="form-actions"><button class="btn btn--sea" type="submit">Save changes</button></div>
+              <div class="form-actions"><button class="btn btn--primary" type="submit"><span class="btn__text">Save changes</span><span class="btn__loading" aria-hidden="true"></span></button></div>
             </form>
           </section>
 
           <!-- Attendance & rank -->
-          <section class="card" aria-labelledby="att-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="att-title">
             <div class="card__header"><h2 class="card__title" id="att-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#crown"/></svg>Attendance &amp; rank</h2>
               <span class="cell-main" data-rank><span class="rank-emblem rank-emblem--sm" aria-hidden="true"></span>Silver</span></div>
             <ul class="list-plain" data-years>
@@ -76,21 +88,21 @@
             <form class="card__footer" style="justify-content:flex-start" data-year-form>
               <label class="visually-hidden" for="add-year">Year</label>
               <input class="input" id="add-year" type="number" min="2000" max="2100" value="2024" style="width:120px">
-              <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add attendance year</button>
+              <button class="btn btn--outline" type="submit"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add attendance year</span><span class="btn__loading" aria-hidden="true"></span></button>
             </form>
           </section>
         </div>
 
-        <div class="split--even split">
-          <section class="card" aria-labelledby="awards-title">
+        <div class="split--even split stagger-reveal">
+          <section class="card card--level-1 stagger-item" aria-labelledby="awards-title">
             <div class="card__header"><h2 class="card__title" id="awards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Awards &amp; draws</h2></div>
             <ul class="list-plain" data-awards>
-              <li class="list-row"><div class="list-row__main"><strong>Smart watch</strong><small>Announced 20:10 · seen by the guest</small></div><span class="badge badge--ok">Seen</span></li>
+              <li class="list-row"><div class="list-row__main"><strong>Smart watch</strong><small>Announced 20:10 · seen by the guest</small></div><span class="badge badge--success">Seen</span></li>
               <li class="list-row"><div class="list-row__main"><strong>Grand prize draw</strong><small>Not drawn yet · in the entry pool</small></div><span class="badge badge--info">Entered</span></li>
             </ul>
           </section>
 
-          <section class="card" aria-labelledby="family-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="family-title">
             <div class="card__header"><h2 class="card__title" id="family-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>Family</h2></div>
             <ul class="list-plain" data-family>
               <li class="list-row"><span class="code-tag">G-1043</span><div class="list-row__main"><strong>Ahmed Yusuf</strong><small>Family member</small></div><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></li>
@@ -100,13 +112,13 @@
         </div>
 
         <!-- Danger zone -->
-        <section class="card" aria-labelledby="danger-title" style="border-color:var(--c-flag-100)">
+        <section class="card card--level-1 reveal-item" aria-labelledby="danger-title" style="border-color:var(--color-border)">
           <div class="card__header"><h2 class="card__title" id="danger-title">Account status</h2></div>
           <div class="card__body cluster cluster--between">
             <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results or collect an award. If they were checked in this year, they stay in the draw and can still receive prizes. A guest can only be deleted while nothing is recorded for them, and their Guest ID is never given to anyone else.</p>
             <div class="cluster">
               <button class="btn btn--outline" type="button" data-toggle-active>Deactivate</button>
-              <button class="btn btn--danger" type="button" data-dialog-open="delete-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Delete guest</button>
+              <button class="btn btn--destructive" type="button" data-dialog-open="delete-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Delete guest</span><span class="btn__loading" aria-hidden="true"></span></button>
             </div>
           </div>
         </section>
@@ -117,17 +129,17 @@
   <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
     <div data-reset-ask>
       <div class="dialog__header"><div><h2 id="reset-title">Reset this guest's password?</h2><p>A new temporary password is shown once, and the guest is signed out on all devices.</p></div></div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--sea" type="button" data-reset>Reset password</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-reset><span class="btn__text">Reset password</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </div>
     <div data-reset-done hidden>
       <div class="dialog__header"><div><h2>Password reset</h2><p>Give this temporary password to the guest. It is shown only once.</p></div></div>
       <div class="dialog__body"><p><span class="code-tag" style="font-size:1.3rem" data-reset-pass></span></p></div>
-      <div class="dialog__footer"><button class="btn btn--sea" type="button" data-dialog-close>Done</button></div>
+      <div class="dialog__footer"><button class="btn btn--primary" type="button" data-dialog-close><span class="btn__text">Done</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </div>
   </dialog>
   <dialog class="dialog" id="remove-year-dialog" aria-labelledby="remove-year-title">
     <div class="dialog__header"><div><h2 id="remove-year-title">Remove this attendance year?</h2><p>The guest's rank is recalculated.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-remove-year-confirm>Remove</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-remove-year-confirm><span class="btn__text">Remove</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog__header"><div><h2 id="delete-title">Delete Maryam Yusuf (G-1042)?</h2><p>This can't be undone.</p></div></div>
@@ -143,7 +155,7 @@
       <ul class="consent-list" data-delete-reasons></ul>
       <p class="small muted">Deactivate them instead: their records stay, and they can't sign in, check in, record results or be drawn.</p>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete>Delete guest</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete><span class="btn__text">Delete guest</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

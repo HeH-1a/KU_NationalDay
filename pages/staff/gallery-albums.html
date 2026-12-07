@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Albums · Gallery · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -34,31 +46,31 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Albums</h1>
             <p>Albums group gallery photos — one per National Day, plus themed albums. Each album is a folder on the public gallery page.</p>
           </div>
           <div class="page-header__actions">
-            <button class="btn btn--primary" type="button" data-dialog-open="album-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New album</button>
+            <button class="btn btn--primary" type="button" data-dialog-open="album-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New album</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <section class="grid-3" aria-label="Albums" data-albums>
-          <article class="album-card">
+        <section class="grid-4 stagger-reveal" aria-label="Albums" data-albums>
+          <article class="album-card stagger-item">
             <div class="album-card__cover album-card__cover--empty"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#image"/></svg></div>
             <div class="album-card__body">
-              <h2 class="album-card__title">National Day 2026 <span class="badge">0 photos</span></h2>
+              <h2 class="album-card__title">National Day 2026 <span class="badge badge--neutral">0 photos</span></h2>
               <p class="small muted">Year 2026 · public · shown as "No photos yet"</p>
             </div>
             <div class="album-card__footer">
               <a class="btn btn--outline btn--sm" href="gallery-photos.html?album=2026">Open photos</a>
               <button class="btn btn--ghost btn--sm" type="button" data-dialog-open="album-dialog">Edit</button>
-              <button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-empty-album-dialog" style="margin-inline-start:auto">Delete</button>
+              <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="delete-empty-album-dialog" style="margin-inline-start:auto"><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button>
             </div>
           </article>
 
-          <article class="album-card">
+          <article class="album-card stagger-item">
             <div class="album-card__cover"><span class="ph"></span><span class="ph ph--2"></span><span class="ph ph--3"></span></div>
             <div class="album-card__body">
               <h2 class="album-card__title">National Day 2025 <span class="badge">44 photos</span></h2>
@@ -67,11 +79,11 @@
             <div class="album-card__footer">
               <a class="btn btn--outline btn--sm" href="gallery-photos.html?album=2025">Open photos</a>
               <button class="btn btn--ghost btn--sm" type="button" data-dialog-open="album-dialog">Edit</button>
-              <button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-album-dialog" style="margin-inline-start:auto">Delete</button>
+              <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="delete-album-dialog" style="margin-inline-start:auto"><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button>
             </div>
           </article>
 
-          <article class="album-card">
+          <article class="album-card stagger-item">
             <div class="album-card__cover"><span class="ph ph--4"></span><span class="ph ph--5"></span><span class="ph ph--3"></span></div>
             <div class="album-card__body">
               <h2 class="album-card__title">Lumière — light show <span class="badge">3 photos</span></h2>
@@ -80,15 +92,15 @@
             <div class="album-card__footer">
               <a class="btn btn--outline btn--sm" href="gallery-photos.html?album=lumiere">Open photos</a>
               <button class="btn btn--ghost btn--sm" type="button" data-dialog-open="album-dialog">Edit</button>
-              <button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-album-dialog" style="margin-inline-start:auto">Delete</button>
+              <button class="btn btn--destructive btn--sm" type="button" data-dialog-open="delete-album-dialog" style="margin-inline-start:auto"><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button>
             </div>
           </article>
 
           <!-- Not an album: the bucket of photos whose album is null -->
-          <article class="album-card album-card--unassigned">
+          <article class="album-card album-card--unassigned stagger-item">
             <div class="album-card__cover album-card__cover--empty" style="background:transparent"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg></div>
             <div class="album-card__body">
-              <h2 class="album-card__title">Unassigned photos <span class="badge badge--warn">3 photos</span></h2>
+              <h2 class="album-card__title">Unassigned photos <span class="badge badge--warning">3 photos</span></h2>
               <p class="small muted">Photos without an album — for example after their album was deleted. Not shown on the public gallery until assigned.</p>
             </div>
             <div class="album-card__footer">
@@ -113,7 +125,7 @@
           <div class="field"><label class="field__label" for="al-cover">Cover<span class="opt">(optional)</span></label><select class="select" id="al-cover"><option>Newest photo (default)</option><option>Choose a photo…</option></select></div>
         </div>
       </div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save album</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Save album</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
 
@@ -131,13 +143,13 @@
         <input class="input" id="confirm-album" placeholder="Lumière — light show" autocomplete="off">
       </div>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-album-confirm>Delete album, keep photos</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete-album-confirm><span class="btn__text">Delete album, keep photos</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 
   <!-- Delete an empty album -->
   <dialog class="dialog" id="delete-empty-album-dialog" aria-labelledby="delete-empty-title">
     <div class="dialog__header"><div><h2 id="delete-empty-title">Delete the album “National Day 2026”?</h2><p>The album has no photos. It is removed from the public gallery.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-empty-confirm>Delete album</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete-empty-confirm><span class="btn__text">Delete album</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

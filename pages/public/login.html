@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest sign in · KU National Day</title>
   <meta name="theme-color" content="#0a2b3d">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -18,24 +29,25 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
 </head>
 <body data-nav="login">
   <div data-include="site-header"></div>
 
   <main id="main" class="container auth">
-    <section class="card auth__card" aria-labelledby="page-title">
+    <section class="card card--level-1 auth__card reveal-item" aria-labelledby="page-title">
       <span class="eyebrow">Guest portal</span>
       <h1 id="page-title">Welcome to the family</h1>
-      <p class="muted" style="margin-bottom:var(--s-5)">Sign in to see your pass, game results and prizes.</p>
+      <p class="muted" style="margin-bottom:var(--space-5)">Sign in to see your pass, game results and prizes.</p>
 
       <!-- Possible server messages (phase 2): pending application, not approved, too many attempts -->
-      <div class="alert alert--warn" role="alert" style="margin-bottom:var(--s-4)" hidden>
+      <div class="alert alert--warning" role="alert" style="margin-bottom:var(--space-4)" hidden>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#clock"/></svg>
         <div><p class="alert__title">Your application is still pending</p><p>The organisers haven't reviewed it yet. Please try again later.</p></div>
       </div>
 
       <!-- Why the visitor was sent here (js/session.js shows one, from ?next=) -->
-      <div class="alert alert--info" style="margin-bottom:var(--s-4)" data-login-reason hidden>
+      <div class="alert alert--info" style="margin-bottom:var(--space-4)" data-login-reason hidden>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#log-in"/></svg>
         <div data-reason="photos" hidden>
           <p class="alert__title">Please sign in to share your photos.</p>
@@ -48,7 +60,7 @@
       </div>
 
       <!-- Sign-in refused: wrong password, inactive account, or a family member's Guest ID (js/session.js) -->
-      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" data-login-error hidden>
+      <div class="alert alert--destructive" role="alert" style="margin-bottom:var(--space-4)" data-login-error hidden>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg>
         <div><p class="alert__title" data-login-error-text>The Guest ID or password is not correct.</p></div>
       </div>
@@ -64,22 +76,20 @@
           <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
           <p class="field__hint">Forgot your password? Ask an event administrator at the IT Desk to reset it for you.</p>
         </div>
-        <button class="btn btn--primary btn--lg btn--block" type="submit">
-          <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#log-in"/></svg>Sign in
-        </button>
+        <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#log-in"/></svg>Sign in</span><span class="btn__loading" aria-hidden="true"></span></button>
       </form>
     </section>
 
-    <aside class="auth__aside" aria-labelledby="new-title">
+    <aside class="auth__aside reveal-item" aria-labelledby="new-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="stack" style="position:relative">
         <h2 id="new-title">Are you part of our family?</h2>
         <p>Choose how you're joining the celebration and register online.</p>
         <div class="stack-sm">
-          <a class="choice" href="register.html?type=student"><span class="choice__title">Student</span><span class="choice__text">Register with your university email</span></a>
-          <a class="choice" href="register.html?type=visitor"><span class="choice__title">Visitor or family</span><span class="choice__text">Bring your family members along on one account</span></a>
-          <a class="choice" href="register.html?type=graduate"><span class="choice__title">Graduate</span><span class="choice__text">Register with your previous student ID</span></a>
-          <a class="choice" href="register.html?type=staff"><span class="choice__title">University staff</span><span class="choice__text">Register with your university email</span></a>
+          <a class="choice choice--card" href="register.html?type=student"><span class="choice__title">Student</span><span class="choice__text">Register with your university email</span></a>
+          <a class="choice choice--card" href="register.html?type=visitor"><span class="choice__title">Visitor or family</span><span class="choice__text">Bring your family members along on one account</span></a>
+          <a class="choice choice--card" href="register.html?type=graduate"><span class="choice__title">Graduate</span><span class="choice__text">Register with your previous student ID</span></a>
+          <a class="choice choice--card" href="register.html?type=staff"><span class="choice__title">University staff</span><span class="choice__text">Register with your university email</span></a>
         </div>
       </div>
     </aside>

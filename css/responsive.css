@@ -9,89 +9,110 @@
 .staff-topbar__menu,
 .staff-sidebar__close { display: none; }
 
+/* ==========================================================================
+   BREAKPOINT: 1199px — Public/Guest navigation becomes drawer
+   ========================================================================== */
+@media (max-width: 1199px) {
+  /* The header's blur (backdrop-filter) would trap the fixed drawer inside the 72px header bar */
+  .site-header { backdrop-filter: none; background: var(--color-surface); z-index: var(--z-header); }
+  .site-header__menu, .site-nav__close { display: inline-grid; }
+  .site-nav__close { position: absolute; top: var(--space-4); inset-inline-end: var(--space-4); }
+  .site-nav {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--z-drawer);
+    width: min(320px, 86vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gap-lg);
+    padding: calc(var(--header-height) + var(--space-2)) var(--space-4) var(--space-5);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-3);
+    translate: 110% 0;
+    visibility: hidden;
+    transition: translate 0.25s ease, visibility 0.25s ease;
+  }
+  [dir="rtl"] .site-nav { translate: -110% 0; }
+  .site-nav.is-open { translate: 0 0; visibility: visible; }
+  .site-nav__list { flex-direction: column; margin: 0; }
+  .site-nav__list a { padding: 0.875rem 1rem; border-radius: 12px; }
+  .site-nav__actions { flex-direction: column; align-items: stretch; }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer-backdrop);
+    background: rgba(6, 27, 39, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
+}
+
+/* ==========================================================================
+   BREAKPOINT: 1100px — Grid adjustments
+   ========================================================================== */
 @media (max-width: 1100px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Public / guest navigation becomes a slide-in drawer below 1200px, before the
-   header row gets crowded (the guest header has 7 items; Arabic labels are longer) */
-@media (max-width: 1199px) {
-  /* The header's blur (backdrop-filter) would trap the fixed drawer inside the 72px header bar */
-  .site-header { backdrop-filter: none; background: #fff; z-index: 70; } /* menu opens above the guest tab bar (60) */
-  .site-header__menu, .site-nav__close { display: inline-grid; }
-  .site-nav__close { position: absolute; top: var(--s-4); inset-inline-end: var(--s-4); }
-  .site-nav {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-end: 0;
-    z-index: 80;
-    width: min(320px, 86vw);
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--s-4);
-    padding: calc(var(--header-h) + var(--s-2)) var(--s-4) var(--s-5);
-    background: #fff;
-    box-shadow: var(--shadow-2);
-    translate: 110% 0;
-    visibility: hidden;
-    transition: translate .2s ease-out, visibility .2s;
-  }
-  [dir="rtl"] .site-nav { translate: -110% 0; }
-  .site-nav.is-open { translate: 0 0; visibility: visible; }
-  .site-nav__list { flex-direction: column; margin: 0; }
-  .site-nav__list a { padding: .8rem 1rem; border-radius: 12px; }
-  .site-nav__actions { flex-direction: column; align-items: stretch; }
-  .drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(6, 27, 39, .5); }
-}
-
-/* Staff sidebar turns into an off-canvas drawer */
+/* ==========================================================================
+   BREAKPOINT: 1024px — Staff sidebar becomes drawer
+   ========================================================================== */
 @media (max-width: 1024px) {
   .staff-shell { grid-template-columns: minmax(0, 1fr); }
   .staff-sidebar {
     position: fixed;
     inset-block: 0;
     inset-inline-start: 0;
-    z-index: 80;
-    width: min(var(--sidebar-w), 86vw);
+    z-index: var(--z-drawer);
+    width: var(--sidebar-width);
     translate: -110% 0;
     visibility: hidden;
-    transition: translate .2s ease-out, visibility .2s;
-    box-shadow: var(--shadow-2);
+    transition: translate 0.25s ease, visibility 0.25s ease;
+    box-shadow: var(--shadow-3);
   }
   [dir="rtl"] .staff-sidebar { translate: 110% 0; }
   .staff-sidebar.is-open { translate: 0 0; visibility: visible; }
   .staff-sidebar__close, .staff-topbar__menu { display: inline-grid; }
-  .staff-topbar { padding: 0 var(--s-4); }
+  .staff-topbar { padding: 0 var(--space-4); }
   .staff-topbar .badge { display: none; }
-  .staff-content { padding: var(--s-5) var(--s-4); }
+  .staff-content { padding: var(--space-5) var(--space-4); }
 }
 
+/* ==========================================================================
+   BREAKPOINT: 900px — Hero, auth, grids stack
+   ========================================================================== */
 @media (max-width: 900px) {
   .hero__grid, .auth, .split--even, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .site-footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 760px) {
-  .container { padding-inline: var(--s-4); }
-  .section { padding-block: var(--s-7); }
+/* ==========================================================================
+   BREAKPOINT: 768px — Mobile phone adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .container { padding-inline: var(--space-4); }
+  .section { padding-block: var(--space-7); }
   .grid-2, .grid-4, .form-grid { grid-template-columns: minmax(0, 1fr); }
   .stat-grid.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-grid > .span-2 { grid-column: auto; }
-  .card__body { padding: var(--s-4); }
-  .card__header { padding: var(--s-3) var(--s-4); }
-  .stat { padding: var(--s-3) var(--s-4); }
+  .card__body { padding: var(--space-4); }
+  .card__header { padding: var(--space-3) var(--space-4); }
+  .stat { padding: var(--space-3) var(--space-4); }
   .stat__icon { width: 36px; height: 36px; }
   .stat__value { font-size: 1.4rem; }
-  .pass { grid-template-columns: minmax(0, 1fr); padding: var(--s-5); }
-  .timeline__card { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .pass { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
+  .timeline__card { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .page-header__actions { width: 100%; }
   .toolbar .select { flex: 1 1 140px; min-width: 0; }
-  .auth__card, .auth__aside { padding: var(--s-5); }
+  .auth__card, .auth__aside { padding: var(--space-5); }
   .rank-card { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .kv { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
-  .kv dd { margin-bottom: var(--s-2); }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .kv dd { margin-bottom: var(--space-2); }
   /* List rows: let the action button drop below the text instead of being cut off */
   .list-row { flex-wrap: wrap; }
   .list-row__main { flex: 1 1 9rem; }
@@ -100,5 +121,21 @@
 
   /* Guests get a fixed bottom tab bar on phones */
   .guest-tabbar { display: block; }
-  .layout-guest { padding-bottom: 72px; }
+  .layout-guest { padding-bottom: var(--tabbar-height-safe); }
+}
+
+/* ==========================================================================
+   BREAKPOINT: 480px — Small phone adjustments
+   ========================================================================== */
+@media (max-width: 480px) {
+  .btn--lg { min-height: 52px; padding: 0 1.25rem; font-size: 0.9375rem; }
+  .card__header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .card__footer { justify-content: stretch; }
+  .card__footer .btn { flex: 1; }
+  .dialog { width: calc(100% - 24px); margin: var(--space-4); }
+  .hero__actions { flex-direction: column; }
+  .hero__actions .btn { width: 100%; }
+  .steps { gap: var(--space-3); }
+  .steps li { padding: var(--space-4); }
+  .flow-steps { justify-content: center; }
 }

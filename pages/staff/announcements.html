@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Announcements · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,26 +43,26 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Announcements</h1>
             <p>Published news appears on the home page (2 newest) and on guests' pass pages (5 newest).</p>
           </div>
           <div class="page-header__actions">
-            <button class="btn btn--primary" type="button" data-dialog-open="announcement-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New announcement</button>
+            <button class="btn btn--primary" type="button" data-dialog-open="announcement-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>New announcement</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <section class="stack" aria-label="Announcements" data-announcements>
-          <article class="card">
-            <div class="card__header"><div><h2 class="card__title">Grand prize draw at 20:00</h2><p class="card__subtitle">16 Dec 2026 · Event Administrator</p></div><span class="badge badge--ok">Published</span></div>
+        <section class="stack stagger-reveal" aria-label="Announcements" data-announcements>
+          <article class="card card--level-1 stagger-item">
+            <div class="card__header"><div><h2 class="card__title">Grand prize draw at 20:00</h2><p class="card__subtitle">16 Dec 2026 · Event Administrator</p></div><span class="badge badge--success">Published</span></div>
             <div class="card__body"><p class="muted">Be at the main stage — winners must be present to collect their prize.</p></div>
-            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-announcement-dialog">Delete</button></div>
+            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--destructive btn--sm" type="button" data-dialog-open="delete-announcement-dialog"><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button></div>
           </article>
-          <article class="card">
-            <div class="card__header"><div><h2 class="card__title">Parking update for the evening</h2><p class="card__subtitle">Draft · last edited 25 Nov 2026</p></div><span class="badge">Draft</span></div>
+          <article class="card card--level-1 stagger-item">
+            <div class="card__header"><div><h2 class="card__title">Parking update for the evening</h2><p class="card__subtitle">Draft · last edited 25 Nov 2026</p></div><span class="badge badge--neutral">Draft</span></div>
             <div class="card__body"><p class="muted">Additional parking will be available at the north car park from 15:30.</p></div>
-            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--danger btn--sm" type="button" data-dialog-open="delete-announcement-dialog">Delete</button></div>
+            <div class="card__footer"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="announcement-dialog">Edit</button><button class="btn btn--destructive btn--sm" type="button" data-dialog-open="delete-announcement-dialog"><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button></div>
           </article>
         </section>
       </main>
@@ -68,12 +80,12 @@
         <div class="field"><label class="field__label" for="an-body-ar">Text (Arabic)<span class="opt">(optional)</span></label><textarea class="textarea" id="an-body-ar" dir="rtl" lang="ar" maxlength="1000"></textarea></div>
         <label class="switch span-2"><input type="checkbox" checked> Published</label>
       </div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Save</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
   <dialog class="dialog" id="delete-announcement-dialog" aria-labelledby="delete-announcement-title">
     <div class="dialog__header"><div><h2 id="delete-announcement-title">Delete this announcement?</h2><p>It disappears from the home page and guest pages.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete-confirm><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

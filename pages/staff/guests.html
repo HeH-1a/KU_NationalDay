@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guests · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,34 +43,34 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Guests</h1>
             <p>Everyone with a Guest ID — online registrations, desk registrations and family members.</p>
           </div>
           <div class="page-header__actions">
-            <button class="btn btn--primary" type="button" data-dialog-open="add-guest-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Add guest</button>
+            <button class="btn btn--primary" type="button" data-dialog-open="add-guest-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Add guest</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <section class="card">
+        <section class="card card--level-1 reveal-item">
           <form class="card__body toolbar" role="search" method="get">
             <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>
               <input class="input" type="search" name="q" placeholder="Name, Guest ID, phone or email" aria-label="Search guests"></div>
             <select class="select" name="status" aria-label="Status"><option value="">All guests</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="checked-in">Checked in this year</option><option value="not-checked-in">Not checked in this year</option></select>
             <select class="select" name="category" aria-label="Category"><option value="">All categories</option><option value="student">Student</option><option value="visitor">Visitor</option><option value="graduate">Graduate</option><option value="staff">University staff</option></select>
-            <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</button>
+            <button class="btn btn--outline" type="submit"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</span><span class="btn__loading" aria-hidden="true"></span></button>
           </form>
 
           <div class="table-wrap">
             <table class="table">
               <thead><tr><th scope="col">Guest</th><th scope="col">Category</th><th scope="col">Contact</th><th scope="col">Source</th><th scope="col">Results</th><th scope="col" data-view-year-text="{year}">2026</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
               <tbody>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><span><strong>Maryam Yusuf</strong><small>Account holder · family of 3</small></span></div></td><td>Visitor</td><td class="small ltr">+973 3612 4410</td><td><span class="badge">Online</span></td><td class="small">4 / 6 · 66.7%</td><td><span class="badge badge--ok">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1043</span><span><strong>Ahmed Yusuf</strong><small><span>Family member of</span> <span class="code-tag">G-1042</span></small></span></div></td><td>Visitor</td><td class="small muted">Signs in through the account holder</td><td><span class="badge">Online</span></td><td class="small muted">—</td><td><span class="badge badge--ok">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><span><strong>Hussain Jaffar</strong><small>Student</small></span></div></td><td>Student</td><td class="small ltr">h.jaffar@ku.edu.bh</td><td><span class="badge">Online</span></td><td class="small">8 / 10 · 80%</td><td><span class="badge">Not yet</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1188</span><span><strong>Khalid Mansoor</strong><small>Walk-in</small></span></div></td><td>Visitor</td><td class="small ltr">+973 3355 1020</td><td><span class="badge badge--info">Reception</span></td><td class="small muted">—</td><td><span class="badge badge--ok">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1031</span><span><strong>Salman Rashed</strong><small>Deactivated</small></span></div></td><td>Graduate</td><td class="small ltr">+973 3988 0012</td><td><span class="badge">Online</span></td><td class="small muted">—</td><td><span class="badge badge--danger">Inactive</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><span><strong>Maryam Yusuf</strong><small>Account holder · family of 3</small></span></div></td><td>Visitor</td><td class="small ltr">+973 3612 4410</td><td><span class="badge">Online</span></td><td class="small">4 / 6 · 66.7%</td><td><span class="badge badge--success">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1043</span><span><strong>Ahmed Yusuf</strong><small><span>Family member of</span> <span class="code-tag">G-1042</span></small></span></div></td><td>Visitor</td><td class="small muted">Signs in through the account holder</td><td><span class="badge">Online</span></td><td class="small muted">—</td><td><span class="badge badge--success">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><span><strong>Hussain Jaffar</strong><small>Student</small></span></div></td><td>Student</td><td class="small ltr">h.jaffar@ku.edu.bh</td><td><span class="badge">Online</span></td><td class="small">8 / 10 · 80%</td><td><span class="badge badge--neutral">Not yet</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1188</span><span><strong>Khalid Mansoor</strong><small>Walk-in</small></span></div></td><td>Visitor</td><td class="small ltr">+973 3355 1020</td><td><span class="badge badge--info">Reception</span></td><td class="small muted">—</td><td><span class="badge badge--success">Checked in</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
+                <tr><td><div class="cell-main"><span class="code-tag">G-1031</span><span><strong>Salman Rashed</strong><small>Deactivated</small></span></div></td><td>Graduate</td><td class="small ltr">+973 3988 0012</td><td><span class="badge">Online</span></td><td class="small muted">—</td><td><span class="badge badge--destructive">Inactive</span></td><td class="actions"><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></td></tr>
               </tbody>
             </table>
           </div>
@@ -81,7 +93,7 @@
         <div class="field"><label class="field__label" for="g-notes">Notes<span class="opt">(optional)</span></label><input class="input" id="g-notes" maxlength="300"></div>
         <label class="switch span-2"><input type="checkbox"> Check in now</label>
       </div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Add guest</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Add guest</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
 
@@ -95,7 +107,7 @@
         <dt>Temporary password</dt><dd><span class="code-tag" style="font-size:1.1rem" data-new-pass></span></dd>
       </dl>
     </div>
-    <div class="dialog__footer"><a class="btn btn--outline" href="guest-detail.html" data-new-link>Open guest</a><button class="btn btn--sea" type="button" data-dialog-close>Done</button></div>
+    <div class="dialog__footer"><a class="btn btn--outline" href="guest-detail.html" data-new-link>Open guest</a><button class="btn btn--primary" type="button" data-dialog-close><span class="btn__text">Done</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

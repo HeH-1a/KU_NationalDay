@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Staff sign in · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -11,38 +22,40 @@
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <main id="main" class="staff-login">
     <div class="pearl-field" aria-hidden="true"></div>
-    <button class="btn btn--light btn--sm staff-login__corner" type="button" data-locale-toggle>
+    <button class="btn btn--outline btn--sm staff-login__corner" type="button" data-locale-toggle>
       <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#globe"/></svg><span data-locale-label>العربية</span>
     </button>
 
-    <section class="card staff-login__card" aria-labelledby="page-title">
+    <section class="card card--level-1 staff-login__card reveal-item" aria-labelledby="page-title">
       <div class="staff-login__brand">
         <img src="../../assets/images/brand-mark.svg" alt="" width="48" height="48">
         <div><p class="eyebrow">Staff portal</p><h1 id="page-title" style="font-size:1.5rem" data-year-text="KU National Day {year}">KU National Day 2026</h1></div>
       </div>
 
       <!-- Phase 2: shown for wrong credentials, or after 5 failed attempts (locked for 1 minute). Not used in phase 1. -->
-      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden data-login-error>
+      <div class="alert alert--destructive" role="alert" style="margin-bottom:var(--space-4)" hidden data-login-error>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
         <p>Too many attempts. Try again in 1 minute.</p>
       </div>
 
       <!-- Phase 1: the username isn't an active staff account (no password check yet) -->
-      <div class="alert alert--danger" role="alert" style="margin-bottom:var(--s-4)" hidden data-login-unknown>
+      <div class="alert alert--destructive" role="alert" style="margin-bottom:var(--space-4)" hidden data-login-unknown>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
         <p>No active staff account has that username. Check it, or ask an administrator.</p>
       </div>
@@ -63,10 +76,10 @@
             <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password">
           </div>
         </div>
-        <button class="btn btn--primary btn--lg btn--block" type="submit">Sign in</button>
+        <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__text">Sign in</span><span class="btn__loading" aria-hidden="true"></span></button>
       </form>
 
-      <p class="small muted" style="margin-top:var(--s-5);text-align:center"><a href="../../index.html">← Back to the public site</a></p>
+      <p class="small muted" style="margin-top:var(--space-5);text-align:center"><a href="../../index.html">← Back to the public site</a></p>
     </section>
   </main>
 </body>

@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Event settings · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -22,6 +33,7 @@
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/settings.js" defer></script>
 </head>
@@ -33,7 +45,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Event settings</h1>
             <p>Shown across the public site. The active event year decides where new records are saved.</p>
@@ -41,7 +53,7 @@
         </header>
 
         <!-- Event years: one active year; other years keep all their records and can be viewed -->
-        <section class="card" aria-labelledby="years-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="years-title">
           <div class="card__header"><h2 class="card__title" id="years-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Event years</h2></div>
           <div class="card__body stack">
             <p class="small muted" style="max-width:70ch">New registrations, check-ins, game results, awards, draws and winners are saved in the active year. Changing the active year never deletes or changes another year's records, and Guest IDs stay the same. Official albums always stay visible. Guest photos appear in the public gallery only once their year is no longer active.</p>
@@ -49,14 +61,14 @@
             <form class="cluster" data-add-year novalidate>
               <label class="field__label" for="new-year" style="margin:0">New event year</label>
               <input class="input input--code ltr" id="new-year" type="number" inputmode="numeric" min="2000" max="2100" step="1" placeholder="2027" style="flex:0 1 9rem">
-              <button class="btn btn--outline" type="submit"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add year</button>
+              <button class="btn btn--outline" type="submit"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add year</span><span class="btn__loading" aria-hidden="true"></span></button>
             </form>
             <p class="small muted" data-years-admin-note hidden>Only administrators can change event years.</p>
           </div>
         </section>
 
-        <form class="stack" data-settings>
-          <section class="card" aria-labelledby="event-title">
+        <form class="stack stagger-reveal" data-settings>
+          <section class="card card--level-1 stagger-item" aria-labelledby="event-title">
             <div class="card__header"><h2 class="card__title" id="event-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Event</h2></div>
             <div class="card__body form-grid">
               <div class="field span-2"><label class="field__label" for="set-name">Event name</label><input class="input" id="set-name" value="Bahrain National Day 2026"></div>
@@ -66,7 +78,7 @@
           </section>
 
           <!-- Game limits for the ACTIVE event year (KUND_DB.gameRules); defaults 6 games, 4 wins -->
-          <section class="card" aria-labelledby="games-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="games-title">
             <div class="card__header"><h2 class="card__title" id="games-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Games &amp; awards</h2><span class="code-tag" data-year-text="{year}">2026</span></div>
             <div class="card__body form-grid">
               <div class="field"><label class="field__label" for="set-max-games">Maximum games per guest</label><input class="input input--code" id="set-max-games" type="number" inputmode="numeric" min="1" max="50" step="1" value="6" required></div>
@@ -75,7 +87,7 @@
             </div>
           </section>
 
-          <section class="card" aria-labelledby="contact-title">
+          <section class="card card--level-1 stagger-item" aria-labelledby="contact-title">
             <div class="card__header"><h2 class="card__title" id="contact-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#mail"/></svg>Contact &amp; registration</h2></div>
             <div class="card__body form-grid">
               <div class="field"><label class="field__label" for="set-email">Contact email</label><input class="input ltr" id="set-email" type="email" value="nationalday@ku.edu.bh"></div>
@@ -84,15 +96,15 @@
             </div>
           </section>
 
-          <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit">Save settings</button></div>
+          <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit"><span class="btn__text">Save settings</span><span class="btn__loading" aria-hidden="true"></span></button></div>
         </form>
 
         <!-- TEST ONLY (phase 1): put the browser test database back to the sample data. Remove in phase 2. -->
-        <section class="card" aria-labelledby="testdata-title" style="border:2px dashed var(--c-rank-gold)">
-          <div class="card__header"><h2 class="card__title" id="testdata-title">Test data</h2><span class="badge badge--warn">Test only</span></div>
+        <section class="card card--level-1 reveal-item" aria-labelledby="testdata-title" style="border:2px dashed var(--color-warning)">
+          <div class="card__header"><h2 class="card__title" id="testdata-title">Test data</h2><span class="badge badge--warning">Test only</span></div>
           <div class="card__body cluster cluster--between">
             <p class="muted" style="max-width:60ch">Everything you change while testing is saved in this browser. Reset puts all guests, registrations, results, draws, winners, programme, announcements and gallery items back to the original sample data.</p>
-            <button class="btn btn--danger" type="button" data-dialog-open="reset-dialog">Reset test data</button>
+            <button class="btn btn--destructive" type="button" data-dialog-open="reset-dialog"><span class="btn__text">Reset test data</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </section>
       </main>
@@ -105,13 +117,13 @@
         <dt>Active now</dt><dd><span class="code-tag" data-activate-from></span></dd>
         <dt>New active year</dt><dd><span class="code-tag" data-activate-to></span></dd>
       </dl>
-      <div class="alert alert--warn" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
+      <div class="alert alert--warning" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
     </div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-activate-confirm>Activate</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-activate-confirm><span class="btn__text">Activate</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
   <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
     <div class="dialog__header"><div><h2 id="reset-title">Reset all test data?</h2><p>All changes made while testing are lost and the sample data comes back. This only affects this browser.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-reset-confirm>Reset test data</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-reset-confirm><span class="btn__text">Reset test data</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

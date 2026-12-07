@@ -3,14 +3,25 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Register · KU National Day</title>
   <meta name="theme-color" content="#0a2b3d">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -18,13 +29,14 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/pages/register.js" defer></script>
 </head>
 <body data-nav="register">
   <div data-include="site-header"></div>
 
   <main id="main" class="container section--tight" style="max-width:880px">
-    <header class="page-header" style="margin-bottom:var(--s-5)">
+    <header class="page-header reveal-item" style="margin-bottom:var(--space-5)">
       <div class="page-header__text">
         <span class="eyebrow">Online registration</span>
         <h1>Create your guest account</h1>
@@ -32,36 +44,36 @@
       </div>
     </header>
 
-    <ol class="flow-steps" aria-label="Registration steps">
-      <li class="is-current" data-flow-step="1"><b>1</b>Choose a type</li>
-      <li data-flow-step="2"><b>2</b>Your details</li>
-      <li data-flow-step="3"><b>3</b>Application sent</li>
+    <ol class="flow-steps stagger-reveal" aria-label="Registration steps">
+      <li class="is-current stagger-item" data-flow-step="1"><b>1</b>Choose a type</li>
+      <li class="stagger-item" data-flow-step="2"><b>2</b>Your details</li>
+      <li class="stagger-item" data-flow-step="3"><b>3</b>Application sent</li>
     </ol>
 
-    <form class="form" id="register-form" novalidate>
+    <form class="form stagger-reveal" id="register-form" novalidate>
       <!-- Step 1: registration type (?type=student|visitor|graduate|staff preselects one) -->
-      <fieldset class="card" id="type-step">
+      <fieldset class="card card--level-1" id="type-step">
         <div class="card__header"><legend class="card__title">I am registering as…</legend></div>
         <div class="card__body choice-grid">
-          <label class="choice">
+          <label class="choice choice--card">
             <input type="radio" name="type" value="student" checked>
             <span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg></span>
             <span class="choice__title">Student</span>
             <span class="choice__text">Current Kingdom University student with a university email.</span>
           </label>
-          <label class="choice">
+          <label class="choice choice--card">
             <input type="radio" name="type" value="visitor">
             <span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg></span>
             <span class="choice__title">Visitor</span>
             <span class="choice__text">Guests from outside the university — you can add your family.</span>
           </label>
-          <label class="choice">
+          <label class="choice choice--card">
             <input type="radio" name="type" value="graduate">
             <span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg></span>
             <span class="choice__title">Graduate</span>
             <span class="choice__text">Former students — you'll need your previous student ID.</span>
           </label>
-          <label class="choice">
+          <label class="choice choice--card">
             <input type="radio" name="type" value="staff">
             <span class="choice__icon"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shield"/></svg></span>
             <span class="choice__title">University staff</span>
@@ -71,7 +83,7 @@
       </fieldset>
 
       <!-- Step 2: details. Fields carry data-for="<types>"; others are hidden for the chosen type. -->
-      <section class="card" id="details-step" aria-labelledby="details-title">
+      <section class="card card--level-1" id="details-step" aria-labelledby="details-title">
         <div class="card__header"><h2 class="card__title" id="details-title">Your details</h2><span class="badge badge--info" data-type-label>Student</span></div>
         <div class="card__body form">
           <div class="form-grid">
@@ -157,18 +169,18 @@
         </div>
         <div class="card__footer">
           <a class="btn btn--ghost" href="login.html">I already have an account</a>
-          <button class="btn btn--primary" type="submit">Submit application</button>
+          <button class="btn btn--primary" type="submit"><span class="btn__text">Submit application</span><span class="btn__loading" aria-hidden="true"></span></button>
         </div>
       </section>
     </form>
 
     <!-- Step 3: confirmation -->
-    <section class="card" id="done-step" hidden aria-labelledby="done-title">
+    <section class="card card--level-1 reveal-item" id="done-step" hidden aria-labelledby="done-title">
       <div class="card__body empty-state" style="color:inherit">
-        <svg class="icon" style="color:var(--c-ok)" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>
+        <svg class="icon" style="color:var(--color-success)" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>
         <h2 id="done-title">Application received — pending approval</h2>
         <p class="muted" style="max-width:52ch">We'll review it shortly. Once approved, sign in with <strong data-signin-id>your university email</strong> and your password.<span data-family-note hidden> Your family (<span data-family-size>2 people</span>) will receive Guest IDs at the same time.</span></p>
-        <a class="btn btn--sea" href="login.html">Go to sign in</a>
+        <a class="btn btn--primary" href="login.html">Go to sign in</a>
       </div>
     </section>
   </main>

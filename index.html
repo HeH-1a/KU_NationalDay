@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-year-text="KU National Day {year} · Kingdom University">KU National Day 2026 · Kingdom University</title>
   <meta name="description" content="Kingdom University celebrates Bahrain National Day on 16 December 2026 — programme, registration, games, prizes and gallery.">
@@ -11,7 +22,7 @@
   <link rel="icon" href="assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/main.css">
   <script src="./js/i18n/ar.js"></script>
   <script src="./js/i18n/i18n.js"></script>
@@ -20,6 +31,7 @@
   <script src="js/navigation.js" defer></script>
   <script src="js/ui.js" defer></script>
   <script src="js/game-rules.js" defer></script>
+  <script src="js/animations.bundle.js" type="module" defer></script>
 </head>
 <body data-nav="home">
   <div data-include="site-header"></div>
@@ -30,14 +42,14 @@
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div>
-          <!-- <span class="hero__badge"><span class="dot" aria-hidden="true"></span>Wednesday 16 December 2026 · Kingdom University</span> -->
+          <span class="hero__badge"><span class="dot" aria-hidden="true"></span><span data-year-text="Wednesday 16 December {year} · Kingdom University">Wednesday 16 December 2026 · Kingdom University</span></span>
           <h1 id="hero-title">Bahrain National Day — <em>celebrated together</em></h1>
           <p class="hero__lede">An evening of heritage, music and games for students, families, graduates and staff. Get your Guest ID, play the games, and enter the grand prize draw.</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="pages/public/login.html">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#log-in"/></svg>Guest sign in
             </a>
-            <a class="btn btn--light btn--lg" href="pages/public/register.html">
+            <a class="btn btn--outline btn--lg" href="pages/public/register.html">
               <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#user-plus"/></svg>Create an account
             </a>
           </div>
@@ -60,10 +72,46 @@
         </nav>
       </div>
       <div class="wave-divider" aria-hidden="true"></div>
+
+      <!-- Scroll indicator -->
+      <div class="hero__scroll" aria-hidden="true">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#chevron-down"/></svg>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ============ Value Prop Strip ============ -->
+    <section class="section section--tight value-prop-strip" aria-labelledby="value-prop-title">
+      <div class="container">
+        <h2 id="value-prop-title" class="visually-hidden">How the celebration works</h2>
+        <div class="grid-3" role="list">
+          <article class="card card--level-1 card--interactive reveal-item" role="listitem">
+            <div class="card__body stack" style="text-align:center; padding: var(--space-6) var(--space-4);">
+              <div class="choice__icon" style="margin: 0 auto;"><svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons/icons.svg#ticket"/></svg></div>
+              <h3 style="margin: var(--space-3) 0 var(--space-2);">Get your pass</h3>
+              <p class="muted">Register online or at the desk. Receive your permanent Guest ID instantly.</p>
+            </div>
+          </article>
+          <article class="card card--level-1 card--interactive reveal-item" role="listitem">
+            <div class="card__body stack" style="text-align:center; padding: var(--space-6) var(--space-4);">
+              <div class="choice__icon" style="margin: 0 auto;"><svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons/icons.svg#gamepad"/></svg></div>
+              <h3 style="margin: var(--space-3) 0 var(--space-2);">Play the games</h3>
+              <p class="muted">Enjoy traditional and modern games across campus. IT Desk records your wins.</p>
+            </div>
+          </article>
+          <article class="card card--level-1 card--interactive reveal-item" role="listitem">
+            <div class="card__body stack" style="text-align:center; padding: var(--space-6) var(--space-4);">
+              <div class="choice__icon" style="margin: 0 auto;"><svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons/icons.svg#trophy"/></svg></div>
+              <h3 style="margin: var(--space-3) 0 var(--space-2);">Win prizes</h3>
+              <p class="muted">Win 4 of 6 games for an award. Every adult check-in enters the grand prize draw.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <!-- ============ How it works ============ -->
-    <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <section class="section section--reveal" id="how-it-works" aria-labelledby="how-title">
       <div class="container">
         <div class="section__head">
           <div>
@@ -71,16 +119,16 @@
             <h2 id="how-title">Live the joy! Follow the three steps and be part of the National Day excitement</h2>
           </div>
         </div>
-        <ol class="steps">
-          <li>
+        <ol class="steps stagger-reveal">
+          <li class="stagger-item reveal-item">
             <h3>Get your guest account</h3>
             <p>Register online and wait for approval, or register at the reception desk on the day. You receive a permanent Guest ID such as <span class="code-tag">G-1001</span>.</p>
           </li>
-          <li>
+          <li class="stagger-item reveal-item">
             <h3>Play the games</h3>
             <p>Games are played at the stations around campus. When you finish, the IT Desk records how many games you played and won.</p>
           </li>
-          <li>
+          <li class="stagger-item reveal-item">
             <h3>Win prizes</h3>
             <p><span>Each guest can play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games. Win</span> <strong class="tabular" data-game-wins>4</strong> <span>of them to get your prize, and every adult guest who checks in on the day enters the grand prize draw at the closing ceremony.</span></p>
           </li>
@@ -89,7 +137,7 @@
     </section>
 
     <!-- ============ Programme preview ============ -->
-    <section class="section section--tight" aria-labelledby="programme-title" style="background:#fff">
+    <section class="section section--tight section--reveal" aria-labelledby="programme-title">
       <div class="container">
         <div class="section__head">
           <div>
@@ -100,25 +148,42 @@
           <a class="btn btn--outline" href="pages/public/programme.html">Full programme
             <svg class="icon icon--flip" aria-hidden="true"><use href="assets/icons/icons.svg#arrow-right"/></svg></a>
         </div>
-        <ol class="timeline">
-          <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span>
+        <ol class="timeline stagger-reveal">
+          <li class="timeline__item is-past stagger-item"><span class="timeline__dot" aria-hidden="true"></span>
             <article class="timeline__card"><p class="timeline__time">16:00<small>to 16:30</small></p>
-              <div><h3 class="timeline__title">Opening ceremony &amp; national anthem</h3><p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p></div></article></li>
-          <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span>
+              <div class="stack-sm">
+                <div class="cluster"><h3 class="timeline__title">Opening ceremony &amp; national anthem</h3><span class="badge badge--neutral">Ended</span></div>
+                <p class="timeline__alt" data-en="Opening ceremony &amp; national anthem" lang="ar" dir="rtl">حفل الافتتاح والسلام الوطني</p>
+                <p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p>
+                <p class="muted">The university president opens the celebration with the national anthem and the flag ceremony.</p>
+              </div></article></li>
+          <li class="timeline__item is-now stagger-item"><span class="timeline__dot" aria-hidden="true"></span>
             <article class="timeline__card"><p class="timeline__time">16:30<small>to 17:15</small></p>
-              <div><h3 class="timeline__title">Welcome speeches</h3><p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p></div></article></li>
-          <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span>
+              <div class="stack-sm">
+                <div class="cluster"><h3 class="timeline__title">Welcome speeches</h3><span class="badge badge--accent badge--dot">Now</span></div>
+                <p class="timeline__alt" data-en="Welcome speeches" lang="ar" dir="rtl">كلمات الترحيب</p>
+                <p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p>
+              </div></article></li>
+          <li class="timeline__item stagger-item"><span class="timeline__dot" aria-hidden="true"></span>
             <article class="timeline__card"><p class="timeline__time">17:15<small>to 18:00</small></p>
-              <div><h3 class="timeline__title">Traditional Ardha performance</h3><p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Central courtyard</span></p></div></article></li>
-          <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span>
+              <div class="stack-sm">
+                <h3 class="timeline__title">Traditional Ardha performance</h3>
+                <p class="timeline__alt" data-en="Traditional Ardha performance" lang="ar" dir="rtl">عرض العرضة البحرينية</p>
+                <p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Central courtyard</span></p>
+              </div></article></li>
+          <li class="timeline__item stagger-item"><span class="timeline__dot" aria-hidden="true"></span>
             <article class="timeline__card"><p class="timeline__time">20:00<small>to 20:30</small></p>
-              <div><h3 class="timeline__title">Grand prize draw &amp; closing</h3><p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p></div></article></li>
+              <div class="stack-sm">
+                <h3 class="timeline__title">Grand prize draw &amp; closing</h3>
+                <p class="timeline__alt" data-en="Grand prize draw &amp; closing" lang="ar" dir="rtl">السحب على الجائزة الكبرى والختام</p>
+                <p class="meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"/></svg>Main stage</span></p>
+              </div></article></li>
         </ol>
       </div>
     </section>
 
-    <!-- ============ Gallery preview (only when official photos exist) ============ -->
-    <section class="section section--tight" aria-labelledby="gallery-title">
+    <!-- ============ Gallery preview ============ -->
+    <section class="section section--tight section--reveal" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section__head">
           <div>
@@ -128,17 +193,41 @@
           <a class="btn btn--outline" href="pages/public/gallery.html">Open the gallery
             <svg class="icon icon--flip" aria-hidden="true"><use href="assets/icons/icons.svg#arrow-right"/></svg></a>
         </div>
-        <div class="grid-4">
-          <a class="photo-tile" href="pages/public/album.html"><span class="photo-tile__img ph" role="img" aria-label="Opening ceremony, 2025"></span></a>
-          <a class="photo-tile" href="pages/public/album.html"><span class="photo-tile__img ph ph--2" role="img" aria-label="Heritage village, 2025"></span></a>
-          <a class="photo-tile" href="pages/public/album.html"><span class="photo-tile__img ph ph--3" role="img" aria-label="Flag parade, 2025"></span></a>
-          <a class="photo-tile" href="pages/public/album.html"><span class="photo-tile__img ph ph--4" role="img" aria-label="Games area, 2025"></span></a>
+        <div class="grid-4 stagger-reveal">
+          <a class="album-card stagger-item" href="pages/public/album.html?album=2026">
+            <div class="album-card__cover album-card__cover--empty"><svg class="icon icon--lg" aria-hidden="true"><use href="assets/icons/icons.svg#image"/></svg></div>
+            <div class="album-card__body">
+              <h2 class="album-card__title">National Day 2026 <span class="badge badge--neutral">0 photos</span></h2>
+              <p class="muted small">No photos yet — check back after the celebration.</p>
+            </div>
+          </a>
+          <a class="album-card stagger-item" href="pages/public/album.html?album=2025">
+            <div class="album-card__cover"><span class="ph ph--album-2025"></span><span class="ph ph--2"></span><span class="ph ph--3"></span></div>
+            <div class="album-card__body">
+              <h2 class="album-card__title">National Day 2025 <span class="badge">44 photos</span></h2>
+              <p class="muted small">Opening ceremony, heritage village, performances and the closing draw.</p>
+            </div>
+          </a>
+          <a class="album-card stagger-item" href="pages/public/album.html?album=lumiere">
+            <div class="album-card__cover"><span class="ph ph--album-lumiere"></span><span class="ph ph--5"></span><span class="ph ph--3"></span></div>
+            <div class="album-card__body">
+              <h2 class="album-card__title">Lumière — light show <span class="badge">3 photos</span></h2>
+              <p class="muted small">The 2025 evening light installation across campus.</p>
+            </div>
+          </a>
+          <a class="album-card stagger-item" href="pages/public/album.html?album=guests" data-guest-album>
+            <div class="album-card__cover"><span class="ph ph--album-guests"></span><span class="ph ph--2"></span><span class="ph"></span></div>
+            <div class="album-card__body">
+              <h2 class="album-card__title">Guest photos <span class="badge badge--info" data-guest-count>27 photos</span></h2>
+              <p class="muted small" data-guest-text>Shared by guests and approved by the organisers. Sharers are never shown.</p>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ============ Prizes ============ -->
-    <section class="section section--tight" aria-labelledby="prizes-title" style="background:#fff">
+    <section class="section section--tight section--reveal" aria-labelledby="prizes-title">
       <div class="container">
         <div class="section__head">
           <div>
@@ -146,24 +235,23 @@
             <h2 id="prizes-title">Play once… and win every time</h2>
           </div>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#award"/></svg>Awards</h3><span class="badge badge--info"><span class="tabular" data-game-wins>4</span> <span>wins</span></span></div>
+        <div class="grid-2 stagger-reveal">
+          <article class="card card--level-1 card--primary stagger-item" data-count="4">
+            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#award"/></svg>Awards</h3><span class="badge badge--secondary"><span class="tabular" data-game-wins>4</span> <span>wins</span></span></div>
             <div class="card__body stack">
               <p><span>Play up to</span> <strong class="tabular" data-game-max>6</strong> <span>games and win</span> <strong class="tabular" data-game-wins>4</strong> <span>of them to collect an award from the IT Desk. Each guest can collect one award.</span></p>
-              <!-- Examples are rebuilt from the year's game limits by js/game-rules.js -->
               <ul class="prize-examples" data-game-examples>
-                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">4</span></span><span class="badge badge--ok">Qualifies</span></li>
-                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge badge--ok">Qualifies</span></li>
-                <li><span><span>Won</span> <span class="tabular">3</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge">Not yet</span></li>
+                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">4</span></span><span class="badge badge--success">Qualifies</span></li>
+                <li><span><span>Won</span> <span class="tabular">4</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge badge--success">Qualifies</span></li>
+                <li><span><span>Won</span> <span class="tabular">3</span> <span>out of</span> <span class="tabular">6</span></span><span class="badge badge--neutral">Not yet</span></li>
               </ul>
             </div>
           </article>
-          <article class="card card--sea">
-            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h3><span class="badge badge--sea">Closing ceremony</span></div>
+          <article class="card card--level-1 card--accent stagger-item">
+            <div class="card__header"><h3 class="card__title"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h3><span class="badge badge--secondary">Closing ceremony</span></div>
             <div class="card__body stack">
-              <p style="color:#cfe0e7">Every adult guest who checks in on the day is entered automatically. Winners are drawn at random on stage, and a drawn ID is never drawn again.</p>
-              <p class="mono" style="font-size:1.4rem;letter-spacing:.06em">G-1001 · G-1002 · G-1003 · …</p>
+              <p style="color:var(--color-on-accent)">Every adult guest who checks in on the day is entered automatically. Winners are drawn at random on stage, and a drawn ID is never drawn again.</p>
+              <p class="mono" style="font-size:1.4rem;letter-spacing:.06em;color:var(--color-on-accent)">G-1001 · G-1002 · G-1003 · …</p>
             </div>
           </article>
         </div>
@@ -171,20 +259,24 @@
     </section>
 
     <!-- ============ Announcements ============ -->
-    <section class="section section--tight" aria-labelledby="news-title">
+    <section class="section section--tight section--reveal" aria-labelledby="news-title">
       <div class="container stack">
         <h2 id="news-title">Announcements</h2>
-        <div class="grid-2">
-          <article class="card"><div class="card__body announcement">
-            <time datetime="2026-11-20">20 November 2026</time>
-            <h3>Online registration is open</h3>
-            <p class="muted">Students, visitors and their families, graduates and university staff can register online now. Applications are reviewed within two working days.</p>
-          </div></article>
-          <article class="card"><div class="card__body announcement">
-            <time datetime="2026-11-12">12 November 2026</time>
-            <h3>Share your photos after the event</h3>
-            <p class="muted">Signed-in guests can share their photos. Approved photos appear in the Guest photos album.</p>
-          </div></article>
+        <div class="grid-2 stagger-reveal">
+          <article class="card card--level-1 card--interactive stagger-item">
+            <div class="card__body announcement">
+              <time datetime="2026-11-20">20 November 2026</time>
+              <h3>Online registration is open</h3>
+              <p class="muted">Students, visitors and their families, graduates and university staff can register online now. Applications are reviewed within two working days.</p>
+            </div>
+          </article>
+          <article class="card card--level-1 card--interactive stagger-item">
+            <div class="card__body announcement">
+              <time datetime="2026-11-12">12 November 2026</time>
+              <h3>Share your photos after the event</h3>
+              <p class="muted">Signed-in guests can share their photos. Approved photos appear in the Guest photos album.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -1,78 +1,436 @@
 /* ==========================================================================
    Design tokens — KU National Day 2026
    Identity: "Pearl & Sea" — Bahrain's pearling heritage (deep sea, pearl
-   white) with the national flag red as the single strong accent.
+   white) with the national flag red as the primary accent, gold for celebration.
    ========================================================================== */
 
 :root {
-  /* Sea — primary brand surfaces */
-  --c-sea-950: #061b27;
-  --c-sea-900: #0a2b3d;
-  --c-sea-800: #0f3b53;
-  --c-sea-700: #15516d;
-  --c-sea-600: #1c6a86;
-  --c-sea-200: #bcd9e3;
-  --c-sea-100: #e3f0f4;
-  --c-sea-50:  #f1f7f9;
+  /* ============================================================
+     COLOR SYSTEM — Semantic tokens (light mode default)
+     ============================================================ */
 
-  /* Flag red — accent, calls to action */
-  --c-flag:     #ce1126;
-  --c-flag-600: #a90e1f;
-  --c-flag-100: #f9d3d8;
-  --c-flag-50:  #fdecee;
+  /* PRIMARY: Deep Sea — Institutional trust, primary surfaces */
+  --color-primary:        #0A2B3D;  /* Sea-900 */
+  --color-primary-600:    #15516D;  /* Sea-700 — hover/active */
+  --color-primary-100:    #E3F0F4;  /* Sea-100 — light fills, badges */
+  --color-on-primary:     #FFFFFF;
 
-  /* Pearl — page backgrounds and soft fills */
-  --c-pearl:     #f7f5f0;
-  --c-pearl-200: #ece8df;
-  --c-pearl-300: #ddd7ca;
-  --c-white:     #ffffff;
+  /* SECONDARY: Pearl Gold — Celebration, achievement, awards */
+  --color-secondary:      #D2A443;  /* Rank Gold */
+  --color-secondary-600:  #8A641E;  /* Even darker for WCAG AA contrast on light backgrounds */
+  --color-secondary-100:  #FFF6D6;  /* light fills */
+  --color-on-secondary:   #1E293B;
 
-  /* Text and lines */
-  --c-ink:   #14212b;
-  --c-muted: #5b6b76;
-  --c-line:  #dce3e7;
+  /* ACCENT: Flag Red — National pride, primary CTAs, key actions */
+  --color-accent:         #B80E1F;  /* Darker Flag Red for contrast */
+  --color-accent-600:     #990C1A;  /* hover */
+  --color-accent-100:     #F9D3D8;  /* light fills, destructive badges */
+  --color-on-accent:      #FFFFFF;
 
-  /* Status */
-  --c-ok:      #1f8a5b;
-  --c-ok-50:   #e6f5ee;
-  --c-warn:    #9a5b00;
-  --c-warn-50: #fff4e0;
-  --c-warn-line: #f0cf95;
+  /* SEMANTIC STATUS COLORS */
+  --color-success:        #166B45;  /* Darker for contrast (was #1F8A5B) */
+  --color-success-600:    #135838;
+  --color-success-100:    #E6F5EE;
+  --color-on-success:     #FFFFFF;
 
-  /* Ranks */
-  --c-rank-silver:   #aeb9c0;
-  --c-rank-gold:     #d2a443;
-  --c-rank-platinum: #7f9aa8;
-  --c-rank-crystal:  #4fc0d8;
+  --color-warning:        #9A5B00;  /* pending, attention */
+  --color-warning-600:    #7A4800;
+  --color-warning-100:    #FFF4E0;
+  --color-on-warning:     #FFFFFF;
 
-  /* Typography — both families support Arabic */
-  --font-display: "Readex Pro", "Segoe UI", system-ui, sans-serif;
-  --font-body:    "Rubik", "Segoe UI", system-ui, sans-serif;
-  --font-mono:    ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --color-destructive:    #B91C1C;  /* Darker for contrast (was #DC2626) */
+  --color-destructive-600: #991B1B;
+  --color-destructive-100: #FEF2F2;
+  --color-on-destructive: #FFFFFF;
 
-  /* Shape */
+  /* NEUTRALS */
+  --color-background:     #F7F5F0;  /* Pearl — page background */
+  --color-surface:        #FFFFFF;  /* cards, modals */
+  --color-surface-elevated: #FFFFFF; /* dropdowns, popovers */
+  --color-foreground:     #14212B;  /* Ink — primary text */
+  --color-foreground-muted: #5B6B76; /* secondary text */
+  --color-border:         #DCE3E7;  /* default borders */
+  --color-border-strong:  #BCD9E3;  /* Sea-200 — emphasis borders */
+  --color-ring:           rgba(28, 106, 134, 0.35); /* focus ring */
+
+  /* RANK COLORS (Preserve — Cultural Meaning) */
+  --color-rank-silver:    #AEB9C0;
+  --color-rank-gold:      #D2A443;
+  --color-rank-platinum:  #7F9AA8;
+  --color-rank-crystal:   #4FC0D8;
+
+  /* LEGACY TOKEN ALIASES — for gradual migration */
+  --c-sea-950:  #061B27;
+  --c-sea-900:  var(--color-primary);
+  --c-sea-800:  #0F3B53;
+  --c-sea-700:  var(--color-primary-600);
+  --c-sea-600:  #1C6A86;
+  --c-sea-200:  var(--color-border-strong);
+  --c-sea-100:  var(--color-primary-100);
+  --c-sea-50:   #F1F7F9;
+
+  --c-flag:     var(--color-accent);
+  --c-flag-600: var(--color-accent-600);
+  --c-flag-100: var(--color-accent-100);
+  --c-flag-50:  #FDECEE;
+
+  --c-pearl:     var(--color-background);
+  --c-pearl-200: #ECE8DF;
+  --c-pearl-300: #DDD7CA;
+  --c-white:     var(--color-surface);
+
+  --c-ink:       var(--color-foreground);
+  --c-muted:     var(--color-foreground-muted);
+  --c-line:      var(--color-border);
+
+  --c-ok:        var(--color-success);
+  --c-ok-50:     var(--color-success-100);
+  --c-warn:      var(--color-warning);
+  --c-warn-50:   var(--color-warning-100);
+  --c-warn-line: #F0CF95;
+
+  --c-rank-silver:   var(--color-rank-silver);
+  --c-rank-gold:     var(--color-rank-gold);
+  --c-rank-platinum: var(--color-rank-platinum);
+  --c-rank-crystal:  var(--color-rank-crystal);
+
+  /* ============================================================
+     DARK MODE — overrides via prefers-color-scheme
+     ============================================================ */
+}
+
+/* Dark mode tokens — automatically applied when OS preference is dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary:         #E3F0F4;   /* Sea-100 */
+    --color-primary-600:     #BCD9E3;   /* Sea-200 */
+    --color-primary-100:     #0A2B3D;   /* Sea-900 */
+    --color-on-primary:      #061B27;
+
+    --color-secondary:       #E7B84F;
+    --color-secondary-600:   #D2A443;
+    --color-secondary-100:   #3D2B06;
+    --color-on-secondary:    #1E293B;
+
+    --color-accent:          #EF4444;
+    --color-accent-600:      #DC2626;
+    --color-accent-100:      #450A0A;
+    --color-on-accent:       #FFFFFF;
+
+    --color-success:         #34D399;
+    --color-success-600:     #10B981;
+    --color-success-100:     #064E3B;
+    --color-on-success:      #061B27;
+
+    --color-warning:         #FBBF24;
+    --color-warning-600:     #F59E0B;
+    --color-warning-100:     #451A03;
+    --color-on-warning:      #061B27.
+
+    --color-destructive:     #F87171;
+    --color-destructive-600: #EF4444;
+    --color-destructive-100: #450A0A;
+    --color-on-destructive:  #061B27.
+
+    --color-background:      #061B27;   /* Sea-950 */
+    --color-surface:         #0A2B3D;   /* Sea-900 */
+    --color-surface-elevated:#0F3B53;   /* Sea-800 */
+    --color-foreground:      #F1F7F9;   /* Sea-50 */
+    --color-foreground-muted:#BCD9E3;   /* Sea-200 */
+    --color-border:          #15516D;   /* Sea-700 */
+    --color-border-strong:   #1C6A86;   /* Sea-600 */
+    --color-ring:            rgba(188, 217, 227, 0.4);
+
+    /* Rank colors adjust for dark */
+    --color-rank-silver:     #94A3B8;
+    --color-rank-gold:       #E7B84F;
+    --color-rank-platinum:   #64748B;
+    --color-rank-crystal:    #22D3EE;
+
+    /* Legacy aliases for dark */
+    --c-sea-950:  var(--color-background);
+    --c-sea-900:  var(--color-surface);
+    --c-sea-800:  var(--color-surface-elevated);
+    --c-sea-700:  var(--color-primary-600);
+    --c-sea-600:  var(--color-border-strong);
+    --c-sea-200:  var(--color-border-strong);
+    --c-sea-100:  var(--color-primary);
+    --c-sea-50:   var(--color-primary-100);
+
+    --c-pearl:     var(--color-background);
+    --c-pearl-200: #1E293B;
+    --c-pearl-300: #334155;
+    --c-white:     var(--color-surface);
+
+    --c-ink:       var(--color-foreground);
+    --c-muted:     var(--color-foreground-muted);
+    --c-line:      var(--color-border);
+
+    --c-ok:        var(--color-success);
+    --c-ok-50:     var(--color-success-100);
+    --c-warn:      var(--color-warning);
+    --c-warn-50:   var(--color-warning-100);
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+:root {
+  /* Font Families */
+  --font-display: "Readex Pro", "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Rubik", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", "ui-monospace", "Cascadia Mono", Consolas, monospace;
+
+  /* Arabic-optimized (auto-applied via [lang="ar"]) */
+  --font-arabic-display: "Noto Naskh Arabic", "Readex Pro", serif;
+  --font-arabic-body:    "Noto Sans Arabic", "Rubik", sans-serif;
+
+  /* Fluid Type Scale — clamp(min, preferred, max) */
+  --text-hero: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --text-hero-line: 1.1;
+
+  --text-h1: clamp(2rem, 3vw + 1rem, 3.5rem);
+  --text-h1-line: 1.2;
+
+  --text-h2: clamp(1.5rem, 2.5vw + 0.75rem, 2.5rem);
+  --text-h2-line: 1.25;
+
+  --text-h3: clamp(1.25rem, 1.5vw + 0.75rem, 1.5rem);
+  --text-h3-line: 1.3;
+
+  --text-h4: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+  --text-h4-line: 1.35;
+
+  --text-lg: clamp(1.125rem, 0.5vw + 1rem, 1.125rem);
+  --text-lg-line: 1.7;
+
+  --text-base: clamp(1rem, 0.25vw + 0.9rem, 1rem);
+  --text-base-line: 1.6;
+
+  --text-sm: clamp(0.875rem, 0.1vw + 0.85rem, 0.875rem);
+  --text-sm-line: 1.5;
+
+  --text-xs: clamp(0.75rem, 0.1vw + 0.7rem, 0.75rem);
+  --text-xs-line: 1.4;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow-line: 1.2;
+  --text-eyebrow-tracking: 0.08em;
+
+  /* Font Weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Legacy aliases */
+  --font-display-legacy: var(--font-display);
+  --font-body-legacy: var(--font-body);
+  --font-mono-legacy: var(--font-mono);
+}
+
+/* Arabic typography overrides */
+html[lang="ar"] {
+  --font-display: var(--font-arabic-display);
+  --font-body:    var(--font-arabic-body);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .eyebrow {
+  letter-spacing: 0;
+  font-family: var(--font-arabic-body);
+}
+
+/* ============================================================
+   SPACING SCALE — Fluid (clamp) where appropriate
+   ============================================================ */
+:root {
+  /* Base unit: 4px (0.25rem) */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.5rem;   /* 24px */
+  --space-6:  2rem;     /* 32px */
+  --space-7:  3rem;     /* 48px */
+  --space-8:  4rem;     /* 64px */
+  --space-9:  6rem;     /* 96px */
+
+  /* Fluid section spacing */
+  --space-section-y: clamp(3rem, 6vw, 6rem);    /* 48-96px */
+  --space-section-x: clamp(1.5rem, 4vw, 3rem);  /* 24-48px */
+
+  /* Fluid card spacing */
+  --space-card: clamp(1rem, 2vw, 1.5rem);       /* 16-24px */
+
+  /* Fluid gaps */
+  --gap-xs: clamp(0.25rem, 0.5vw, 0.5rem);      /* 4-8px */
+  --gap-sm: clamp(0.5rem, 1vw, 0.75rem);        /* 8-12px */
+  --gap:    clamp(1rem, 2vw, 1.5rem);           /* 16-24px */
+  --gap-lg: clamp(1.5rem, 3vw, 2.5rem);         /* 24-40px */
+  --gap-xl: clamp(2rem, 4vw, 4rem);             /* 32-64px */
+
+  /* Legacy aliases */
+  --s-1: var(--space-1);
+  --s-2: var(--space-2);
+  --s-3: var(--space-3);
+  --s-4: var(--space-4);
+  --s-5: var(--space-5);
+  --s-6: var(--space-6);
+  --s-7: var(--space-7);
+  --s-8: var(--space-8);
+}
+
+/* ============================================================
+   CONTAINER & LAYOUT
+   ============================================================ */
+:root {
+  --container-max: 1200px;
+  --container-narrow: 880px;
+  --container-wide: 1400px;
+
+  --sidebar-width: 272px;
+  --sidebar-collapsed: 72px;
+
+  --header-height: 72px;
+  --header-height-mobile: 64px;
+
+  --tabbar-height: 72px;
+  --tabbar-height-safe: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* ============================================================
+   BORDER RADIUS
+   ============================================================ */
+:root {
+  --radius-none: 0;
+  --radius-xs: 4px;
   --radius-sm: 8px;
-  --radius:    14px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
+  --radius: 12px;           /* default card */
+  --radius-lg: 16px;        /* modals, hero cards */
+  --radius-xl: 24px;        /* feature cards */
+  --radius-2xl: 32px;       /* special */
+  --radius-pill: 9999px;    /* buttons, badges */
 
-  /* Elevation */
-  --shadow-1: 0 1px 2px rgba(6, 27, 39, .06), 0 2px 8px rgba(6, 27, 39, .05);
-  --shadow-2: 0 12px 32px rgba(6, 27, 39, .14);
-  --ring: 0 0 0 3px rgba(28, 106, 134, .25);
+  /* Legacy aliases */
+  --radius-sm-legacy: var(--radius-sm);
+  --radius-legacy: var(--radius);
+  --radius-lg-legacy: var(--radius-lg);
+  --radius-pill-legacy: var(--radius-pill);
+}
 
-  /* Spacing scale */
-  --s-1: .25rem;
-  --s-2: .5rem;
-  --s-3: .75rem;
-  --s-4: 1rem;
-  --s-5: 1.5rem;
-  --s-6: 2rem;
-  --s-7: 3rem;
-  --s-8: 4.5rem;
+/* ============================================================
+   SHADOWS (Elevation System)
+   ============================================================ */
+:root {
+  --shadow-0: none;
 
-  /* Layout */
-  --container: 1200px;
-  --sidebar-w: 272px;
-  --header-h: 72px;
+  --shadow-1:
+    0 1px 3px rgba(6, 27, 39, 0.08),
+    0 1px 2px rgba(6, 27, 39, 0.06);
+
+  --shadow-2:
+    0 8px 24px rgba(6, 27, 39, 0.12),
+    0 4px 8px rgba(6, 27, 39, 0.08);
+
+  --shadow-3:
+    0 16px 48px rgba(6, 27, 39, 0.16),
+    0 8px 16px rgba(6, 27, 39, 0.1);
+
+  --shadow-modal:
+    0 24px 64px rgba(6, 27, 39, 0.2),
+    0 12px 24px rgba(6, 27, 39, 0.15);
+
+  --shadow-ring: 0 0 0 3px var(--color-ring);
+
+  /* Legacy aliases */
+  --shadow-1-legacy: var(--shadow-1);
+  --shadow-2-legacy: var(--shadow-2);
+  --ring: var(--shadow-ring);
+}
+
+/* ============================================================
+   ANIMATION TIMING & EASING
+   ============================================================ */
+:root {
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-smooth: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-entrance: 500ms;
+  --duration-stagger: 80ms;
+
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================================
+   Z-INDEX SCALE
+   ============================================================ */
+:root {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-drawer-backdrop: 400;
+  --z-drawer: 500;
+  --z-modal-backdrop: 600;
+  --z-modal: 700;
+  --z-toast: 800;
+  --z-tooltip: 900;
+  --z-max: 1000;
+}
+
+/* ============================================================
+   BREAKPOINTS (for reference in JS/CSS)
+   ============================================================ */
+:root {
+  --bp-xs: 320px;
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
+
+/* ============================================================
+   GRADIENTS
+   ============================================================ */
+:root {
+  /* Hero background */
+  --gradient-hero: linear-gradient(155deg,
+    var(--color-primary) 0%,
+    color-mix(in oklab, var(--color-primary) 70%, var(--color-secondary)) 60%,
+    var(--color-primary) 100%);
+
+  /* Pearl field — subtle decorative */
+  --gradient-pearl-field:
+    radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.12) 0 80px, transparent 120px),
+    radial-gradient(ellipse at 15% 85%, rgba(210, 164, 67, 0.15) 0 100px, transparent 150px);
+
+  /* Card hover sheen */
+  --gradient-sheen: linear-gradient(135deg,
+    transparent 40%,
+    rgba(255,255,255,0.08) 50%,
+    transparent 60%);
+
+  /* Button gradients */
+  --gradient-btn-primary: linear-gradient(135deg, var(--color-accent), var(--color-accent-600));
+  --gradient-btn-secondary: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-600));
+
+  /* Text gradient for hero */
+  --gradient-text: linear-gradient(135deg, #fff 0%, var(--color-secondary) 100%);
 }

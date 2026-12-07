@@ -3,20 +3,32 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Programme · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -31,26 +43,26 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header">
+        <header class="page-header reveal-item">
           <div class="page-header__text">
             <h1>Programme</h1>
             <p>Activities shown on the public programme. Activities of 3 hours or more are listed as "all evening" attractions.</p>
           </div>
           <div class="page-header__actions">
-            <button class="btn btn--primary" type="button" data-dialog-open="activity-dialog"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add activity</button>
+            <button class="btn btn--primary" type="button" data-dialog-open="activity-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#plus"/></svg>Add activity</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
 
-        <section class="card" aria-labelledby="day-title">
+        <section class="card card--level-1 reveal-item" aria-labelledby="day-title">
           <div class="card__header"><h2 class="card__title" id="day-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Wednesday 16 December 2026</h2><span class="badge" data-activity-count>9 activities</span></div>
           <div class="table-wrap">
             <table class="table">
               <thead><tr><th scope="col">Time</th><th scope="col">Activity</th><th scope="col">Location</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
               <tbody>
-                <tr><td class="tabular nowrap">16:00–16:30</td><td><strong>Opening ceremony &amp; national anthem</strong><br><small class="muted" data-en="Opening ceremony & national anthem" lang="ar" dir="rtl">حفل الافتتاح والسلام الوطني</small></td><td>Main stage</td><td>Ceremony</td><td><span class="badge badge--ok">Visible</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
-                <tr><td class="tabular nowrap">16:00–21:00</td><td><strong>Heritage village &amp; crafts</strong><br><small class="muted" data-en="Heritage village &amp; crafts" lang="ar" dir="rtl">القرية التراثية والحرف</small></td><td>East lawn</td><td>Heritage</td><td><span class="badge badge--ok">Visible</span> <span class="badge badge--info">All evening</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
-                <tr><td class="tabular nowrap">18:00–19:00</td><td><strong>Heritage talk: Bahrain's pearling story</strong><br><small class="muted">No Arabic title</small></td><td>Auditorium</td><td>Talk</td><td><span class="badge badge--ok">Visible</span> <span class="badge badge--warn">Missing Arabic</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
-                <tr><td class="tabular nowrap">20:00–20:30</td><td><strong>Grand prize draw &amp; closing</strong><br><small class="muted" data-en="Grand prize draw &amp; closing" lang="ar" dir="rtl">السحب على الجائزة الكبرى والختام</small></td><td>Main stage</td><td>Ceremony</td><td><span class="badge">Hidden</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
+                <tr><td class="tabular nowrap">16:00–16:30</td><td><strong>Opening ceremony &amp; national anthem</strong><br><small class="muted" data-en="Opening ceremony & national anthem" lang="ar" dir="rtl">حفل الافتتاح والسلام الوطني</small></td><td>Main stage</td><td>Ceremony</td><td><span class="badge badge--success">Visible</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
+                <tr><td class="tabular nowrap">16:00–21:00</td><td><strong>Heritage village &amp; crafts</strong><br><small class="muted" data-en="Heritage village &amp; crafts" lang="ar" dir="rtl">القرية التراثية والحرف</small></td><td>East lawn</td><td>Heritage</td><td><span class="badge badge--success">Visible</span> <span class="badge badge--info">All evening</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
+                <tr><td class="tabular nowrap">18:00–19:00</td><td><strong>Heritage talk: Bahrain's pearling story</strong><br><small class="muted">No Arabic title</small></td><td>Auditorium</td><td>Talk</td><td><span class="badge badge--success">Visible</span> <span class="badge badge--warning">Missing Arabic</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
+                <tr><td class="tabular nowrap">20:00–20:30</td><td><strong>Grand prize draw &amp; closing</strong><br><small class="muted" data-en="Grand prize draw &amp; closing" lang="ar" dir="rtl">السحب على الجائزة الكبرى والختام</small></td><td>Main stage</td><td>Ceremony</td><td><span class="badge badge--neutral">Hidden</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="activity-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-activity-dialog">Delete</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -78,12 +90,12 @@
         <div class="field"><label class="field__label" for="act-end">End time<span class="req" aria-hidden="true">*</span></label><input class="input" id="act-end" type="time" required><p class="field__hint">Must be after the start time.</p></div>
         <label class="switch span-2"><input type="checkbox" checked> Visible on the public programme</label>
       </div>
-      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit">Save activity</button></div>
+      <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Save activity</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
   <dialog class="dialog" id="delete-activity-dialog" aria-labelledby="delete-activity-title">
     <div class="dialog__header"><div><h2 id="delete-activity-title">Delete this activity?</h2><p>It is removed from the public programme. To keep it but stop showing it, make it hidden instead.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--danger-solid" type="button" data-delete-confirm>Delete</button></div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-delete-confirm><span class="btn__text">Delete</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

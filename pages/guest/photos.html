@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <script type="importmap">
+{
+  "imports": {
+    "gsap": "https://esm.sh/gsap@3.12.5",
+    "gsap/": "https://esm.sh/gsap@3.12.5/",
+    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
+  }
+}
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My photos · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -11,7 +22,7 @@
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Rubik:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
@@ -20,6 +31,7 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
+  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
@@ -29,7 +41,7 @@
   <div data-include="guest-header"></div>
 
   <main id="main">
-    <section class="guest-band" aria-labelledby="page-title">
+    <section class="page-hero reveal-item" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">My photos</span>
@@ -39,15 +51,15 @@
       <div class="wave-divider" aria-hidden="true"></div>
     </section>
 
-    <div class="container guest-content stack-lg">
+    <div class="container section stack-lg">
       <!-- One-time review notices (shown once after a photo is reviewed) -->
-      <div class="stack-sm" aria-live="polite">
-        <div class="alert alert--ok"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg><div><p class="alert__title">2 photos approved</p><p>They're now in the Guest photos album.</p></div></div>
-        <div class="alert alert--danger"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x-circle"/></svg><div><p class="alert__title">1 photo was not approved</p><p>See the reason below.</p></div></div>
+      <div class="stack-sm reveal-item" aria-live="polite">
+        <div class="alert alert--success"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg><div><p class="alert__title">2 photos approved</p><p>They're now in the Guest photos album.</p></div></div>
+        <div class="alert alert--destructive"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x-circle"/></svg><div><p class="alert__title">1 photo was not approved</p><p>See the reason below.</p></div></div>
       </div>
 
       <!-- Uploader: up to 10 photos per batch, resized in the browser, JPG / PNG / WebP up to 4 MB -->
-      <section class="card" aria-labelledby="upload-title">
+      <section class="card card--level-1 reveal-item" aria-labelledby="upload-title">
         <div class="card__header"><h2 class="card__title" id="upload-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Upload photos</h2><span class="small muted">Up to 10 at a time</span></div>
         <!-- Sending opens the photo consent (#consent-dialog); nothing is sent without agreeing -->
         <form class="card__body form" data-upload-form>
@@ -59,15 +71,15 @@
           </label>
 
           <!-- Selected files: optional title (≤100) and caption (≤300) each (js/pages/photos.js) -->
-          <ul class="list-plain card card--soft" aria-label="Selected photos" data-selected hidden></ul>
+          <ul class="list-plain card card--level-1" aria-label="Selected photos" data-selected hidden></ul>
 
           <p class="small muted">Before your photos are sent, you'll be asked to read and agree to how they may be used.</p>
-          <div class="form-actions"><button class="btn btn--primary" type="submit">Send for approval</button></div>
+          <div class="form-actions"><button class="btn btn--primary" type="submit"><span class="btn__text">Send for approval</span><span class="btn__loading" aria-hidden="true"></span></button></div>
         </form>
       </section>
 
       <!-- Own submissions -->
-      <section class="card" aria-labelledby="mine-title">
+      <section class="card card--level-1 reveal-item" aria-labelledby="mine-title">
         <div class="card__header"><h2 class="card__title" id="mine-title">My submissions</h2><span class="badge"><span class="tabular" data-my-count>0</span> <span>photos</span></span></div>
         <div class="card__body photo-grid" data-my-photos></div>
       </section>
@@ -78,7 +90,7 @@
     <div class="dialog__header"><div><h2 id="withdraw-title">Withdraw this photo?</h2><p>It will be removed before anyone reviews it. Only pending photos can be withdrawn.</p></div></div>
     <div class="dialog__footer">
       <button class="btn btn--ghost" type="button" data-dialog-close>Keep it</button>
-      <button class="btn btn--danger-solid" type="button" data-dialog-close data-withdraw-confirm>Withdraw</button>
+      <button class="btn btn--destructive" type="button" data-dialog-close data-withdraw-confirm>Withdraw</button>
     </div>
   </dialog>
 
@@ -99,7 +111,7 @@
       </div>
       <div class="dialog__footer">
         <button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button>
-        <button class="btn btn--primary" type="submit" data-consent-agree disabled>Agree and send</button>
+        <button class="btn btn--primary" type="submit" data-consent-agree disabled><span class="btn__text">Agree and send</span><span class="btn__loading" aria-hidden="true"></span></button>
       </div>
     </form>
   </dialog>
