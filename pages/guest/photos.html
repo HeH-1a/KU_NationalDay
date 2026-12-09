@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My photos · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -31,7 +20,6 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
@@ -41,7 +29,7 @@
   <div data-include="guest-header"></div>
 
   <main id="main">
-    <section class="page-hero reveal-item" aria-labelledby="page-title">
+    <section class="page-hero" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">My photos</span>
@@ -53,13 +41,13 @@
 
     <div class="container section stack-lg">
       <!-- One-time review notices (shown once after a photo is reviewed) -->
-      <div class="stack-sm reveal-item" aria-live="polite">
+      <div class="stack-sm" aria-live="polite">
         <div class="alert alert--success"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg><div><p class="alert__title">2 photos approved</p><p>They're now in the Guest photos album.</p></div></div>
         <div class="alert alert--destructive"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x-circle"/></svg><div><p class="alert__title">1 photo was not approved</p><p>See the reason below.</p></div></div>
       </div>
 
       <!-- Uploader: up to 10 photos per batch, resized in the browser, JPG / PNG / WebP up to 4 MB -->
-      <section class="card card--level-1 reveal-item" aria-labelledby="upload-title">
+      <section class="card card--level-1" aria-labelledby="upload-title">
         <div class="card__header"><h2 class="card__title" id="upload-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>Upload photos</h2><span class="small muted">Up to 10 at a time</span></div>
         <!-- Sending opens the photo consent (#consent-dialog); nothing is sent without agreeing -->
         <form class="card__body form" data-upload-form>
@@ -79,7 +67,7 @@
       </section>
 
       <!-- Own submissions -->
-      <section class="card card--level-1 reveal-item" aria-labelledby="mine-title">
+      <section class="card card--level-1" aria-labelledby="mine-title">
         <div class="card__header"><h2 class="card__title" id="mine-title">My submissions</h2><span class="badge"><span class="tabular" data-my-count>0</span> <span>photos</span></span></div>
         <div class="card__body photo-grid" data-my-photos></div>
       </section>

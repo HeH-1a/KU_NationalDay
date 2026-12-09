@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My pass · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -31,14 +20,13 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="pass">
   <div data-include="guest-header"></div>
 
   <main id="main">
-    <section class="page-hero reveal-item no-print" aria-labelledby="page-title">
+    <section class="page-hero no-print" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">My pass</span>
@@ -49,15 +37,15 @@
     </section>
 
     <div class="container section stack-lg">
-      <div class="split stagger-reveal">
+      <div class="split">
         <!-- Guest pass -->
-        <article class="pass reveal-item" aria-label="Guest pass">
+        <article class="pass" aria-label="Guest pass">
           <div class="pearl-field" aria-hidden="true"></div>
           <div style="position:relative">
             <!-- The year follows the active event year (js/session.js, [data-year-text]) -->
             <p class="pass__event" data-year-text="Bahrain National Day {year} · Kingdom University">Bahrain National Day 2026 · Kingdom University</p>
             <h2 class="pass__name">Maryam Yusuf</h2>
-            <p class="small" style="color:var(--color-on-primary)">Guest ID</p>
+            <p class="small pass__label">Guest ID</p>
             <p class="pass__code">G-1042</p>
             <div class="pass__rank">
               <span class="rank-emblem" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#crown"/></svg></span>
@@ -70,7 +58,7 @@
         </article>
 
         <!-- Games & rewards summary -->
-        <aside class="card card--level-1 reveal-item" aria-labelledby="rewards-title">
+        <aside class="card card--level-1" aria-labelledby="rewards-title">
           <div class="card__header"><h2 class="card__title" id="rewards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#gift"/></svg>My games &amp; rewards</h2></div>
           <div class="card__body stack">
             <div class="grid-2" style="gap:var(--space-3)">
@@ -90,9 +78,9 @@
         </aside>
       </div>
 
-      <div class="grid-3 stagger-reveal">
+      <div class="grid-3">
         <!-- Family members (only for family applications) -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="family-title">
+        <section class="card card--level-1" aria-labelledby="family-title">
           <div class="card__header"><h2 class="card__title" id="family-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>My family</h2><span class="badge">3 people</span></div>
           <ul class="list-plain">
             <li class="list-row"><span class="avatar">MY</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>Account holder</small></div><span class="code-tag">G-1042</span></li>
@@ -102,7 +90,7 @@
         </section>
 
         <!-- Now / next activity -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="next-title">
+        <section class="card card--level-1" aria-labelledby="next-title">
           <div class="card__header"><h2 class="card__title" id="next-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#clock"/></svg>Happening now</h2><span class="badge badge--accent badge--dot">Live</span></div>
           <div class="card__body stack-sm">
             <p class="timeline__time">17:15 – 18:00</p>
@@ -114,7 +102,7 @@
         </section>
 
         <!-- Latest announcements -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="news-title">
+        <section class="card card--level-1" aria-labelledby="news-title">
           <div class="card__header"><h2 class="card__title" id="news-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#megaphone"/></svg>News</h2></div>
           <ul class="list-plain">
             <li class="list-row"><div class="list-row__main"><strong>Grand prize draw at 20:00</strong><small>16 Dec · Be at the main stage — winners must be present.</small></div></li>

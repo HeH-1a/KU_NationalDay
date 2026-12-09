@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Reception desk · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,16 +31,16 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Reception desk</h1>
             <p>Register walk-in guests and check guests in by Guest ID.</p>
           </div>
         </header>
 
-        <div class="split--even split stagger-reveal">
+        <div class="split--even split">
           <!-- Check in -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="checkin-title">
+          <section class="card card--level-1" aria-labelledby="checkin-title">
             <div class="card__header"><h2 class="card__title" id="checkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Check a guest in</h2></div>
             <div class="card__body stack">
               <form class="cluster" role="search" data-find-form>
@@ -77,7 +65,7 @@
           </section>
 
           <!-- Register a walk-in -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="walkin-title">
+          <section class="card card--level-1" aria-labelledby="walkin-title">
             <div class="card__header"><h2 class="card__title" id="walkin-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-plus"/></svg>Register a walk-in</h2></div>
             <form class="card__body form" data-walkin>
               <div class="form-grid">
@@ -105,7 +93,7 @@
         </div>
 
         <!-- Result after a desk registration: shown once -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="created-title" data-created>
+        <section class="card card--level-1" aria-labelledby="created-title" data-created>
           <div class="card__header"><h2 class="card__title" id="created-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Guest registered</h2><span class="badge badge--success" data-created-badge>Checked in</span></div>
           <div class="card__body cluster" style="gap:var(--space-6);align-items:center">
             <dl class="kv" style="flex:1">
@@ -121,7 +109,7 @@
         </section>
 
         <!-- Most recent guests -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="recent-title">
+        <section class="card card--level-1" aria-labelledby="recent-title">
           <div class="card__header"><h2 class="card__title" id="recent-title">Recent guests</h2><span class="small muted">Last 8</span></div>
           <ul class="list-plain" data-recent>
             <li class="list-row"><span class="code-tag">G-1188</span><div class="list-row__main"><strong>Khalid Mansoor</strong><small>Visitor · <span class="ltr">+973 3355 1020</span></small></div><span class="badge badge--success">Checked in</span></li>

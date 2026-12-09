@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Registrations · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,14 +31,14 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Registrations</h1>
             <p>Online applications. Approving one creates a Guest ID for the applicant and each family member on a family application.</p>
           </div>
         </header>
 
-        <section class="card card--level-1 reveal-item">
+        <section class="card card--level-1">
           <!-- Status tabs (links, so the URL keeps the filter) -->
           <nav class="tabs" aria-label="Application status" style="padding-inline:var(--space-4)">
             <a class="tab is-active" href="?status=pending" aria-current="page">Pending <span class="tab__count">12</span></a>

@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest G-1042 · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,7 +31,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <ol class="breadcrumb"><li><a href="guests.html">Guests</a></li><li aria-current="page">G-1042</li></ol>
             <div class="cluster"><h1>Maryam Yusuf</h1><span class="code-tag" style="font-size:1rem">G-1042</span></div>
@@ -55,16 +43,16 @@
           </div>
         </header>
 
-        <section class="grid-4 stat-grid stagger-reveal" aria-label="Guest figures">
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Played</p><p class="stat__value">6</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Won</p><p class="stat__value">4</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#activity"/></svg></span><p class="stat__label">Win rate</p><p class="stat__value">66.7%</p><p class="stat__meta" data-award-meta>Award collected 19:02</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value" style="font-size:1.2rem">16 Dec, 16:12</p><p class="stat__meta" data-checkin-meta>by Reception</p></article>
+        <section class="grid-4 stat-grid" aria-label="Guest figures">
+          <article class="card card--level-1 stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#bar-chart"/></svg></span><p class="stat__label">Played</p><p class="stat__value">6</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Won</p><p class="stat__value">4</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#activity"/></svg></span><p class="stat__label">Win rate</p><p class="stat__value">66.7%</p><p class="stat__meta" data-award-meta>Award collected 19:02</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#user-check"/></svg></span><p class="stat__label">Checked in</p><p class="stat__value" style="font-size:1.2rem">16 Dec, 16:12</p><p class="stat__meta" data-checkin-meta>by Reception</p></article>
         </section>
 
-        <div class="split--even split stagger-reveal">
+        <div class="split--even split">
           <!-- Edit details: phone is optional (family members and some students have none) -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="edit-title">
+          <section class="card card--level-1" aria-labelledby="edit-title">
             <div class="card__header"><h2 class="card__title" id="edit-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#edit"/></svg>Guest details</h2></div>
             <form class="card__body form" data-edit-form>
               <div class="form-grid">
@@ -79,7 +67,7 @@
           </section>
 
           <!-- Attendance & rank -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="att-title">
+          <section class="card card--level-1" aria-labelledby="att-title">
             <div class="card__header"><h2 class="card__title" id="att-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#crown"/></svg>Attendance &amp; rank</h2>
               <span class="cell-main" data-rank><span class="rank-emblem rank-emblem--sm" aria-hidden="true"></span>Silver</span></div>
             <ul class="list-plain" data-years>
@@ -93,8 +81,8 @@
           </section>
         </div>
 
-        <div class="split--even split stagger-reveal">
-          <section class="card card--level-1 stagger-item" aria-labelledby="awards-title">
+        <div class="split--even split">
+          <section class="card card--level-1" aria-labelledby="awards-title">
             <div class="card__header"><h2 class="card__title" id="awards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Awards &amp; draws</h2></div>
             <ul class="list-plain" data-awards>
               <li class="list-row"><div class="list-row__main"><strong>Smart watch</strong><small>Announced 20:10 · seen by the guest</small></div><span class="badge badge--success">Seen</span></li>
@@ -102,7 +90,7 @@
             </ul>
           </section>
 
-          <section class="card card--level-1 stagger-item" aria-labelledby="family-title">
+          <section class="card card--level-1" aria-labelledby="family-title">
             <div class="card__header"><h2 class="card__title" id="family-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>Family</h2></div>
             <ul class="list-plain" data-family>
               <li class="list-row"><span class="code-tag">G-1043</span><div class="list-row__main"><strong>Ahmed Yusuf</strong><small>Family member</small></div><a class="btn btn--ghost btn--sm" href="guest-detail.html">Open</a></li>
@@ -112,7 +100,7 @@
         </div>
 
         <!-- Danger zone -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="danger-title" style="border-color:var(--color-border)">
+        <section class="card card--level-1" aria-labelledby="danger-title" style="border-color:var(--color-border)">
           <div class="card__header"><h2 class="card__title" id="danger-title">Account status</h2></div>
           <div class="card__body cluster cluster--between">
             <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results or collect an award. If they were checked in this year, they stay in the draw and can still receive prizes. A guest can only be deleted while nothing is recorded for them, and their Guest ID is never given to anyone else.</p>

@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Grand prize draw · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -46,7 +34,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Grand prize draw</h1>
             <p>The server picks a winner at random from the entry pool. Drawn Guest IDs — confirmed or cancelled — are never drawn again.</p>
@@ -56,24 +44,24 @@
           </div>
         </header>
 
-        <section class="grid-4 stat-grid stagger-reveal" aria-label="Draw counters">
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Registered guests</p><p class="stat__value">486</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#ticket"/></svg></span><p class="stat__label">Eligible entries</p><p class="stat__value">483</p><p class="stat__meta">active, not yet drawn</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Winners</p><p class="stat__value">3</p></article>
+        <section class="grid-4 stat-grid" aria-label="Draw counters">
+          <article class="card card--level-1 stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#users"/></svg></span><p class="stat__label">Registered guests</p><p class="stat__value">486</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#ticket"/></svg></span><p class="stat__label">Eligible entries</p><p class="stat__value">483</p><p class="stat__meta">active, not yet drawn</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#trophy"/></svg></span><p class="stat__label">Winners</p><p class="stat__value">3</p></article>
         </section>
 
         <!-- A draw that was revealed but not yet confirmed/cancelled blocks new draws.
              js/pages/draw-records.js fills in whichever winner is waiting (any draw left
              without a decision) and hides it once that draw is confirmed or cancelled.
              The data-pending-* values are the sample draw (phase 2: from the server). -->
-        <div class="alert alert--warning reveal-item" data-pending-draw="G-1063" data-pending-name="Noora Saleh" data-pending-no="5" data-pending-at="20:14"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
+        <div class="alert alert--warning" data-pending-draw="G-1063" data-pending-name="Noora Saleh" data-pending-no="5" data-pending-at="20:14"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
           <div><p class="alert__title">A drawn winner is waiting for a decision</p><p><span class="ltr" data-pending-id>G-1063</span> · <span data-pending-name>Noora Saleh</span> <span>was drawn at</span> <span class="ltr" data-pending-time>20:14</span>. <span>Confirm or cancel it before starting another draw.</span></p></div>
           <button class="btn btn--outline btn--sm" type="button" data-dialog-open="draw-stage" data-wheel-reveal style="margin-inline-start:auto">Show again</button>
         </div>
 
-        <div class="split stagger-reveal">
+        <div class="split">
           <!-- Draw history -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="history-title">
+          <section class="card card--level-1" aria-labelledby="history-title">
             <div class="card__header"><h2 class="card__title" id="history-title">Draw history</h2></div>
             <div class="table-wrap">
               <table class="table">
@@ -88,7 +76,7 @@
           </section>
 
           <!-- Entry pool -->
-          <aside class="card card--level-1 stagger-item" aria-labelledby="pool-title">
+          <aside class="card card--level-1" aria-labelledby="pool-title">
             <div class="card__header"><h2 class="card__title" id="pool-title">Entry pool</h2></div>
             <div class="card__body stack">
               <!-- The rule is fixed: guests checked in for the active event year (active or not); family members
@@ -128,7 +116,7 @@
           </div>
           <span class="prize-wheel__shine" aria-hidden="true"></span>
           <span class="prize-wheel__pointer" data-wheel-pointer aria-hidden="true"></span>
-          <span class="prize-wheel__hub" aria-hidden="true"><img src="../../assets/images/brand-mark.svg" alt="" width="64" height="64"></span>
+          <span class="prize-wheel__hub" aria-hidden="true"><img class="logo-ku" src="../../assets/images/uni-logo.png" alt="Kingdom University" width="40" height="40"></span>
         </div>
       </div>
 

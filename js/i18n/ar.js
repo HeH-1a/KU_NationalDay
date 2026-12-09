@@ -1398,6 +1398,14 @@ window.KUND_AR = {
   /* ===================== Staff sign-in: unknown or inactive username ===================== */
   "No active staff account has that username. Check it, or ask an administrator.": "لا يوجد حساب موظف نشط بهذا اسم المستخدم. تحقّق منه، أو تواصل مع المسؤول.",
 
+  /* ===================== Home: "How the celebration works" strip ===================== */
+  "How the celebration works": "كيف تسير الاحتفالية",
+  "Get your pass": "احصل على بطاقتك",
+  "Register online, or at the reception desk on the day. Every guest gets a permanent Guest ID.": "سجّل عبر الإنترنت، أو في مكتب الاستقبال يوم الفعالية. يحصل كل ضيف على رقم ضيف دائم.",
+  "Enjoy traditional and modern games across campus. The IT Desk records your results.": "استمتع بالألعاب التراثية والحديثة في أرجاء الحرم الجامعي. يسجّل مكتب تقنية المعلومات نتائجك.",
+  "Win": "افز في",
+  "games for an award. Every adult guest who checks in enters the grand prize draw.": "ألعاب لتحصل على جائزة. ويدخل كل ضيف بالغ يسجّل حضوره السحب على الجائزة الكبرى.",
+
   /* ===================== Gallery categories: saved ===================== */
   "Category saved — every photo using it shows the new name.": "تم حفظ الفئة — تظهر كل صورة تستخدمها بالاسم الجديد.",
 };

@@ -38,16 +38,6 @@
   .site-nav__list { flex-direction: column; margin: 0; }
   .site-nav__list a { padding: 0.875rem 1rem; border-radius: 12px; }
   .site-nav__actions { flex-direction: column; align-items: stretch; }
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: var(--z-drawer-backdrop);
-    background: rgba(6, 27, 39, 0.5);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
-  }
-  .drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
 }
 
 /* ==========================================================================
@@ -124,6 +114,11 @@
   .layout-guest { padding-bottom: var(--tabbar-height-safe); }
 }
 
+/* Large phones / small tablets: album cards stay two per row (one per row made each cover ~460px tall) */
+@media (min-width: 541px) and (max-width: 900px) {
+  .grid-4:has(> .album-card), .grid-3:has(> .album-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ==========================================================================
    BREAKPOINT: 480px — Small phone adjustments
    ========================================================================== */
@@ -139,3 +134,13 @@
   .steps li { padding: var(--space-4); }
   .flow-steps { justify-content: center; }
 }
+
+/* ==========================================================================
+   Touch screens: every small button and filter chip is at least 44px tall
+   (desktop mouse users keep the compact 36px size)
+   ========================================================================== */
+@media (pointer: coarse) {
+  .btn--sm, .chip { min-height: 44px; }
+}
+/* Footer links: at least 24px tall on every device (WCAG 2.5.8) */
+.site-footer ul a, .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 24px; }

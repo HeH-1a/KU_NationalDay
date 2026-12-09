@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Profile · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -31,14 +20,13 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/notices.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="profile">
   <div data-include="guest-header"></div>
 
   <main id="main">
-    <section class="page-hero reveal-item" aria-labelledby="page-title">
+    <section class="page-hero" aria-labelledby="page-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">Profile</span>
@@ -50,12 +38,12 @@
 
     <div class="container section split--even split">
       <!-- Contact details: at least one of mobile or email is required -->
-      <section class="card card--level-1 reveal-item" aria-labelledby="contact-title">
+      <section class="card card--level-1" aria-labelledby="contact-title">
         <div class="card__header"><h2 class="card__title" id="contact-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>Contact details</h2></div>
         <form class="card__body form" data-preview="Preview only — contact details are saved in the next phase.">
           <div class="field">
             <span class="field__label">Full name</span>
-            <p class="input" style="background:var(--color-surface-2)">Maryam Yusuf</p>
+            <p class="input" style="background:var(--color-muted)">Maryam Yusuf</p>
             <p class="field__hint">To change your name, ask an event administrator.</p>
           </div>
           <div class="field">
@@ -74,7 +62,7 @@
       </section>
 
       <!-- Password change: signs out the guest's other devices -->
-      <section class="card card--level-1 reveal-item" aria-labelledby="password-title">
+      <section class="card card--level-1" aria-labelledby="password-title">
         <div class="card__header"><h2 class="card__title" id="password-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>Change password</h2></div>
         <form class="card__body form" data-password-form data-preview="Preview only — password changes are connected in the next phase.">
           <div class="alert alert--warning" role="alert" data-must-change hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg><div><p class="alert__title">Choose a new password to continue.</p><p>Your password was reset by an event administrator. Enter the temporary password, then your new one.</p></div></div>

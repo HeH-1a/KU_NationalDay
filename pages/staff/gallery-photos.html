@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gallery photos · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -46,7 +34,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Gallery photos</h1>
             <p>Official photos shown in the public gallery. Organise them into albums and categories.</p>
@@ -58,7 +46,7 @@
         </header>
 
         <!-- Attention: photos that need organising -->
-        <div class="grid-2 stagger-reveal">
+        <div class="grid-2">
           <a class="alert alert--warning" href="?album=none" style="text-decoration:none" data-no-album-alert>
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>
             <div><p class="alert__title">3 photos are not in any album</p><p>They stay hidden from album pages until you assign them to an album.</p></div>
@@ -69,7 +57,7 @@
           </a>
         </div>
 
-        <section class="card card--level-1 reveal-item">
+        <section class="card card--level-1">
           <!-- Filters -->
           <form class="card__body toolbar" role="search" method="get">
             <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>

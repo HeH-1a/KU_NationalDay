@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Winners · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,16 +31,16 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Winner announcements</h1>
             <p>Announce a prize to a guest. They'll see a one-time congratulations pop-up the next time they open their guest pages.</p>
           </div>
         </header>
 
-        <div class="split stagger-reveal">
+        <div class="split">
           <!-- Announced winners -->
-          <section class="card card--level-1 stagger-item" aria-labelledby="list-title">
+          <section class="card card--level-1" aria-labelledby="list-title">
             <div class="card__header"><h2 class="card__title" id="list-title">Announced</h2><span class="badge" data-announced-count>3</span></div>
             <div class="table-wrap">
               <table class="table">
@@ -67,7 +55,7 @@
           </section>
 
           <!-- Announce form (two-step: preview guest → confirm) -->
-          <aside class="card card--level-1 stagger-item" aria-labelledby="announce-title">
+          <aside class="card card--level-1" aria-labelledby="announce-title">
             <div class="card__header"><h2 class="card__title" id="announce-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#megaphone"/></svg>Announce a winner</h2></div>
             <form class="card__body form" data-announce>
               <div class="field"><label class="field__label" for="a-code">Guest ID<span class="req" aria-hidden="true">*</span></label><input class="input input--code" id="a-code" placeholder="G-1001" required></div>

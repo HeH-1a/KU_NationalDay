@@ -79,7 +79,18 @@
     if (countEl || listEl) {
       var ids = pool().map(function (g) { return g.id; });
       if (countEl) countEl.textContent = ids.length;
-      if (listEl) listEl.textContent = ids.length ? ids.slice(0, 30).join(" · ") + (ids.length > 30 ? " · …" : "") : "—";
+      if (listEl) {
+        // One unbreakable span per Guest ID, so an ID never splits across lines ("G-" / "1017")
+        listEl.textContent = ids.length ? "" : "—";
+        ids.slice(0, 30).forEach(function (id, i) {
+          if (i) listEl.appendChild(document.createTextNode(" · "));
+          var span = document.createElement("span");
+          span.className = "nowrap";
+          span.textContent = id;
+          listEl.appendChild(span);
+        });
+        if (ids.length > 30) listEl.appendChild(document.createTextNode(" · …"));
+      }
     }
 
     // The wheel's segments show a sample of the real entry pool; decided draws never appear

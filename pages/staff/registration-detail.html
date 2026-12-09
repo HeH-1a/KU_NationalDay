@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Application · Registrations · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,7 +31,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li><li aria-current="page">Saeed Al-Mannai</li></ol>
             <div class="cluster"><h1>Saeed Al-Mannai</h1><span class="badge badge--warning badge--dot">Pending</span></div>
@@ -55,8 +43,8 @@
           </div>
         </header>
 
-        <div class="split stagger-reveal">
-          <section class="card card--level-1 stagger-item" aria-labelledby="details-title">
+        <div class="split">
+          <section class="card card--level-1" aria-labelledby="details-title">
             <div class="card__header"><h2 class="card__title" id="details-title">Application details</h2></div>
             <div class="card__body">
               <dl class="kv">
@@ -70,7 +58,7 @@
             </div>
           </section>
 
-          <aside class="card card--level-1 stagger-item" aria-labelledby="review-title">
+          <aside class="card card--level-1" aria-labelledby="review-title">
             <div class="card__header"><h2 class="card__title" id="review-title">Review</h2></div>
             <div class="card__body">
               <dl class="kv">
@@ -84,7 +72,7 @@
         </div>
 
         <!-- Account holder and family members; Guest IDs appear after approval -->
-        <section class="card card--level-1 reveal-item" aria-labelledby="members-title">
+        <section class="card card--level-1" aria-labelledby="members-title">
           <div class="card__header"><h2 class="card__title" id="members-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>People on this application</h2></div>
           <ul class="list-plain">
             <li class="list-row"><span class="avatar">SA</span><div class="list-row__main"><strong>Saeed Al-Mannai</strong><small>Account holder</small></div><span class="badge badge--outline">Guest ID after approval</span></li>

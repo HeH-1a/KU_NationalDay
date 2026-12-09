@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest photo approval · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -43,21 +31,21 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Guest photo approval</h1>
             <p>Photos shared by guests are private until approved. Approved photos appear in the public Guest photos album without the sharer's name.</p>
           </div>
         </header>
 
-        <section class="card card--level-1 reveal-item">
+        <section class="card card--level-1">
           <nav class="tabs" aria-label="Review status" style="padding-inline:var(--space-4)">
             <a class="tab is-active" href="?status=pending" aria-current="page">Pending <span class="tab__count">5</span></a>
             <a class="tab" href="?status=approved">Approved <span class="tab__count">27</span></a>
             <a class="tab" href="?status=rejected">Rejected <span class="tab__count">3</span></a>
           </nav>
-          <div class="card__body photo-grid stagger-reveal">
-            <article class="photo-tile stagger-item">
+          <div class="card__body photo-grid">
+            <article class="photo-tile">
               <button class="photo-tile__img ph ph--2" type="button" data-dialog-open="view-dialog" aria-label="View large: Family at the heritage village"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title">Family at the heritage village</span>
@@ -69,7 +57,7 @@
                 </div>
               </div>
             </article>
-            <article class="photo-tile stagger-item">
+            <article class="photo-tile">
               <button class="photo-tile__img ph ph--3" type="button" data-dialog-open="view-dialog" aria-label="View large: Untitled photo"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title muted">Untitled</span>
@@ -81,7 +69,7 @@
                 </div>
               </div>
             </article>
-            <article class="photo-tile stagger-item">
+            <article class="photo-tile">
               <button class="photo-tile__img ph ph--6" type="button" data-dialog-open="view-dialog" aria-label="View large: Traditional sweets"></button>
               <div class="photo-tile__body">
                 <span class="photo-tile__title">Traditional sweets</span>

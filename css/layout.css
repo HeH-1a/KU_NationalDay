@@ -57,12 +57,11 @@
   background: rgba(255, 255, 255, 0.98);
   box-shadow: var(--shadow-1);
 }
-@media (prefers-color-scheme: dark) {
-  .site-header {
+@media (prefers-color-scheme: dark) {  :root:not([data-theme="light"]) .site-header {
     background: rgba(6, 27, 39, 0.92);
     border-bottom-color: var(--color-border);
   }
-  .site-header--scrolled {
+  :root:not([data-theme="light"]) .site-header--scrolled {
     background: rgba(6, 27, 39, 0.98);
   }
 }
@@ -84,6 +83,7 @@
   flex-shrink: 0;            /* never squeezed under the menu (the Arabic title is longer) */
   color: inherit;
   text-decoration: none;
+  padding: 0; /* clear space handled by logo-ku intrinsic size */
 }
 .brand:hover { color: inherit; }
 .brand__mark { width: 40px; height: 40px; }
@@ -125,34 +125,7 @@
 }
 .btn--locale .icon { width: 16px; height: 16px; }
 
-/* Mobile menu button */
-.site-header__menu { display: none; margin-inline-start: auto; }
-@media (max-width: 1024px) { .site-header__menu { display: inline-grid; } }
-
-/* Mobile drawer for public/guest nav */
-@media (max-width: 1024px) {
-  .site-nav {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-end: 0;
-    z-index: var(--z-drawer);
-    width: min(320px, 86vw);
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-4);
-    padding: calc(var(--header-height) + var(--space-2)) var(--space-4) var(--space-5);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-3);
-    translate: 110% 0;
-    visibility: hidden;
-    transition: translate 0.25s ease, visibility 0.25s ease;
-  }
-  [dir="rtl"] .site-nav { translate: -110% 0; }
-  .site-nav.is-open { translate: 0 0; visibility: visible; }
-  .site-nav__list { flex-direction: column; margin: 0; }
-  .site-nav__list a { padding: 0.875rem 1rem; border-radius: 12px; }
-  .site-nav__actions { flex-direction: column; align-items: stretch; }
-}
+/* Mobile menu button and the off-canvas nav drawer: see responsive.css (≤ 1199px) */
 
 /* Drawer backdrop */
 .drawer-backdrop {
@@ -160,19 +133,17 @@
   inset: 0;
   z-index: var(--z-drawer-backdrop);
   background: rgba(6, 27, 39, 0.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  animation: backdrop-in 0.2s ease-out;
 }
-.drawer-backdrop.is-visible { opacity: 1; visibility: visible; }
+@keyframes backdrop-in { from { opacity: 0; } }
 
 /* ---------- Public site footer ---------- */
 .site-footer {
   margin-top: var(--space-8);
-  background: var(--color-primary);
-  color: var(--color-primary-100);
+  background: var(--brand-900);
+  color: var(--on-brand-muted);
 }
-.site-footer a { color: var(--color-on-primary); text-decoration: none; }
+.site-footer a { color: var(--on-brand); text-decoration: none; }
 .site-footer a:hover { color: var(--color-secondary); }
 .site-footer__grid {
   display: grid;
@@ -180,7 +151,7 @@
   grid-template-columns: 1.4fr 1fr 1fr;
   padding-block: var(--space-7);
 }
-.site-footer h3 { color: var(--color-on-primary); font-size: 0.95rem; margin-bottom: var(--space-3); }
+.site-footer h2 { color: var(--on-brand); font-size: 0.95rem; margin-bottom: var(--space-3); }
 .site-footer ul { list-style: none; display: grid; gap: var(--space-2); }
 .site-footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -188,16 +159,22 @@
   font-size: 0.85rem;
 }
 
-/* ---------- Guest shell ---------- */
+/* ---------- Page header band (inner public pages + guest portal) ----------
+   .page-hero is the deep-sea title band at the top of Programme, Gallery, Map and
+   the guest pages; .guest-band is the older name for the same band. */
+.page-hero,
 .guest-band {
-  background: linear-gradient(160deg, var(--color-primary), var(--color-primary-600));
-  color: var(--color-on-primary);
-  padding-block: var(--space-6) calc(var(--space-8) + var(--space-4));
   position: relative;
   overflow: hidden;
+  background: var(--brand-surface);
+  color: var(--on-brand);
+  padding-block: var(--space-7) calc(var(--space-7) + 40px);
 }
-.guest-band .eyebrow { color: var(--color-accent-100); }
-.guest-band p { color: rgba(255,255,255,0.8); }
+.page-hero .eyebrow, .guest-band .eyebrow { color: var(--hero-highlight); }
+.page-hero h1, .guest-band h1,
+.page-hero h2, .guest-band h2 { color: var(--on-brand); margin-block: var(--space-2); text-wrap: balance; }
+.page-hero p, .guest-band p { color: var(--on-brand-muted); max-width: 60ch; }
+.page-hero + .section, .page-hero + .container.section { padding-top: var(--space-6); }
 .guest-content { margin-top: calc(var(--space-8) * -1); position: relative; padding-bottom: var(--space-7); }
 
 .guest-tabbar {
@@ -226,7 +203,7 @@
   transition: color 150ms ease;
 }
 .guest-tabbar a .icon { width: 22px; height: 22px; }
-.guest-tabbar a.is-active { color: var(--color-accent); }
+.guest-tabbar a.is-active { color: var(--color-accent-fg); }
 .guest-tabbar a.is-active .icon { animation: tab-pop 0.3s ease; }
 @keyframes tab-pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
@@ -243,27 +220,27 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--color-primary);
+  background-color: var(--brand-900);
   background-image:
     radial-gradient(ellipse at 110% -10%, rgba(79, 192, 216, 0.18), transparent 40%),
     radial-gradient(ellipse at -20% 110%, rgba(206, 17, 38, 0.16), transparent 45%);
   color: rgba(255,255,255,0.85);
   overflow-y: auto;
-  transition: width 0.25s ease;
 }
-.staff-sidebar.collapsed { width: var(--sidebar-collapsed); }
+/* The menu is taller than most screens: its parts keep their size and the sidebar scrolls
+   (without this the brand row, which hides its overflow, was squeezed to the logo's height) */
+.staff-sidebar > * { flex-shrink: 0; }
 
 .staff-sidebar__brand {
   display: flex;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-5) var(--space-5) var(--space-4);
-  color: var(--color-on-primary);
+  color: var(--on-brand);
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
 }
-.staff-sidebar.collapsed .staff-sidebar__brand { justify-content: center; padding-inline: var(--space-3); }
 .staff-sidebar__brand small { display: block; color: rgba(255,255,255,0.6); font-size: 0.75rem; }
 
 .staff-sidebar__search {
@@ -285,7 +262,7 @@
   min-height: 40px;
   padding-inline-start: 40px;
   background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);   /* ≥ 3:1 on the sidebar (WCAG 1.4.11) */
   color: #fff;
 }
 .staff-sidebar__search .input::placeholder { color: rgba(255,255,255,0.6); }
@@ -298,7 +275,7 @@
   font: var(--weight-semibold) 0.625rem/2 var(--font-display);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.6);
 }
 .staff-nav ul { list-style: none; display: grid; gap: 2px; }
 .staff-nav a {
@@ -344,27 +321,7 @@
 .staff-sidebar__user small { display: block; color: rgba(255,255,255,0.6); font-size: 0.75rem; }
 .staff-sidebar__user a { margin-inline-start: auto; color: rgba(255,255,255,0.7); }
 
-/* Mobile drawer for staff sidebar */
-@media (max-width: 1024px) {
-  .staff-shell { grid-template-columns: minmax(0, 1fr); }
-  .staff-sidebar {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-start: 0;
-    z-index: var(--z-drawer);
-    width: var(--sidebar-width);
-    translate: -110% 0;
-    visibility: hidden;
-    transition: translate 0.25s ease, visibility 0.25s ease;
-    box-shadow: var(--shadow-3);
-  }
-  [dir="rtl"] .staff-sidebar { translate: 110% 0; }
-  .staff-sidebar.is-open { translate: 0 0; visibility: visible; }
-  .staff-sidebar__close, .staff-topbar__menu { display: inline-grid; }
-  .staff-topbar { padding: 0 var(--space-4); }
-  .staff-topbar .badge { display: none; }
-  .staff-content { padding: var(--space-5) var(--space-4); }
-}
+/* Staff sidebar drawer on tablets/phones: see responsive.css (≤ 1024px) */
 
 .staff-main { display: flex; flex-direction: column; min-width: 0; }
 .staff-topbar {
@@ -380,14 +337,19 @@
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
-@media (prefers-color-scheme: dark) {
-  .staff-topbar {
+@media (prefers-color-scheme: dark) {  :root:not([data-theme="light"]) .staff-topbar {
     background: rgba(10, 43, 61, 0.9);
     border-bottom-color: var(--color-border);
   }
 }
 .staff-topbar__spacer { flex: 1; }
 .staff-content { padding: var(--space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-lg); align-content: start; }
+/* Side-by-side cards in the staff portal need ~1200px of content for their tables (dashboard
+   statistics, draw history) to show every column; below that (sidebar + content < 1520px) they stack.
+   ≤ 1024px is handled in responsive.css. */
+@media (min-width: 1025px) and (max-width: 1519px) {
+  .staff-content .split:not(.split--even) { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Page header inside the staff portal and guest pages */
 .page-header {
@@ -397,6 +359,7 @@
   justify-content: space-between;
   gap: var(--gap-lg);
 }
+.staff-content .page-header h1 { font-size: var(--text-title); }
 .page-header__text p { color: var(--color-foreground-muted); margin-top: var(--space-1); max-width: 70ch; }
 .page-header__actions { display: flex; flex-wrap: wrap; gap: var(--gap-sm); }
 .breadcrumb {
@@ -410,76 +373,6 @@
 }
 .breadcrumb li + li::before { content: "/"; margin-inline-end: var(--gap-sm); color: var(--color-border); }
 .breadcrumb a { color: var(--color-foreground-muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--color-accent); }
+.breadcrumb a:hover { color: var(--color-accent-fg); }
 
-/* ==========================================================================
-   RESPONSIVE GRID BEHAVIOR
-   ========================================================================== */
-@media (max-width: 1100px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 900px) {
-  .hero__grid, .auth, .split--even, .grid-3 { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .site-footer__grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 760px) {
-  .container { padding-inline: var(--space-4); }
-  .section { padding-block: var(--space-7); }
-  .grid-2, .grid-4, .form-grid { grid-template-columns: minmax(0, 1fr); }
-  .stat-grid.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .form-grid > .span-2 { grid-column: auto; }
-  .card__body { padding: var(--space-4); }
-  .card__header { padding: var(--space-3) var(--space-4); }
-  .stat { padding: var(--space-3) var(--space-4); }
-  .stat__icon { width: 36px; height: 36px; }
-  .stat__value { font-size: 1.4rem; }
-  .pass { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
-  .timeline__card { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
-  .page-header__actions { width: 100%; }
-  .toolbar .select { flex: 1 1 140px; min-width: 0; }
-  .auth__card, .auth__aside { padding: var(--space-5); }
-  .rank-card { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .kv { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
-  .kv dd { margin-bottom: var(--space-2); }
-  /* List rows: let the action button drop below the text instead of being cut off */
-  .list-row { flex-wrap: wrap; }
-  .list-row__main { flex: 1 1 9rem; }
-  .list-row > .btn { margin-inline-start: auto; }
-  .staff-topbar .btn--outline { display: none; }
-
-  /* Guests get a fixed bottom tab bar on phones */
-  .guest-tabbar { display: block; }
-  .layout-guest { padding-bottom: 72px; }
-}
-
-/* Guest tab bar on mobile */
-@media (max-width: 768px) {
-  .guest-tabbar { display: block; }
-  .layout-guest { padding-bottom: var(--tabbar-height-safe); }
-}
-
-/* Staff sidebar on mobile */
-@media (max-width: 1024px) {
-  .staff-shell { grid-template-columns: minmax(0, 1fr); }
-  .staff-sidebar {
-    position: fixed;
-    inset-block: 0;
-    inset-inline-start: 0;
-    z-index: var(--z-drawer);
-    width: var(--sidebar-width);
-    translate: -110% 0;
-    visibility: hidden;
-    transition: translate 0.25s ease, visibility 0.25s ease;
-    box-shadow: var(--shadow-3);
-  }
-  [dir="rtl"] .staff-sidebar { translate: 110% 0; }
-  .staff-sidebar.is-open { translate: 0 0; visibility: visible; }
-  .staff-sidebar__close, .staff-topbar__menu { display: inline-grid; }
-  .staff-topbar { padding: 0 var(--space-4); }
-  .staff-topbar .badge { display: none; }
-  .staff-content { padding: var(--space-5) var(--space-4); }
-}
+/* Breakpoint rules (grids, drawers, guest tab bar) live in responsive.css */

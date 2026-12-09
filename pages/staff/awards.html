@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Awards · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -32,7 +21,6 @@
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/awards.js" defer></script>
 </head>
@@ -44,20 +32,20 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Awards</h1>
             <p><span>Guests who win at least</span> <strong class="tabular" data-game-wins>4</strong> <span>games collect one award. Each guest can only be marked once, even across several desks.</span></p>
           </div>
         </header>
 
-        <section class="grid-4 stat-grid stagger-reveal" aria-label="Award counters">
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Qualified</p><p class="stat__value">57</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Collected</p><p class="stat__value">41</p></article>
-          <article class="card card--level-1 stat stagger-item"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#gift"/></svg></span><p class="stat__label">Remaining</p><p class="stat__value">16</p></article>
+        <section class="grid-4 stat-grid" aria-label="Award counters">
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--success" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#check-circle"/></svg></span><p class="stat__label">Qualified</p><p class="stat__value">57</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#award"/></svg></span><p class="stat__label">Collected</p><p class="stat__value">41</p></article>
+          <article class="card card--level-1 stat"><span class="stat__icon stat__icon--flag" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#gift"/></svg></span><p class="stat__label">Remaining</p><p class="stat__value">16</p></article>
         </section>
 
-        <section class="card card--level-1 reveal-item">
+        <section class="card card--level-1">
           <div class="tabs" role="tablist" data-tabs aria-label="Award lists" style="padding-inline:var(--space-4)">
             <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-collect" id="tab-collect" type="button">To collect <span class="tab__count">16</span></button>
             <button class="tab" role="tab" aria-selected="false" aria-controls="panel-collected" id="tab-collected" type="button">Collected <span class="tab__count">41</span></button>

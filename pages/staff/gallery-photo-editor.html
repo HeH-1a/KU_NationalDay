@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Photo editor · Gallery · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -49,7 +37,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <ol class="breadcrumb"><li><a href="gallery-photos.html">Gallery photos</a></li><li aria-current="page" data-editor-crumb>Edit photo</li></ol>
             <h1 data-editor-title>Edit photo</h1>
@@ -58,7 +46,7 @@
         </header>
 
         <!-- Shown only in "orphan" mode -->
-        <div class="alert alert--warning reveal-item" data-orphan-alert hidden role="status">
+        <div class="alert alert--warning" data-orphan-alert hidden role="status">
           <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
           <div>
             <p class="alert__title">This photo's category no longer exists</p>
@@ -66,9 +54,9 @@
           </div>
         </div>
 
-        <form class="split stagger-reveal" id="photo-editor">
+        <form class="split" id="photo-editor">
           <div class="stack">
-            <section class="card card--level-1 stagger-item" aria-labelledby="details-title">
+            <section class="card card--level-1" aria-labelledby="details-title">
               <div class="card__header"><h2 class="card__title" id="details-title">Details</h2></div>
               <div class="card__body form">
                 <div class="field"><label class="field__label" for="ph-title">Title<span class="req" aria-hidden="true">*</span></label><input class="input" id="ph-title" maxlength="100" required value="Night market stalls"></div>
@@ -76,7 +64,7 @@
               </div>
             </section>
 
-            <section class="card card--level-1 stagger-item" aria-labelledby="organise-title">
+            <section class="card card--level-1" aria-labelledby="organise-title">
               <div class="card__header"><h2 class="card__title" id="organise-title">Organise</h2></div>
               <div class="card__body form-grid">
                 <!-- Album (collection) is optional: "No album" = unassigned -->
@@ -108,7 +96,7 @@
           </div>
 
           <aside class="stack">
-            <section class="card card--level-1 stagger-item" aria-labelledby="image-title">
+            <section class="card card--level-1" aria-labelledby="image-title">
               <div class="card__header"><h2 class="card__title" id="image-title">Image</h2></div>
               <div class="card__body stack">
                 <div class="ph ph--2" data-image-preview style="aspect-ratio:4/3;border-radius:12px" role="img" aria-label="Current image"></div>
@@ -122,7 +110,7 @@
               </div>
             </section>
 
-            <div class="card card--level-1 stagger-item">
+            <div class="card card--level-1">
               <div class="card__body stack-sm">
                 <button class="btn btn--primary btn--block" type="submit" data-submit-label><span class="btn__text">Save changes</span><span class="btn__loading" aria-hidden="true"></span></button>
                 <a class="btn btn--ghost btn--block" href="gallery-photos.html">Cancel</a>

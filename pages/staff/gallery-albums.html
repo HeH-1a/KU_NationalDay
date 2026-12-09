@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Albums · Gallery · Staff · KU National Day</title>
   <meta name="robots" content="noindex">
@@ -28,7 +17,6 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
@@ -46,7 +34,7 @@
       <div data-include="staff-topbar"></div>
 
       <main id="main" class="staff-content">
-        <header class="page-header reveal-item">
+        <header class="page-header">
           <div class="page-header__text">
             <h1>Albums</h1>
             <p>Albums group gallery photos — one per National Day, plus themed albums. Each album is a folder on the public gallery page.</p>
@@ -56,8 +44,8 @@
           </div>
         </header>
 
-        <section class="grid-4 stagger-reveal" aria-label="Albums" data-albums>
-          <article class="album-card stagger-item">
+        <section class="grid-4" aria-label="Albums" data-albums>
+          <article class="album-card">
             <div class="album-card__cover album-card__cover--empty"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#image"/></svg></div>
             <div class="album-card__body">
               <h2 class="album-card__title">National Day 2026 <span class="badge badge--neutral">0 photos</span></h2>
@@ -70,7 +58,7 @@
             </div>
           </article>
 
-          <article class="album-card stagger-item">
+          <article class="album-card">
             <div class="album-card__cover"><span class="ph"></span><span class="ph ph--2"></span><span class="ph ph--3"></span></div>
             <div class="album-card__body">
               <h2 class="album-card__title">National Day 2025 <span class="badge">44 photos</span></h2>
@@ -83,7 +71,7 @@
             </div>
           </article>
 
-          <article class="album-card stagger-item">
+          <article class="album-card">
             <div class="album-card__cover"><span class="ph ph--4"></span><span class="ph ph--5"></span><span class="ph ph--3"></span></div>
             <div class="album-card__body">
               <h2 class="album-card__title">Lumière — light show <span class="badge">3 photos</span></h2>
@@ -97,7 +85,7 @@
           </article>
 
           <!-- Not an album: the bucket of photos whose album is null -->
-          <article class="album-card album-card--unassigned stagger-item">
+          <article class="album-card album-card--unassigned">
             <div class="album-card__cover album-card__cover--empty" style="background:transparent"><svg class="icon icon--lg" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg></div>
             <div class="album-card__body">
               <h2 class="album-card__title">Unassigned photos <span class="badge badge--warning">3 photos</span></h2>

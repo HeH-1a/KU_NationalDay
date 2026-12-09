@@ -3,18 +3,7 @@
 <head>
   <meta charset="utf-8">
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <script type="importmap">
-{
-  "imports": {
-    "gsap": "https://esm.sh/gsap@3.12.5",
-    "gsap/": "https://esm.sh/gsap@3.12.5/",
-    "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
-    "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
-    "gsap/TextPlugin": "https://esm.sh/gsap@3.12.5/TextPlugin"
-  }
-}
-</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Guest sign in · KU National Day</title>
   <meta name="theme-color" content="#0a2b3d">
@@ -29,13 +18,12 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/animations.bundle.js" type="module" defer></script>
 </head>
 <body data-nav="login">
   <div data-include="site-header"></div>
 
   <main id="main" class="container auth">
-    <section class="card card--level-1 auth__card reveal-item" aria-labelledby="page-title">
+    <section class="card card--level-1 auth__card" aria-labelledby="page-title">
       <span class="eyebrow">Guest portal</span>
       <h1 id="page-title">Welcome to the family</h1>
       <p class="muted" style="margin-bottom:var(--space-5)">Sign in to see your pass, game results and prizes.</p>
@@ -80,7 +68,7 @@
       </form>
     </section>
 
-    <aside class="auth__aside reveal-item" aria-labelledby="new-title">
+    <aside class="auth__aside" aria-labelledby="new-title">
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="stack" style="position:relative">
         <h2 id="new-title">Are you part of our family?</h2>

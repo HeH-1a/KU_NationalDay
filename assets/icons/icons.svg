@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <!-- KU National Day icon sprite. Usage: <svg class="icon"><use href="assets/icons/icons.svg#home"/></svg>
+  <!-- KU National Day icon sprite. Usage: <svg class="icon"><use href="assets/icons/icons.svg#home"/>  <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 014.9 6l-.7 3.4a2.6 2.6 0 01-4.5 1.2L14.6 16H9.4l-1.6 1.6a2.6 2.6 0 01-4.5-1.2L2.6 13a5 5 0 014.9-6z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="15.5" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/></symbol>
+</svg>
        All icons are 24×24 strokes; colour and stroke come from the .icon class. -->
   <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
   <symbol id="dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
@@ -63,4 +64,5 @@
   <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 102-8.5L4 10"/></symbol>
   <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
   <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+  <symbol id="gamepad" viewBox="0 0 24 24"><path d="M7.5 7h9a5 5 0 014.9 6l-.7 3.4a2.6 2.6 0 01-4.5 1.2L14.6 16H9.4l-1.6 1.6a2.6 2.6 0 01-4.5-1.2L2.6 13a5 5 0 014.9-6z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="15.5" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/></symbol>
 </svg>

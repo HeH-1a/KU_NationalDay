@@ -26,6 +26,7 @@
   --color-accent-600:     #990C1A;  /* hover */
   --color-accent-100:     #F9D3D8;  /* light fills, destructive badges */
   --color-on-accent:      #FFFFFF;
+  --color-accent-fg:      #B80E1F;  /* flag red used as TEXT on the page background */
 
   /* SEMANTIC STATUS COLORS */
   --color-success:        #166B45;  /* Darker for contrast (was #1F8A5B) */
@@ -51,7 +52,8 @@
   --color-foreground-muted: #5B6B76; /* secondary text */
   --color-border:         #DCE3E7;  /* default borders */
   --color-border-strong:  #BCD9E3;  /* Sea-200 — emphasis borders */
-  --color-ring:           rgba(28, 106, 134, 0.35); /* focus ring */
+  --color-ring:           #1C6A86;  /* focus ring: solid, 6.1:1 on white (WCAG 1.4.11; was 35% alpha ≈ 1.7:1) */
+  --color-input-border:   #7A8B96;  /* input/select/switch outline: 3.5:1 on white, 3.2:1 on pearl (was --color-border, 1.3:1) */
 
   /* RANK COLORS (Preserve — Cultural Meaning) */
   --color-rank-silver:    #AEB9C0;
@@ -94,14 +96,26 @@
   --c-rank-platinum: var(--color-rank-platinum);
   --c-rank-crystal:  var(--color-rank-crystal);
 
-  /* ============================================================
-     DARK MODE — overrides via prefers-color-scheme
-     ============================================================ */
+  /* BRAND SURFACES — fixed, never flip with the colour scheme.
+     Use these (not --color-primary) for areas that are ALWAYS deep sea with white
+     text: hero, footer, staff sidebar, guest band, pass, draw stage, toasts. */
+  --brand-950: #061B27;
+  --brand-900: #0A2B3D;
+  --brand-800: #0F3B53;
+  --brand-700: #15516D;
+  --brand-600: #1C6A86;
+  --on-brand: #FFFFFF;
+  --on-brand-muted: #CFE0E7;   /* body text on brand surfaces (≥ 9:1) */
+  --on-brand-subtle: #A9C5D1;  /* notes/captions on brand surfaces (≥ 6.5:1) */
+  --brand-line: rgba(255, 255, 255, 0.14);
+  --brand-fill: rgba(255, 255, 255, 0.08);
+  --brand-surface: linear-gradient(155deg, var(--brand-950) 0%, var(--brand-800) 60%, var(--brand-700) 100%);
 }
 
-/* Dark mode tokens — automatically applied when OS preference is dark */
+/* Dark mode tokens — follow the OS preference, unless the page forces a theme
+   with <html data-theme="light|dark"> (also used for testing). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-primary:         #E3F0F4;   /* Sea-100 */
     --color-primary-600:     #BCD9E3;   /* Sea-200 */
     --color-primary-100:     #0A2B3D;   /* Sea-900 */
@@ -112,10 +126,11 @@
     --color-secondary-100:   #3D2B06;
     --color-on-secondary:    #1E293B;
 
-    --color-accent:          #EF4444;
-    --color-accent-600:      #DC2626;
-    --color-accent-100:      #450A0A;
+    --color-accent:          #D42A2A;   /* fill under white text: 5.0:1 */
+    --color-accent-600:      #B91C1C;
+    --color-accent-100:      #4A0E12;
     --color-on-accent:       #FFFFFF;
+    --color-accent-fg:       #FF8A94;   /* text on dark surfaces: ≥ 7:1 */
 
     --color-success:         #34D399;
     --color-success-600:     #10B981;
@@ -125,12 +140,12 @@
     --color-warning:         #FBBF24;
     --color-warning-600:     #F59E0B;
     --color-warning-100:     #451A03;
-    --color-on-warning:      #061B27.
+    --color-on-warning:      #061B27;
 
     --color-destructive:     #F87171;
     --color-destructive-600: #EF4444;
     --color-destructive-100: #450A0A;
-    --color-on-destructive:  #061B27.
+    --color-on-destructive:  #061B27;
 
     --color-background:      #061B27;   /* Sea-950 */
     --color-surface:         #0A2B3D;   /* Sea-900 */
@@ -139,7 +154,8 @@
     --color-foreground-muted:#BCD9E3;   /* Sea-200 */
     --color-border:          #15516D;   /* Sea-700 */
     --color-border-strong:   #1C6A86;   /* Sea-600 */
-    --color-ring:            rgba(188, 217, 227, 0.4);
+    --color-ring:            #7FC8DE;   /* 7.9:1 on the dark surface */
+    --color-input-border:    #5A8BA2;   /* 3.9:1 on the dark surface (was 1.7:1) */
 
     /* Rank colors adjust for dark */
     --color-rank-silver:     #94A3B8;
@@ -174,6 +190,18 @@
 }
 
 /* ============================================================
+   MISSING TOKENS (referenced but undefined)
+   ============================================================ */
+:root {
+  /* --color-muted: used by .badge--neutral, .btn--ghost:hover, .card__footer, .stat, .empty-state, etc. */
+  --color-muted: var(--color-primary-100);
+
+  /* Arabic typography line heights */
+  --text-arabic-line-heading: 1.3;
+  --text-arabic-line-body: 1.7;
+}
+
+/* ============================================================
    TYPOGRAPHY
    ============================================================ */
 :root {
@@ -187,20 +215,23 @@
   --font-arabic-body:    "Noto Sans Arabic", "Rubik", sans-serif;
 
   /* Fluid Type Scale — clamp(min, preferred, max) */
-  --text-hero: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  --text-hero-line: 1.1;
+  --text-hero: clamp(2.25rem, 4.5vw + 0.75rem, 3.75rem);
+  --text-hero-line: 1.15;
 
-  --text-h1: clamp(2rem, 3vw + 1rem, 3.5rem);
+  --text-h1: clamp(1.9rem, 1.4rem + 2vw, 3rem);
   --text-h1-line: 1.2;
 
-  --text-h2: clamp(1.5rem, 2.5vw + 0.75rem, 2.5rem);
+  --text-h2: clamp(1.4rem, 1.2rem + 1vw, 2rem);
   --text-h2-line: 1.25;
 
-  --text-h3: clamp(1.25rem, 1.5vw + 0.75rem, 1.5rem);
+  --text-h3: clamp(1.1rem, 1rem + 0.3vw, 1.25rem);
   --text-h3-line: 1.3;
 
-  --text-h4: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+  --text-h4: 1rem;
   --text-h4-line: 1.35;
+
+  /* Page titles inside the staff portal and dialogs (tool UI, not marketing) */
+  --text-title: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
 
   --text-lg: clamp(1.125rem, 0.5vw + 1rem, 1.125rem);
   --text-lg-line: 1.7;
@@ -356,6 +387,14 @@ html[lang="ar"] .eyebrow {
   --ring: var(--shadow-ring);
 }
 
+/* Focus ring on the always-dark brand surfaces: white (the sea ring is only 2.4:1 on deep sea).
+   --shadow-ring is redeclared because a custom property resolves where it is declared. */
+.hero, .page-hero, .guest-band, .site-footer, .staff-sidebar, .auth__aside, .staff-login__corner,
+.pass, .draw-stage, .grand-pop, .lightbox, .card--sea, .card--dark, .bulk-bar, .toast {
+  --color-ring: #FFFFFF;
+  --shadow-ring: 0 0 0 3px #FFFFFF;
+}
+
 /* ============================================================
    ANIMATION TIMING & EASING
    ============================================================ */
@@ -410,27 +449,20 @@ html[lang="ar"] .eyebrow {
    GRADIENTS
    ============================================================ */
 :root {
-  /* Hero background */
-  --gradient-hero: linear-gradient(155deg,
-    var(--color-primary) 0%,
-    color-mix(in oklab, var(--color-primary) 70%, var(--color-secondary)) 60%,
-    var(--color-primary) 100%);
+  /* Hero background — always deep sea (uses fixed brand tokens) */
+  --gradient-hero: var(--brand-surface);
 
-  /* Pearl field — subtle decorative */
+  /* Pearl field — crisp concentric pearl rings + a soft flag-red glow */
   --gradient-pearl-field:
-    radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.12) 0 80px, transparent 120px),
-    radial-gradient(ellipse at 15% 85%, rgba(210, 164, 67, 0.15) 0 100px, transparent 150px);
-
-  /* Card hover sheen */
-  --gradient-sheen: linear-gradient(135deg,
-    transparent 40%,
-    rgba(255,255,255,0.08) 50%,
-    transparent 60%);
+    radial-gradient(circle at 88% 18%, rgba(255,255,255,.14) 0 70px, transparent 71px),
+    radial-gradient(circle at 88% 18%, transparent 0 110px, rgba(255,255,255,.07) 111px 112px, transparent 113px),
+    radial-gradient(circle at 88% 18%, transparent 0 160px, rgba(255,255,255,.05) 161px 162px, transparent 163px),
+    radial-gradient(circle at 8% 92%, rgba(206,17,38,.25), transparent 35%);
 
   /* Button gradients */
   --gradient-btn-primary: linear-gradient(135deg, var(--color-accent), var(--color-accent-600));
   --gradient-btn-secondary: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-600));
 
-  /* Text gradient for hero */
-  --gradient-text: linear-gradient(135deg, #fff 0%, var(--color-secondary) 100%);
+  /* Hero headline highlight (pearl pink, 9:1 on the hero) */
+  --hero-highlight: #FFB3BC;
 }

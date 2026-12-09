@@ -41,7 +41,7 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-a:hover { color: var(--color-accent); }
+a:hover { color: var(--color-accent-fg); }
 button, input, select, textarea { font: inherit; color: inherit; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; }
@@ -111,7 +111,7 @@ html[lang="ar"] h4 {
   font: var(--weight-semibold) var(--text-eyebrow)/var(--text-eyebrow-line) var(--font-display);
   letter-spacing: var(--text-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-fg);
 }
 html[lang="ar"] .eyebrow { letter-spacing: 0; font-family: var(--font-arabic-body); }
 
