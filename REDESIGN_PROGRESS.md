@@ -89,3 +89,52 @@
 - Activity log filter shows raw event codes (`award.collected`) in both languages.
 - Sample data: G-1001 and G-1078 have results without check-in; album shows a hard-coded photo count.
 - Phase 1 security is browser-side only (localStorage, username-only staff sign-in) — by design until Phase 2.
+
+---
+
+## Stage — Official National Day 2026 Theme (2026-12-09)
+
+**Branch:** `Desgined-V3` (changes not committed, not pushed — awaiting approval).
+
+### References received
+1. Campus photograph at dusk (blue sky, lit facade, KU sign) → `assets/images/campus-dusk-{1408,800}.webp`
+2. Campus photograph at golden hour (warm, traditional) → `assets/images/campus-golden-{1408,800}.webp`
+3. Official National Day 2026 theme (two posters, "جاهزين؟ / Ready?") — design reference only, not placed on the site.
+
+### Direction, colour and type
+- Warm sand / ivory surfaces, dark-brown ink, Kingdom University red (maroon) for brand and primary actions, bronze and a little gold for celebration; eight-point-star lattice and a row of pointed arches (the building's ground-floor arcade) as the only ornaments.
+- Palette (all measured): ink `#2A1C15` on sand `#F7F1E8` 14.7:1 · muted `#6B5646` 6.1:1 · maroon `#7A1E2B` buttons (white 10.3:1) · deep maroon `#5A1A22` (white 13.1:1) · bronze `#7F5A1C` 5.5:1 · input border `#8F7B68` 3.6–3.95:1 · brown surfaces `#1E130E`–`#523428` with `#EADCC9` 12.3:1, `#D2BFA6` 9.3:1, gold `#F0CE8A` 10.9:1. Dark mode: `#17100C` background, `#F6EDE2` 16.3:1, `#D6C4B0` 10.3:1, ring `#E7B9A0` 9.8:1.
+- Type: Readex Pro (already loaded) now also used for Arabic headlines — a modern rounded sans like the theme's headline. The Arabic brand title in the header keeps Noto Naskh (Readex is wider and pushed the menu / Sign out button off-screen).
+
+### Red university logo
+- No official red file existed in the project. `assets/images/uni-logo-wide-red.png` was made from the existing official artwork (same size and shape, alpha kept), with every pixel set to the red sampled from the official theme (`#561719`). **Replace it with the university's official red file when available (same file name).**
+- Used in: site header, guest header, site footer, Not found page. On dark surfaces it sits on an ivory plate (no filters).
+- Unchanged on purpose: staff sidebar, staff sign-in page, draw wheel hub (admin side keeps the blue logo).
+
+### Where the photographs are used
+- Dusk: home hero (desktop: full-bleed with the towers and KU sign visible, text on a darkened lower half; tablet/phone ≤ 900px: the whole building as a band at the top, then solid brown under the text); Programme title band.
+- Golden hour: home "How it works" band; Gallery and Map title bands; guest sign-in side panel.
+- Guest portal bands (My pass, Rewards, My photos, Profile) and Register: no photo (plain brown band with the star lattice) to avoid repetition.
+
+### Files
+- New: `css/theme-national-day.css` (loaded only by `index.html`, `pages/public/*`, `pages/guest/*`), the red logo and four WebP photos (~385 KB total).
+- Changed: the 12 public/guest pages (stylesheet link, theme-color `#2b1b14`, logo path), `components/site-header.html`, `guest-header.html`, `site-footer.html` (red logo; inline blue footer colour replaced by a token rule in `css/layout.css`), `index.html` (`section--photo` on How it works), `css/responsive.css` (header spacing at 1200–1365px).
+- Admin Control Panel / staff pages: not modified and do not load the theme.
+
+### Tests (Playwright, Chromium)
+| Test | Result |
+|---|---|
+| Audit sweep: 12 public/guest pages × 8 widths × EN/AR × light/dark (384 loads) | PASSED — same findings as before the theme (0 contrast/overflow/JS/CSP/broken-image issues; only the hidden file input in the photo dropzone is < 24px) |
+| Pixel contrast of text over photos (screenshot with text hidden, 95th-percentile background) — home, Programme, Gallery, Map, Sign in at 360–1920, EN/AR, light/dark | PASSED, lowest 5.26:1 (mobile eyebrow, was 3.81:1 before the overlay was strengthened) |
+| Staff pages pixel-compared with the last commit (all staff pages, 1280 EN light + 375 AR dark) | Unchanged — 1280: identical; 375 AR: ≤ 10 anti-aliasing pixels per page |
+| Functional tests | 50/50 PASSED |
+| Award / grand prize pop-ups | PASSED |
+| Google Fonts blocked | layout holds; only the blocked font requests fail |
+| Failed image requests | none |
+
+Fixed during testing: Arabic header squeezed at 360/375px and Sign out button pushed off-screen at 1200–1280px (the second one also existed before the theme, at 1200px).
+
+### Remaining
+- The building photos are 1408px wide: slightly soft when stretched across 1920px screens. Larger originals would fix it.
+- Red logo is derived (see above) until the official red file is supplied.
+- Sample-album placeholders are re-tinted to warm tones; real photos come in Phase 2.

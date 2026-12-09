@@ -1,0 +1,408 @@
+/* ==========================================================================
+   KU National Day 2026 — official visual theme (public site + guest portal)
+
+   Loaded ONLY by the public pages (index, pages/public/*) and the guest portal
+   (pages/guest/*), after main.css. The staff / admin pages do not load this
+   file, so the Admin Control Panel keeps its "Pearl & Sea" look unchanged.
+
+   Direction (from the official National Day 2026 theme and the campus photos):
+   warm sand and ivory surfaces, dark-brown ink, the Kingdom University red
+   (maroon) for brand and primary actions, bronze and a little gold for
+   celebration, Arabian arch and eight-point-star motifs used sparingly.
+   All text pairs below were measured (WCAG 2.2 AA): see REDESIGN_PROGRESS.md.
+   ========================================================================== */
+
+:root {
+  /* ---- Theme palette (fixed) ---- */
+  --nd-red:        #561719;  /* KU logo red, sampled from the official theme */
+  --nd-maroon-900: #5A1A22;  /* deep maroon: nav pill, step numbers (white text 13.1:1) */
+  --nd-maroon-700: #7A1E2B;  /* primary buttons (white text 10.3:1), text on sand 9.1:1 */
+  --nd-maroon-600: #651823;  /* button hover */
+  --nd-ink:        #2A1C15;  /* text on sand 14.7:1 */
+  --nd-ink-muted:  #6B5646;  /* secondary text: 6.1:1 on sand, 6.7:1 on ivory */
+  --nd-sand-50:    #F7F1E8;  /* page background */
+  --nd-ivory:      #FFFCF7;  /* cards */
+  --nd-sand-100:   #EFE4D3;  /* light fills */
+  --nd-sand-200:   #E2D3BC;  /* borders */
+  --nd-sand-300:   #CDB89B;  /* strong borders */
+  --nd-bronze:     #7F5A1C;  /* bronze text 5.5:1 on sand */
+  --nd-gold:       #C9A04A;  /* decorative only (lines, stars) */
+  --nd-gold-light: #F0CE8A;  /* gold text on the dark brown surfaces 10.9:1 */
+  --nd-brown-950:  #1E130E;
+  --nd-brown-900:  #2B1B14;
+  --nd-brown-800:  #3B261C;
+  --nd-brown-700:  #523428;
+  --nd-shade:      24, 15, 10; /* rgb of the photo overlays */
+
+  /* Eight-point star lattice (Khatam) — gold hairlines, used at low opacity */
+  --nd-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E4C27A' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  /* Same lattice with the opacity baked in, for use behind text on dark surfaces */
+  --nd-pattern-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E4C27A' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
+  /* Row of pointed arches (the arcade on the university's ground floor) */
+  --nd-arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 22V12C0 6 16 3 24 0c8 3 24 6 24 12v10z'/%3E%3C/svg%3E");
+
+  /* ---- Semantic tokens (light) ---- */
+  --color-primary:        var(--nd-maroon-900);
+  --color-primary-600:    var(--nd-maroon-700);
+  --color-primary-100:    #F3E6DC;
+  --color-on-primary:     #FFFFFF;
+
+  --color-secondary:      var(--nd-gold);
+  --color-secondary-600:  var(--nd-bronze);
+  --color-secondary-100:  #F8EDD3;
+  --color-on-secondary:   var(--nd-ink);
+
+  --color-accent:         var(--nd-maroon-700);
+  --color-accent-600:     var(--nd-maroon-600);
+  --color-accent-100:     #F4DADB;
+  --color-on-accent:      #FFFFFF;
+  --color-accent-fg:      var(--nd-maroon-700);
+
+  --color-background:     var(--nd-sand-50);
+  --color-surface:        var(--nd-ivory);
+  --color-surface-elevated: var(--nd-ivory);
+  --color-foreground:     var(--nd-ink);
+  --color-foreground-muted: var(--nd-ink-muted);
+  --color-border:         var(--nd-sand-200);
+  --color-border-strong:  var(--nd-sand-300);
+  --color-ring:           var(--nd-maroon-700);   /* 9.1:1 on sand */
+  --color-input-border:   #8F7B68;                /* 3.95:1 on ivory, 3.6:1 on sand */
+  --color-muted:          var(--color-primary-100);
+
+  /* Brand surfaces (always dark, white text) become deep brown */
+  --brand-950: var(--nd-brown-950);
+  --brand-900: var(--nd-brown-900);
+  --brand-800: var(--nd-brown-800);
+  --brand-700: var(--nd-brown-700);
+  --brand-600: #6B4532;
+  --on-brand: #FFFFFF;
+  --on-brand-muted: #EADCC9;   /* 12.3:1 on brown-900 */
+  --on-brand-subtle: #D2BFA6;  /* 9.3:1 on brown-900 */
+  --brand-surface: linear-gradient(155deg, var(--nd-brown-950) 0%, var(--nd-brown-900) 55%, var(--nd-brown-700) 100%);
+  --gradient-hero: var(--brand-surface);
+  --gradient-pearl-field: var(--nd-pattern);
+  --hero-highlight: var(--nd-gold-light);
+
+  /* Elevation tinted brown instead of sea */
+  --shadow-1: 0 1px 3px rgba(42, 28, 21, 0.08), 0 1px 2px rgba(42, 28, 21, 0.06);
+  --shadow-2: 0 8px 24px rgba(42, 28, 21, 0.12), 0 4px 8px rgba(42, 28, 21, 0.08);
+  --shadow-3: 0 16px 48px rgba(42, 28, 21, 0.18), 0 8px 16px rgba(42, 28, 21, 0.1);
+  --shadow-modal: 0 24px 64px rgba(42, 28, 21, 0.22), 0 12px 24px rgba(42, 28, 21, 0.15);
+  --shadow-ring: 0 0 0 3px var(--color-ring);
+
+  /* Typography: the official theme uses a modern, rounded sans for Arabic and
+     English headlines — Readex Pro covers both scripts (already loaded). */
+  --font-arabic-display: "Readex Pro", "Noto Sans Arabic", sans-serif;
+}
+
+/* Readex Pro's Arabic is wider: the header brand title keeps its original,
+   narrower face so the Arabic header never squeezes the menu or Sign out button
+   (measured: Readex/Noto Sans pushed them 15–52px over at 360 and 1280px). */
+html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex Pro", serif; }
+
+/* ---- Dark mode (OS preference), public/guest only ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary:         #F0C9B5;   /* 11.4:1 on the dark surface */
+    --color-primary-600:     #E7B9A0;
+    --color-primary-100:     #3A2219;
+    --color-on-primary:      #2A1210;   /* 11.5:1 on primary */
+
+    --color-secondary:       #E4C27A;
+    --color-secondary-600:   #F0CE8A;
+    --color-secondary-100:   #3A2A10;
+    --color-on-secondary:    #1E130E;
+
+    --color-accent:          #B8333F;   /* fill under white text 5.9:1 */
+    --color-accent-600:      #9B2335;
+    --color-accent-100:      #4A1418;
+    --color-accent-fg:       #FF9AA3;   /* 8.6:1 */
+
+    --color-background:      #17100C;
+    --color-surface:         #221813;
+    --color-surface-elevated:#2D211A;
+    --color-foreground:      #F6EDE2;   /* 16.3:1 */
+    --color-foreground-muted:#D6C4B0;   /* 10.3:1 */
+    --color-border:          #4A372B;
+    --color-border-strong:   #6A5140;
+    --color-ring:            #E7B9A0;   /* 9.8:1 */
+    --color-input-border:    #8C735F;   /* 3.9:1 */
+    --color-muted:           var(--color-primary-100);
+
+    --c-pearl-200: #2D211A;
+    --c-pearl-300: #4A372B;
+  }
+}
+
+/* White focus ring on the dark surfaces (same rule as tokens.css, re-applied
+   because this file redeclares --shadow-ring on :root) */
+.hero, .page-hero, .guest-band, .site-footer, .auth__aside, .pass, .grand-pop,
+.lightbox, .card--sea, .card--dark, .toast, .section--photo {
+  --color-ring: #FFFFFF;
+  --shadow-ring: 0 0 0 3px #FFFFFF;
+}
+
+/* ==========================================================================
+   Header — ivory glass with a thin KU-red rule; red university logo
+   ========================================================================== */
+.site-header {
+  background: rgba(255, 252, 247, 0.94);
+  border-top: 3px solid var(--nd-red);
+}
+.site-header--scrolled { background: rgba(255, 252, 247, 0.98); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header { background: rgba(23, 16, 12, 0.94); }
+  :root:not([data-theme="light"]) .site-header--scrolled { background: rgba(23, 16, 12, 0.98); }
+}
+@media (max-width: 1199px) {
+  .site-header { background: var(--color-surface); }
+}
+.drawer-backdrop { background: rgba(30, 19, 14, 0.55); }
+
+/* The red logo sits directly on ivory; on dark surfaces it gets an ivory plate
+   (never recoloured or filtered). */
+.logo-ku--plate,
+.site-footer .logo-ku {
+  background: #FBF6EE;
+  box-shadow: 0 0 0 1px rgba(201, 160, 74, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-header .logo-ku,
+  :root:not([data-theme="light"]) .not-found .logo-ku { background: #FBF6EE; }
+  :root:not([data-theme="light"]) .site-header .logo-ku { padding: 3px 5px; }
+}
+
+/* ==========================================================================
+   Small ornaments
+   ========================================================================== */
+/* Eyebrow: a gold diamond before the label (decorative, CSS only) */
+.eyebrow { display: inline-flex; align-items: center; gap: 0.55em; }
+.eyebrow::before {
+  content: "";
+  width: 7px; height: 7px;
+  flex: none;
+  background: var(--nd-gold);
+  transform: rotate(45deg);
+}
+
+/* Star lattice used where the old pearl rings were */
+.pearl-field {
+  background: var(--nd-pattern) center / 56px 56px repeat;
+  opacity: 0.10;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+          mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+}
+[dir="rtl"] .pearl-field {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+          mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+}
+.pass::before { background: var(--nd-pattern) center / 56px 56px repeat; opacity: 0.06; }
+.pass .pearl-field { display: none; }   /* the ::before lattice is enough on the pass card */
+
+/* Section edge: a row of pointed arches instead of the sea wave */
+.wave-divider {
+  height: 22px;
+  -webkit-mask: var(--nd-arches) left bottom / 48px 22px repeat-x;
+          mask: var(--nd-arches) left bottom / 48px 22px repeat-x;
+}
+
+/* ==========================================================================
+   Home hero — the university at dusk (photo 1)
+   Desktop: the building's towers and KU sign stay visible at the top; the
+   overlay darkens toward the bottom where the text sits.
+   ========================================================================== */
+.hero {
+  --hero-photo: url("../assets/images/campus-dusk-1408.webp");
+  background:
+    linear-gradient(180deg,
+      rgba(var(--nd-shade), 0.10) 0%,
+      rgba(var(--nd-shade), 0.35) 26%,
+      rgba(var(--nd-shade), 0.84) 48%,
+      rgba(var(--nd-shade), 0.94) 100%),
+    var(--hero-photo) center 18% / cover no-repeat,
+    var(--nd-brown-900);
+  min-height: min(760px, 92vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: clamp(14rem, 34vh, 20rem) calc(var(--space-7) + 22px);
+}
+.hero > .container { width: 100%; }
+.hero .pearl-field { display: none; }
+.hero__grid { align-items: end; }
+.hero h1 { text-shadow: 0 2px 18px rgba(var(--nd-shade), 0.55); }
+
+/* Jump links: warm glass panels that stay readable over the photo */
+.jump-link {
+  background: rgba(var(--nd-shade), 0.62);
+  border-color: rgba(240, 206, 138, 0.28);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+.jump-link:hover { background: rgba(var(--nd-shade), 0.78); border-color: rgba(240, 206, 138, 0.55); }
+.jump-link__icon { background: rgba(240, 206, 138, 0.16); color: var(--nd-gold-light); }
+
+/* Tablet and phone: show the whole building as a picture band at the top,
+   then fade into deep brown under the text (no text over the bright facade). */
+@media (max-width: 900px) {
+  .hero {
+    --hero-photo: url("../assets/images/campus-dusk-800.webp");
+    min-height: 0;
+    display: block;
+    padding-top: calc(54.55vw * 0.72);
+    background:
+      linear-gradient(180deg,
+        rgba(var(--nd-shade), 0) 0,
+        rgba(var(--nd-shade), 0.25) calc(54.55vw * 0.45),
+        rgba(var(--nd-shade), 0.88) calc(54.55vw * 0.78),
+        var(--nd-brown-900) calc(54.55vw - 1px)),
+      var(--hero-photo) center top / 100% auto no-repeat,
+      var(--nd-brown-900);
+  }
+}
+
+/* ==========================================================================
+   Inner page title bands — campus photos under a warm overlay
+   Programme: dusk (the evening programme). Gallery, Map: golden hour.
+   Guest portal pages keep the plain brown band with the star lattice.
+   ========================================================================== */
+body[data-nav="programme"] .page-hero,
+body[data-nav="gallery"] .page-hero,
+body[data-nav="map"] .page-hero {
+  background:
+    linear-gradient(90deg,
+      rgba(var(--nd-shade), 0.94) 0%,
+      rgba(var(--nd-shade), 0.86) 45%,
+      rgba(var(--nd-shade), 0.55) 100%),
+    var(--page-photo) center 30% / cover no-repeat,
+    var(--nd-brown-900);
+}
+[dir="rtl"] body[data-nav="programme"] .page-hero,
+[dir="rtl"] body[data-nav="gallery"] .page-hero,
+[dir="rtl"] body[data-nav="map"] .page-hero {
+  background:
+    linear-gradient(270deg,
+      rgba(var(--nd-shade), 0.94) 0%,
+      rgba(var(--nd-shade), 0.86) 45%,
+      rgba(var(--nd-shade), 0.55) 100%),
+    var(--page-photo) center 30% / cover no-repeat,
+    var(--nd-brown-900);
+}
+body[data-nav="programme"] .page-hero { --page-photo: url("../assets/images/campus-dusk-1408.webp"); }
+body[data-nav="gallery"] .page-hero,
+body[data-nav="map"] .page-hero { --page-photo: url("../assets/images/campus-golden-1408.webp"); }
+body[data-nav="programme"] .page-hero .pearl-field,
+body[data-nav="gallery"] .page-hero .pearl-field,
+body[data-nav="map"] .page-hero .pearl-field { display: none; }
+
+@media (max-width: 800px) {
+  body[data-nav="programme"] .page-hero { --page-photo: url("../assets/images/campus-dusk-800.webp"); }
+  body[data-nav="gallery"] .page-hero,
+  body[data-nav="map"] .page-hero { --page-photo: url("../assets/images/campus-golden-800.webp"); }
+  /* Text spans the full width on phones: even, stronger overlay */
+  body[data-nav="programme"] .page-hero,
+  body[data-nav="gallery"] .page-hero,
+  body[data-nav="map"] .page-hero,
+  [dir="rtl"] body[data-nav="programme"] .page-hero,
+  [dir="rtl"] body[data-nav="gallery"] .page-hero,
+  [dir="rtl"] body[data-nav="map"] .page-hero {
+    background:
+      linear-gradient(180deg, rgba(var(--nd-shade), 0.80) 0%, rgba(var(--nd-shade), 0.92) 100%),
+      var(--page-photo) center 30% / cover no-repeat,
+      var(--nd-brown-900);
+  }
+}
+
+/* ==========================================================================
+   Home "How it works" — golden-hour campus photo band (photo 2)
+   ========================================================================== */
+.section--photo {
+  position: relative;
+  color: var(--on-brand);
+  background:
+    linear-gradient(180deg, rgba(var(--nd-shade), 0.88) 0%, rgba(var(--nd-shade), 0.80) 24%, rgba(var(--nd-shade), 0.50) 62%, rgba(var(--nd-shade), 0.72) 100%),
+    url("../assets/images/campus-golden-1408.webp") center 35% / cover no-repeat,
+    var(--nd-brown-900);
+}
+@media (max-width: 800px) {
+  .section--photo {
+    background:
+      linear-gradient(180deg,
+        rgba(var(--nd-shade), 0.86) 0,
+        rgba(var(--nd-shade), 0.62) calc(54.55vw * 0.5),
+        var(--nd-brown-900) calc(54.55vw - 1px)),
+      url("../assets/images/campus-golden-800.webp") center top / 100% auto no-repeat,
+      var(--nd-brown-900);
+  }
+}
+.section--photo .eyebrow { color: var(--nd-gold-light); }
+.section--photo h2 { color: #FFFFFF; text-shadow: 0 2px 14px rgba(var(--nd-shade), 0.5); }
+.section--photo .steps li {
+  background: rgba(255, 252, 247, 0.96);
+  border-color: rgba(240, 206, 138, 0.5);
+  color: var(--nd-ink);
+  box-shadow: var(--shadow-2);
+}
+.section--photo .steps h3 { color: var(--nd-ink); }
+.section--photo .steps p { color: var(--nd-ink-muted); }
+.section--photo .steps li::before { background: var(--nd-maroon-900); color: #FFFFFF; }
+.section--photo .code-tag { color: var(--nd-ink); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: #F6EDE2; }
+  :root:not([data-theme="light"]) .section--photo .steps h3 { color: #F6EDE2; }
+  :root:not([data-theme="light"]) .section--photo .steps p { color: #D6C4B0; }
+  :root:not([data-theme="light"]) .section--photo .code-tag { color: #F6EDE2; }
+}
+
+/* ==========================================================================
+   Guest sign-in side panel — golden-hour campus photo
+   ========================================================================== */
+.auth__aside {
+  background:
+    linear-gradient(160deg, rgba(var(--nd-shade), 0.93) 0%, rgba(var(--nd-shade), 0.84) 100%),
+    url("../assets/images/campus-golden-800.webp") center 30% / cover no-repeat,
+    var(--nd-brown-900);
+}
+.auth__aside .pearl-field { display: none; }
+.auth__aside .choice {
+  background: rgba(var(--nd-shade), 0.55);
+  border-color: rgba(240, 206, 138, 0.3);
+}
+.auth__aside .choice:hover { border-color: rgba(240, 206, 138, 0.65); }
+
+/* ==========================================================================
+   Cards and controls
+   ========================================================================== */
+.card--sea { background: var(--nd-pattern-faint) right -10px top -10px / 56px 56px, var(--brand-surface); }
+.steps li::before { background: var(--nd-maroon-900); color: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .steps li::before { background: #F0C9B5; color: #2A1210; }
+}
+.btn--primary { box-shadow: 0 2px 8px rgba(86, 23, 25, 0.28); }
+.btn--primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(86, 23, 25, 0.34); }
+
+/* Sample photo placeholders (until real photos arrive in Phase 2): warm tones
+   instead of the sea-blue / crystal ones. */
+.ph--4 {
+  background:
+    radial-gradient(circle at 75% 35%, rgba(255,255,255,.3) 0 9%, transparent 10%),
+    linear-gradient(150deg, #B07A45, var(--nd-brown-800));
+}
+.ph--5 {
+  background:
+    radial-gradient(circle at 40% 40%, rgba(240,206,138,.3) 0 16%, transparent 17%),
+    linear-gradient(150deg, #4A3127, #1E130E);
+}
+.ph--album-lumiere { background: linear-gradient(135deg, var(--nd-gold), var(--nd-maroon-900)); }
+.ph--album-guests { background: linear-gradient(135deg, var(--nd-gold), #8C6A55); }
+
+/* ==========================================================================
+   Footer — deep brown with a gold rule and a faint star lattice
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  background: var(--nd-pattern-faint) center / 56px 56px, var(--nd-brown-900);
+  border-top: 3px solid var(--nd-gold);
+}
+.site-footer a:hover { color: var(--nd-gold-light); }
+.site-footer__bottom { border-top-color: rgba(240, 206, 138, 0.18); }

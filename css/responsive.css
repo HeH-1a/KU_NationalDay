@@ -144,3 +144,10 @@
 }
 /* Footer links: at least 24px tall on every device (WCAG 2.5.8) */
 .site-footer ul a, .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 24px; }
+/* Just above the drawer breakpoint the guest header (7 links + language + Sign out)
+   ran out of room in Arabic: Sign out was pushed 10–34px off-screen at 1200px.
+   Tighter link padding gives back ~45px. */
+@media (min-width: 1200px) and (max-width: 1365px) {
+  .site-nav__list a { padding-inline: 0.55rem; }
+  .site-nav { gap: var(--space-2); }
+}

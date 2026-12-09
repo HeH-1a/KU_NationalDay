@@ -152,6 +152,7 @@
   padding-block: var(--space-7);
 }
 .site-footer h2 { color: var(--on-brand); font-size: 0.95rem; margin-bottom: var(--space-3); }
+.site-footer .brand__text small { color: var(--on-brand-subtle); }
 .site-footer ul { list-style: none; display: grid; gap: var(--space-2); }
 .site-footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
