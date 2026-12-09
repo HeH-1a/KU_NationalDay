@@ -32,6 +32,8 @@
   --nd-brown-900:  #2B1B14;
   --nd-brown-800:  #3B261C;
   --nd-brown-700:  #523428;
+  --nd-plate:      #FBF6EE;  /* ivory plate behind the logo on dark surfaces */
+  --nd-cream:      #F6EDE2;  /* cream text and lines on the dark brown bands */
   --nd-shade:      24, 15, 10; /* rgb of the photo overlays */
 
   /* Eight-point star lattice (Khatam) — gold hairlines, used at low opacity */
@@ -40,6 +42,12 @@
   --nd-pattern-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E4C27A' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
   /* Row of pointed arches (the arcade on the university's ground floor) */
   --nd-arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 22V12C0 6 16 3 24 0c8 3 24 6 24 12v10z'/%3E%3C/svg%3E");
+  /* Al Sadu (السدو) — Gulf Bedouin weave, drawn from the reference band:
+     ivory edges, red stripes with black and orange pinstripes, and a black
+     centre with a chain of ivory diamonds. Fixed textile colours (light + dark). */
+  --nd-sadu-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Crect width='24' height='36' fill='%23F4EEE6'/%3E%3Crect y='2' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='26' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='4' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='7.6' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='27.7' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='31.2' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='11' width='24' height='14' fill='%231C1715'/%3E%3Cpath d='M0 18L12 12.4 24 18 12 23.6z' fill='none' stroke='%23F4EEE6' stroke-width='1.8'/%3E%3Cpath d='M12 15.4l3 2.6-3 2.6-3-2.6z' fill='%23F4EEE6'/%3E%3C/svg%3E");      /* 24×36 tile, repeat-x */
+  /* The same weave turned on its side, for vertical edges (36×24 tile, repeat-y) */
+  --nd-sadu-band-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cg transform='translate(36 0) rotate(90)'%3E%3Crect width='24' height='36' fill='%23F4EEE6'/%3E%3Crect y='2' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='26' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='4' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='7.6' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='27.7' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='31.2' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='11' width='24' height='14' fill='%231C1715'/%3E%3Cpath d='M0 18L12 12.4 24 18 12 23.6z' fill='none' stroke='%23F4EEE6' stroke-width='1.8'/%3E%3Cpath d='M12 15.4l3 2.6-3 2.6-3-2.6z' fill='%23F4EEE6'/%3E%3C/g%3E%3C/svg%3E");
 
   /* ---- Semantic tokens (light) ---- */
   --color-primary:        var(--nd-maroon-900);
@@ -128,15 +136,12 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
     --color-ring:            #E7B9A0;   /* 9.8:1 */
     --color-input-border:    #8C735F;   /* 3.9:1 */
     --color-muted:           var(--color-primary-100);
-
-    --c-pearl-200: #2D211A;
-    --c-pearl-300: #4A372B;
   }
 }
 
 /* White focus ring on the dark surfaces (same rule as tokens.css, re-applied
    because this file redeclares --shadow-ring on :root) */
-.hero, .page-hero, .guest-band, .site-footer, .auth__aside, .pass, .grand-pop,
+.hero, .page-hero, .site-footer, .auth__aside, .pass, .grand-pop,
 .lightbox, .card--sea, .card--dark, .toast, .section--photo {
   --color-ring: #FFFFFF;
   --shadow-ring: 0 0 0 3px #FFFFFF;
@@ -147,12 +152,27 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
    ========================================================================== */
 .site-header {
   background: rgba(255, 252, 247, 0.94);
-  border-top: 3px solid var(--nd-red);
 }
-.site-header--scrolled { background: rgba(255, 252, 247, 0.98); }
+/* Sadu band along the top of the header on every public and guest page
+   (staff pages don't load this file). Drawn from the reference weave: ivory
+   edges, red stripes with black and orange pinstripes, and a black centre with
+   a chain of ivory diamonds, each with a solid diamond inside. */
+.site-header::before {
+  content: "";
+  display: block;
+  height: 18px;
+  background: var(--nd-sadu-band) center top / 12px 18px repeat-x;
+}
+@media (max-width: 480px) {
+  .site-header::before { height: 14px; background-size: 9.33px 14px; }
+}
+/* The band makes the header taller: keep anchor jumps and the phone menu clear of it */
+#how-it-works, #contact { scroll-margin-top: calc(var(--header-height) + 18px + var(--space-4)); }
+@media (max-width: 1199px) {
+  .site-nav { padding-top: calc(var(--header-height) + 18px + var(--space-2)); }
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .site-header { background: rgba(23, 16, 12, 0.94); }
-  :root:not([data-theme="light"]) .site-header--scrolled { background: rgba(23, 16, 12, 0.98); }
 }
 @media (max-width: 1199px) {
   .site-header { background: var(--color-surface); }
@@ -161,14 +181,13 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
 
 /* The red logo sits directly on ivory; on dark surfaces it gets an ivory plate
    (never recoloured or filtered). */
-.logo-ku--plate,
 .site-footer .logo-ku {
-  background: #FBF6EE;
+  background: var(--nd-plate);
   box-shadow: 0 0 0 1px rgba(201, 160, 74, 0.35);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .site-header .logo-ku,
-  :root:not([data-theme="light"]) .not-found .logo-ku { background: #FBF6EE; }
+  :root:not([data-theme="light"]) .not-found .logo-ku { background: var(--nd-plate); }
   :root:not([data-theme="light"]) .site-header .logo-ku { padding: 3px 5px; }
 }
 
@@ -189,12 +208,12 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
 .pearl-field {
   background: var(--nd-pattern) center / 56px 56px repeat;
   opacity: 0.10;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
-          mask-image: linear-gradient(to left, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to left, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
+          mask-image: linear-gradient(to left, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
 }
 [dir="rtl"] .pearl-field {
-  -webkit-mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
-          mask-image: linear-gradient(to right, #000 0%, rgba(0,0,0,.6) 40%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to right, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
+          mask-image: linear-gradient(to right, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
 }
 .pass::before { background: var(--nd-pattern) center / 56px 56px repeat; opacity: 0.06; }
 .pass .pearl-field { display: none; }   /* the ::before lattice is enough on the pass card */
@@ -295,7 +314,7 @@ body[data-nav="programme"] .page-hero .pearl-field,
 body[data-nav="gallery"] .page-hero .pearl-field,
 body[data-nav="map"] .page-hero .pearl-field { display: none; }
 
-@media (max-width: 800px) {
+@media (max-width: 768px) {
   body[data-nav="programme"] .page-hero { --page-photo: url("../assets/images/campus-dusk-800.webp"); }
   body[data-nav="gallery"] .page-hero,
   body[data-nav="map"] .page-hero { --page-photo: url("../assets/images/campus-golden-800.webp"); }
@@ -324,7 +343,7 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
     url("../assets/images/campus-golden-1408.webp") center 35% / cover no-repeat,
     var(--nd-brown-900);
 }
-@media (max-width: 800px) {
+@media (max-width: 768px) {
   .section--photo {
     background:
       linear-gradient(180deg,
@@ -336,7 +355,7 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
   }
 }
 .section--photo .eyebrow { color: var(--nd-gold-light); }
-.section--photo h2 { color: #FFFFFF; text-shadow: 0 2px 14px rgba(var(--nd-shade), 0.5); }
+.section--photo h2 { color: var(--white); text-shadow: 0 2px 14px rgba(var(--nd-shade), 0.5); }
 .section--photo .steps li {
   background: rgba(255, 252, 247, 0.96);
   border-color: rgba(240, 206, 138, 0.5);
@@ -345,13 +364,13 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
 }
 .section--photo .steps h3 { color: var(--nd-ink); }
 .section--photo .steps p { color: var(--nd-ink-muted); }
-.section--photo .steps li::before { background: var(--nd-maroon-900); color: #FFFFFF; }
+.section--photo .steps li::before { background: var(--nd-maroon-900); color: var(--white); }
 .section--photo .code-tag { color: var(--nd-ink); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: #F6EDE2; }
-  :root:not([data-theme="light"]) .section--photo .steps h3 { color: #F6EDE2; }
+  :root:not([data-theme="light"]) .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: var(--nd-cream); }
+  :root:not([data-theme="light"]) .section--photo .steps h3 { color: var(--nd-cream); }
   :root:not([data-theme="light"]) .section--photo .steps p { color: #D6C4B0; }
-  :root:not([data-theme="light"]) .section--photo .code-tag { color: #F6EDE2; }
+  :root:not([data-theme="light"]) .section--photo .code-tag { color: var(--nd-cream); }
 }
 
 /* ==========================================================================
@@ -373,8 +392,8 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
 /* ==========================================================================
    Cards and controls
    ========================================================================== */
-.card--sea { background: var(--nd-pattern-faint) right -10px top -10px / 56px 56px, var(--brand-surface); }
-.steps li::before { background: var(--nd-maroon-900); color: #FFFFFF; }
+.card--sea { position: relative; overflow: hidden; background: var(--nd-pattern-faint) right -10px top -10px / 56px 56px, var(--brand-surface); }
+.steps li::before { background: var(--nd-maroon-900); color: var(--white); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .steps li::before { background: #F0C9B5; color: #2A1210; }
 }
@@ -385,7 +404,7 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
    instead of the sea-blue / crystal ones. */
 .ph--4 {
   background:
-    radial-gradient(circle at 75% 35%, rgba(255,255,255,.3) 0 9%, transparent 10%),
+    radial-gradient(circle at 75% 35%, var(--white-a30) 0 9%, transparent 10%),
     linear-gradient(150deg, #B07A45, var(--nd-brown-800));
 }
 .ph--5 {
@@ -402,7 +421,79 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
 .site-footer {
   position: relative;
   background: var(--nd-pattern-faint) center / 56px 56px, var(--nd-brown-900);
-  border-top: 3px solid var(--nd-gold);
+}
+/* Woven Sadu band across the top of the footer (replaces the gold rule) */
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 18px;
+  background: var(--nd-sadu-band) center top / 12px 18px repeat-x;
 }
 .site-footer a:hover { color: var(--nd-gold-light); }
 .site-footer__bottom { border-top-color: rgba(240, 206, 138, 0.18); }
+
+/* ==========================================================================
+   Al Sadu (السدو) woven bands — Gulf Bedouin weaving, used as trim
+   Decorative only (pseudo-elements, no markup or text). Header and footer
+   are above; these add the band to the photo/brown title bands and the pass.
+   ========================================================================== */
+/* Home hero and inner title bands: a woven band resting on the arch row */
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 21px;           /* sits just on top of the 22px arch divider */
+  height: 14px;
+  background: var(--nd-sadu-band) center / 9.33px 14px repeat-x;
+  pointer-events: none;
+}
+
+/* "How it works" photo band: woven edges top and bottom */
+.section--photo::before,
+.section--photo::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 14px;
+  background: var(--nd-sadu-band) center / 9.33px 14px repeat-x;
+  pointer-events: none;
+}
+.section--photo::before { top: 0; }
+.section--photo::after { bottom: 0; }
+
+/* Guest pass: a Sadu lanyard strap across the top of the card */
+.pass::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 12px;
+  background: var(--nd-sadu-band) center / 8px 12px repeat-x;
+  pointer-events: none;
+}
+
+/* Grand prize card on brown: a Sadu strip down its leading edge */
+.card--sea::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 12px;
+  background: var(--nd-sadu-band-v) left center / 12px 8px repeat-y;
+  pointer-events: none;
+}
+
+/* Section headings: a short Sadu tick under the eyebrow label */
+.section__head .eyebrow::after {
+  content: "";
+  width: 40px; height: 10px;
+  flex: none;
+  background: var(--nd-sadu-band) left center / 6.67px 10px repeat-x;
+  border-radius: 1px;
+}
+
+@media print {
+  .site-header::before, .site-footer::before, .pass::after,
+  .hero::after, .page-hero::after { display: none; }
+}

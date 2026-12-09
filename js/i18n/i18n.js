@@ -44,7 +44,24 @@
   function lookup(en) {
     var key = norm(en);
     if (!key) return null;
-    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : arabicDate(key) || otherYear(key);
+    return Object.prototype.hasOwnProperty.call(AR, key) ? AR[key] : arabicDate(key) || otherYear(key) || pattern(key);
+  }
+
+  // Texts built with a value inside ("Announce to Maryam Yusuf?", "27 photos"): ar.js lists
+  // them as patterns so the Arabic keeps its own word order and number agreement.
+  var PATTERNS = window.KUND_AR_PATTERNS || [];
+  function count(n, one, two, few, many) {
+    if (n === 1) return one;
+    if (n === 2) return two;
+    var r = n % 100;
+    return n + " " + (r >= 3 && r <= 10 ? few : many);
+  }
+  function pattern(text) {
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = PATTERNS[i][0].exec(text);
+      if (m) return PATTERNS[i][1](m, translateSegments, count);
+    }
+    return null;
   }
 
   // Event-year labels ("KU National Day 2027", "Check in for 2027"): the dictionary has them
@@ -270,6 +287,43 @@
     });
     setTimeout(reveal, 2000); // safety net
   }
+
+  /* ---------- Built-in form messages in Arabic ----------
+   * The browser writes "Please fill out this field." in ITS own language, not the page's.
+   * While the page is in Arabic, the standard checks get Arabic wording. A message a page
+   * sets itself (setCustomValidity) is kept; ours is cleared as soon as the field changes. */
+  var AUTO_MSG = "kundAutoValidity";
+  function arabicValidity(el) {
+    var v = el.validity;
+    if (v.valueMissing) {
+      if (el.type === "checkbox") return "يُرجى تحديد هذا المربع للمتابعة.";
+      if (el.type === "radio" || el.tagName === "SELECT") return "يُرجى اختيار أحد الخيارات.";
+      if (el.type === "file") return "يُرجى اختيار ملف.";
+      return "يُرجى ملء هذا الحقل.";
+    }
+    if (v.typeMismatch) return el.type === "email" ? "يُرجى إدخال عنوان بريد إلكتروني صحيح." : "يُرجى إدخال قيمة صحيحة.";
+    if (v.tooShort) return "يجب ألا يقل عدد الأحرف عن " + el.minLength + ".";
+    if (v.tooLong) return "يجب ألا يزيد عدد الأحرف على " + el.maxLength + ".";
+    if (v.patternMismatch) return el.title || "يُرجى إدخال القيمة بالتنسيق المطلوب.";
+    if (v.rangeUnderflow) return "يجب ألا تقل القيمة عن " + el.min + ".";
+    if (v.rangeOverflow) return "يجب ألا تزيد القيمة على " + el.max + ".";
+    if (v.badInput || v.stepMismatch) return "يُرجى إدخال رقم صحيح.";
+    return "";
+  }
+  document.addEventListener("invalid", function (event) {
+    var el = event.target;
+    if (locale !== "ar" || !el.validity || !el.setCustomValidity) return;
+    if (el.validity.customError && !el.dataset[AUTO_MSG]) return;        // the page's own message
+    if (el.dataset[AUTO_MSG]) { el.setCustomValidity(""); delete el.dataset[AUTO_MSG]; }
+    var msg = arabicValidity(el);
+    if (msg) { el.setCustomValidity(msg); el.dataset[AUTO_MSG] = "1"; }
+  }, true);
+  function clearAuto(event) {
+    var el = event.target;
+    if (el && el.dataset && el.dataset[AUTO_MSG]) { el.setCustomValidity(""); delete el.dataset[AUTO_MSG]; }
+  }
+  document.addEventListener("input", clearAuto, true);
+  document.addEventListener("change", clearAuto, true);
 
   window.KUND_I18N = {
     setLocale: setLocale,

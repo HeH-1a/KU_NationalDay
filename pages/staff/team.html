@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/store.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
@@ -44,8 +45,7 @@
         <!-- Role descriptions -->
         <section class="grid-4" aria-label="Roles">
           <article class="card card--level-1"><div class="card__body stack-sm"><span class="badge badge--primary">Administrator</span><p class="small muted">Everything: approvals, guests, draw, winners, ranks, content, gallery, staff and settings.</p></div></article>
-          <article class="card card--level-1"><div class="card__body stack-sm"><span class="badge badge--info">Reception</span><p class="small muted">Reception desk: register walk-ins and check guests in.</p></div></article>
-          <article class="card card--level-1"><div class="card__body stack-sm"><span class="badge badge--success">IT Desk</span><p class="small muted">Reception, plus recording game results and handing out awards.</p></div></article>
+          <article class="card card--level-1"><div class="card__body stack-sm"><span class="badge badge--success">IT Desk</span><p class="small muted">Every section except Event content (programme, announcements) and System (staff accounts, activity log, event settings).</p></div></article>
         </section>
 
         <section class="card card--level-1">
@@ -54,9 +54,9 @@
               <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th></tr></thead>
               <tbody>
                 <tr><td><div class="cell-main"><span class="avatar">EA</span><strong>Event Administrator</strong><span class="badge badge--info">You</span></div></td><td class="ltr">admin</td><td><span class="badge badge--primary">Administrator</span></td><td><span class="badge badge--success">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
-                <tr><td><div class="cell-main"><span class="avatar">RC</span><strong>Reem Coordinator</strong></div></td><td class="ltr">reception1</td><td><span class="badge badge--info">Reception</span></td><td><span class="badge badge--success">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+                <tr><td><div class="cell-main"><span class="avatar">RC</span><strong>Reem Coordinator</strong></div></td><td class="ltr">reception1</td><td><span class="badge badge--success">IT Desk</span></td><td><span class="badge badge--success">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
                 <tr><td><div class="cell-main"><span class="avatar">IT</span><strong>IT Desk 1</strong></div></td><td class="ltr">itdesk1</td><td><span class="badge badge--success">IT Desk</span></td><td><span class="badge badge--success">Active</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
-                <tr><td><div class="cell-main"><span class="avatar">VT</span><strong>Volunteer Team</strong></div></td><td class="ltr">volunteer</td><td><span class="badge badge--info">Reception</span></td><td><span class="badge badge--destructive">Inactive</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
+                <tr><td><div class="cell-main"><span class="avatar">VT</span><strong>Volunteer Team</strong></div></td><td class="ltr">volunteer</td><td><span class="badge badge--success">IT Desk</span></td><td><span class="badge badge--destructive">Inactive</span></td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog">Set password</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -72,7 +72,7 @@
       <div class="dialog__body">
         <div class="field"><label class="field__label" for="s-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-name" required maxlength="80"></div>
         <div class="field"><label class="field__label" for="s-user">Username<span class="req" aria-hidden="true">*</span></label><input class="input ltr" id="s-user" required pattern="[a-z0-9._\-]{3,32}"><p class="field__hint">3–32 lowercase letters, digits, dots, dashes or underscores.</p></div>
-        <div class="field"><label class="field__label" for="s-role">Role<span class="req" aria-hidden="true">*</span></label><select class="select" id="s-role"><option value="admin">Administrator</option><option value="reception" selected>Reception</option><option value="itdesk">IT Desk</option></select></div>
+        <div class="field"><label class="field__label" for="s-role">Role<span class="req" aria-hidden="true">*</span></label><select class="select" id="s-role"><option value="admin">Administrator</option><option value="itdesk" selected>IT Desk</option></select></div>
         <div class="field"><label class="field__label" for="s-pass">Password<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-pass" type="password" autocomplete="new-password" minlength="8"><p class="field__hint">Only when creating. At least 8 characters with a letter and a digit.</p></div>
         <label class="switch"><input type="checkbox" checked> Active</label>
       </div>

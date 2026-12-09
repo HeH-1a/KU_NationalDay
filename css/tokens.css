@@ -61,41 +61,6 @@
   --color-rank-platinum:  #7F9AA8;
   --color-rank-crystal:   #4FC0D8;
 
-  /* LEGACY TOKEN ALIASES — for gradual migration */
-  --c-sea-950:  #061B27;
-  --c-sea-900:  var(--color-primary);
-  --c-sea-800:  #0F3B53;
-  --c-sea-700:  var(--color-primary-600);
-  --c-sea-600:  #1C6A86;
-  --c-sea-200:  var(--color-border-strong);
-  --c-sea-100:  var(--color-primary-100);
-  --c-sea-50:   #F1F7F9;
-
-  --c-flag:     var(--color-accent);
-  --c-flag-600: var(--color-accent-600);
-  --c-flag-100: var(--color-accent-100);
-  --c-flag-50:  #FDECEE;
-
-  --c-pearl:     var(--color-background);
-  --c-pearl-200: #ECE8DF;
-  --c-pearl-300: #DDD7CA;
-  --c-white:     var(--color-surface);
-
-  --c-ink:       var(--color-foreground);
-  --c-muted:     var(--color-foreground-muted);
-  --c-line:      var(--color-border);
-
-  --c-ok:        var(--color-success);
-  --c-ok-50:     var(--color-success-100);
-  --c-warn:      var(--color-warning);
-  --c-warn-50:   var(--color-warning-100);
-  --c-warn-line: #F0CF95;
-
-  --c-rank-silver:   var(--color-rank-silver);
-  --c-rank-gold:     var(--color-rank-gold);
-  --c-rank-platinum: var(--color-rank-platinum);
-  --c-rank-crystal:  var(--color-rank-crystal);
-
   /* BRAND SURFACES — fixed, never flip with the colour scheme.
      Use these (not --color-primary) for areas that are ALWAYS deep sea with white
      text: hero, footer, staff sidebar, guest band, pass, draw stage, toasts. */
@@ -163,29 +128,6 @@
     --color-rank-platinum:   #64748B;
     --color-rank-crystal:    #22D3EE;
 
-    /* Legacy aliases for dark */
-    --c-sea-950:  var(--color-background);
-    --c-sea-900:  var(--color-surface);
-    --c-sea-800:  var(--color-surface-elevated);
-    --c-sea-700:  var(--color-primary-600);
-    --c-sea-600:  var(--color-border-strong);
-    --c-sea-200:  var(--color-border-strong);
-    --c-sea-100:  var(--color-primary);
-    --c-sea-50:   var(--color-primary-100);
-
-    --c-pearl:     var(--color-background);
-    --c-pearl-200: #1E293B;
-    --c-pearl-300: #334155;
-    --c-white:     var(--color-surface);
-
-    --c-ink:       var(--color-foreground);
-    --c-muted:     var(--color-foreground-muted);
-    --c-line:      var(--color-border);
-
-    --c-ok:        var(--color-success);
-    --c-ok-50:     var(--color-success-100);
-    --c-warn:      var(--color-warning);
-    --c-warn-50:   var(--color-warning-100);
   }
 }
 
@@ -249,16 +191,22 @@
   --text-eyebrow-line: 1.2;
   --text-eyebrow-tracking: 0.08em;
 
+  /* Fixed size scale for UI text (labels, captions, badges, tables).
+     Headings and body text use the fluid --text-* sizes above. */
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-caption: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.4rem;
+
   /* Font Weights */
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-
-  /* Legacy aliases */
-  --font-display-legacy: var(--font-display);
-  --font-body-legacy: var(--font-body);
-  --font-mono-legacy: var(--font-mono);
 }
 
 /* Arabic typography overrides */
@@ -308,7 +256,7 @@ html[lang="ar"] .eyebrow {
   --gap-lg: clamp(1.5rem, 3vw, 2.5rem);         /* 24-40px */
   --gap-xl: clamp(2rem, 4vw, 4rem);             /* 32-64px */
 
-  /* Legacy aliases */
+  /* Short spacing names (used in inline styles written by the staff page scripts) */
   --s-1: var(--space-1);
   --s-2: var(--space-2);
   --s-3: var(--space-3);
@@ -349,12 +297,6 @@ html[lang="ar"] .eyebrow {
   --radius-xl: 24px;        /* feature cards */
   --radius-2xl: 32px;       /* special */
   --radius-pill: 9999px;    /* buttons, badges */
-
-  /* Legacy aliases */
-  --radius-sm-legacy: var(--radius-sm);
-  --radius-legacy: var(--radius);
-  --radius-lg-legacy: var(--radius-lg);
-  --radius-pill-legacy: var(--radius-pill);
 }
 
 /* ============================================================
@@ -380,16 +322,11 @@ html[lang="ar"] .eyebrow {
     0 12px 24px rgba(6, 27, 39, 0.15);
 
   --shadow-ring: 0 0 0 3px var(--color-ring);
-
-  /* Legacy aliases */
-  --shadow-1-legacy: var(--shadow-1);
-  --shadow-2-legacy: var(--shadow-2);
-  --ring: var(--shadow-ring);
 }
 
 /* Focus ring on the always-dark brand surfaces: white (the sea ring is only 2.4:1 on deep sea).
    --shadow-ring is redeclared because a custom property resolves where it is declared. */
-.hero, .page-hero, .guest-band, .site-footer, .staff-sidebar, .auth__aside, .staff-login__corner,
+.hero, .page-hero, .site-footer, .staff-sidebar, .auth__aside, .staff-login__corner,
 .pass, .draw-stage, .grand-pop, .lightbox, .card--sea, .card--dark, .bulk-bar, .toast {
   --color-ring: #FFFFFF;
   --shadow-ring: 0 0 0 3px #FFFFFF;
@@ -434,15 +371,69 @@ html[lang="ar"] .eyebrow {
 }
 
 /* ============================================================
-   BREAKPOINTS (for reference in JS/CSS)
+   BREAKPOINTS — media queries can't read custom properties, so the agreed
+   widths are listed here and written as numbers in the @media rules:
+     480px   small phones
+     768px   phones (guest tab bar)
+     900px   tablets (hero, forms and grids stack)
+     1024px  staff sidebar becomes a drawer
+     1199px  public / guest navigation becomes a drawer
+   Two content-specific ranges stay as they are: 1200–1365px (guest header
+   in Arabic) and 1025–1519px (staff split panels).
+   ============================================================ */
+
+/* ============================================================
+   FIXED COLORS — white, black and deep-sea shade at set opacities.
+   They never change with the colour scheme (unlike --color-*), so use them
+   for text, lines and shadows on photos and always-dark brand surfaces.
    ============================================================ */
 :root {
-  --bp-xs: 320px;
-  --bp-sm: 480px;
-  --bp-md: 768px;
-  --bp-lg: 1024px;
-  --bp-xl: 1280px;
-  --bp-2xl: 1536px;
+  /* Award and prize-draw celebration colors (pages.css) */
+  --gold-glow: #E7B84F;
+  --gold-pale: #FFE7A8;
+  --gold-cream: #FFF6D6;
+  --gold-ink: #2B1D02;
+  --flag-pink: #FFB3BC;
+  --gold-a35: rgba(210, 164, 67, .35);
+  --black-a15: rgba(0, 0, 0, .15);
+  --black-a20: rgba(0, 0, 0, 0.2);
+  --black-a28: rgba(0, 0, 0, .28);
+  --black-a30: rgba(0, 0, 0, .3);
+  --black-a45: rgba(0, 0, 0, .45);
+  --black-a60: rgba(0, 0, 0, .6);
+  --black: #000000;
+  --sea-shade-a08: rgba(6, 27, 39, 0.08);
+  --sea-shade-a10: rgba(6, 27, 39, 0.1);
+  --sea-shade-a18: rgba(6, 27, 39, .18);
+  --sea-shade-a45: rgba(6, 27, 39, .45);
+  --sea-shade-a50: rgba(6, 27, 39, 0.5);
+  --sea-shade-a55: rgba(6, 27, 39, 0.55);
+  --sea-shade-a75: rgba(6, 27, 39, .75);
+  --sea-shade-a92: rgba(6, 27, 39, 0.92);
+  --white-a06: rgba(255, 255, 255, .06);
+  --white-a08: rgba(255, 255, 255, 0.08);
+  --white-a10: rgba(255, 255, 255, 0.1);
+  --white-a12: rgba(255, 255, 255, 0.12);
+  --white-a14: rgba(255, 255, 255, 0.14);
+  --white-a15: rgba(255, 255, 255, 0.15);
+  --white-a16: rgba(255, 255, 255, 0.16);
+  --white-a18: rgba(255, 255, 255, .18);
+  --white-a20: rgba(255, 255, 255, 0.2);
+  --white-a25: rgba(255, 255, 255, .25);
+  --white-a28: rgba(255, 255, 255, .28);
+  --white-a30: rgba(255, 255, 255, .3);
+  --white-a35: rgba(255, 255, 255, .35);
+  --white-a40: rgba(255, 255, 255, 0.4);
+  --white-a45: rgba(255, 255, 255, 0.45);
+  --white-a50: rgba(255, 255, 255, 0.5);
+  --white-a55: rgba(255, 255, 255, .55);
+  --white-a60: rgba(255, 255, 255, 0.6);
+  --white-a70: rgba(255, 255, 255, 0.7);
+  --white-a75: rgba(255, 255, 255, 0.75);
+  --white-a80: rgba(255, 255, 255, 0.8);
+  --white-a85: rgba(255, 255, 255, 0.85);
+  --white-a92: rgba(255, 255, 255, 0.92);
+  --white: #FFFFFF;
 }
 
 /* ============================================================

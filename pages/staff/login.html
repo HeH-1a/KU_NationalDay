@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../css/main.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/store.js"></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
@@ -48,7 +49,7 @@
         <p>No active staff account has that username. Check it, or ask an administrator.</p>
       </div>
 
-      <!-- On success: redirect to ?next= or the role's home (admin → Dashboard, reception → Reception, itdesk → IT Desk) -->
+      <!-- On success: redirect to ?next= or the role's home (Dashboard for both roles: admin and itdesk) -->
       <form class="form" action="dashboard.html" method="post" data-staff-login>
         <div class="field">
           <label class="field__label" for="staff-user">Username</label>

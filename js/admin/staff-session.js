@@ -54,6 +54,12 @@
   // (DB.canOpen, page = body data-nav). Phase 2: the server refuses every request the role may not make.
   var NOTICE_KEY = "kund-staff-denied";
   var pageId = document.body && document.body.getAttribute("data-nav");
+  // A section turned off for now (DB.SECTIONS_OFF in js/admin/db.js) is closed to every role
+  if (pageId && DB.sectionOff && DB.sectionOff(pageId)) {
+    try { window.sessionStorage.setItem(NOTICE_KEY, "off"); } catch (e) { /* ignore */ }
+    window.location.replace(me ? DB.homeFor(me.role) : "dashboard.html");
+    return;
+  }
   if (me && pageId && !DB.canOpen(pageId, me.role)) {
     try { window.sessionStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* ignore */ }
     DB.log("staff.access_denied", me.username, pageId);
@@ -72,10 +78,13 @@
       } catch (e) { /* ignore */ }
     });
   }
-  var denied = false;
-  try { denied = window.sessionStorage.getItem(NOTICE_KEY) === "1"; window.sessionStorage.removeItem(NOTICE_KEY); } catch (e) { /* ignore */ }
-  if (denied) {
-    var sayDenied = function () { if (window.KUND && window.KUND.toast) window.KUND.toast("Your role doesn't have access to that page."); };
+  var notice = null;
+  try { notice = window.sessionStorage.getItem(NOTICE_KEY); window.sessionStorage.removeItem(NOTICE_KEY); } catch (e) { /* ignore */ }
+  if (notice) {
+    var sayDenied = function () {
+      if (!window.KUND || !window.KUND.toast) return;
+      window.KUND.toast(notice === "off" ? "That section isn't available at the moment." : "Your role doesn't have access to that page.");
+    };
     if (window.KUND_COMPONENTS_READY) sayDenied(); else document.addEventListener("components:ready", sayDenied);
   }
 
@@ -130,7 +139,29 @@
   }
 
   /* ---------- Every other staff page: menu, sign out, badges ---------- */
+  // Sections turned off for now: drop them from the menu (so the menu search can't bring them
+  // back) and hide every link to their pages, e.g. dashboard quick actions. The links are
+  // hidden, not removed, because page scripts may still set them up. Anything else that
+  // belongs to a section is marked data-section="<page id>" and hidden the same way.
+  function hideSectionsOff() {
+    (DB.SECTIONS_OFF || []).forEach(function (id) {
+      document.querySelectorAll('.staff-nav a[data-nav-id="' + id + '"]').forEach(function (a) {
+        var li = a.closest("li");
+        if (li) li.remove();
+      });
+      document.querySelectorAll("a[href]").forEach(function (a) {
+        var file = a.getAttribute("href").split(/[?#]/)[0].split("/").pop();
+        if (file === id + ".html") a.hidden = true;
+      });
+      // Other parts of a page that belong to the section, e.g. dashboard figures (kept in the
+      // page, hidden, because page scripts fill them by position)
+      document.querySelectorAll('[data-section="' + id + '"]').forEach(function (el) { el.hidden = true; });
+    });
+    document.querySelectorAll(".staff-nav__group").forEach(function (g) { if (!g.querySelector("li")) g.hidden = true; });
+  }
+
   function onReady() {
+    hideSectionsOff();
     if (me) {
       // Menu: only the pages this role may open (same list as page access), no empty groups
       document.querySelectorAll(".staff-nav a[data-nav-id]").forEach(function (a) {

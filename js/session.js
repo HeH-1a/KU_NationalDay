@@ -35,23 +35,14 @@
 (function () {
   "use strict";
 
-  var KEY = "kund-guest";
-  var ID_KEY = "kund-guest-id";
+  var STORE = window.KUND_STORE;   // js/store.js: the only place browser storage is touched
   var SAMPLE_ID = "G-1042";
   var html = document.documentElement;
   var root = html.getAttribute("data-root") || "./";
   var access = html.getAttribute("data-page-access");
 
-  function read() {
-    try { return window.localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
-  }
-  function write(on) {
-    try {
-      if (on) window.localStorage.setItem(KEY, "1");
-      else window.localStorage.removeItem(KEY);
-      if (!on) window.localStorage.removeItem(ID_KEY);
-    } catch (e) { /* storage unavailable: stays signed out */ }
-  }
+  function read() { return STORE.guestSignedIn(); }
+  function write(on) { if (on) STORE.signInGuest(); else STORE.signOutGuest(); }
 
   // "g1042", "1042" or "G-1042" → "G-1042"; anything else (mobile, email) → null
   function normaliseId(value) {
@@ -62,10 +53,7 @@
   var signedIn = read();
 
   /* ---------- Phase 1 test database (delete in phase 2) ---------- */
-  var DB_KEY = "kund-db";
-  function readDB() {
-    try { var d = JSON.parse(window.localStorage.getItem(DB_KEY) || "null"); return d && d.guests ? d : null; } catch (e) { return null; }
-  }
+  function readDB() { var d = STORE.readDB(); return d && d.guests ? d : null; }
   function findGuest(db, text) {
     if (!db) return null;
     var t = String(text || "").trim(), id = normaliseId(t), low = t.toLowerCase(), digits = t.replace(/\D/g, "");
@@ -119,8 +107,7 @@
     return;
   }
 
-  var guestId = null;
-  try { guestId = window.localStorage.getItem(ID_KEY); } catch (e) { /* ignore */ }
+  var guestId = STORE.guestId();
   window.KUND_SESSION = { signedIn: signedIn, guestId: signedIn ? (guestId || SAMPLE_ID) : null };
   if (signedIn) html.classList.add("is-guest-signed-in"); // hides [data-visitor-only] links
 
@@ -179,8 +166,7 @@
     var guest = findGuest(db, identifier);
     var error = form.parentNode.querySelector("[data-login-error]");
     function signIn() {
-      write(true);
-      try { window.localStorage.setItem(ID_KEY, guest ? guest.id : (id || SAMPLE_ID)); } catch (e) { /* ignore */ }
+      STORE.signInGuest(guest ? guest.id : (id || SAMPLE_ID));
       window.location.href = guest && guest.mustChangePassword ? root + "pages/guest/profile.html"
         : nextPage() ? root + "pages/guest/" + nextPage() : form.getAttribute("action");
     }
@@ -230,7 +216,7 @@
             guest.mustChangePassword = false;
             db.activity = db.activity || [];
             db.activity.unshift({ at: nowIso(), actor: guest.name, action: "guest.password_changed", target: guest.id, detail: "Changed by the guest" });
-            try { window.localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* ignore */ }
+            STORE.writeDB(db);
             form.reset();
             if (box) box.hidden = true;
             say("Your password has been changed.");

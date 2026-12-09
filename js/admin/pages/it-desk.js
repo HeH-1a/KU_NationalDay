@@ -19,9 +19,10 @@
   var selected = "";
   var shown = null; // { played, won } as last shown for the selected guest
 
-  // Not signed in = Event Administrator in phase 1 (same rule as the test database)
-  // The Event desks section (administrators and IT Desk) has full control of this page
-  function isAdmin() { return DB.canOpen("it-desk"); }
+  // Can the signed-in account use everything on this page? True for both roles (the Event desks
+  // section belongs to administrators and IT Desk); false for an account deactivated mid-session.
+  // Not signed in = Event Administrator in phase 1.
+  function canManage() { return DB.canOpen("it-desk"); }
   function readOnly() { return !!(DB.readOnly && DB.readOnly()); }
   function show(played, won) { return window.KUND_ITDESK ? window.KUND_ITDESK.show(played, won) : K.eligible({ played: played, won: won }); }
   // The browser shows field messages itself, so translate them here (js/i18n/i18n.js)
@@ -32,7 +33,7 @@
     if (!x) return "Find a guest to enter their results.";
     if (readOnly()) return "You're viewing a past event. Its records can't be changed.";
     if (!x.active) return "This guest is inactive — results can't be recorded.";
-    if (x.award && !isAdmin()) return "This guest already collected their award. Only an administrator can change these results.";
+    if (x.award && !canManage()) return "This guest already collected their award. Your account can't change these results.";
     if (!x.checkIn) return "Check this guest in at Reception first. Results are recorded for checked-in guests only.";
     return "";
   }

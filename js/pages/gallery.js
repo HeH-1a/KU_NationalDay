@@ -21,7 +21,8 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function phClass(p) { return "ph" + (p.ph > 1 ? " ph--" + p.ph : ""); }
-  function countHtml(n) { return '<span class="tabular">' + n + '</span> <span>' + (n === 1 ? "photo" : "photos") + "</span>"; }
+  // One text node, so the Arabic dictionary can apply number agreement ("صورتان", "27 صورة")
+  function countHtml(n) { return '<span class="tabular">' + n + " " + (n === 1 ? "photo" : "photos") + "</span>"; }
 
   /* ---------- Gallery: the Guest photos card ---------- */
   var card = document.querySelector("[data-guest-album]");

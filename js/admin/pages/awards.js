@@ -7,9 +7,10 @@
   var search = document.querySelector('.card__body input[type="search"]');
   var pending = null; // Guest ID in the open dialog
 
-  // Undoing a collection is for administrators only (not signed in = Event Administrator in phase 1)
-  // The Event desks section (administrators and IT Desk) has full control of this page
-  function isAdmin() { return DB.canOpen("awards"); }
+  // Can the signed-in account use everything on this page? True for both roles (the Event desks
+  // section belongs to administrators and IT Desk); false for an account deactivated mid-session.
+  // Not signed in = Event Administrator in phase 1.
+  function canManage() { return DB.canOpen("awards"); }
 
   function row(x, right) {
     return '<li class="list-row"><span class="code-tag">' + x.id + '</span><div class="list-row__main"><strong>' + K.esc(x.name) + "</strong><small>" +
@@ -39,7 +40,7 @@
 
     document.querySelector("#panel-collected ul").innerHTML = collected.filter(match).map(function (x) {
       return row(x, { sub: "<span>Collected</span> <span>" + K.esc(K.time(x.award.at)) + "</span> · <span>by</span> <span>" + K.esc(x.award.by) + "</span>",
-        action: isAdmin() ? '<button class="btn btn--danger btn--sm" type="button" data-undo="' + x.id + '">Undo</button>' : "" });
+        action: canManage() ? '<button class="btn btn--danger btn--sm" type="button" data-undo="' + x.id + '">Undo</button>' : "" });
     }).join("") || empty(q ? "No guests match." : "No awards collected yet.");
 
     document.querySelector("#panel-eligible ul").innerHTML = eligible.filter(match).map(function (x) {
@@ -56,7 +57,7 @@
         x.name + " · " + x.id + " · " + K.winRate(x) + ". If another desk already marked this guest, you'll be told and nothing changes.";
       K.open("collect-dialog");
     }
-    if (u && isAdmin()) {
+    if (u && canManage()) {
       pending = u.getAttribute("data-undo");
       var y = DB.get("guests", pending);
       document.querySelector("#undo-dialog .dialog__header p").textContent =
@@ -81,7 +82,7 @@
   document.querySelector("[data-undo-confirm]").addEventListener("click", function () {
     var x = DB.get("guests", pending);
     K.close("undo-dialog");
-    if (!x || !x.award || !isAdmin()) return;
+    if (!x || !x.award || !canManage()) return;
     DB.update("guests", x.id, { award: null });
     DB.log("award.undone", x.id, x.name);
     render();

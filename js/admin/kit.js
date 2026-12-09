@@ -7,8 +7,8 @@
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var CATEGORY = { student: "Student", visitor: "Visitor", graduate: "Graduate", staff: "University staff" };
-  var ROLE = { admin: "Administrator", reception: "Reception", itdesk: "IT Desk" };
-  var ROLE_BADGE = { admin: "badge--sea", reception: "badge--info", itdesk: "badge--ok" };
+  var ROLE = { admin: "Administrator", itdesk: "IT Desk" };
+  var ROLE_BADGE = { admin: "badge--sea", itdesk: "badge--ok" };
   var root = document.documentElement.getAttribute("data-root") || "./";
 
   var kit = {

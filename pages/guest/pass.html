@@ -16,11 +16,11 @@
   <link rel="stylesheet" href="../../css/theme-national-day.css">
   <script src="../../js/i18n/ar.js"></script>
   <script src="../../js/i18n/i18n.js"></script>
+  <script src="../../js/store.js"></script>
   <script src="../../js/session.js"></script>
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <script src="../../js/game-rules.js" defer></script>
   <script src="../../js/notices.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="pass">
@@ -58,22 +58,11 @@
           </div>
         </article>
 
-        <!-- Games & rewards summary -->
-        <aside class="card card--level-1" aria-labelledby="rewards-title">
-          <div class="card__header"><h2 class="card__title" id="rewards-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#gift"/></svg>My games &amp; rewards</h2></div>
-          <div class="card__body stack">
-            <div class="grid-2" style="gap:var(--space-3)">
-              <div><p class="small muted">Played</p><p class="stat__value">6</p></div>
-              <div><p class="small muted">Won</p><p class="stat__value">4</p></div>
-            </div>
-            <div class="stack-sm">
-              <div class="cluster cluster--between small"><span>Wins needed for an award</span><strong class="tabular">4 / <span data-game-wins>4</span></strong></div>
-              <div class="progress"><div class="progress__bar progress__bar--ok" style="width:100%"></div></div>
-            </div>
-            <ul class="list-plain stack-sm">
-              <li class="cluster cluster--between"><span style="display:inline-flex;align-items:center;gap:.4rem"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#award"/></svg>Awards</span><span class="badge badge--success"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Collected · 16 Dec, 19:02</span></li>
-              <li class="cluster cluster--between"><span>Grand prize draw</span><span class="badge badge--info">Entered</span></li>
-            </ul>
+        <!-- Grand prize draw (game results and award collection are handled at the venue, not in the guest portal) -->
+        <aside class="card card--level-1" aria-labelledby="draw-title">
+          <div class="card__header"><h2 class="card__title" id="draw-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h2><span class="badge badge--info">Entered</span></div>
+          <div class="card__body">
+            <p class="muted">Every adult guest who checks in on the day is entered automatically. Winners are drawn at random on stage, and a drawn ID is never drawn again.</p>
           </div>
           <div class="card__footer"><a class="btn btn--outline btn--sm" href="rewards.html">Rank &amp; awards</a></div>
         </aside>

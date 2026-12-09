@@ -41,9 +41,9 @@
 }
 
 /* ==========================================================================
-   BREAKPOINT: 1100px — Grid adjustments
+   BREAKPOINT: 1199px — Grid adjustments
    ========================================================================== */
-@media (max-width: 1100px) {
+@media (max-width: 1199px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); }
 }
@@ -94,7 +94,7 @@
   .card__header { padding: var(--space-3) var(--space-4); }
   .stat { padding: var(--space-3) var(--space-4); }
   .stat__icon { width: 36px; height: 36px; }
-  .stat__value { font-size: 1.4rem; }
+  .stat__value { font-size: var(--fs-xl); }
   .pass { grid-template-columns: minmax(0, 1fr); padding: var(--space-5); }
   .timeline__card { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
   .page-header__actions { width: 100%; }
@@ -112,10 +112,12 @@
   /* Guests get a fixed bottom tab bar on phones */
   .guest-tabbar { display: block; }
   .layout-guest { padding-bottom: var(--tabbar-height-safe); }
+  /* Toasts sit above the tab bar instead of covering it */
+  .layout-guest .toast-region { bottom: calc(var(--tabbar-height-safe) + var(--space-3)); }
 }
 
 /* Large phones / small tablets: album cards stay two per row (one per row made each cover ~460px tall) */
-@media (min-width: 541px) and (max-width: 900px) {
+@media (min-width: 481px) and (max-width: 900px) {
   .grid-4:has(> .album-card), .grid-3:has(> .album-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -123,7 +125,7 @@
    BREAKPOINT: 480px — Small phone adjustments
    ========================================================================== */
 @media (max-width: 480px) {
-  .btn--lg { min-height: 52px; padding: 0 1.25rem; font-size: 0.9375rem; }
+  .btn--lg { min-height: 52px; padding: 0 1.25rem; font-size: var(--fs-md); }
   .card__header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .card__footer { justify-content: stretch; }
   .card__footer .btn { flex: 1; }
@@ -141,6 +143,9 @@
    ========================================================================== */
 @media (pointer: coarse) {
   .btn--sm, .chip { min-height: 44px; }
+  /* Footer links, the header logo link and the skip link: 44px tall on touch screens too */
+  .site-footer ul a, .site-footer__bottom a, .site-header .brand, .skip-link { min-height: 44px; }
+  .skip-link { display: inline-flex; align-items: center; }
 }
 /* Footer links: at least 24px tall on every device (WCAG 2.5.8) */
 .site-footer ul a, .site-footer__bottom a { display: inline-flex; align-items: center; min-height: 24px; }

@@ -4,7 +4,7 @@
  *  - [data-game-wins]  → the wins needed for an award (default 4)
  *  - [data-game-examples] (a <ul>) → a few "Won X out of Y" examples built from the limits
  * The numbers sit in their own elements, so the words around them translate (js/i18n/ar.js).
- * Phase 1: read from the browser test database (localStorage "kund-db", Event settings).
+ * Phase 1: read from the browser test database (js/store.js, Event settings).
  * Phase 2: the server writes the numbers into the page.
  */
 (function () {
@@ -15,7 +15,7 @@
   function rules() {
     if (window.KUND_DB && window.KUND_DB.gameRules) return window.KUND_DB.gameRules(window.KUND_DB.ACTIVE_YEAR);
     try {
-      var d = JSON.parse(window.localStorage.getItem("kund-db") || "null");
+      var d = window.KUND_STORE.readDB();
       if (!d) return DEFAULTS;
       var active = (d.events || []).filter(function (e) { return e.status === "active"; })[0];
       var row = (d.settings || []).filter(function (s) { return active && s.id === "games:" + active.year; })[0];

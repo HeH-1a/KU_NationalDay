@@ -75,13 +75,14 @@
       K.esc(K.initials(x.name)) + "</span><span><strong>" + K.esc(x.name) + '</strong><small class="code-tag">' + x.id + "</small></span></div>" + status +
       '</div><div class="meta"><span>' + K.esc(K.category(x.category)) + "</span><span>" + K.RANK_LABEL[rank] + (rank !== "none" ? " rank" : "") +
       "</span><span>" + (x.parent ? '<span>Family member of</span> <span class="code-tag">' + x.parent + "</span>" : SOURCE[x.source] || "") + "</span></div>" + button +
-      (isAdmin() ? '<button class="btn btn--outline btn--block" type="button" data-reset-guest-pass><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</button>' : "") +
+      (canManage() ? '<button class="btn btn--outline btn--block" type="button" data-reset-guest-pass><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#key"/></svg>Reset password</button>' : "") +
       "</div>";
   }
 
-  // Only administrators may reset a guest's password (not signed in = Event Administrator in phase 1)
-  // The Event desks section (administrators and IT Desk) has full control of this page
-  function isAdmin() { return DB.canOpen("reception"); }
+  // Can the signed-in account use everything on this page? True for both roles (the Event desks
+  // section belongs to administrators and IT Desk); false for an account deactivated mid-session.
+  // Not signed in = Event Administrator in phase 1.
+  function canManage() { return DB.canOpen("reception"); }
 
   findForm.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -115,7 +116,7 @@
   var resetFor = null; // the one guest this reset applies to
 
   card.addEventListener("click", function (event) {
-    if (!event.target.closest("[data-reset-guest-pass]") || !current || !isAdmin()) return;
+    if (!event.target.closest("[data-reset-guest-pass]") || !current || !canManage()) return;
     var x = DB.get("guests", current);
     if (!x) return;
     resetFor = x.id;
@@ -133,7 +134,7 @@
 
   resetAsk.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (!isAdmin() || !resetFor) return;
+    if (!canManage() || !resetFor) return;
     var x = DB.get("guests", resetFor);
     if (!x) return;
     var set = resetAsk.querySelector("input[name=reset-mode]:checked").value === "set";
@@ -143,12 +144,7 @@
       DB.update("guests", x.id, { passwordHash: hash, mustChangePassword: true }, true);
       DB.log("guest.password_reset", x.id, set ? "New password set by an administrator" : "Temporary password issued");
       // Signed out on all devices: in phase 1 that is this browser's guest session
-      try {
-        if (window.localStorage.getItem("kund-guest-id") === x.id) {
-          window.localStorage.removeItem("kund-guest");
-          window.localStorage.removeItem("kund-guest-id");
-        }
-      } catch (e) { /* ignore */ }
+      window.KUND_STORE.signOutGuest(x.id);
       resetDialog.querySelector("[data-guest-reset-done-id]").textContent = x.id;
       resetDialog.querySelector("[data-guest-reset-pass]").textContent = pass;
       resetAsk.hidden = true;

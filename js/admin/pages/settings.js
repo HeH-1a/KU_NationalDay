@@ -129,7 +129,7 @@
   // Reset all test data back to the sample data
   document.querySelector("[data-reset-confirm]").addEventListener("click", function () {
     DB.reset();
-    ["kund-notices", "kund-draw", "kund-draw-decisions"].forEach(function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+    ["kund-notices", "kund-draw", "kund-draw-decisions"].forEach(window.KUND_STORE.remove);
     K.close("reset-dialog");
     fill();
     renderYears();

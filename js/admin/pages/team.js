@@ -39,7 +39,7 @@
       dialog.querySelector("#staff-title").textContent = s ? "Edit staff member" : "Add staff member";
       form.querySelector("#s-name").value = s ? s.name : "";
       form.querySelector("#s-user").value = s ? s.username : "";
-      form.querySelector("#s-role").value = s ? s.role : "reception";
+      form.querySelector("#s-role").value = s ? s.role : "itdesk";
       form.querySelector("input[type=checkbox]").checked = s ? s.active : true;
       var pass = form.querySelector("#s-pass");
       pass.closest(".field").hidden = !!s;

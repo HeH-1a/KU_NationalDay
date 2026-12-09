@@ -24,12 +24,8 @@
   // Each notice type has its own pop-up design (components/winner-celebration.html)
   var DIALOGS = { award: "award-dialog", grand: "grand-dialog" };
 
-  function load() {
-    try { return JSON.parse(window.localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
-  }
-  function save(list) {
-    try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* storage unavailable */ }
-  }
+  function load() { var list = window.KUND_STORE.getJSON(KEY, []); return Array.isArray(list) ? list : []; }
+  function save(list) { window.KUND_STORE.setJSON(KEY, list); }
 
   // The event year a notice belongs to (older notices without one count as no year)
   function yearOf(y) {
@@ -69,10 +65,8 @@
   // Phase 1: read from the test database; phase 2: from the server session.
   function family() {
     var out = {};
-    try {
-      var d = JSON.parse(window.localStorage.getItem("kund-db") || "null");
-      ((d && d.guests) || []).forEach(function (g) { if (g.parent === session.guestId) out[g.id] = g.name; });
-    } catch (e) { /* no test database */ }
+    var d = window.KUND_STORE.readDB();
+    ((d && d.guests) || []).forEach(function (g) { if (g.parent === session.guestId) out[g.id] = g.name; });
     return out;
   }
 

@@ -131,7 +131,7 @@
   function renderMine() {
     var rows = DB.allYears("guestPhotos").filter(function (p) { return p.guest === session.guestId; })
       .sort(function (a, b) { return (b.touched || 0) - (a.touched || 0) || (a.at < b.at ? 1 : -1); });
-    document.querySelector("[data-my-count]").textContent = rows.length;
+    document.querySelector("[data-my-count]").textContent = rows.length + (rows.length === 1 ? " photo" : " photos");   // one text node: Arabic number agreement
     mine.innerHTML = rows.length ? rows.map(function (p) {
       var badge = p.status === "approved" ? '<span class="badge badge--ok badge--dot">Approved</span>'
         : p.status === "rejected" ? '<span class="badge badge--danger badge--dot">Not approved</span>'

@@ -139,12 +139,7 @@
       DB.update("guests", x.id, { passwordHash: hash, mustChangePassword: true }, true);
       DB.log("guest.password_reset", x.id, "Temporary password issued");
       // Signed out on all devices: in phase 1 that is this browser's guest session
-      try {
-        if (window.localStorage.getItem("kund-guest-id") === x.id) {
-          window.localStorage.removeItem("kund-guest");
-          window.localStorage.removeItem("kund-guest-id");
-        }
-      } catch (e) { /* ignore */ }
+      window.KUND_STORE.signOutGuest(x.id);
       var d = document.getElementById("reset-dialog");
       d.querySelector("[data-reset-ask]").hidden = true;
       d.querySelector("[data-reset-done]").hidden = false;

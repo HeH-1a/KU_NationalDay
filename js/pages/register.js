@@ -22,7 +22,7 @@
   // University email domains from Event settings (phase 1: the browser test database)
   function domains() {
     try {
-      var d = JSON.parse(window.localStorage.getItem("kund-db") || "null");
+      var d = window.KUND_STORE.readDB();
       var row = d && (d.settings || []).filter(function (s) { return s.id === "event"; })[0];
       var list = String(row && row.value && row.value.domains || "ku.edu.bh").split(",")
         .map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);

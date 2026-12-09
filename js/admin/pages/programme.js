@@ -26,7 +26,7 @@
     var html = "", lastDate = null;
     list.forEach(function (a) {
       if (dates.length > 1 && a.date !== lastDate) {
-        html += '<tr><th colspan="6" scope="colgroup" style="background:var(--c-pearl)">' + dayLabel(a.date) + "</th></tr>";
+        html += '<tr><th colspan="6" scope="colgroup" style="background:var(--color-background)">' + dayLabel(a.date) + "</th></tr>";
         lastDate = a.date;
       }
       var ar = a.titleAr ? '<small class="muted" lang="ar" dir="rtl">' + K.esc(a.titleAr) + "</small>" : '<small class="muted">No Arabic title</small>';

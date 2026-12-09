@@ -119,9 +119,9 @@
       ],
       staff: [
         { id: "S-1", name: "Event Administrator", username: "admin", role: "admin", active: true },
-        { id: "S-2", name: "Reem Coordinator", username: "reception1", role: "reception", active: true },
+        { id: "S-2", name: "Reem Coordinator", username: "reception1", role: "itdesk", active: true },
         { id: "S-3", name: "IT Desk 1", username: "itdesk1", role: "itdesk", active: true },
-        { id: "S-4", name: "Volunteer Team", username: "volunteer", role: "reception", active: false }
+        { id: "S-4", name: "Volunteer Team", username: "volunteer", role: "itdesk", active: false }
       ],
       // Prize announcements (Winners page); grand prize winners are added when a draw is confirmed
       winners: [
@@ -271,6 +271,10 @@
     Object.keys(seedData).forEach(function (t) {        // tables added in later batches
       if (!(t in data)) { data[t] = seedData[t]; changed = true; }
     });
+    // The Reception staff role was retired (December 2026): its accounts become IT Desk accounts
+    (data.staff || []).forEach(function (s) {
+      if (s.role === "reception") { s.role = "itdesk"; changed = true; staffChanged = true; }
+    });
     if (changed) save();
   }
   function save() {
@@ -304,8 +308,9 @@
   function readOnly() { return viewYear() !== activeYear(); }
   function guard() { if (readOnly()) throw new Error(READ_ONLY); }
   /* ---------- Staff permissions: ONE list for the whole staff portal ----------
-   * Roles by menu section: admin (everything), itdesk (the "Event desks" section: Reception
-   * desk, IT Desk results, Awards), reception (the "People" section: Registrations, Guests).
+   * Two roles: admin (everything) and itdesk (every section except "Event content" —
+   * Programme, Announcements — and "System" — Staff accounts, Activity log, Event settings).
+   * The former Reception role was retired; its accounts are converted to IT Desk on load.
    * The menu, page access (js/admin/staff-session.js) and every save in this test database
    * check this list. Phase 2: the server checks the same list on every request.
    *
@@ -313,11 +318,29 @@
    * check, so a role change or deactivation made in another tab counts at once.
    * Phase 1 only: not signed in on a staff page = Event Administrator (so everything can be
    * tested); guest pages (no staff session) may only save their own photos and consent. */
-  var PAGE_ROLES = {                                                    // others: admin only
-    reception: "admin itdesk", "it-desk": "admin itdesk", awards: "admin itdesk",   // Event desks
-    registrations: "admin reception", guests: "admin reception"                     // People
-  };
-  var HOME = { admin: "dashboard.html", reception: "registrations.html", itdesk: "reception.html" };
+  var PAGE_ROLES = {};                                                  // pages not listed: admin only
+  [
+    "dashboard",                                                        // Overview
+    "reception", "it-desk", "awards",                                   // Event desks
+    "draw", "winners", "ranks",                                         // Ceremony & ranks
+    "registrations", "guests",                                          // People
+    "gallery-photos", "gallery-albums", "gallery-categories", "photo-approval"  // Gallery library
+  ].forEach(function (id) { PAGE_ROLES[id] = "admin itdesk"; });
+  // Tables IT Desk may save (the sections above). Event content and System tables stay admin only.
+  var ITDESK_TABLES = ["registrations", "guests", "draws", "winners", "photos", "albums", "categories", "guestPhotos"];
+  // Settings IT Desk may save: rank thresholds (Ranks page). Event settings stay admin only.
+  var ITDESK_SETTINGS = ["ranks"];
+  var HOME = { admin: "dashboard.html", itdesk: "dashboard.html" };
+  /* ---------- Staff sections turned off for now ----------
+   * Temporarily deactivated, NOT deleted: their pages, scripts, data and the permissions
+   * above stay as they are. For every role (and when not signed in), a section listed here
+   * is left out of the menu, links to its page are hidden, and opening the page by its
+   * address goes to the role's home page (js/admin/staff-session.js).
+   * To bring a section back, remove its page id from this list. */
+  var SECTIONS_OFF = [
+    "it-desk",   // IT Desk results (pages/staff/it-desk.html) — off since December 2026
+    "awards"     // Awards (pages/staff/awards.html) — off since December 2026
+  ];
   var DENIED = "Your role can't make this change.";
   var staffChanged = false;                     // the next save carries this page's own staff change
 
@@ -336,7 +359,7 @@
     if (!me) return null;
     return (savedStaff() || data.staff || []).filter(function (r) { return r.id === me.id; })[0] || { id: me.id, active: false };
   }
-  // "admin" | "reception" | "itdesk" | "guest" (guest pages) | null (signed-in account no longer active)
+  // "admin" | "itdesk" | "guest" (guest pages) | null (signed-in account no longer active)
   function role() {
     if (!STAFF_PAGE) return "guest";
     var s = window.KUND_STAFF;
@@ -349,25 +372,13 @@
     r = r === undefined ? role() : r;
     return r === "admin" || (PAGE_ROLES[pageId] || "").split(" ").indexOf(r) !== -1;
   }
-  function only(changes, keys) {
-    var k = Object.keys(changes || {});
-    return k.length > 0 && k.every(function (x) { return keys.indexOf(x) !== -1; });
-  }
   // May the signed-in role make this save? (op: insert | update | remove; row = the saved row)
   function canWrite(table, op, row, changes) {
     var r = role();
     if (r === "admin") return true;
     if (r === "guest") return table === "consents" || (table === "guestPhotos" && (op === "insert" || op === "remove"));
-    // People section (Registrations, Guests): full control of registrations and guests
-    if (r === "reception") return table === "registrations" || table === "guests";
-    // Event desks section (Reception desk, IT Desk results, Awards): what those desks save
-    if (r === "itdesk") {
-      if (table !== "guests") return false;
-      if (op === "insert") return !!changes && changes.source === "reception";          // walk-in and their family
-      if (op !== "update" || !row) return false;
-      // check in, passwords given at the desk, award collected or undone
-      return only(changes, ["checkIn", "attendance", "passwordHash", "mustChangePassword", "award"]);
-    }
+    // IT Desk: every section except Event content and System — full control of those sections' tables
+    if (r === "itdesk") return ITDESK_TABLES.indexOf(table) !== -1;
     return false;                                                                         // inactive or unknown role
   }
   function requireWrite(table, op, row, changes) {
@@ -679,14 +690,17 @@
     canOpen: canOpen,
     canWrite: canWrite,
     homeFor: function (r) { return HOME[r] || "login.html"; },
+    /** Staff sections turned off for now (see SECTIONS_OFF) */
+    SECTIONS_OFF: SECTIONS_OFF.slice(),
+    sectionOff: function (pageId) { return SECTIONS_OFF.indexOf(pageId) !== -1; },
     /** Settings are rows in the "settings" table: { id, value }. */
     setting: function (id, fallback) {
       var row = (data.settings || []).filter(function (r) { return r.id === id; })[0];
-      return row ? clone(row.value) : fallback;
+      return row && row.value != null ? clone(row.value) : fallback;   // an empty saved value never replaces the defaults
     },
     setSetting: function (id, value) {
       if (v2()) guard();                     // read-only while viewing a past year, like every other change
-      if (!isAdmin()) throw new Error(DENIED);
+      if (!isAdmin() && !(role() === "itdesk" && ITDESK_SETTINGS.indexOf(id) !== -1)) throw new Error(DENIED);
       data.settings = data.settings || [];
       var row = data.settings.filter(function (r) { return r.id === id; })[0];
       if (row) row.value = clone(value); else data.settings.push({ id: id, value: clone(value) });
