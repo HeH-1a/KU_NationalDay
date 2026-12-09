@@ -45,9 +45,9 @@
           <span class="rank-emblem rank-emblem--lg" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#crown"/></svg></span>
           <div class="stack-sm">
             <p class="eyebrow">Current rank</p>
-            <h2 id="rank-title">Silver</h2>
-            <p class="muted">1 National Day attended · 1 more to reach <strong>Gold</strong></p>
-            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Progress to Gold"><div class="progress__bar" style="width:50%"></div></div>
+            <h2 id="rank-title"></h2>
+            <p class="muted" data-rank-progress></p>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress to the next rank"><div class="progress__bar" style="width:50%"></div></div>
             <ul class="legend" aria-label="Rank thresholds">
               <li><span class="rank-emblem rank-emblem--sm" aria-hidden="true"></span>Silver · 1</li>
               <li><span class="rank-emblem rank-emblem--sm rank-emblem--gold" aria-hidden="true"></span>Gold · 2</li>
@@ -62,14 +62,12 @@
         <!-- Attendance history -->
         <section class="card card--level-1" aria-labelledby="history-title">
           <div class="card__header"><h2 class="card__title" id="history-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#calendar"/></svg>Attendance history</h2></div>
-          <ul class="list-plain">
-            <li class="list-row"><div class="list-row__main"><strong>National Day 2026</strong><small>Checked in at reception · 16 Dec, 16:12</small></div><span class="badge badge--success">Check-in</span></li>
-          </ul>
+          <ul class="list-plain"></ul>
         </section>
 
         <!-- Grand prize draw (game results and award collection are handled at the venue, not in the guest portal) -->
         <section class="card card--level-1" aria-labelledby="draw-title">
-          <div class="card__header"><h2 class="card__title" id="draw-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h2><span class="badge badge--info">Entered</span></div>
+          <div class="card__header"><h2 class="card__title" id="draw-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h2><span class="badge badge--info" data-draw-status hidden></span></div>
           <div class="card__body">
             <p class="muted">Every adult guest who checks in on the day is entered automatically. Winners are drawn at random on stage, and a drawn ID is never drawn again.</p>
           </div>

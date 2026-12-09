@@ -88,14 +88,6 @@
           <div class="form-actions"><button class="btn btn--primary btn--lg" type="submit"><span class="btn__text">Save settings</span><span class="btn__loading" aria-hidden="true"></span></button></div>
         </form>
 
-        <!-- TEST ONLY (phase 1): put the browser test database back to the sample data. Remove in phase 2. -->
-        <section class="card card--level-1" aria-labelledby="testdata-title" style="border:2px dashed var(--color-warning)">
-          <div class="card__header"><h2 class="card__title" id="testdata-title">Test data</h2><span class="badge badge--warning">Test only</span></div>
-          <div class="card__body cluster cluster--between">
-            <p class="muted" style="max-width:60ch">Everything you change while testing is saved in this browser. Reset puts all guests, registrations, results, draws, winners, programme, announcements and gallery items back to the original sample data.</p>
-            <button class="btn btn--destructive" type="button" data-dialog-open="reset-dialog"><span class="btn__text">Reset test data</span><span class="btn__loading" aria-hidden="true"></span></button>
-          </div>
-        </section>
       </main>
     </div>
   </div>
@@ -109,10 +101,6 @@
       <div class="alert alert--warning" data-activate-pending hidden><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">The current year still has items waiting for review</p><p><span>Pending registrations</span> <strong class="tabular" data-pending-regs></strong></p><p>After the switch they stay saved but become read-only. Review them first if they need a decision.</p></div></div>
     </div>
     <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="button" data-activate-confirm><span class="btn__text">Activate</span><span class="btn__loading" aria-hidden="true"></span></button></div>
-  </dialog>
-  <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title">
-    <div class="dialog__header"><div><h2 id="reset-title">Reset all test data?</h2><p>All changes made while testing are lost and the sample data comes back. This only affects this browser.</p></div></div>
-    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-reset-confirm><span class="btn__text">Reset test data</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 </body>
 </html>

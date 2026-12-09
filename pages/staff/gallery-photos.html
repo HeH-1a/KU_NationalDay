@@ -63,11 +63,9 @@
           <form class="card__body toolbar" role="search" method="get">
             <div class="input-group toolbar__grow"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#search"/></svg>
               <input class="input" type="search" name="q" placeholder="Search title or caption" aria-label="Search photos"></div>
-            <select class="select" name="album" aria-label="Album">
-              <option value="">All albums</option><option value="2026">National Day 2026</option><option value="2025">National Day 2025</option><option value="lumiere">Lumière — light show</option><option value="none">Unassigned (no album)</option>
+            <select class="select" name="album" aria-label="Album"><option value="">All albums</option>
             </select>
-            <select class="select" name="category" aria-label="Category">
-              <option value="">All categories</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option><option value="none">No category</option>
+            <select class="select" name="category" aria-label="Category"><option value="">All categories</option>
             </select>
             <button class="btn btn--outline" type="submit"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#filter"/></svg>Filter</span><span class="btn__loading" aria-hidden="true"></span></button>
           </form>
@@ -88,32 +86,7 @@
                 <th scope="col" class="select-col"><input type="checkbox" aria-label="Select all photos"></th>
                 <th scope="col">Photo</th><th scope="col">Album</th><th scope="col">Category</th><th scope="col">Uploaded</th><th scope="col" class="actions"><span class="visually-hidden">Actions</span></th>
               </tr></thead>
-              <tbody>
-                <tr>
-                  <td><input type="checkbox" checked aria-label="Select Flag raising at the opening"></td>
-                  <td><div class="cell-main"><span class="ph" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Flag raising at the opening</strong><small>2400 × 1600 · JPG</small></span></div></td>
-                  <td>National Day 2025</td><td><span class="badge">Ceremony</span></td><td class="small">12 Dec 2025</td>
-                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
-                </tr>
-                <tr>
-                  <td><input type="checkbox" checked aria-label="Select Lanterns over the courtyard"></td>
-                  <td><div class="cell-main"><span class="ph ph--4" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Lanterns over the courtyard</strong><small>2560 × 1707 · JPG</small></span></div></td>
-                  <td><span class="badge badge--outline"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#unlink"/></svg>Unassigned</span></td><td><span class="badge">Performances</span></td><td class="small">16 Dec 2025</td>
-                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
-                </tr>
-                <tr>
-                  <td><input type="checkbox" aria-label="Select Night market stalls"></td>
-                  <td><div class="cell-main"><span class="ph ph--2" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Night market stalls</strong><small>2400 × 1600 · JPG</small></span></div></td>
-                  <td>National Day 2025</td><td><span class="badge badge--warning"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>Category deleted</span></td><td class="small">16 Dec 2025</td>
-                  <td class="actions"><a class="btn btn--outline btn--sm" href="gallery-photo-editor.html?mode=orphan">Assign category</a></td>
-                </tr>
-                <tr>
-                  <td><input type="checkbox" aria-label="Select Ring toss station"></td>
-                  <td><div class="cell-main"><span class="ph ph--5" style="width:64px;aspect-ratio:4/3;border-radius:8px;flex:none" aria-hidden="true"></span><span><strong>Ring toss station</strong><small>1920 × 1280 · WebP</small></span></div></td>
-                  <td>National Day 2025</td><td><span class="badge">Games</span></td><td class="small">16 Dec 2025</td>
-                  <td class="actions"><a class="btn btn--ghost btn--sm" href="gallery-photo-editor.html?mode=edit">Edit</a><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="delete-photo-dialog">Delete</button></td>
-                </tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
           <nav class="pagination" aria-label="Pagination"><span>Showing 1–24 of 50</span><ul class="pagination__pages"><li><a href="#" aria-current="page">1</a></li><li><a href="#">2</a></li><li><a href="#">3</a></li></ul></nav>
@@ -130,9 +103,9 @@
       <div class="dialog__body">
         <div class="form-grid">
           <div class="field"><label class="field__label" for="bu-album">Album<span class="opt">(optional)</span></label>
-            <select class="select" id="bu-album"><option value="">No album (unassigned)</option><option selected>National Day 2026</option><option>National Day 2025</option><option>Lumière — light show</option></select></div>
+            <select class="select" id="bu-album"><option value="">No album (unassigned)</option></select></div>
           <div class="field"><label class="field__label" for="bu-category">Category<span class="req" aria-hidden="true">*</span></label>
-            <select class="select" id="bu-category" required><option value="">Choose a category…</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option></select></div>
+            <select class="select" id="bu-category" required><option value="">Choose a category…</option></select></div>
         </div>
         <label class="dropzone" for="bu-files">
           <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#upload"/></svg>
@@ -150,7 +123,7 @@
     <form>
       <div class="dialog__header"><div><h2 id="assign-title">Assign 2 photos to an album</h2><p>A photo belongs to one album at a time; this replaces its current album.</p></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="assign-album">Album</label>
-        <select class="select" id="assign-album" required><option value="">Choose an album…</option><option>National Day 2026</option><option>National Day 2025</option><option>Lumière — light show</option></select></div></div>
+        <select class="select" id="assign-album" required><option value="">Choose an album…</option></select></div></div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Assign</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>
@@ -171,7 +144,7 @@
     <form>
       <div class="dialog__header"><div><h2 id="setcat-title">Set the category of 2 photos</h2></div></div>
       <div class="dialog__body"><div class="field"><label class="field__label" for="setcat">Category</label>
-        <select class="select" id="setcat" required><option value="">Choose a category…</option><option>Ceremony</option><option>Heritage</option><option>Performances</option><option>Games</option></select></div></div>
+        <select class="select" id="setcat" required><option value="">Choose a category…</option></select></div></div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Set category</span><span class="btn__loading" aria-hidden="true"></span></button></div>
     </form>
   </dialog>

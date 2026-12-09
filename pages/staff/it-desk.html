@@ -54,10 +54,7 @@
                 <button class="btn btn--primary btn--lg" type="submit"><span class="btn__text">Search</span><span class="btn__loading" aria-hidden="true"></span></button>
               </form>
               <p class="field__hint">An exact Guest ID opens the guest directly; otherwise up to 8 matches are listed.</p>
-              <ul class="list-plain card card--level-1" data-matches>
-                <li class="list-row"><span class="code-tag">G-1042</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>8 played · 6 won</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
-                <li class="list-row"><span class="code-tag">G-1104</span><div class="list-row__main"><strong>Maryam Saleh</strong><small>No results yet</small></div><button class="btn btn--outline btn--sm" type="button">Select</button></li>
-              </ul>
+              <ul class="list-plain card card--level-1" data-matches></ul>
             </div>
           </section>
 
@@ -65,9 +62,9 @@
           <section class="card card--level-1" aria-labelledby="record-title">
             <div class="card__header">
               <h2 class="card__title" id="record-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</h2>
-              <span class="cell-main" data-selected><strong>Maryam Yusuf</strong><span class="code-tag">G-1042</span></span>
+              <span class="cell-main" data-selected></span>
             </div>
-            <div class="card__body form" id="recorder" data-guest="G-1042">
+            <div class="card__body form" id="recorder" data-guest="">
               <div class="grid-2">
                 <div class="stat"><p class="stat__label">Games played</p><p class="stat__value tabular"><span data-total-played>6</span> / <span data-game-max>6</span></p></div>
                 <div class="stat"><p class="stat__label">Games won</p><p class="stat__value tabular" data-total-won>4</p></div>
@@ -76,7 +73,7 @@
               <div class="stack-sm" aria-live="polite">
                 <div class="cluster cluster--between"><span>Wins needed for an award</span><strong class="tabular"><span data-win-count>4</span> / <span data-game-wins>4</span></strong></div>
                 <div class="progress" style="margin-top:var(--space-4)"><div class="progress__bar progress__bar--ok" data-win-bar style="width:100%"></div></div>
-                <p data-eligibility><span class="badge badge--success">Qualifies for an award</span></p>
+                <p data-eligibility></p>
               </div>
 
               <!-- Totals counted from the guest's physical game tickets (DB.setResults) -->
@@ -98,7 +95,7 @@
 
         <!-- Records table -->
         <section class="card card--level-1" aria-labelledby="records-title">
-          <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge" data-records-count>198 guests</span></div>
+          <div class="card__header"><h2 class="card__title" id="records-title">Recorded results</h2><span class="badge" data-records-count></span></div>
           <div class="card__body stack" style="padding-bottom:0">
             <nav class="chips" aria-label="Filter results">
               <a class="chip is-active" href="#">All</a><a class="chip" href="#">Eligible</a><a class="chip" href="#">Not eligible</a><a class="chip" href="#">To collect</a><a class="chip" href="#">Collected</a>
@@ -108,12 +105,7 @@
           <div class="table-wrap" style="margin-top:var(--space-4)">
             <table class="table">
               <thead><tr><th scope="col">Guest</th><th scope="col" class="num">Played</th><th scope="col" class="num">Won</th><th scope="col" class="num">Win rate</th><th scope="col">Award</th><th scope="col">Updated</th></tr></thead>
-              <tbody>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1042</span><strong>Maryam Yusuf</strong></div></td><td class="num">6</td><td class="num">4</td><td class="num">66.7%</td><td><span class="badge badge--success">Collected</span></td><td class="small muted">19:04</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1078</span><strong>Hussain Jaffar</strong></div></td><td class="num">6</td><td class="num">5</td><td class="num">83.3%</td><td><span class="badge badge--warning">To collect</span></td><td class="small muted">18:52</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1012</span><strong>Fatima Ahmed</strong></div></td><td class="num">6</td><td class="num">3</td><td class="num">50%</td><td><span class="badge badge--neutral">Not eligible</span></td><td class="small muted">18:40</td></tr>
-                <tr><td><div class="cell-main"><span class="code-tag">G-1150</span><strong>Yousif Abdulla</strong></div></td><td class="num">5</td><td class="num">4</td><td class="num">80%</td><td><span class="badge badge--warning">To collect</span></td><td class="small muted">18:31</td></tr>
-              </tbody>
+              <tbody></tbody>
             </table>
           </div>
         </section>

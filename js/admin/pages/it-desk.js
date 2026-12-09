@@ -150,6 +150,6 @@
 
   matches.innerHTML = ""; matches.hidden = true;
   var start = K.param("id");
-  select(start && DB.get("guests", start) ? start : DB.get("guests", "G-1042") ? "G-1042" : "");
+  select(start && DB.get("guests", start) ? start : "");
   renderTable();
 })();

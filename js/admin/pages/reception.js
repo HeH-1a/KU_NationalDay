@@ -279,7 +279,7 @@
   // Most recent 8 guests (registered or checked in)
   function renderRecent() {
     var all = DB.all("guests");
-    // Newest activity first: changes made here (touched), then the sample order by time
+    // Newest activity first: changes made here (touched), then by time
     var latest = function (x) { return (x.checkIn && x.checkIn.at > (x.created || "") ? x.checkIn.at : x.created) || ""; };
     var list = all.sort(function (a, b) {
       if ((b.touched || 0) !== (a.touched || 0)) return (b.touched || 0) - (a.touched || 0);

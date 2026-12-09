@@ -5,7 +5,7 @@
   <!-- Security: only this site's own scripts run (blocks injected code). Phase 2: send the same policy as an HTTP header. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>National Day 2025 · Gallery · KU National Day</title>
+  <title>Album · Gallery · KU National Day</title>
   <meta name="theme-color" content="#2b1b14">
   <link rel="icon" href="../../assets/images/brand-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,42 +35,29 @@
         <a class="btn btn--ghost btn--sm" href="gallery.html" style="margin-inline-start:-.8rem">
           <svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#arrow-left"/></svg>All albums
         </a>
-        <h1 style="margin-top:var(--space-2)" data-album-title>National Day 2025</h1>
-        <p data-album-intro>44 photos from the 2025 celebration.</p>
+        <h1 style="margin-top:var(--space-2)" data-album-title></h1>
+        <p data-album-intro></p>
       </div>
     </header>
 
     <!-- Category filter: shown only when the album has more than one category.
          Photos whose category was deleted appear under "All" only. -->
-    <nav class="chips" aria-label="Filter by category" data-album-chips>
-      <a class="chip is-active" href="#" aria-current="true">All <span class="badge">44</span></a>
-      <a class="chip" href="#">Ceremony <span class="badge">14</span></a>
-      <a class="chip" href="#">Heritage <span class="badge">11</span></a>
-      <a class="chip" href="#">Performances <span class="badge">8</span></a>
-      <a class="chip" href="#">Games <span class="badge">9</span></a>
-    </nav>
+    <nav class="chips" aria-label="Filter by category" data-album-chips></nav>
 
     <!-- Photo grid: each tile opens the lightbox -->
-    <section class="photo-grid" aria-label="Photos" data-album-grid>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph" type="button" data-dialog-open="lightbox" aria-label="Open photo: Flag raising at the opening"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Flag raising at the opening</span><span class="badge">Ceremony</span></figcaption></figure>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--2" type="button" data-dialog-open="lightbox" aria-label="Open photo: Pottery workshop"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Pottery workshop</span><span class="badge">Heritage</span></figcaption></figure>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--3" type="button" data-dialog-open="lightbox" aria-label="Open photo: Students in the flag parade"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Students in the flag parade</span><span class="badge">Ceremony</span></figcaption></figure>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--4" type="button" data-dialog-open="lightbox" aria-label="Open photo: Ardha performers"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Ardha performers</span><span class="badge">Performances</span></figcaption></figure>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--5" type="button" data-dialog-open="lightbox" aria-label="Open photo: Ring toss station"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Ring toss station</span><span class="badge">Games</span></figcaption></figure>
-      <figure class="photo-tile" style="margin:0"><button class="photo-tile__img ph ph--6" type="button" data-dialog-open="lightbox" aria-label="Open photo: Dhow model display"></button><figcaption class="photo-tile__body"><span class="photo-tile__title">Dhow model display</span><span class="badge">Heritage</span></figcaption></figure>
-    </section>
+    <section class="photo-grid" aria-label="Photos" data-album-grid></section>
   </main>
 
   <!-- Lightbox: Escape closes; previous/next (arrow keys and swipe) are added in phase 2 -->
   <dialog class="dialog lightbox" id="lightbox" aria-label="Photo viewer">
     <div class="lightbox__bar">
-      <span class="small" data-lightbox-bar>3 / 44 · Students in the flag parade</span>
+      <span class="small" data-lightbox-bar></span>
       <button class="icon-btn icon-btn--dark" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button>
     </div>
-    <div class="lightbox__img ph ph--3" role="img" aria-label="Students in the flag parade"></div>
+    <div class="lightbox__img ph ph--3" role="img" aria-label=""></div>
     <div class="lightbox__bar">
       <button class="btn btn--outline btn--sm" type="button"><svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#chevron-left"/></svg>Previous</button>
-      <span class="small" style="color:var(--color-muted)" data-lightbox-caption>Ceremony</span>
+      <span class="small" style="color:var(--color-muted)" data-lightbox-caption></span>
       <button class="btn btn--outline btn--sm" type="button">Next<svg class="icon icon--flip" aria-hidden="true"><use href="../../assets/icons/icons.svg#chevron-right"/></svg></button>
     </div>
   </dialog>

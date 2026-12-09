@@ -1,4 +1,4 @@
-/** Event settings — event years (add, activate, view records), event details; reset the phase 1 test data (phase 1: test database). */
+/** Event settings — event years (add, activate, view records), event details (Phase 2 Stage 1: browser stand-in, no sample data). */
 (function () {
   "use strict";
   var DB = window.KUND_DB, K = window.KUND_KIT;
@@ -125,16 +125,6 @@
     setTimeout(function () { window.location.reload(); }, 1200);
   });
   activateDialog.addEventListener("close", function () { pendingYear = null; });
-
-  // Reset all test data back to the sample data
-  document.querySelector("[data-reset-confirm]").addEventListener("click", function () {
-    DB.reset();
-    ["kund-notices", "kund-draw", "kund-draw-decisions"].forEach(window.KUND_STORE.remove);
-    K.close("reset-dialog");
-    fill();
-    renderYears();
-    K.toast("Test data reset to the sample data.");
-  });
 
   fill();
   renderYears();

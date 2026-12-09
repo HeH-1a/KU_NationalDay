@@ -240,40 +240,6 @@ window.KUND_AR = {
   "Silver guest": "ضيف فضي",
   "No rank yet": "بلا مرتبة حتى الآن",
 
-  /* ===================== Sample people ===================== */
-  "Maryam Yusuf": "مريم يوسف",
-  "Maryam Yusuf ·": "مريم يوسف ·",
-  "Ahmed Yusuf": "أحمد يوسف",
-  "Sara Yusuf": "سارة يوسف",
-  "Ahmed Mahdi": "أحمد مهدي",
-  "Ali Hassan": "علي حسن",
-  "Amina Hasan": "أمينة حسن",
-  "Dr. Dana Nasser": "د. دانة ناصر",
-  "Ebrahim Ali": "إبراهيم علي",
-  "Fatima Ahmed": "فاطمة أحمد",
-  "Fatima Ahmed ·": "فاطمة أحمد ·",
-  "Hamad Saeed Al-Mannai": "حمد سعيد المناعي",
-  "Hussain Jaffar": "حسين جعفر",
-  "Hussain Jaffar ·": "حسين جعفر ·",
-  "Khalid Mansoor": "خالد منصور",
-  "Latifa Isa": "لطيفة عيسى",
-  "Layla Hamad": "ليلى حمد",
-  "Maryam Saleh": "مريم صالح",
-  "Mohamed Kadhem": "محمد كاظم",
-  "Noora Hassan": "نورة حسن",
-  "Noora Saleh": "نورة صالح",
-  "Rashid Saeed Al-Mannai": "راشد سعيد المناعي",
-  "Reem Coordinator": "ريم (منسّقة)",
-  "Reem Khalil": "ريم خليل",
-  "Saeed Al-Mannai": "سعيد المناعي",
-  "Salman Rashed": "سلمان راشد",
-  "Shaikha Saeed Al-Mannai": "شيخة سعيد المناعي",
-  "Yousif Abdulla": "يوسف عبدالله",
-  "Zainab Ebrahim": "زينب إبراهيم",
-  "Volunteer Team": "فريق المتطوعين",
-  "IT Desk 1": "مكتب تقنية المعلومات 1",
-  "Assistant Professor": "أستاذ مساعد",
-  "Great to see you, Maryam": "أهلًا وسهلًا يا مريم",
 
   /* ===================== Places & programme ===================== */
   "Main stage": "المسرح الرئيسي",
@@ -360,7 +326,6 @@ window.KUND_AR = {
   "44 photos": "44 صورة",
   "No photos yet — check back after the celebration.": "لا توجد صور بعد — ستُضاف الصور بعد الاحتفال.",
   "Opening ceremony, heritage village, performances and the closing draw.": "حفل الافتتاح والقرية التراثية والعروض وسحب الختام.",
-  "Lumière — light show": "لوميير — عرض الأضواء",
   "The 2025 evening light installation across campus.": "عرض الأضواء المسائي لعام 2025 في أرجاء الحرم.",
   "Guest photos": "صور الضيوف",
   "No guest photos yet.": "لا توجد صور ضيوف بعد.",
@@ -629,11 +594,7 @@ window.KUND_AR = {
   "Guest accounts created per hour, last 8 hours": "حسابات الضيوف المُنشأة في كل ساعة، آخر 8 ساعات",
   "Recent activity": "آخر النشاطات",
   "Full activity log": "سجل النشاط الكامل",
-  "Results recorded for G-1042": "سُجّلت نتائج الضيف G-1042",
-  "Award collected by G-1042": "تسلّم الضيف G-1042 الجائزة",
-  "Guest G-1187 registered and checked in": "سُجّل الضيف G-1187 وسُجّل حضوره",
   "Registration approved — 3 Guest IDs created": "قُبل طلب التسجيل — أُنشئت 3 أرقام ضيوف",
-  "Event Administrator · G-1184 to G-1186": "مدير الفعالية · من G-1184 إلى G-1186",
 
   /* ===================== Reception ===================== */
   "Register walk-in guests and check guests in by Guest ID.": "سجّل الضيوف القادمين دون تسجيل مسبق، وسجّل حضور الضيوف برقم الضيف.",
@@ -695,7 +656,6 @@ window.KUND_AR = {
   "Collected 19:02 · by IT Desk 1": "استُلمت الساعة 19:02 · مكتب تقنية المعلومات 1",
   "Hand over an award?": "هل تريد تسليم الجائزة؟",
   "Undo this collection?": "هل تريد التراجع عن هذا الاستلام؟",
-  "Maryam Yusuf will appear in \"To collect\" again. The change is recorded in the activity log.": "ستظهر مريم يوسف في «بانتظار الاستلام» مجددًا. يُسجَّل التغيير في سجل النشاط.",
   "Undo collection": "التراجع عن الاستلام",
 
   /* ===================== Grand prize draw ===================== */
@@ -740,8 +700,6 @@ window.KUND_AR = {
   "Best traditional dress": "أفضل زي تقليدي",
   "Announce a winner": "إعلان فائز",
   "The same prize can't be announced twice to one guest.": "لا يمكن إعلان الجائزة نفسها للضيف نفسه مرتين.",
-  "Announce to Hussain Jaffar?": "هل تريد إعلان الجائزة للضيف حسين جعفر؟",
-  "G-1078 · Prize: Smart watch. The guest sees the pop-up on their next visit.": "G-1078 · الجائزة: ساعة ذكية. سيرى الضيف النافذة في زيارته القادمة.",
   "Announce": "إعلان",
   "Withdraw this announcement?": "سحب هذا الإعلان؟",
   "The guest will no longer see it in their awards. This is recorded in the activity log.": "لن يراه الضيف في جوائزه بعد الآن. يُسجَّل ذلك في سجل النشاط.",
@@ -806,7 +764,6 @@ window.KUND_AR = {
   "Preview only — guests are created in the next phase.": "معاينة فقط — يُفعَّل إنشاء الضيوف في المرحلة القادمة.",
 
   /* ===================== Guest detail ===================== */
-  "Guest G-1042": "الضيف G-1042",
   "Open at IT Desk": "فتح في مكتب تقنية المعلومات",
   "Reset password": "إعادة تعيين كلمة المرور",
   "Guest figures": "إحصاءات الضيف",
@@ -830,7 +787,6 @@ window.KUND_AR = {
   "A new temporary password is shown once, and the guest is signed out on all devices.": "تظهر كلمة مرور مؤقتة جديدة مرة واحدة، ويُسجَّل خروج الضيف من جميع الأجهزة.",
   "Remove this attendance year?": "هل تريد إزالة سنة الحضور هذه؟",
   "The guest's rank is recalculated.": "يُعاد احتساب مرتبة الضيف.",
-  "Delete Maryam Yusuf (G-1042)?": "هل تريد حذف مريم يوسف (G-1042)؟",
   "This can't be undone.": "لا يمكن التراجع عن هذا الإجراء.",
 
   /* ===================== Programme (staff) ===================== */
@@ -892,10 +848,8 @@ window.KUND_AR = {
   "Select all photos": "اختيار كل الصور",
   "Select Flag raising at the opening": "اختيار رفع العلم في الافتتاح",
   "Select Lanterns over the courtyard": "اختيار الفوانيس فوق الساحة",
-  "Select Night market stalls": "اختيار أكشاك السوق الليلي",
   "Select Ring toss station": "اختيار محطة رمي الحلقات",
   "Lanterns over the courtyard": "الفوانيس فوق الساحة",
-  "Night market stalls": "أكشاك السوق الليلي",
   "Category deleted": "الفئة محذوفة",
   "Assign category": "إسناد فئة",
   "Delete photo": "حذف الصورة",
@@ -932,7 +886,6 @@ window.KUND_AR = {
   "New photo": "صورة جديدة",
   "This photo's category no longer exists": "فئة هذه الصورة لم تعد موجودة",
   "Its previous category,": "فئتها السابقة،",
-  "“Night market”": "«السوق الليلي»",
   ", was deleted on 16 Dec 2026. The photo was kept without a category. Choose a new category below — nothing was assigned automatically.": "، وقد حُذفت في 16 ديسمبر 2026. احتُفظ بالصورة بلا فئة. اختر فئة جديدة أدناه — لم تُسنَد أي فئة تلقائيًا.",
   "Food and craft stalls lit up after sunset.": "أكشاك الطعام والحرف مضاءة بعد الغروب.",
   "Organise": "التنظيم",
@@ -942,7 +895,6 @@ window.KUND_AR = {
   "Required for every new photo.": "مطلوبة لكل صورة جديدة.",
   "Every photo that has a category must keep one.": "لا يمكن ترك صورة لها فئة دون فئة.",
   "No category — choose a new one…": "بلا فئة — اختر فئة جديدة…",
-  "The previous category “Night market” was deleted. You can save other changes now and choose a category later.": "حُذفت الفئة السابقة «السوق الليلي». يمكنك حفظ التغييرات الأخرى الآن واختيار فئة لاحقًا.",
   "Current image": "الصورة الحالية",
   "Replace image": "استبدال الصورة",
   "Choose an image": "اختر صورة",
@@ -968,10 +920,8 @@ window.KUND_AR = {
   "Choose a photo…": "اختر صورة…",
   "Save album": "حفظ الألبوم",
   "Preview only — albums are saved in the next phase.": "معاينة فقط — يُفعَّل حفظ الألبومات في المرحلة القادمة.",
-  "Delete the album “Lumière — light show”?": "هل تريد حذف ألبوم «لوميير — عرض الأضواء»؟",
   "Only the album is deleted. Its photos stay in the library.": "يُحذف الألبوم فقط. تبقى صوره في المكتبة.",
   "Deleted:": "ما سيُحذف:",
-  "the album “Lumière — light show”.": "ألبوم «لوميير — عرض الأضواء».",
   "Kept:": "ما سيُحتفَظ به:",
   "its 3 photos — Lanterns over the courtyard, Projection on the library, Light tunnel.": "صوره الثلاث — الفوانيس فوق الساحة، والإسقاط الضوئي على المكتبة، ونفق الأضواء.",
   "The photos become": "وتصبح الصور",
@@ -1037,17 +987,8 @@ window.KUND_AR = {
   /* ===================== Activity log ===================== */
   "Every change in the system is recorded here: who, when and what changed.": "يُسجَّل هنا كل تغيير في النظام: من قام به ومتى وما الذي تغيّر.",
   "All actions": "كل الإجراءات",
-  "16 Dec, 19:04": "16 ديسمبر، 19:04",
-  "16 Dec, 19:02": "16 ديسمبر، 19:02",
-  "16 Dec, 18:57": "16 ديسمبر، 18:57",
-  "16 Dec, 15:20": "16 ديسمبر، 15:20",
-  "16 Dec, 15:12": "16 ديسمبر، 15:12",
-  "G-1042 · played 7 → 8, won 5 → 6": "G-1042 · الألعاب 7 ← 8، مرات الفوز 5 ← 6",
-  "G-1187 · Zainab Ebrahim · checked in": "G-1187 · زينب إبراهيم · سُجّل حضورها",
   "Album \"Lumière\" · 3 photos moved to Unassigned": "ألبوم «لوميير» · نُقلت 3 صور إلى غير المُسنَدة",
   "Category \"Night market\" · 4 photos left without a category": "فئة «السوق الليلي» · بقيت 4 صور بلا فئة",
-  "Visitor · Saeed Al-Mannai · family of 4": "زائر · سعيد المناعي · عائلة من 4 أفراد",
-  "Showing 1–40 of 1,284": "عرض 1–40 من 1,284",
 
   /* ===================== Settings ===================== */
   "Shown across the public site. The event date also decides the current attendance year.": "تظهر في أنحاء الموقع العام. ويحدد تاريخ الفعالية أيضًا سنة الحضور الحالية.",
@@ -1295,7 +1236,6 @@ window.KUND_AR = {
   "5 of 6 won · 83.3%": "5 مرات فوز من أصل 6 · 83.3%",
   "4 of 5 won · 80%": "4 مرات فوز من أصل 5 · 80%",
   "4 of 6 won · 66.7%": "4 مرات فوز من أصل 6 · 66.7%",
-  "Hussain Jaffar · G-1078 · 83.3%. If another desk already marked this guest, you'll be told and nothing changes.": "حسين جعفر · G-1078 · 83.3%. إذا سجّل مكتب آخر استلام هذا الضيف، فسيتم إبلاغك ولن يتغير شيء.",
   "4 / 6 · 66.7%": "4 / 6 · 66.7%",
   "This guest doesn't have enough wins for an award yet.": "لم يحقق هذا الضيف عدد مرات الفوز المطلوب للجائزة بعد.",
   "Wins:": "مرات الفوز:",
@@ -1415,6 +1355,9 @@ window.KUND_AR = {
   /* ===================== Localization review: texts built by page scripts ===================== */
   "no photos use this category.": "لا توجد صور تستخدم هذه الفئة.",
   ", was deleted. The photo was kept without a category. Choose a new category below — nothing was assigned automatically.": "، وقد حُذفت. احتُفظ بالصورة بلا فئة. اختر فئة جديدة أدناه — لم تُسنَد أي فئة تلقائيًا.",
+
+  /* ===================== Phase 2: labels that replaced sample text ===================== */
+  "Announce this prize?": "هل تريد إعلان هذه الجائزة؟",
 };
 
 /**

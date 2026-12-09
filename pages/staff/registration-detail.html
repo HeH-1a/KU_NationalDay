@@ -34,9 +34,9 @@
       <main id="main" class="staff-content">
         <header class="page-header">
           <div class="page-header__text">
-            <ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li><li aria-current="page">Saeed Al-Mannai</li></ol>
-            <div class="cluster"><h1>Saeed Al-Mannai</h1><span class="badge badge--warning badge--dot">Pending</span></div>
-            <p>Visitor · family application · submitted 26 Nov 2026, 10:42</p>
+            <ol class="breadcrumb"><li><a href="registrations.html">Registrations</a></li><li aria-current="page"></li></ol>
+            <div class="cluster"><h1></h1></div>
+            <p></p>
           </div>
           <div class="page-header__actions">
             <button class="btn btn--destructive" type="button" data-dialog-open="reject-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Reject</span><span class="btn__loading" aria-hidden="true"></span></button>
@@ -49,12 +49,12 @@
             <div class="card__header"><h2 class="card__title" id="details-title">Application details</h2></div>
             <div class="card__body">
               <dl class="kv">
-                <dt>Type</dt><dd>Visitor</dd>
-                <dt>Full name</dt><dd>Saeed Al-Mannai</dd>
-                <dt>Mobile</dt><dd class="ltr">+973 3900 1122</dd>
-                <dt>Email</dt><dd class="ltr">saeed.mannai@example.com</dd>
-                <dt>Family</dt><dd><span>Yes</span> · <span>Family members:</span> <span class="tabular">3</span></dd>
-                <dt>Signs in with</dt><dd>Mobile number</dd>
+                <dt>Type</dt><dd></dd>
+                <dt>Full name</dt><dd></dd>
+                <dt>Mobile</dt><dd class="ltr"></dd>
+                <dt>Email</dt><dd class="ltr"></dd>
+                <dt>Family</dt><dd></dd>
+                <dt>Signs in with</dt><dd></dd>
               </dl>
             </div>
           </section>
@@ -63,7 +63,7 @@
             <div class="card__header"><h2 class="card__title" id="review-title">Review</h2></div>
             <div class="card__body">
               <dl class="kv">
-                <dt>Status</dt><dd>Pending</dd>
+                <dt>Status</dt><dd></dd>
                 <dt>Reviewed by</dt><dd class="muted">—</dd>
                 <dt>Reviewed at</dt><dd class="muted">—</dd>
                 <dt>Reason</dt><dd class="muted">—</dd>
@@ -75,19 +75,14 @@
         <!-- Account holder and family members; Guest IDs appear after approval -->
         <section class="card card--level-1" aria-labelledby="members-title">
           <div class="card__header"><h2 class="card__title" id="members-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>People on this application</h2></div>
-          <ul class="list-plain">
-            <li class="list-row"><span class="avatar">SA</span><div class="list-row__main"><strong>Saeed Al-Mannai</strong><small>Account holder</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">1</span><div class="list-row__main"><strong>Hamad Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">2</span><div class="list-row__main"><strong>Shaikha Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-            <li class="list-row"><span class="avatar">3</span><div class="list-row__main"><strong>Rashid Saeed Al-Mannai</strong><small>Family member</small></div><span class="badge badge--outline">Guest ID after approval</span></li>
-          </ul>
+          <ul class="list-plain"></ul>
         </section>
       </main>
     </div>
   </div>
 
   <dialog class="dialog" id="approve-dialog" aria-labelledby="approve-title">
-    <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p><span>Guest IDs to be created:</span> <span class="tabular">4</span> <span>(the applicant and their family members). The applicant can then sign in.</span></p></div></div>
+    <div class="dialog__header"><div><h2 id="approve-title">Approve this application?</h2><p></p></div></div>
     <div class="dialog__body" data-existing hidden>
       <div class="alert alert--warning"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#info"/></svg><div><p class="alert__title">This person may already have a Guest ID</p><p><span>A guest with the same mobile number or email already exists:</span> <span data-existing-ids></span></p><p>Guest IDs are permanent. A returning guest keeps their Guest ID every year, so check before creating a new one.</p></div></div>
       <!-- Returning guest: approve onto the existing Guest ID instead of creating a second one (js/admin/pages/registration-detail.js) -->

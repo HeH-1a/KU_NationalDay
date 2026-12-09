@@ -31,7 +31,7 @@
       <div class="pearl-field" aria-hidden="true"></div>
       <div class="container" style="position:relative">
         <span class="eyebrow">My pass</span>
-        <h1 id="page-title">Great to see you, Maryam</h1>
+        <h1 id="page-title">My pass</h1>
         <p>Tell staff your Guest ID at any desk.</p>
       </div>
       <div class="wave-divider" aria-hidden="true"></div>
@@ -45,12 +45,12 @@
           <div style="position:relative">
             <!-- The year follows the active event year (js/session.js, [data-year-text]) -->
             <p class="pass__event" data-year-text="Bahrain National Day {year} · Kingdom University">Bahrain National Day 2026 · Kingdom University</p>
-            <h2 class="pass__name">Maryam Yusuf</h2>
+            <h2 class="pass__name" data-guest-name></h2>
             <p class="small pass__label">Guest ID</p>
-            <p class="pass__code">G-1042</p>
+            <p class="pass__code ltr" data-guest-id></p>
             <div class="pass__rank">
               <span class="rank-emblem" aria-hidden="true"><svg class="icon"><use href="../../assets/icons/icons.svg#crown"/></svg></span>
-              <span><strong>Silver guest</strong><small>1 National Day attended</small></span>
+              <span data-guest-rank></span>
             </div>
           </div>
           <div class="pass__footer">
@@ -60,7 +60,7 @@
 
         <!-- Grand prize draw (game results and award collection are handled at the venue, not in the guest portal) -->
         <aside class="card card--level-1" aria-labelledby="draw-title">
-          <div class="card__header"><h2 class="card__title" id="draw-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h2><span class="badge badge--info">Entered</span></div>
+          <div class="card__header"><h2 class="card__title" id="draw-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trophy"/></svg>Grand prize draw</h2><span class="badge badge--info" data-draw-status hidden></span></div>
           <div class="card__body">
             <p class="muted">Every adult guest who checks in on the day is entered automatically. Winners are drawn at random on stage, and a drawn ID is never drawn again.</p>
           </div>
@@ -71,34 +71,21 @@
       <div class="grid-3">
         <!-- Family members (only for family applications) -->
         <section class="card card--level-1" aria-labelledby="family-title">
-          <div class="card__header"><h2 class="card__title" id="family-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>My family</h2><span class="badge">3 people</span></div>
-          <ul class="list-plain">
-            <li class="list-row"><span class="avatar">MY</span><div class="list-row__main"><strong>Maryam Yusuf</strong><small>Account holder</small></div><span class="code-tag">G-1042</span></li>
-            <li class="list-row"><span class="avatar">AY</span><div class="list-row__main"><strong>Ahmed Yusuf</strong><small>Family member</small></div><span class="code-tag">G-1043</span></li>
-            <li class="list-row"><span class="avatar">SY</span><div class="list-row__main"><strong>Sara Yusuf</strong><small>Family member</small></div><span class="code-tag">G-1044</span></li>
-          </ul>
+          <div class="card__header"><h2 class="card__title" id="family-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#users"/></svg>My family</h2></div>
+          <ul class="list-plain"></ul>
         </section>
 
         <!-- Now / next activity -->
         <section class="card card--level-1" aria-labelledby="next-title">
-          <div class="card__header"><h2 class="card__title" id="next-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#clock"/></svg>Happening now</h2><span class="badge badge--accent badge--dot">Live</span></div>
-          <div class="card__body stack-sm">
-            <p class="timeline__time">17:15 – 18:00</p>
-            <h3>Traditional Ardha performance</h3>
-            <p class="meta"><span><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#map-pin"/></svg>Central courtyard</span></p>
-            <p class="small muted">Up next at 18:00: Heritage talk in the Auditorium</p>
-          </div>
+          <div class="card__header"><h2 class="card__title" id="next-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#clock"/></svg>Happening now</h2></div>
+          <div class="card__body stack-sm" data-now-next></div>
           <div class="card__footer"><a class="btn btn--outline btn--sm" href="../public/programme.html">Full programme</a></div>
         </section>
 
         <!-- Latest announcements -->
         <section class="card card--level-1" aria-labelledby="news-title">
           <div class="card__header"><h2 class="card__title" id="news-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#megaphone"/></svg>News</h2></div>
-          <ul class="list-plain">
-            <li class="list-row"><div class="list-row__main"><strong>Grand prize draw at 20:00</strong><small>16 Dec · Be at the main stage — winners must be present.</small></div></li>
-            <li class="list-row"><div class="list-row__main"><strong>Awards at the IT Desk</strong><small>16 Dec · Collect yours before 20:30.</small></div></li>
-            <li class="list-row"><div class="list-row__main"><strong>Online registration is open</strong><small>20 Nov</small></div></li>
-          </ul>
+          <ul class="list-plain" data-news></ul>
         </section>
       </div>
 

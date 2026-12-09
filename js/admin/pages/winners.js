@@ -8,7 +8,7 @@
   var draft = null, withdrawing = null;
 
   function render() {
-    // Newest first: announcements made here (touched), then the sample ones by time
+    // Newest first: announcements made here (touched), then by time
     var list = DB.all("winners").sort(function (a, b) {
       return ((b.touched || 0) - (a.touched || 0)) || (a.at < b.at ? 1 : -1);
     });

@@ -2,9 +2,9 @@
  * notices.js — congratulations pop-ups for guests (award and grand prize).
  *
  * Staff side (IT Desk, grand prize draw) sends a notice to a Guest ID:
- *   KUND_NOTICES.send({ to: "G-1042", type: "award" })   — results reach the wins needed for an award
+ *   KUND_NOTICES.send({ to: "G-1001", type: "award" })   — results reach the wins needed for an award
  *   KUND_NOTICES.send({ to: "G-1063", type: "grand" })   — confirmed grand prize winner
- *   KUND_NOTICES.withdraw("G-1042", "award")             — results fell below the wins needed before the guest saw it
+ *   KUND_NOTICES.withdraw("G-1001", "award")             — results fell below the wins needed before the guest saw it
  *
  * Guest side: on every guest page (and shared pages while signed in) the pop-up opens for
  * the signed-in guest's unseen notices — #award-dialog and #grand-dialog have separate designs — — on load and live,
@@ -124,21 +124,6 @@
     });
     check();
   }
-
-  // TEST ONLY — preview buttons on My pass ([data-test-popup="award|grand"]). They only open
-  // the pop-up; nothing is stored or marked as seen. Remove before hosting.
-  document.addEventListener("click", function (event) {
-    var btn = event.target.closest && event.target.closest("[data-test-popup]");
-    if (!btn) return;
-    var dialog = document.getElementById(DIALOGS[btn.getAttribute("data-test-popup")]);
-    if (!dialog || dialog.open) return;
-    current = null; // closing a preview must not mark a real notice as seen
-    if (btn.getAttribute("data-test-popup") === "award") setAwardFor(dialog, session.guestId, {});
-    var idEl = dialog.querySelector("[data-notice-guest]");
-    if (idEl) idEl.textContent = session.guestId;
-    dialog.showModal();
-  });
-  // /TEST ONLY
 
   // Live: a notice sent from another tab arrives here instantly
   window.addEventListener("storage", function (event) {

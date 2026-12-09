@@ -253,21 +253,43 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 
 **When you add or change text:** add the same English string as a key in `ar.js`. If a string has no entry, it stays in English, so a missing key is easy to spot.
 
-## Phase 1 test mode (staff control panel)
-Every button in the staff pages works on a **test database stored in the browser** (`js/admin/db.js`, localStorage `kund-db`), so the control panel can be tried end to end before the server exists.
-- `js/admin/db.js` — the test database and ALL the sample data; records every action in the activity log.
+## Browser stand-in database (until Phase 2 Stage 3)
+The staff pages still save to a **stand-in database in the browser** (`js/admin/db.js`, localStorage `kund-db`) until Stage 3 connects them to MySQL. **Since Phase 2 Stage 1 it holds no sample data:** every table starts empty, and data saved in a browser during Phase 1 is discarded automatically.
+- `js/admin/db.js` — the stand-in database (empty; one active event year); records every action in the activity log.
 - `js/admin/kit.js` — small helpers shared by the page scripts.
 - `js/admin/staff-session.js` — staff sign-in for testing: **the username only** (an active staff member's username signs in as that person; an unknown, empty or inactive username is refused and logged; no password check yet); role-based menu and page access, live menu badges. Phase 2: real password check, and 5 failed attempts lock sign-in for **1 minute**.
 - `js/admin/pages/*.js` — one script per staff page.
 - `js/session.js` — guest sign-in for testing: a Guest ID, email or mobile number must match a guest in the test database (otherwise "The Guest ID or password is not correct."); inactive accounts and family members' own IDs are refused; the password is checked only for guests given one by the system (reset, walk-in, added by staff). Phase 2: the server checks every guest's password.
-- **Event settings → Reset test data** puts the sample data back.
 - `js/pages/photos.js` — My photos: consent dialog, then the photos go to Photo approval (placeholder pictures; no image files are kept in Phase 1).
-- **Event years in the test database:** data version 2 (`events`, `participation`, `consents`, `games`, and a `year` on registrations, draws and winners; guest photos keep their year only as a label). Older saved test data is converted once, after a copy is saved in localStorage `kund-db-backup-v1`, and every value is checked; if a check fails the old data is left as it was.
+- **Event years in the stand-in database:** data version 3 (`events`, `participation`, `consents`, and a `year` on registrations, draws and winners; guest photos keep their year only as a label).
 Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls to the PHP API; the page scripts and the rules they enforce stay.
 
-## Next phase
-0. **First, before anything else: delete all Phase 1 sample data** — the browser test database, sample guests/names, registrations, results, awards, draws, winners, programme, announcements, gallery items, staff accounts, the draw pool and stand-ins (`js/pages/draw-service.js`), hard-coded sample text and numbers in the pages, and the TEST ONLY buttons on My pass. The real system starts empty (only the first admin account).
-1. Choose the backend stack. Add `server/` (API and auth) and `database/` (schema and migrations).
+## Phase 2: database and server
+
+**Decisions:** MySQL/MariaDB with PHP. Programme activities and announcements are shared across years. A winner's prize is free text. Two staff roles: Administrator and IT Desk.
+
+### Installing the database (once)
+1. Start MySQL (XAMPP Control Panel → MySQL → **Start**).
+2. In a terminal in this folder, run:
+   ```powershell
+   php server/install.php
+   ```
+3. It creates `.env` from `.env.example` (edit it if your MySQL user or password differ), creates the database **`ku_national_day`**, its tables, the first active event year and the default settings, and asks you for the **first administrator's** name, username and password (the password is hidden as you type; only its hash is stored).
+
+The installer **only installs into a new or empty database**: if `ku_national_day` already has tables, or `DB_NAME` names a system database or another project's (`mysql`, `phpmyadmin`, `test`, `game_database` …), it stops without changing anything. `.env` is private and never committed.
+
+- `database/schema.sql` — every table, with its keys, links (foreign keys), unique rules and checks. Notes at the top list the rules it enforces (permanent Guest IDs from G-1001 that are never reused, one participation row per guest per year, exactly one active year, no deleting a guest who has history, consent required for guest photos).
+- `server/config.php` — reads `.env` (real environment variables win, for hosting).
+- `server/install.php` — the installer above (terminal only; the web server blocks `/server/`).
+
+### Stages
+- **Stage 1 (done):** all Phase 1 sample data removed (pages, scripts, Arabic text, the Reset test data card, the test pop-up code); database schema and installer.
+- **Stage 2:** server foundation — database connection, JSON API, sessions and request tokens, security headers, the role list checked on every request, staff sign-in with real passwords and a 1-minute lock after 5 failures, guest sign-in, audit log.
+- **Stage 3:** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
+- **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
+- **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.
+
+### Earlier notes for the server
 2. Replace the sample content with real data. Wire up the forms, staff and guest sessions, and role checks.
 3. Handle image upload and resizing.
 4. Translate data from the database, such as activities and announcements, which have their own Arabic fields. Add server-side validation and the activity log.

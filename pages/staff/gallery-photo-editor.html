@@ -71,11 +71,7 @@
                 <!-- Album (collection) is optional: "No album" = unassigned -->
                 <div class="field">
                   <label class="field__label" for="ph-album">Album<span class="opt">(optional)</span></label>
-                  <select class="select" id="ph-album">
-                    <option value="">No album (unassigned)</option>
-                    <option value="2026">National Day 2026</option>
-                    <option value="2025" selected>National Day 2025</option>
-                    <option value="lumiere">Lumière — light show</option>
+                  <select class="select" id="ph-album"><option value="">No album (unassigned)</option>
                   </select>
                   <p class="field__hint">Unassigned photos are kept in the library but don't appear on album pages.</p>
                 </div>
@@ -83,12 +79,7 @@
                 <!-- Category -->
                 <div class="field" data-category-field>
                   <label class="field__label" for="ph-category">Category<span class="req" data-category-req aria-hidden="true">*</span><span class="opt" data-category-opt hidden>(needs a new category)</span></label>
-                  <select class="select" id="ph-category" required>
-                    <option value="" data-placeholder>Choose a category…</option>
-                    <option value="ceremony">Ceremony</option>
-                    <option value="heritage" selected>Heritage</option>
-                    <option value="performances">Performances</option>
-                    <option value="games">Games</option>
+                  <select class="select" id="ph-category" required><option value="" data-placeholder>Choose a category…</option>
                   </select>
                   <p class="field__hint" data-category-hint>Required for every photo you add.</p>
                 </div>

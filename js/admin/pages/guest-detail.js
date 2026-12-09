@@ -4,7 +4,7 @@
   var DB = window.KUND_DB, K = window.KUND_KIT;
   if (!DB || !K) return;
 
-  var id = K.param("id") || "G-1042";
+  var id = K.param("id") || "";
   var main = document.getElementById("main");
   var pendingYear = null;
   var SOURCE = { online: "Online registration", reception: "Registered at reception", admin: "Added by an administrator" };
