@@ -335,6 +335,12 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
 | `GET /api/my-photos/list` · `POST /api/my-photos/upload` · `/withdraw` | My photos: a guest shares photos with the photo consent, withdraws a waiting one (guests) |
 | `GET /api/gallery/public` · `GET /api/gallery/album?id=` | Public Gallery and album pages (no sign-in) |
 | `GET /api/media/photo?id=` · `/api/media/guest?id=` (`&size=t`) | The pictures themselves; each request checks who may see that picture |
+| `GET /api/activities/list` · `POST /api/activities/save` · `/visible` · `/delete` | Programme activities (Event content, administrators) |
+| `GET /api/announcements/list` · `POST /api/announcements/save` · `/publish` · `/delete` | Announcements (Event content, administrators) |
+| `GET /api/content/public` | Public programme (visible activities) and the latest published announcements (no sign-in) |
+| `GET /api/me/home` · `POST /api/me/contact` | The signed-in guest's pass, rank, attendance, family and prizes; their own mobile and email |
+| `GET /api/notices/list` · `POST /api/notices/seen` | Congratulations pop-ups (grand prize, award) for the guest and their family |
+| `GET /api/dashboard/summary?year=` | Staff Dashboard figures for one event year (Overview) |
 
 - **Staff sign-in:** username + password, checked against the Argon2id hash. **5 wrong passwords lock the account for 1 minute.** Unknown usernames get the same message and the same lock, so the replies never reveal which usernames exist. Inactive accounts are refused.
 - **Guest sign-in:** Guest ID (`G-1001`, `g1001`, `1001`), email or mobile number (plain digits: up to 7 = Guest ID, 8 or more = mobile) + password; **every password is checked**. 5 wrong passwords lock that account for 1 minute, whichever identifier is used. Family members sign in through the account holder; inactive accounts are refused. After a reset the guest must choose a new password before using the other guest pages.
@@ -372,6 +378,12 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
   - **Consent:** a guest upload must say the consent was agreed and carry the current consent version; the consent record and every photo (pointing to it) are saved together. Withdrawing or deleting a photo keeps the consent record (the proof of agreement), so that guest can no longer be deleted — deactivate instead.
   - Deleting an album leaves its photos unassigned; deleting a category leaves its photos without one but remembers the name (the photo editor asks for a new one; nothing is assigned automatically). Album and category names are unique (any letter case).
   - **PHP needs the `gd` and `fileinfo` extensions** (in `php.ini`: `extension=gd`, `extension=fileinfo`; `tools/php-server.js` switches them on for the development server). Upload size: `upload_max_filesize = 4M`, `post_max_size = 8M` (set for the development server; set the same on the host).
+  **3e Content and the public/guest pages (done):** Programme and Announcements (administrators), the public programme and the home page's programme and announcements, My pass, Rewards and Profile, the congratulations pop-ups and the Dashboard — `server/lib/content.php`, `server/api/{activities,announcements,content,me,notices,dashboard}/*`, `js/pages/content.js`, `js/pages/me.js`, `js/notices.js`.
+  - Programme: an activity of 3 hours or more is an "all evening" attraction; stage items are marked past / now / upcoming by Bahrain time and refresh every minute. Hidden activities and draft announcements are never public. Titles show in the page's language with the other language underneath.
+  - Guests see only their own data: pass, rank (from the National Days attended and the rank thresholds), attendance history, family, confirmed grand prizes; they can change their own mobile number and email (one guest per email), not their name.
+  - Congratulations pop-ups come from the server: confirming a grand prize draw creates one. The guest's page checks on load and every 30 seconds; closing it marks it seen (and the Winners page shows the prize as seen). Family members' award messages are shown to the account holder.
+  - The game limits shown on public pages come from the server session. The Activity log now shows only the server's log.
+  - **Still the browser stand-in (Stage 4 removes it):** the IT Desk and Awards sections (switched off), the staff menu's permissions and year switch helpers in `js/admin/db.js`, and `js/pages/rewards.js` (no longer loaded; replaced by `js/pages/me.js`).
 - **Stage 3 (as planned):** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
 - **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
 - **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.

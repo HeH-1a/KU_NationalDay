@@ -1,134 +1,83 @@
 /**
- * notices.js — congratulations pop-ups for guests (award and grand prize).
+ * notices.js — congratulations pop-ups for guests (award and grand prize), from the server.
  *
- * Staff side (IT Desk, grand prize draw) sends a notice to a Guest ID:
- *   KUND_NOTICES.send({ to: "G-1001", type: "award" })   — results reach the wins needed for an award
- *   KUND_NOTICES.send({ to: "G-1063", type: "grand" })   — confirmed grand prize winner
- *   KUND_NOTICES.withdraw("G-1001", "award")             — results fell below the wins needed before the guest saw it
+ * The server creates the messages: confirming a grand prize draw creates the winner's "grand"
+ * message (POST /api/draws/decide). Award messages come with the IT Desk results (switched off
+ * for now). KUND_NOTICES.send / withdraw are kept for the staff pages that call them, and do
+ * nothing: the server already did it.
  *
- * Guest side: on every guest page (and shared pages while signed in) the pop-up opens for
- * the signed-in guest's unseen notices — #award-dialog and #grand-dialog have separate designs — — on load and live,
- * the moment a notice arrives. "Awesome!" marks it as seen.
- *
- * One notice per guest, type and EVENT YEAR: a guest who won the 2026 award is congratulated
- * again for 2027. The year is the active event year (KUND_DB) unless one is given.
- *
- * Phase 1 stand-in: notices are kept in this browser (localStorage) and reach other tabs
- * of the same browser instantly. Phase 2: the server stores them, the guest's phone
- * checks for new ones every few seconds, and an email is sent as well.
+ * Guest side: on every guest page (and shared pages while signed in) the pop-up opens for the
+ * signed-in guest's unseen messages (GET /api/notices/list) — their own grand prize first, then
+ * their own award, then their family members' awards (family members can't sign in) — on load
+ * and every 30 seconds while the page is open. "Awesome!" (closing the pop-up) marks it as seen
+ * (POST /api/notices/seen) so it is never shown again. #award-dialog and #grand-dialog have
+ * separate designs (components/winner-celebration.html).
  */
 (function () {
   "use strict";
-
-  var KEY = "kund-notices";
-  // Each notice type has its own pop-up design (components/winner-celebration.html)
   var DIALOGS = { award: "award-dialog", grand: "grand-dialog" };
 
-  function load() { var list = window.KUND_STORE.getJSON(KEY, []); return Array.isArray(list) ? list : []; }
-  function save(list) { window.KUND_STORE.setJSON(KEY, list); }
-
-  // The event year a notice belongs to (older notices without one count as no year)
-  function yearOf(y) {
-    if (y) return y;
-    return window.KUND_DB ? window.KUND_DB.ACTIVE_YEAR : null;
-  }
-  function same(n, to, type, year) { return n.to === to && n.type === type && (n.year || null) === (year || null); }
-
-  var api = {
-    /** One notice per guest, type and event year: sending again does nothing. */
-    send: function (notice) {
-      if (!notice || !notice.to || !DIALOGS[notice.type]) return false;
-      var year = yearOf(notice.year);
-      var list = load();
-      if (list.some(function (n) { return same(n, notice.to, notice.type, year); })) return false;
-      list.push({ to: notice.to, type: notice.type, year: year, at: new Date().toISOString(), seen: false });
-      save(list);
-      return true;
-    },
-    /** Remove a notice (of the event year) the guest has not opened yet. */
-    withdraw: function (to, type, year) {
-      var y = yearOf(year);
-      save(load().filter(function (n) { return !(same(n, to, type, y) && !n.seen); }));
-    },
-    list: load
+  window.KUND_NOTICES = {
+    send: function () { return false; },
+    withdraw: function () {},
+    list: function () { return []; }
   };
-  window.KUND_NOTICES = api;
 
-  /* ---------- Guest side: show the pop-up ---------- */
+  var API = window.KUND_API;
   var session = window.KUND_SESSION;
-  if (!session || !session.signedIn || !session.guestId) return;
+  if (!API || !session || !session.signedIn || !session.guestId) return;
 
-  var current = null; // notice on screen
+  var current = null;   // the message on screen
+  var queue = [];
 
-  // The signed-in guest's family members (Guest ID → name). They can't sign in on their own,
-  // so their award pop-ups are shown to the account holder.
-  // Phase 1: read from the test database; phase 2: from the server session.
-  function family() {
-    var out = {};
-    var d = window.KUND_STORE.readDB();
-    ((d && d.guests) || []).forEach(function (g) { if (g.parent === session.guestId) out[g.id] = g.name; });
-    return out;
-  }
-
-  // Show the award pop-up for the guest themself, or for one of their family members
-  function setAwardFor(dialog, to, fam) {
-    var isFamily = to !== session.guestId;
-    dialog.querySelectorAll("[data-award-own]").forEach(function (el) { el.hidden = isFamily; });
-    dialog.querySelectorAll("[data-award-family]").forEach(function (el) { el.hidden = !isFamily; });
+  // The award pop-up for the guest themself, or for one of their family members
+  function setAwardFor(dialog, n) {
+    dialog.querySelectorAll("[data-award-own]").forEach(function (el) { el.hidden = !n.own; });
+    dialog.querySelectorAll("[data-award-family]").forEach(function (el) { el.hidden = n.own; });
     var name = dialog.querySelector("[data-award-family-name]"), id = dialog.querySelector("[data-award-family-id]");
-    if (name) name.textContent = isFamily ? fam[to] || "" : "";
-    if (id) id.textContent = isFamily ? to : "";
+    if (name) name.textContent = n.own ? "" : n.name;
+    if (id) id.textContent = n.own ? "" : n.guest;
   }
 
-  function check() {
-    var openNow = Object.keys(DIALOGS).some(function (t) {
-      var d = document.getElementById(DIALOGS[t]);
-      return d && d.open;
-    });
-    if (openNow) return;
-    // The guest's own pop-ups (grand prize first, then the award), then their family members'
-    // awards (family members are not in the draw)
-    var fam = family();
-    var mine = function (n) { return n.to === session.guestId; };
-    var next = load().filter(function (n) {
-      return !n.seen && (mine(n) || (n.type === "award" && Object.prototype.hasOwnProperty.call(fam, n.to)));
-    }).sort(function (a, b) {
-      var rank = function (n) { return mine(n) ? (n.type === "grand" ? 0 : 1) : 2; };
-      return rank(a) - rank(b);
-    })[0];
+  function anyOpen() {
+    return Object.keys(DIALOGS).some(function (t) { var d = document.getElementById(DIALOGS[t]); return d && d.open; });
+  }
+  function showNext() {
+    if (current || anyOpen()) return;
+    var next = queue.shift();
     if (!next) return;
     var dialog = document.getElementById(DIALOGS[next.type]);
     if (!dialog) return;
-    if (next.type === "award") setAwardFor(dialog, next.to, fam);
+    if (next.type === "award") setAwardFor(dialog, next);
     var idEl = dialog.querySelector("[data-notice-guest]");
-    if (idEl) idEl.textContent = next.to;
+    if (idEl) idEl.textContent = next.guest;
     current = next;
     dialog.showModal();
   }
-
+  function check() {
+    if (current || anyOpen()) return;
+    API.get("notices/list").then(function (r) {
+      if (!r.ok) return;
+      queue = r.data.notices || [];
+      showNext();
+    });
+  }
   function markSeen() {
     if (!current) return;
-    var list = load();
-    list.forEach(function (n) {
-      if (same(n, current.to, current.type, current.year)) n.seen = true;
-    });
-    save(list);
+    var seen = current;
     current = null;
-    setTimeout(check, 300); // another unseen notice (e.g. award + grand prize) follows
+    API.post("notices/seen", { id: seen.id }).then(function () {
+      setTimeout(showNext, 300);           // another unseen message (e.g. award + grand prize) follows
+    });
   }
-
   function bind() {
     Object.keys(DIALOGS).forEach(function (t) {
       var d = document.getElementById(DIALOGS[t]);
       if (d) d.addEventListener("close", markSeen);
     });
     check();
+    window.setInterval(check, 30000);
   }
-
-  // Live: a notice sent from another tab arrives here instantly
-  window.addEventListener("storage", function (event) {
-    if (event.key === KEY) check();
-  });
 
   if (window.KUND_COMPONENTS_READY) bind();
   else document.addEventListener("components:ready", bind);

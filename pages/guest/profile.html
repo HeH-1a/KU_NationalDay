@@ -24,6 +24,7 @@
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
   <script src="../../js/notices.js" defer></script>
+  <script src="../../js/pages/me.js" defer></script>
 </head>
 <body class="layout-guest" data-nav="profile">
   <div data-include="guest-header"></div>
@@ -43,7 +44,7 @@
       <!-- Contact details: at least one of mobile or email is required -->
       <section class="card card--level-1" aria-labelledby="contact-title">
         <div class="card__header"><h2 class="card__title" id="contact-title"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>Contact details</h2></div>
-        <form class="card__body form" data-preview="Preview only — contact details are saved in the next phase.">
+        <form class="card__body form" data-contact-form>
           <div class="field">
             <span class="field__label">Full name</span>
             <p class="input" style="background:var(--color-muted)" data-guest-name></p>
@@ -52,13 +53,13 @@
           <div class="field">
             <label class="field__label" for="p-phone">Mobile number<span class="opt">(optional if you have an email)</span></label>
             <div class="phone-field">
-              <select class="select" aria-label="Country code"><option selected>🇧🇭 Bahrain +973</option><option>🇸🇦 Saudi Arabia +966</option><option>🇦🇪 UAE +971</option></select>
-              <input class="input ltr" id="p-phone" type="tel" inputmode="tel" value="3612 4410">
+              <select class="select" aria-label="Country code"><option value="+973" selected>🇧🇭 Bahrain +973</option><option value="+966">🇸🇦 Saudi Arabia +966</option><option value="+971">🇦🇪 UAE +971</option><option value="+965">🇰🇼 Kuwait +965</option><option value="+974">🇶🇦 Qatar +974</option><option value="+968">🇴🇲 Oman +968</option></select>
+              <input class="input ltr" id="p-phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20">
             </div>
           </div>
           <div class="field">
             <label class="field__label" for="p-email">Email<span class="opt">(optional if you have a mobile number)</span></label>
-            <input class="input ltr" id="p-email" type="email" value="maryam.yusuf@example.com">
+            <input class="input ltr" id="p-email" type="email" autocomplete="email" maxlength="190">
           </div>
           <div class="form-actions"><button class="btn btn--primary" type="submit"><span class="btn__text">Save details</span><span class="btn__loading" aria-hidden="true"></span></button></div>
         </form>

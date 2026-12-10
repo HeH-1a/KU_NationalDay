@@ -4,25 +4,16 @@
  *  - [data-game-wins]  → the wins needed for an award (default 4)
  *  - [data-game-examples] (a <ul>) → a few "Won X out of Y" examples built from the limits
  * The numbers sit in their own elements, so the words around them translate (js/i18n/ar.js).
- * Phase 1: read from the browser test database (js/store.js, Event settings).
- * Phase 2: the server writes the numbers into the page.
+ * The numbers come from the server (the active event year's game limits, Event settings).
  */
 (function () {
   "use strict";
 
   var DEFAULTS = { max: 6, wins: 4 };
 
-  function rules() {
-    if (window.KUND_DB && window.KUND_DB.gameRules) return window.KUND_DB.gameRules(window.KUND_DB.ACTIVE_YEAR);
-    try {
-      var d = window.KUND_STORE.readDB();
-      if (!d) return DEFAULTS;
-      var active = (d.events || []).filter(function (e) { return e.status === "active"; })[0];
-      var row = (d.settings || []).filter(function (s) { return active && s.id === "games:" + active.year; })[0];
-      var v = row && row.value || {};
-      return { max: v.max > 0 ? v.max : DEFAULTS.max, wins: v.wins > 0 ? v.wins : DEFAULTS.wins };
-    } catch (e) { return DEFAULTS; }
-  }
+  // The active year's limits from the server (GET /api/session → games); defaults until it answers
+  var current = DEFAULTS;
+  function rules() { return current; }
 
   function example(won, played, ok) {
     return '<li><span><span>Won</span> <span class="tabular">' + won + "</span> <span>out of</span> <span class=\"tabular\">" + played +
@@ -43,5 +34,8 @@
 
   window.KUND_GAME_RULES = { get: rules, fill: fill };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fill); else fill();
+  if (window.KUND_API) window.KUND_API.session().then(function (s) {
+    if (s && s.games && s.games.max > 0 && s.games.wins > 0) { current = { max: s.games.max, wins: s.games.wins }; fill(); }
+  });
   document.addEventListener("components:ready", fill);   // the award pop-up is a shared component
 })();
