@@ -1,23 +1,24 @@
 /**
- * photos.js — My photos: choose photos, agree to the photo consent, send them for approval
- * (phase 1: test database, js/admin/db.js).
+ * photos.js — My photos: choose photos, agree to the photo consent, send them for approval.
+ * Saved on the server: GET /api/my-photos/list, POST /api/my-photos/upload (files + consent)
+ * and /api/my-photos/withdraw; pictures from /api/media/guest (a guest sees their own).
  *
  * Every upload asks for consent first (#consent-dialog):
  *  - the checkbox starts unticked and "Agree and send" stays disabled until it is ticked;
  *  - Cancel, Escape or closing the dialog sends nothing;
- *  - only after agreeing is a consent record saved (Guest ID, agreed, time, consent version,
- *    event year), and each photo is saved with that consent's ID. The test database refuses
- *    a guest photo without the uploader's own agreed consent (KUND_DB.insert), so the upload
- *    can't skip the dialog.
- * Phase 1 keeps no image files: each photo gets a placeholder picture, like the sample data.
- * Phase 2: the server checks the consent ID on every upload request and stores the files.
+ *  - only after agreeing are the photos sent, with "consent: agreed" and the consent text
+ *    version; the server saves the consent record (Guest ID, version, event year, time) and
+ *    every photo pointing to it, together — and refuses any upload without it.
+ * The server checks each file, turns it upright, resizes it and removes hidden data (location,
+ * camera details) before storing it.
  */
 (function () {
   "use strict";
-  var DB = window.KUND_DB;
+  var API = window.KUND_API;
   var session = window.KUND_SESSION || {};
   var form = document.querySelector("[data-upload-form]");
-  if (!DB || !form || !session.guestId) return;
+  if (!API || !form || !session.guestId) return;
+  var CONSENT_VERSION = "photo-consent-2026-1";   // the consent text on this page (server checks it)
 
   var MAX_FILES = 10, MAX_BYTES = 4 * 1024 * 1024;
   var TYPES = { "image/jpeg": 1, "image/png": 1, "image/webp": 1 };
@@ -33,7 +34,6 @@
 
   function say(msg) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function me() { return DB.get("guests", session.guestId); }
 
   /* ---------- Choosing photos ---------- */
   function add(files) {
@@ -93,29 +93,29 @@
   consentForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!check.checked) { agree.disabled = true; return; } // no tick, no upload
-    var guest = me();
-    var consent = DB.recordConsent(session.guestId);       // the guest agreed: record it
-    var name = guest ? guest.name : "Guest";
-    var actor = DB.actor;
-    DB.actor = name;
+    var body = new window.FormData();
+    body.append("consent", "agreed");                      // the guest ticked the consent
+    body.append("version", CONSENT_VERSION);
     chosen.forEach(function (c) {
-      DB.insert("guestPhotos", {
-        id: DB.nextId("guestPhotos", "S-"), guest: session.guestId, name: name,
-        title: (c.title || "").trim(), caption: (c.caption || "").trim(),
-        ph: 1 + Math.floor(Math.random() * 6), at: DB.now(), status: "pending", consent: consent.id
-      });
+      body.append("files[]", c.file);
+      body.append("titles[]", (c.title || "").trim());
+      body.append("captions[]", (c.caption || "").trim());
     });
-    DB.log("photos.submitted", session.guestId, chosen.length + " photo" + (chosen.length === 1 ? "" : "s") + " · consent " + consent.id);
-    DB.actor = actor;
-    var count = chosen.length;
-    chosen.forEach(function (c) { window.URL.revokeObjectURL(c.url); });
-    chosen = [];
-    list.innerHTML = "";
-    renderChosen();
-    agreed = true;
-    dialog.close();
-    renderMine();
-    say(count === 1 ? "Your photo was sent for approval." : "Your photos were sent for approval.");
+    agree.disabled = true;
+    agree.setAttribute("aria-busy", "true");
+    API.post("my-photos/upload", body).then(function (r) {
+      agree.removeAttribute("aria-busy");
+      if (!r.ok) { agree.disabled = !check.checked; say(r.data.error.message); return; }
+      var count = chosen.length;
+      chosen.forEach(function (c) { window.URL.revokeObjectURL(c.url); });
+      chosen = [];
+      list.innerHTML = "";
+      renderChosen();
+      agreed = true;
+      dialog.close();
+      renderMine();
+      say(count === 1 ? "Your photo was sent for approval." : "Your photos were sent for approval.");
+    });
   });
 
   // Cancel, Escape or the dialog closing without agreeing: nothing is sent
@@ -129,17 +129,18 @@
   var mine = document.querySelector("[data-my-photos]");
   var withdrawId = null;
   function renderMine() {
-    var rows = DB.allYears("guestPhotos").filter(function (p) { return p.guest === session.guestId; })
-      .sort(function (a, b) { return (b.touched || 0) - (a.touched || 0) || (a.at < b.at ? 1 : -1); });
+    API.get("my-photos/list").then(function (r) { if (r.ok) showMine(r.data.photos); });
+  }
+  function showMine(rows) {
     document.querySelector("[data-my-count]").textContent = rows.length + (rows.length === 1 ? " photo" : " photos");   // one text node: Arabic number agreement
     mine.innerHTML = rows.length ? rows.map(function (p) {
       var badge = p.status === "approved" ? '<span class="badge badge--ok badge--dot">Approved</span>'
         : p.status === "rejected" ? '<span class="badge badge--danger badge--dot">Not approved</span>'
         : '<span class="badge badge--warn badge--dot">Pending review</span>';
-      return '<article class="photo-tile"><span class="photo-tile__img ph' + (p.ph > 1 ? " ph--" + p.ph : "") + '" role="img" aria-label="' + esc(p.title || "Untitled photo") + '"></span>' +
+      return '<article class="photo-tile"><img class="photo-tile__img" src="' + esc(API.media("guest", p.id, true)) + '" alt="' + esc(p.title || "Untitled photo") + '" loading="lazy" style="object-fit:cover">' +
         '<div class="photo-tile__body"><span class="photo-tile__title">' + (p.title ? esc(p.title) : "Untitled") + "</span>" + badge +
         (p.status === "rejected" && p.reason ? '<p class="small muted"><span>Reason:</span> ' + esc(p.reason) + "</p>" : "") +
-        (p.status === "pending" ? '<div class="photo-tile__actions"><button class="btn btn--danger btn--sm" type="button" data-withdraw="' + p.id + '">Withdraw</button></div>' : "") +
+        (p.status === "pending" ? '<div class="photo-tile__actions"><button class="btn btn--danger btn--sm" type="button" data-withdraw="' + esc(p.id) + '">Withdraw</button></div>' : "") +
         "</div></article>";
     }).join("") : '<p class="muted">You haven\'t shared any photos yet.</p>';
   }
@@ -150,13 +151,13 @@
     document.getElementById("withdraw-dialog").showModal();
   });
   document.querySelector("[data-withdraw-confirm]").addEventListener("click", function () {
-    var p = withdrawId && DB.get("guestPhotos", withdrawId);
-    if (p && p.guest === session.guestId && p.status === "pending") {
-      DB.remove("guestPhotos", p.id);
-      say("Photo withdrawn.");
-    }
+    var id = withdrawId;
     withdrawId = null;
-    renderMine();
+    if (!id) return;
+    API.post("my-photos/withdraw", { id: id }).then(function (r) {
+      say(r.ok ? "Photo withdrawn." : r.data.error.message);
+      renderMine();
+    });
   });
 
   renderChosen();

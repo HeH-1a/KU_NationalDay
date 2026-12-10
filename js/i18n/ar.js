@@ -1385,6 +1385,27 @@ window.KUND_AR = {
   /* ===================== Reception desk (server/api/reception) ===================== */
   "This guest is already checked in.": "تم تسجيل حضور هذا الضيف بالفعل.",
 
+  /* ===================== Gallery (server/api/photos, albums, categories, guest-photos, my-photos) ===================== */
+  "The photo could not be uploaded. Please try again.": "تعذّر رفع الصورة. يُرجى المحاولة مرة أخرى.",
+  "The image is too large (over 40 megapixels).": "الصورة كبيرة جدًا (أكثر من 40 ميغابكسل).",
+  "The photos are too large. Each one can be up to 4 MB.": "الصور كبيرة جدًا. الحد الأقصى لكل صورة 4 ميغابايت.",
+  "Upload at most 20 photos at a time.": "ارفع 20 صورة كحدّ أقصى في كل مرة.",
+  "Send at most 10 photos at a time.": "أرسل 10 صور كحدّ أقصى في كل مرة.",
+  "That album no longer exists.": "لم يعد هذا الألبوم موجودًا.",
+  "Enter a title.": "أدخل عنوانًا.",
+  "That photo no longer exists.": "لم تعد هذه الصورة موجودة.",
+  "Select photos to organise them.": "حدّد صورًا لتنظيمها.",
+  "Enter the album name.": "أدخل اسم الألبوم.",
+  "Enter a year from 2000 to 2100.": "أدخل سنة من 2000 إلى 2100.",
+  "Enter the category name.": "أدخل اسم الفئة.",
+  "That category no longer exists.": "لم تعد هذه الفئة موجودة.",
+  "Please agree to the photo consent before sending.": "يُرجى الموافقة على نشر الصور قبل الإرسال.",
+  "The photo consent has changed. Reload the page and read it again.": "تغيّر نص الموافقة على نشر الصور. أعد تحميل الصفحة واقرأه مرة أخرى.",
+  "Only photos waiting for approval can be withdrawn.": "لا يمكن سحب إلا الصور التي تنتظر الموافقة.",
+  "Album not found": "الألبوم غير موجود",
+  "No photos yet": "لا توجد صور بعد",
+  "No photos yet.": "لا توجد صور بعد.",
+
   /* ===================== Light / dark theme button (js/i18n/i18n.js) ===================== */
   "Dark mode": "الوضع الداكن",
 

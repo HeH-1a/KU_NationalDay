@@ -3,6 +3,7 @@
  *
  *   KUND_API.session()            → Promise of {csrf, year, games, staff, guest} (asked once per page)
  *   KUND_API.get("staff/list")     → Promise of {ok, status, data} (a reading request)
+ *   KUND_API.post("photos/upload", formData) also sends files (a FormData body)
  *   KUND_API.post("staff/login", {username, password})
  *                                 → Promise of {ok, status, data}; on refusal data.error.message
  *                                   is a plain English message (js/i18n translates it on screen)
@@ -27,13 +28,17 @@
 
   function call(method, path, body) {
     var headers = { Accept: "application/json" };
-    if (method === "POST") { headers["Content-Type"] = "application/json"; headers["X-CSRF-Token"] = token; }
+    var isForm = typeof window.FormData !== "undefined" && body instanceof window.FormData;
+    if (method === "POST") {
+      headers["X-CSRF-Token"] = token;
+      if (!isForm) headers["Content-Type"] = "application/json";   // files: the browser sets the form type
+    }
     return window.fetch(BASE + path, {
       method: method,
       headers: headers,
       credentials: "same-origin",
       cache: "no-store",
-      body: method === "POST" ? JSON.stringify(body || {}) : undefined
+      body: method === "POST" ? (isForm ? body : JSON.stringify(body || {})) : undefined
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (data && typeof data.csrf === "string") token = data.csrf;
@@ -70,5 +75,13 @@
     return call("GET", path + (q ? "?" + q : ""));
   }
 
-  window.KUND_API = { session: session, get: get, post: post, OFFLINE: OFFLINE };
+  /**
+   * The address of a gallery picture: media("photo", "P-12") or media("guest", "S-3", true)
+   * (true = the 480 px thumbnail). The server checks who may see each one.
+   */
+  function media(kind, id, thumb) {
+    return BASE + "media/" + (kind === "guest" ? "guest" : "photo") + "?id=" + encodeURIComponent(id) + (thumb ? "&size=t" : "");
+  }
+
+  window.KUND_API = { session: session, get: get, post: post, media: media, OFFLINE: OFFLINE };
 })();

@@ -1,15 +1,23 @@
-/** Guest photo approval — pending / approved / rejected, view, approve, reject, delete (phase 1: test database). */
+/**
+ * Guest photo approval — pending / approved / rejected, view, approve, reject, delete. Saved on
+ * the server (Gallery library): GET /api/guest-photos/list, POST /api/guest-photos/review and
+ * /api/guest-photos/delete; pictures from /api/media/guest (staff may see every status).
+ * Approved photos join the public Guest photos album once their year is no longer the active
+ * one; the sharer's name is never shown there.
+ */
 (function () {
   "use strict";
-  var DB = window.KUND_DB, K = window.KUND_KIT;
-  if (!DB || !K) return;
+  var K = window.KUND_KIT, API = window.KUND_API;
+  if (!K || !API) return;
 
   var status = K.param("status") || "pending";
-  var current = null;
+  var grid = document.querySelector(".photo-grid");
+  var all = [], current = null;
+
+  function find(id) { return all.filter(function (p) { return p.id === id; })[0] || null; }
 
   function render() {
-    if (window.KUND_STAFF && window.KUND_STAFF.refreshBadges) window.KUND_STAFF.refreshBadges();
-    var all = DB.all("guestPhotos");
+    if (window.KUND_STAFF && window.KUND_STAFF.refreshBadges) window.KUND_STAFF.refreshBadges(true);
     var counts = { pending: 0, approved: 0, rejected: 0 };
     all.forEach(function (p) { counts[p.status]++; });
     document.querySelectorAll("nav.tabs a.tab").forEach(function (a) {
@@ -19,39 +27,58 @@
       if (s === status) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
 
-    var list = all.filter(function (p) { return p.status === status; })
-      .sort(function (a, b) { return ((b.touched || 0) - (a.touched || 0)) || (a.at < b.at ? 1 : -1); });
+    var list = all.filter(function (p) { return p.status === status; });
     var EMPTY = { pending: "No photos waiting for review.", approved: "No approved photos yet.", rejected: "No rejected photos." };
-    document.querySelector(".photo-grid").innerHTML = list.length ? list.map(function (p) {
+    grid.innerHTML = list.length ? list.map(function (p) {
       var title = p.title ? '<span class="photo-tile__title">' + K.esc(p.title) + "</span>" : '<span class="photo-tile__title muted">Untitled</span>';
       var note = status === "rejected" && p.reason ? '<br><span class="small">Reason: ' + K.esc(p.reason) + "</span>" : "";
+      var id = K.esc(p.id);
       var actions = status === "pending"
-        ? '<button class="btn btn--success btn--sm" type="button" data-approve="' + p.id + '">Approve</button><button class="btn btn--danger btn--sm" type="button" data-reject="' + p.id + '">Reject</button>'
-        : status === "rejected" ? '<button class="btn btn--success btn--sm" type="button" data-approve="' + p.id + '">Approve instead</button>'
-        : '<button class="btn btn--ghost btn--sm" type="button" data-reject="' + p.id + '">Reject instead</button>';
-      return '<article class="photo-tile"><button class="' + K.ph(p.ph) + ' photo-tile__img" type="button" data-view="' + p.id + '" aria-label="View large: ' + K.esc(p.title || "Untitled photo") + '"></button>' +
-        '<div class="photo-tile__body">' + title + '<p class="small muted">' + K.esc(p.name) + ' · <span class="code-tag">' + p.guest + "</span><br><span>Uploaded</span> <span>" +
+        ? '<button class="btn btn--success btn--sm" type="button" data-approve="' + id + '">Approve</button><button class="btn btn--danger btn--sm" type="button" data-reject="' + id + '">Reject</button>'
+        : status === "rejected" ? '<button class="btn btn--success btn--sm" type="button" data-approve="' + id + '">Approve instead</button>'
+        : '<button class="btn btn--ghost btn--sm" type="button" data-reject="' + id + '">Reject instead</button>';
+      return '<article class="photo-tile"><button class="photo-tile__img" type="button" data-view="' + id + '" aria-label="View large: ' + K.esc(p.title || "Untitled photo") + '" style="padding:0;border:0;overflow:hidden">' +
+        '<img src="' + K.esc(API.media("guest", p.id, true)) + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></button>' +
+        '<div class="photo-tile__body">' + title + '<p class="small muted">' + K.esc(p.name) + ' · <span class="code-tag">' + K.esc(p.guest) + "</span><br><span>Uploaded</span> <span>" +
         K.esc(K.when(p.at)) + "</span>" + note + '</p><div class="photo-tile__actions">' + actions +
-        '<button class="icon-btn" type="button" data-delete="' + p.id + '" aria-label="Delete">' +
+        '<button class="icon-btn" type="button" data-delete="' + id + '" aria-label="Delete">' +
         '<svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg></button></div></div></article>';
     }).join("") : '<p class="muted">' + EMPTY[status] + "</p>";
+  }
+
+  function load() {
+    return API.get("guest-photos/list").then(function (r) {
+      if (!r.ok) { grid.innerHTML = '<p class="muted">' + K.esc(r.data.error.message) + "</p>"; return; }
+      all = r.data.photos;
+      render();
+    });
+  }
+  function review(id, decision, reason, toast) {
+    API.post("guest-photos/review", { id: id, decision: decision, reason: reason || "" }).then(function (r) {
+      if (!r.ok) { K.toast(r.data.error.message); load(); return; }
+      load();
+      K.toast(toast);
+    });
   }
 
   document.addEventListener("click", function (event) {
     var v = event.target.closest("[data-view]"), a = event.target.closest("[data-approve]"),
         r = event.target.closest("[data-reject]"), d = event.target.closest("[data-delete]");
     if (v) {
-      var p = DB.get("guestPhotos", v.getAttribute("data-view"));
+      var p = find(v.getAttribute("data-view"));
+      if (!p) return;
       var dlg = K.open("view-dialog");
       dlg.querySelector("#view-title").textContent = p.title || "Untitled";
       dlg.querySelector(".dialog__header p").textContent = p.caption || "No caption";
-      dlg.querySelector(".dialog__body > div").className = K.ph(p.ph);
+      var holder = dlg.querySelector(".dialog__body > div");
+      var img = document.createElement("img");
+      img.src = API.media("guest", p.id);
+      img.alt = p.title || "";
+      img.style.cssText = "width:100%;max-height:70vh;object-fit:contain;display:block";
+      holder.className = "";
+      holder.replaceChildren(img);
     } else if (a) {
-      var x = DB.get("guestPhotos", a.getAttribute("data-approve"));
-      DB.update("guestPhotos", x.id, { status: "approved", reason: "", reviewedAt: DB.now() });
-      DB.log("photo.approved", x.guest, x.title || "Untitled");
-      render();
-      K.toast("Approved — it now appears in the Guest photos album (without the guest's name).");
+      review(a.getAttribute("data-approve"), "approve", "", "Approved — it now appears in the Guest photos album (without the guest's name).");
     } else if (r) {
       current = r.getAttribute("data-reject");
       K.open("reject-dialog").querySelector("form").reset();
@@ -63,25 +90,21 @@
 
   document.querySelector("#reject-dialog form").addEventListener("submit", function (event) {
     event.preventDefault();
-    var x = DB.get("guestPhotos", current);
     K.close("reject-dialog");
-    if (!x) return;
-    var reason = document.getElementById("reject-reason").value.trim();
-    DB.update("guestPhotos", x.id, { status: "rejected", reason: reason, reviewedAt: DB.now() });
-    DB.log("photo.rejected", x.guest, reason ? "Reason: " + reason : "No reason given");
-    render();
-    K.toast("Photo rejected. The guest sees the reason in My photos.");
+    if (!current) return;
+    review(current, "reject", document.getElementById("reject-reason").value.trim(), "Photo rejected. The guest sees the reason in My photos.");
   });
 
   document.querySelector("[data-delete-confirm]").addEventListener("click", function () {
-    var x = DB.get("guestPhotos", current);
+    var id = current;
     K.close("delete-dialog");
-    if (!x) return;
-    DB.remove("guestPhotos", x.id);
-    DB.log("photo.deleted", x.guest, x.title || "Untitled guest photo");
-    render();
-    K.toast("Guest photo deleted.");
+    if (!id) return;
+    API.post("guest-photos/delete", { id: id }).then(function (r) {
+      if (!r.ok) { K.toast(r.data.error.message); load(); return; }
+      load();
+      K.toast("Guest photo deleted.");
+    });
   });
 
-  render();
+  load();
 })();

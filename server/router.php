@@ -32,7 +32,7 @@ if (substr($path, -1) === '/') {
 
 // The API: /api/session, /api/staff/login … → server/api/….php (only names made of letters,
 // dashes and one sub-folder, so a request can never reach another file)
-if (preg_match('#^/api/([a-z]+(?:/[a-z-]+)?)$#', $path, $m)) {
+if (preg_match('#^/api/([a-z][a-z-]*(?:/[a-z-]+)?)$#', $path, $m)) {
     $api = __DIR__ . '/api/' . $m[1] . '.php';
     if (is_file($api)) {
         chdir(dirname($api));

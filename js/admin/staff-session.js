@@ -248,16 +248,16 @@
     if (readOnlyMessage(event.reason && event.reason.message)) event.preventDefault();
   });
 
-  // Menu badges: applications waiting (from the server, Stage 3b) and guest photos waiting
-  // (still the browser stand-in until the Gallery is connected). fresh = ask the server again.
+  // Menu badges from the server: applications waiting (People) and guest photos waiting for
+  // approval (Gallery). fresh = ask the server again.
   function badges(fresh) {
-    if (!API) { showBadges(0); return; }
+    if (!API) { showBadges(0, 0); return; }
     API.session(fresh === true).then(function (s) {
-      showBadges(s && s.pending ? s.pending.registrations || 0 : 0);
+      var p = s && s.pending ? s.pending : {};
+      showBadges(p.registrations || 0, p.photos || 0);
     });
   }
-  function showBadges(pendingRegs) {
-    var pendingPhotos = DB.all("guestPhotos").filter(function (p) { return p.status === "pending"; }).length;
+  function showBadges(pendingRegs, pendingPhotos) {
     [["registrations", pendingRegs], ["photo-approval", pendingPhotos]].forEach(function (b) {
       var link = document.querySelector('.staff-nav a[data-nav-id="' + b[0] + '"]');
       if (!link) return;

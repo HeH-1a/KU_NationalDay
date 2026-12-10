@@ -21,7 +21,7 @@ const ROOT = path.resolve(__dirname, "..");
 const HOST = "127.0.0.1";
 const FIRST_PORT = Number(process.env.PORT) || 8000;
 const PHP = process.env.PHP_BIN || "php";
-const WANTED_EXTENSIONS = ["mbstring", "fileinfo", "openssl", "pdo_mysql"];
+const WANTED_EXTENSIONS = ["mbstring", "fileinfo", "gd", "openssl", "pdo_mysql"];
 
 // Development settings (applied to this server only)
 const SETTINGS = {
