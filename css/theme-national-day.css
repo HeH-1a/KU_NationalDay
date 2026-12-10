@@ -1,499 +1,936 @@
 /* ==========================================================================
-   KU National Day 2026 — official visual theme (public site + guest portal)
+   KU National Day 2026 — "Kingdom Post" theme (بريد المملكة)
 
-   Loaded ONLY by the public pages (index, pages/public/*) and the guest portal
-   (pages/guest/*), after main.css. The staff / admin pages do not load this
-   file, so the Admin Control Panel keeps its "Pearl & Sea" look unchanged.
+   The design authority is the official theme document ("National day - theme.pdf"):
+     · the "عيد المملكة" wordmark: deep maroon, striped, letterpress grain
+     · the Kingdom Post stamp: tilted paper stamp, thick + thin rounded maroon rules
+     · the KU postage stamp and the Year of Isa Al Kabeer emblem: perforated edges
+     · the airmail envelope frame: diagonal maroon / sand stripes with paper gaps
+     · typeface: Alexandria (Arabic + Latin), ExtraBold for headlines
 
-   Direction (from the official National Day 2026 theme and the campus photos):
-   warm sand and ivory surfaces, dark-brown ink, the Kingdom University red
-   (maroon) for brand and primary actions, bronze and a little gold for
-   celebration, Arabian arch and eight-point-star motifs used sparingly.
-   All text pairs below were measured (WCAG 2.2 AA): see REDESIGN_PROGRESS.md.
+   Loaded by EVERY page (public site, guest portal, staff portal / admin) after
+   css/main.css, so the whole system shares one look. It only restyles: no layout
+   that scripts depend on is changed, and nothing is hidden or added to the flow.
+   Colours were sampled from the PDF; text pairs meet WCAG 2.2 AA (≥ 4.5:1 text,
+   ≥ 3:1 controls) in light and dark.
    ========================================================================== */
 
 :root {
-  /* ---- Theme palette (fixed) ---- */
-  --nd-red:        #561719;  /* KU logo red, sampled from the official theme */
-  --nd-maroon-900: #5A1A22;  /* deep maroon: nav pill, step numbers (white text 13.1:1) */
-  --nd-maroon-700: #7A1E2B;  /* primary buttons (white text 10.3:1), text on sand 9.1:1 */
-  --nd-maroon-600: #651823;  /* button hover */
-  --nd-ink:        #2A1C15;  /* text on sand 14.7:1 */
-  --nd-ink-muted:  #6B5646;  /* secondary text: 6.1:1 on sand, 6.7:1 on ivory */
-  --nd-sand-50:    #F7F1E8;  /* page background */
-  --nd-ivory:      #FFFCF7;  /* cards */
-  --nd-sand-100:   #EFE4D3;  /* light fills */
-  --nd-sand-200:   #E2D3BC;  /* borders */
-  --nd-sand-300:   #CDB89B;  /* strong borders */
-  --nd-bronze:     #7F5A1C;  /* bronze text 5.5:1 on sand */
-  --nd-gold:       #C9A04A;  /* decorative only (lines, stars) */
-  --nd-gold-light: #F0CE8A;  /* gold text on the dark brown surfaces 10.9:1 */
-  --nd-brown-950:  #1E130E;
-  --nd-brown-900:  #2B1B14;
-  --nd-brown-800:  #3B261C;
-  --nd-brown-700:  #523428;
-  --nd-plate:      #FBF6EE;  /* ivory plate behind the logo on dark surfaces */
-  --nd-cream:      #F6EDE2;  /* cream text and lines on the dark brown bands */
-  --nd-shade:      24, 15, 10; /* rgb of the photo overlays */
+  /* ---- Palette sampled from the theme document ---- */
+  --kp-maroon-950: #2E0B0D;
+  --kp-maroon-900: #4A1215;  /* deep ink of the wordmark shadow lines */
+  --kp-maroon-800: #561417;  /* KU stamp frame (#601418 in the PDF)      */
+  --kp-maroon-700: #6A1A1F;  /* the theme maroon (#68181C in the PDF)    */
+  --kp-maroon-600: #7E2429;
+  --kp-maroon-100: #F3E3DC;
+  --kp-sand:       #B9A27F;  /* airmail stripe sand (#B8A07C in the PDF) */
+  --kp-sand-deep:  #C4AC8C;  /* perforated ring of the emblem             */
+  --kp-sand-300:   #D3C09F;
+  --kp-sand-200:   #E4D6BD;
+  --kp-cream:      #F4ECDC;  /* emblem / stamp paper                       */
+  --kp-paper:      #FAF5EC;  /* page background (stamp paper)              */
+  --kp-ivory:      #FFFCF6;  /* cards                                      */
+  --kp-gold:       #E3A83A;  /* the gold ring of the emblem (decorative)   */
+  --kp-ink:        #2E1214;  /* body text: 15.9:1 on paper                 */
+  --kp-ink-muted:  #6B4F4A;  /* secondary text: 6.8:1 on paper            */
+  --kp-on-maroon:  #FFF8EE;  /* text on maroon: 12.6:1                     */
 
-  /* Eight-point star lattice (Khatam) — gold hairlines, used at low opacity */
-  --nd-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E4C27A' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
-  /* Same lattice with the opacity baked in, for use behind text on dark surfaces */
-  --nd-pattern-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E4C27A' stroke-opacity='0.09' stroke-width='1'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
-  /* Row of pointed arches (the arcade on the university's ground floor) */
-  --nd-arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 22V12C0 6 16 3 24 0c8 3 24 6 24 12v10z'/%3E%3C/svg%3E");
-  /* Al Sadu (السدو) — Gulf Bedouin weave, drawn from the reference band:
-     ivory edges, red stripes with black and orange pinstripes, and a black
-     centre with a chain of ivory diamonds. Fixed textile colours (light + dark). */
-  --nd-sadu-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='36' viewBox='0 0 24 36'%3E%3Crect width='24' height='36' fill='%23F4EEE6'/%3E%3Crect y='2' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='26' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='4' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='7.6' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='27.7' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='31.2' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='11' width='24' height='14' fill='%231C1715'/%3E%3Cpath d='M0 18L12 12.4 24 18 12 23.6z' fill='none' stroke='%23F4EEE6' stroke-width='1.8'/%3E%3Cpath d='M12 15.4l3 2.6-3 2.6-3-2.6z' fill='%23F4EEE6'/%3E%3C/svg%3E");      /* 24×36 tile, repeat-x */
-  /* The same weave turned on its side, for vertical edges (36×24 tile, repeat-y) */
-  --nd-sadu-band-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='24' viewBox='0 0 36 24'%3E%3Cg transform='translate(36 0) rotate(90)'%3E%3Crect width='24' height='36' fill='%23F4EEE6'/%3E%3Crect y='2' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='26' width='24' height='8' fill='%23C4161C'/%3E%3Crect y='4' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='7.6' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='27.7' width='24' height='0.7' fill='%23E8743B'/%3E%3Crect y='31.2' width='24' height='0.8' fill='%231C1715'/%3E%3Crect y='11' width='24' height='14' fill='%231C1715'/%3E%3Cpath d='M0 18L12 12.4 24 18 12 23.6z' fill='none' stroke='%23F4EEE6' stroke-width='1.8'/%3E%3Cpath d='M12 15.4l3 2.6-3 2.6-3-2.6z' fill='%23F4EEE6'/%3E%3C/g%3E%3C/svg%3E");
+  /* Airmail stripes (envelope border, page 4–5 of the theme): maroon · gap · sand · gap */
+  --kp-airmail: repeating-linear-gradient(-45deg,
+      var(--kp-maroon-700) 0 9px, transparent 9px 14px,
+      var(--kp-sand) 14px 23px, transparent 23px 28px);
+  --kp-airmail-v: repeating-linear-gradient(45deg,
+      var(--kp-maroon-700) 0 9px, transparent 9px 14px,
+      var(--kp-sand) 14px 23px, transparent 23px 28px);
+
+  /* Paper grain (the speckled stamp paper) — tiny SVG noise, no image file */
+  --kp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .50 0 0 0 0 .36 4 0 0 0 -2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --kp-grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 4 0 0 0 -2.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 
   /* ---- Semantic tokens (light) ---- */
-  --color-primary:        var(--nd-maroon-900);
-  --color-primary-600:    var(--nd-maroon-700);
-  --color-primary-100:    #F3E6DC;
-  --color-on-primary:     #FFFFFF;
+  --color-primary:        var(--kp-maroon-700);
+  --color-primary-600:    var(--kp-maroon-800);
+  --color-primary-100:    #F4E7DE;
+  --color-on-primary:     var(--kp-on-maroon);
 
-  --color-secondary:      var(--nd-gold);
-  --color-secondary-600:  var(--nd-bronze);
-  --color-secondary-100:  #F8EDD3;
-  --color-on-secondary:   var(--nd-ink);
+  --color-secondary:      var(--kp-sand);
+  --color-secondary-600:  #7A6142;   /* sand-bronze text: 5.4:1 on paper */
+  --color-secondary-100:  #F1E7D3;
+  --color-on-secondary:   var(--kp-ink);
 
-  --color-accent:         var(--nd-maroon-700);
-  --color-accent-600:     var(--nd-maroon-600);
-  --color-accent-100:     #F4DADB;
-  --color-on-accent:      #FFFFFF;
-  --color-accent-fg:      var(--nd-maroon-700);
+  --color-accent:         var(--kp-maroon-700);
+  --color-accent-600:     var(--kp-maroon-900);
+  --color-accent-100:     #F4DCDA;
+  --color-on-accent:      var(--kp-on-maroon);
+  --color-accent-fg:      var(--kp-maroon-700);
 
-  --color-background:     var(--nd-sand-50);
-  --color-surface:        var(--nd-ivory);
-  --color-surface-elevated: var(--nd-ivory);
-  --color-foreground:     var(--nd-ink);
-  --color-foreground-muted: var(--nd-ink-muted);
-  --color-border:         var(--nd-sand-200);
-  --color-border-strong:  var(--nd-sand-300);
-  --color-ring:           var(--nd-maroon-700);   /* 9.1:1 on sand */
-  --color-input-border:   #8F7B68;                /* 3.95:1 on ivory, 3.6:1 on sand */
-  --color-muted:          var(--color-primary-100);
+  --color-destructive:    #A8231B;
+  --color-destructive-600:#861C15;
+  --color-destructive-100:#FBE9E6;
 
-  /* Brand surfaces (always dark, white text) become deep brown */
-  --brand-950: var(--nd-brown-950);
-  --brand-900: var(--nd-brown-900);
-  --brand-800: var(--nd-brown-800);
-  --brand-700: var(--nd-brown-700);
-  --brand-600: #6B4532;
-  --on-brand: #FFFFFF;
-  --on-brand-muted: #EADCC9;   /* 12.3:1 on brown-900 */
-  --on-brand-subtle: #D2BFA6;  /* 9.3:1 on brown-900 */
-  --brand-surface: linear-gradient(155deg, var(--nd-brown-950) 0%, var(--nd-brown-900) 55%, var(--nd-brown-700) 100%);
+  --color-background:     var(--kp-paper);
+  --color-surface:        var(--kp-ivory);
+  --color-surface-elevated: var(--kp-ivory);
+  --color-foreground:     var(--kp-ink);
+  --color-foreground-muted: var(--kp-ink-muted);
+  --color-border:         var(--kp-sand-200);
+  --color-border-strong:  var(--kp-sand-300);
+  --color-ring:           var(--kp-maroon-700);   /* 10.9:1 on paper */
+  --color-input-border:   #9A7F6B;                /* 3.5:1 on ivory */
+  --color-muted:          #F5EDE0;
+
+  --color-rank-gold:      #C99532;
+
+  /* Brand surfaces (always dark, light text) become the theme maroon */
+  --brand-950: var(--kp-maroon-950);
+  --brand-900: var(--kp-maroon-900);
+  --brand-800: var(--kp-maroon-800);
+  --brand-700: var(--kp-maroon-700);
+  --brand-600: var(--kp-maroon-600);
+  --on-brand: var(--kp-on-maroon);
+  --on-brand-muted: #EFDCCB;   /* 10.6:1 on maroon-900 */
+  --on-brand-subtle: #D9C1AC;  /* 8.1:1 on maroon-900 */
+  --brand-line: rgba(244, 236, 220, 0.22);
+  --brand-fill: rgba(244, 236, 220, 0.08);
+  --brand-surface: var(--kp-grain-light) 0 0 / 220px 220px, linear-gradient(160deg, var(--kp-maroon-900) 0%, var(--kp-maroon-700) 100%);
   --gradient-hero: var(--brand-surface);
-  --gradient-pearl-field: var(--nd-pattern);
-  --hero-highlight: var(--nd-gold-light);
+  --gradient-pearl-field: none;
+  --hero-highlight: #F2D3A8;   /* sand-gold on maroon: 9.8:1 */
 
-  /* Elevation tinted brown instead of sea */
-  --shadow-1: 0 1px 3px rgba(42, 28, 21, 0.08), 0 1px 2px rgba(42, 28, 21, 0.06);
-  --shadow-2: 0 8px 24px rgba(42, 28, 21, 0.12), 0 4px 8px rgba(42, 28, 21, 0.08);
-  --shadow-3: 0 16px 48px rgba(42, 28, 21, 0.18), 0 8px 16px rgba(42, 28, 21, 0.1);
-  --shadow-modal: 0 24px 64px rgba(42, 28, 21, 0.22), 0 12px 24px rgba(42, 28, 21, 0.15);
+  /* Elevation, tinted maroon */
+  --shadow-1: 0 1px 2px rgba(46, 11, 13, 0.06), 0 1px 3px rgba(46, 11, 13, 0.06);
+  --shadow-2: 0 8px 22px rgba(46, 11, 13, 0.10), 0 3px 8px rgba(46, 11, 13, 0.07);
+  --shadow-3: 0 18px 44px rgba(46, 11, 13, 0.16), 0 6px 14px rgba(46, 11, 13, 0.09);
+  --shadow-modal: 0 24px 64px rgba(46, 11, 13, 0.24), 0 10px 24px rgba(46, 11, 13, 0.14);
   --shadow-ring: 0 0 0 3px var(--color-ring);
 
-  /* Typography: the official theme uses a modern, rounded sans for Arabic and
-     English headlines — Readex Pro covers both scripts (already loaded). */
-  --font-arabic-display: "Readex Pro", "Noto Sans Arabic", sans-serif;
+  /* ---- Typography: Alexandria for both scripts (the theme's typeface) ---- */
+  --font-display: "Alexandria", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Alexandria", "Segoe UI", system-ui, sans-serif;
+  --font-arabic-display: "Alexandria", "Segoe UI", system-ui, sans-serif;
+  --font-arabic-body:    "Alexandria", "Segoe UI", system-ui, sans-serif;
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;   /* Alexandria ExtraBold — headlines, as in the theme */
+  --text-base-line: 1.65;
+
+  /* ---- Shapes: rounded-rectangle stamps, not pills ---- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --kp-radius-btn: 10px;
+  --kp-rule: 2px;        /* the thick outer stamp rule (scaled to UI size) */
 }
 
-/* Readex Pro's Arabic is wider: the header brand title keeps its original,
-   narrower face so the Arabic header never squeezes the menu or Sign out button
-   (measured: Readex/Noto Sans pushed them 15–52px over at 360 and 1280px). */
-html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex Pro", serif; }
+/* ---- Dark theme (visitor's toggle, data-theme="dark"): maroon night paper ---- */
+:root[data-theme="dark"] {
+  --color-primary:         #F2C9BC;   /* 11.6:1 on the dark surface */
+  --color-primary-600:     #E8B3A3;
+  --color-primary-100:     #3A1A1B;
+  --color-on-primary:      #2A0D0F;
 
-/* ---- Dark mode (OS preference), public/guest only ---- */
-/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
-  :root[data-theme="dark"] {
-    --color-primary:         #F0C9B5;   /* 11.4:1 on the dark surface */
-    --color-primary-600:     #E7B9A0;
-    --color-primary-100:     #3A2219;
-    --color-on-primary:      #2A1210;   /* 11.5:1 on primary */
+  --color-secondary:       #D9C3A0;
+  --color-secondary-600:   #E6D3B3;
+  --color-secondary-100:   #3A2E1E;
+  --color-on-secondary:    #1F1210;
 
-    --color-secondary:       #E4C27A;
-    --color-secondary-600:   #F0CE8A;
-    --color-secondary-100:   #3A2A10;
-    --color-on-secondary:    #1E130E;
+  --color-accent:          #A8323A;   /* fill under light text: 6.0:1 */
+  --color-accent-600:      #8E2730;
+  --color-accent-100:      #45161A;
+  --color-on-accent:       #FFF8EE;
+  --color-accent-fg:       #FFA9A6;   /* 8.7:1 */
 
-    --color-accent:          #B8333F;   /* fill under white text 5.9:1 */
-    --color-accent-600:      #9B2335;
-    --color-accent-100:      #4A1418;
-    --color-accent-fg:       #FF9AA3;   /* 8.6:1 */
+  --color-success:         #6FD3A2;
+  --color-success-600:     #4FC08A;
+  --color-success-100:     #10301F;
+  --color-on-success:      #0C1F15;
+  --color-warning:         #F2C46B;
+  --color-warning-600:     #E8B24E;
+  --color-warning-100:     #36260B;
+  --color-on-warning:      #1E1405;
+  --color-destructive:     #FF9C8F;
+  --color-destructive-600: #FF8576;
+  --color-destructive-100: #43150F;
+  --color-on-destructive:  #2A0B07;
 
-    --color-background:      #17100C;
-    --color-surface:         #221813;
-    --color-surface-elevated:#2D211A;
-    --color-foreground:      #F6EDE2;   /* 16.3:1 */
-    --color-foreground-muted:#D6C4B0;   /* 10.3:1 */
-    --color-border:          #4A372B;
-    --color-border-strong:   #6A5140;
-    --color-ring:            #E7B9A0;   /* 9.8:1 */
-    --color-input-border:    #8C735F;   /* 3.9:1 */
-    --color-muted:           var(--color-primary-100);
-  }
+  --color-background:      #1A0F10;
+  --color-surface:         #251517;
+  --color-surface-elevated:#2F1C1E;
+  --color-foreground:      #F6ECE0;   /* 15.6:1 */
+  --color-foreground-muted:#D9C6B6;   /* 10.4:1 */
+  --color-border:          #4B2E2C;
+  --color-border-strong:   #6E4A44;
+  --color-ring:            #F2C9BC;
+  --color-input-border:    #957366;   /* 3.6:1 on the dark surface */
+  --color-muted:           #301C1D;
+  --color-rank-gold:       #E7B84F;
 
+  --kp-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 4 0 0 0 -2.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
+}
 
-/* White focus ring on the dark surfaces (same rule as tokens.css, re-applied
-   because this file redeclares --shadow-ring on :root) */
-.hero, .page-hero, .site-footer, .auth__aside, .pass, .grand-pop,
-.lightbox, .card--sea, .card--dark, .toast, .section--photo {
-  --color-ring: #FFFFFF;
-  --shadow-ring: 0 0 0 3px #FFFFFF;
+/* Light focus ring on the always-maroon surfaces (re-applied: this file
+   redeclares --shadow-ring on :root) */
+.page-hero, .site-footer, .staff-sidebar, .auth__aside, .staff-login,
+.pass, .draw-stage, .grand-pop, .lightbox, .card--sea, .card--dark, .bulk-bar, .toast {
+  --color-ring: #FFF8EE;
+  --shadow-ring: 0 0 0 3px #FFF8EE;
+}
+.staff-login .staff-login__card { --color-ring: var(--kp-maroon-700); --shadow-ring: 0 0 0 3px var(--kp-maroon-700); }
+:root[data-theme="dark"] .staff-login .staff-login__card { --color-ring: #F2C9BC; --shadow-ring: 0 0 0 3px #F2C9BC; }
+
+/* ==========================================================================
+   Base: paper, type, headlines
+   ========================================================================== */
+body {
+  background-color: var(--color-background);
+  background-image: var(--kp-grain);
+  background-size: 220px 220px;
+  font-feature-settings: "kern" 1;
+}
+h1, h2 { font-weight: var(--weight-heavy); letter-spacing: -0.015em; }
+h3, h4 { font-weight: var(--weight-bold); letter-spacing: -0.005em; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { letter-spacing: 0; }
+/* Alexandria's Arabic is generous: a touch more line height keeps dots and marks clear */
+html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.35; }
+html[lang="ar"] h3, html[lang="ar"] h4 { line-height: 1.45; }
+html[lang="ar"] body { line-height: 1.8; }
+strong, b { font-weight: var(--weight-bold); }
+a { text-decoration-thickness: 1.5px; }
+::selection { background: var(--kp-maroon-700); color: var(--kp-on-maroon); }
+
+/* Eyebrow: a short airmail stripe before the label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--color-accent-fg);
+  font-weight: var(--weight-bold);
+}
+.eyebrow::before {
+  content: "";
+  width: 30px; height: 7px;
+  flex: none;
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
+}
+
+.pearl-field { display: none; }
+
+/* Edge of the title bands: an airmail stripe (replaces the wave / arches) */
+.wave-divider {
+  height: 10px;
+  bottom: 0;
+  -webkit-mask: none;
+          mask: none;
+  background: var(--kp-airmail), var(--kp-ivory);
+  background-size: 28px 28px, auto;
 }
 
 /* ==========================================================================
-   Header — ivory glass with a thin KU-red rule; red university logo
+   Reusable stamp pieces
+   ========================================================================== */
+/* Double rule of the Kingdom Post stamp: thick outer, paper gap, thin inner */
+.kp-rule,
+.card.card--primary,
+.card.auth__card,
+.auth__card,
+.card.staff-login__card,
+.staff-login__card,
+.dialog {
+  border: var(--kp-rule) solid var(--kp-maroon-700);
+  box-shadow: inset 0 0 0 4px var(--color-surface), inset 0 0 0 5px rgba(106, 26, 31, 0.55), var(--shadow-2);
+}
+:root[data-theme="dark"] .card.card--primary,
+:root[data-theme="dark"] .card.auth__card,
+:root[data-theme="dark"] .auth__card,
+:root[data-theme="dark"] .card.staff-login__card,
+:root[data-theme="dark"] .staff-login__card,
+:root[data-theme="dark"] .dialog {
+  border-color: #8E4A4C;
+  box-shadow: inset 0 0 0 4px var(--color-surface), inset 0 0 0 5px rgba(242, 201, 188, 0.35), var(--shadow-2);
+}
+
+/* Perforated stamp edge (the KU stamp and the emblem): holes punched along every
+   edge with a mask; the inner rectangle stays solid. */
+.kp-perforated, .pass, .card--sea {
+  --perf-r: 6px;      /* hole radius  */
+  --perf-step: 17px;  /* hole spacing */
+  -webkit-mask:
+    radial-gradient(circle at var(--perf-r) var(--perf-r), transparent calc(var(--perf-r) - 0.5px), #000 var(--perf-r))
+      calc(var(--perf-r) * -1) calc(var(--perf-r) * -1) / var(--perf-step) var(--perf-step) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--perf-r) * 2) calc(100% - var(--perf-r) * 2) no-repeat;
+          mask:
+    radial-gradient(circle at var(--perf-r) var(--perf-r), transparent calc(var(--perf-r) - 0.5px), #000 var(--perf-r))
+      calc(var(--perf-r) * -1) calc(var(--perf-r) * -1) / var(--perf-step) var(--perf-step) round,
+    linear-gradient(#000 0 0) center / calc(100% - var(--perf-r) * 2) calc(100% - var(--perf-r) * 2) no-repeat;
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Header — ivory paper, airmail stripe along the top, maroon active pill
    ========================================================================== */
 .site-header {
-  background: rgba(255, 252, 247, 0.94);
+  background: rgba(255, 252, 246, 0.95);
+  border-bottom: 1.5px solid var(--kp-sand-200);
 }
-/* Sadu band along the top of the header on every public and guest page
-   (staff pages don't load this file). Drawn from the reference weave: ivory
-   edges, red stripes with black and orange pinstripes, and a black centre with
-   a chain of ivory diamonds, each with a solid diamond inside. */
 .site-header::before {
   content: "";
   display: block;
-  height: 18px;
-  background: var(--nd-sadu-band) center top / 12px 18px repeat-x;
+  height: 8px;
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
 }
-@media (max-width: 480px) {
-  .site-header::before { height: 14px; background-size: 9.33px 14px; }
-}
-/* The band makes the header taller: keep anchor jumps and the phone menu clear of it */
-#how-it-works, #contact { scroll-margin-top: calc(var(--header-height) + 18px + var(--space-4)); }
-@media (max-width: 1199px) {
-  .site-nav { padding-top: calc(var(--header-height) + 18px + var(--space-2)); }
-}
-/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
-  :root[data-theme="dark"] .site-header { background: rgba(23, 16, 12, 0.94); }
-
+:root[data-theme="dark"] .site-header { background: rgba(26, 15, 16, 0.95); border-bottom-color: var(--color-border); }
 @media (max-width: 1199px) {
   .site-header { background: var(--color-surface); }
+  .site-nav { padding-top: calc(var(--header-height) + 8px + var(--space-2)); }
 }
-.drawer-backdrop { background: rgba(30, 19, 14, 0.55); }
+#how-it-works, #contact { scroll-margin-top: calc(var(--header-height) + 8px + var(--space-4)); }
+.drawer-backdrop { background: rgba(46, 11, 13, 0.55); }
 
-/* The red logo sits directly on ivory; on dark surfaces it gets an ivory plate
-   (never recoloured or filtered). */
-.site-footer .logo-ku {
-  background: var(--nd-plate);
-  box-shadow: 0 0 0 1px rgba(201, 160, 74, 0.35);
-}
-/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
-  :root[data-theme="dark"] .site-header .logo-ku,
-  :root[data-theme="dark"] .not-found .logo-ku { background: var(--nd-plate); }
-  :root[data-theme="dark"] .site-header .logo-ku { padding: 3px 5px; }
-
-
-/* ==========================================================================
-   Small ornaments
-   ========================================================================== */
-/* Eyebrow: a gold diamond before the label (decorative, CSS only) */
-.eyebrow { display: inline-flex; align-items: center; gap: 0.55em; }
-.eyebrow::before {
-  content: "";
-  width: 7px; height: 7px;
-  flex: none;
-  background: var(--nd-gold);
-  transform: rotate(45deg);
-}
-
-/* Star lattice used where the old pearl rings were */
-.pearl-field {
-  background: var(--nd-pattern) center / 56px 56px repeat;
-  opacity: 0.10;
-  -webkit-mask-image: linear-gradient(to left, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
-          mask-image: linear-gradient(to left, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
-}
-[dir="rtl"] .pearl-field {
-  -webkit-mask-image: linear-gradient(to right, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
-          mask-image: linear-gradient(to right, var(--black) 0%, var(--black-a60) 40%, transparent 85%);
-}
-.pass::before { background: var(--nd-pattern) center / 56px 56px repeat; opacity: 0.06; }
-.pass .pearl-field { display: none; }   /* the ::before lattice is enough on the pass card */
-
-/* Section edge: a row of pointed arches instead of the sea wave */
-.wave-divider {
-  height: 22px;
-  -webkit-mask: var(--nd-arches) left bottom / 48px 22px repeat-x;
-          mask: var(--nd-arches) left bottom / 48px 22px repeat-x;
-}
-
-/* ==========================================================================
-   Home hero — the university at dusk (photo 1)
-   Desktop: the building's towers and KU sign stay visible at the top; the
-   overlay darkens toward the bottom where the text sits.
-   ========================================================================== */
-.hero {
-  --hero-photo: url("../assets/images/campus-dusk-1408.webp");
-  background:
-    linear-gradient(180deg,
-      rgba(var(--nd-shade), 0.10) 0%,
-      rgba(var(--nd-shade), 0.35) 26%,
-      rgba(var(--nd-shade), 0.84) 48%,
-      rgba(var(--nd-shade), 0.94) 100%),
-    var(--hero-photo) center 18% / cover no-repeat,
-    var(--nd-brown-900);
-  min-height: min(760px, 92vh);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-block: clamp(14rem, 34vh, 20rem) calc(var(--space-7) + 22px);
-}
-.hero > .container { width: 100%; }
-.hero .pearl-field { display: none; }
-.hero__grid { align-items: end; }
-.hero h1 { text-shadow: 0 2px 18px rgba(var(--nd-shade), 0.55); }
-
-/* Jump links: warm glass panels that stay readable over the photo */
-.jump-link {
-  background: rgba(var(--nd-shade), 0.62);
-  border-color: rgba(240, 206, 138, 0.28);
-  -webkit-backdrop-filter: blur(6px);
-          backdrop-filter: blur(6px);
-}
-.jump-link:hover { background: rgba(var(--nd-shade), 0.78); border-color: rgba(240, 206, 138, 0.55); }
-.jump-link__icon { background: rgba(240, 206, 138, 0.16); color: var(--nd-gold-light); }
-
-/* Tablet and phone: show the whole building as a picture band at the top,
-   then fade into deep brown under the text (no text over the bright facade). */
-@media (max-width: 900px) {
-  .hero {
-    --hero-photo: url("../assets/images/campus-dusk-800.webp");
-    min-height: 0;
-    display: block;
-    padding-top: calc(54.55vw * 0.72);
-    background:
-      linear-gradient(180deg,
-        rgba(var(--nd-shade), 0) 0,
-        rgba(var(--nd-shade), 0.25) calc(54.55vw * 0.45),
-        rgba(var(--nd-shade), 0.88) calc(54.55vw * 0.78),
-        var(--nd-brown-900) calc(54.55vw - 1px)),
-      var(--hero-photo) center top / 100% auto no-repeat,
-      var(--nd-brown-900);
+.brand__text strong { font-weight: var(--weight-heavy); color: var(--kp-maroon-700); letter-spacing: -0.01em; }
+html[lang="ar"] .brand__text strong { letter-spacing: 0; }
+/* Alexandria's Arabic needs more room between the title and its subtitle */
+html[lang="ar"] .brand__text { line-height: 1.45; }
+html[lang="ar"] .brand__text strong { line-height: 1.4; }
+/* Narrow phones: Alexandria is wider than the old face, so the header title may
+   wrap onto two lines instead of pushing the menu button off the screen */
+/* Signed-in guest header in Arabic (7 links + 3 buttons): between the drawer
+   breakpoint and 1700px there is no room for the title beside the menu, so the
+   bilingual university logo stands alone (the title stays for screen readers). */
+@media (min-width: 1200px) and (max-width: 1699px) {
+  html[lang="ar"] .site-header:has([data-guest-signout]) .brand__text {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
+  html[lang="ar"] .site-header:has([data-guest-signout]) .site-nav__list a { padding-inline: 0.5rem; }
+}
+@media (max-width: 520px) {
+  .site-header .brand, .site-footer .brand { flex-shrink: 1; min-width: 0; gap: var(--space-2); }
+  .site-header .brand__text, .site-footer .brand__text { white-space: normal; min-width: 0; }
+  .site-header .brand__text strong { font-size: 0.9rem; line-height: 1.25; }
+  .site-header .brand__text small { font-size: 0.7rem; }
+  html[lang="ar"] .site-header .brand__text strong { line-height: 1.35; }
+}
+:root[data-theme="dark"] .brand__text strong { color: var(--color-primary); }
+.site-footer .brand__text strong { color: var(--kp-on-maroon); }
+.site-nav__list a { font-weight: var(--weight-medium); border-radius: var(--kp-radius-btn); }
+.site-nav__list a.is-active { font-weight: var(--weight-semibold); }
+/* Signed-in guest header just above the drawer breakpoint: a little tighter */
+@media (min-width: 1200px) and (max-width: 1299px) {
+  .site-header:has([data-guest-signout]) .site-nav__list a { padding-inline: 0.45rem; }
+  .site-header:has([data-guest-signout]) .site-nav__list { gap: 0; }
+}
+.site-nav__list a.is-active {
+  background: var(--kp-maroon-700);
+  color: var(--kp-on-maroon);
+  box-shadow: inset 0 0 0 2px var(--kp-maroon-700), inset 0 0 0 3px rgba(255, 248, 238, 0.45);
+}
+:root[data-theme="dark"] .site-nav__list a.is-active { background: var(--color-accent); box-shadow: none; }
+
+/* University logo on dark surfaces sits on a cream plate (never recoloured) */
+.site-footer .logo-ku { background: var(--kp-cream); box-shadow: 0 0 0 1px rgba(185, 162, 127, 0.5); }
+:root[data-theme="dark"] .site-header .logo-ku,
+:root[data-theme="dark"] .not-found .logo-ku { background: var(--kp-cream); padding: 3px 5px; }
+
+/* ==========================================================================
+   Buttons — stamp-like rounded rectangles; the primary one has the double rule
+   ========================================================================== */
+.btn { border-radius: var(--kp-radius-btn); font-weight: var(--weight-bold); letter-spacing: 0.005em; }
+html[lang="ar"] .btn { letter-spacing: 0; }
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent), inset 0 0 0 3px rgba(255, 248, 238, 0.5), 0 2px 6px rgba(74, 18, 21, 0.25);
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-600);
+  border-color: var(--color-accent-600);
+  box-shadow: inset 0 0 0 2px var(--color-accent-600), inset 0 0 0 3px rgba(255, 248, 238, 0.55), 0 6px 16px rgba(74, 18, 21, 0.3);
+}
+.btn--secondary { background: var(--kp-sand-200); color: var(--kp-ink); border-color: var(--kp-sand); }
+.btn--secondary:hover:not(:disabled) { background: var(--kp-sand-300); color: var(--kp-ink); }
+:root[data-theme="dark"] .btn--secondary { background: #3A2E1E; color: var(--color-foreground); border-color: #6E5A3E; }
+:root[data-theme="dark"] .btn--secondary:hover:not(:disabled) { background: #4A3B27; color: var(--color-foreground); }
+.btn--outline { border-color: var(--color-primary); color: var(--color-primary); background: transparent; }
+.btn--outline:hover:not(:disabled) { background: var(--color-primary-100); border-color: var(--color-primary); color: var(--color-primary); }
+.btn--ghost { color: var(--color-primary); }
+.btn--ghost:hover:not(:disabled) { background: var(--color-primary-100); color: var(--color-primary); }
+.btn--sea { background: var(--kp-maroon-800); color: var(--kp-on-maroon); }
+.btn--sea:hover { background: var(--kp-maroon-900); color: var(--kp-on-maroon); }
+.icon-btn { border-radius: var(--kp-radius-btn); }
+
+/* Light-on-maroon outline buttons (side panels, maroon cards, bulk bar) */
+.auth__aside .btn--outline, .card--sea .btn--outline, .card--dark .btn--outline,
+.bulk-bar .btn--outline, .staff-login__corner.btn--outline {
+  border-color: rgba(255, 248, 238, 0.55);
+  color: var(--kp-on-maroon);
 }
 
 /* ==========================================================================
-   Inner page title bands — campus photos under a warm overlay
-   Programme: dusk (the evening programme). Gallery, Map: golden hour.
-   Guest portal pages keep the plain brown band with the star lattice.
+   Cards, stats, choices
    ========================================================================== */
-body[data-nav="programme"] .page-hero,
-body[data-nav="gallery"] .page-hero,
-body[data-nav="map"] .page-hero {
-  background:
-    linear-gradient(90deg,
-      rgba(var(--nd-shade), 0.94) 0%,
-      rgba(var(--nd-shade), 0.86) 45%,
-      rgba(var(--nd-shade), 0.55) 100%),
-    var(--page-photo) center 30% / cover no-repeat,
-    var(--nd-brown-900);
+.card {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
 }
-[dir="rtl"] body[data-nav="programme"] .page-hero,
-[dir="rtl"] body[data-nav="gallery"] .page-hero,
-[dir="rtl"] body[data-nav="map"] .page-hero {
-  background:
-    linear-gradient(270deg,
-      rgba(var(--nd-shade), 0.94) 0%,
-      rgba(var(--nd-shade), 0.86) 45%,
-      rgba(var(--nd-shade), 0.55) 100%),
-    var(--page-photo) center 30% / cover no-repeat,
-    var(--nd-brown-900);
-}
-body[data-nav="programme"] .page-hero { --page-photo: url("../assets/images/campus-dusk-1408.webp"); }
-body[data-nav="gallery"] .page-hero,
-body[data-nav="map"] .page-hero { --page-photo: url("../assets/images/campus-golden-1408.webp"); }
-body[data-nav="programme"] .page-hero .pearl-field,
-body[data-nav="gallery"] .page-hero .pearl-field,
-body[data-nav="map"] .page-hero .pearl-field { display: none; }
+.card__header { border-bottom-color: var(--color-border); }
+.card__title { font-weight: var(--weight-bold); }
+.card--interactive:hover { border-color: var(--kp-sand); }
+.card.card--primary { border-radius: var(--radius-lg); }
 
-@media (max-width: 768px) {
-  body[data-nav="programme"] .page-hero { --page-photo: url("../assets/images/campus-dusk-800.webp"); }
-  body[data-nav="gallery"] .page-hero,
-  body[data-nav="map"] .page-hero { --page-photo: url("../assets/images/campus-golden-800.webp"); }
-  /* Text spans the full width on phones: even, stronger overlay */
-  body[data-nav="programme"] .page-hero,
-  body[data-nav="gallery"] .page-hero,
-  body[data-nav="map"] .page-hero,
-  [dir="rtl"] body[data-nav="programme"] .page-hero,
-  [dir="rtl"] body[data-nav="gallery"] .page-hero,
-  [dir="rtl"] body[data-nav="map"] .page-hero {
-    background:
-      linear-gradient(180deg, rgba(var(--nd-shade), 0.80) 0%, rgba(var(--nd-shade), 0.92) 100%),
-      var(--page-photo) center 30% / cover no-repeat,
-      var(--nd-brown-900);
-  }
-}
-
-/* ==========================================================================
-   Home "How it works" — golden-hour campus photo band (photo 2)
-   ========================================================================== */
-.section--photo {
+/* Maroon feature card (grand prize): perforated maroon stamp */
+.card--sea {
   position: relative;
-  color: var(--on-brand);
-  background:
-    linear-gradient(180deg, rgba(var(--nd-shade), 0.88) 0%, rgba(var(--nd-shade), 0.80) 24%, rgba(var(--nd-shade), 0.50) 62%, rgba(var(--nd-shade), 0.72) 100%),
-    url("../assets/images/campus-golden-1408.webp") center 35% / cover no-repeat,
-    var(--nd-brown-900);
+  overflow: hidden;
+  background: var(--brand-surface);
+  border: 0;
+  outline: 1.5px solid rgba(255, 248, 238, 0.45);
+  outline-offset: -14px;
+  padding: 8px;
+  box-shadow: none;
 }
-@media (max-width: 768px) {
-  .section--photo {
-    background:
-      linear-gradient(180deg,
-        rgba(var(--nd-shade), 0.86) 0,
-        rgba(var(--nd-shade), 0.62) calc(54.55vw * 0.5),
-        var(--nd-brown-900) calc(54.55vw - 1px)),
-      url("../assets/images/campus-golden-800.webp") center top / 100% auto no-repeat,
-      var(--nd-brown-900);
-  }
-}
-.section--photo .eyebrow { color: var(--nd-gold-light); }
-.section--photo h2 { color: var(--white); text-shadow: 0 2px 14px rgba(var(--nd-shade), 0.5); }
-.section--photo .steps li {
-  background: rgba(255, 252, 247, 0.96);
-  border-color: rgba(240, 206, 138, 0.5);
-  color: var(--nd-ink);
-  box-shadow: var(--shadow-2);
-}
-.section--photo .steps h3 { color: var(--nd-ink); }
-.section--photo .steps p { color: var(--nd-ink-muted); }
-.section--photo .steps li::before { background: var(--nd-maroon-900); color: var(--white); }
-.section--photo .code-tag { color: var(--nd-ink); }
-/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
-  :root[data-theme="dark"] .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: var(--nd-cream); }
-  :root[data-theme="dark"] .section--photo .steps h3 { color: var(--nd-cream); }
-  :root[data-theme="dark"] .section--photo .steps p { color: #D6C4B0; }
-  :root[data-theme="dark"] .section--photo .code-tag { color: var(--nd-cream); }
+.card--sea .card__header { border-bottom-color: rgba(255, 248, 238, 0.22); }
 
+.stat__icon, .choice__icon { border-radius: var(--kp-radius-btn); background: var(--color-primary-100); color: var(--color-primary); }
+.stat__value { font-weight: var(--weight-heavy); color: var(--color-primary); }
+:root[data-theme="dark"] .stat__value { color: var(--color-foreground); }
+.stat__label { font-weight: var(--weight-semibold); }
 
-/* ==========================================================================
-   Guest sign-in side panel — golden-hour campus photo
-   ========================================================================== */
-.auth__aside {
-  background:
-    linear-gradient(160deg, rgba(var(--nd-shade), 0.93) 0%, rgba(var(--nd-shade), 0.84) 100%),
-    url("../assets/images/campus-golden-800.webp") center 30% / cover no-repeat,
-    var(--nd-brown-900);
-}
-.auth__aside .pearl-field { display: none; }
-.auth__aside .choice {
-  background: rgba(var(--nd-shade), 0.55);
-  border-color: rgba(240, 206, 138, 0.3);
-}
-.auth__aside .choice:hover { border-color: rgba(240, 206, 138, 0.65); }
+.choice { border-width: 1.5px; border-radius: var(--radius); }
+.choice:hover { border-color: var(--kp-sand); }
+.choice:has(input:checked) { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
 
-/* ==========================================================================
-   Cards and controls
-   ========================================================================== */
-.card--sea { position: relative; overflow: hidden; background: var(--nd-pattern-faint) right -10px top -10px / 56px 56px, var(--brand-surface); }
-.steps li::before { background: var(--nd-maroon-900); color: var(--white); }
-/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
-  :root[data-theme="dark"] .steps li::before { background: #F0C9B5; color: #2A1210; }
-
-.btn--primary { box-shadow: 0 2px 8px rgba(86, 23, 25, 0.28); }
-.btn--primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(86, 23, 25, 0.34); }
-
-/* Sample photo placeholders (until real photos arrive in Phase 2): warm tones
-   instead of the sea-blue / crystal ones. */
-.ph--4 {
-  background:
-    radial-gradient(circle at 75% 35%, var(--white-a30) 0 9%, transparent 10%),
-    linear-gradient(150deg, #B07A45, var(--nd-brown-800));
-}
-.ph--5 {
-  background:
-    radial-gradient(circle at 40% 40%, rgba(240,206,138,.3) 0 16%, transparent 17%),
-    linear-gradient(150deg, #4A3127, #1E130E);
-}
-.ph--album-lumiere { background: linear-gradient(135deg, var(--nd-gold), var(--nd-maroon-900)); }
-.ph--album-guests { background: linear-gradient(135deg, var(--nd-gold), #8C6A55); }
-
-/* ==========================================================================
-   Footer — deep brown with a gold rule and a faint star lattice
-   ========================================================================== */
-.site-footer {
-  position: relative;
-  background: var(--nd-pattern-faint) center / 56px 56px, var(--nd-brown-900);
-}
-/* Woven Sadu band across the top of the footer (replaces the gold rule) */
-.site-footer::before {
+/* Feature cards on the home page: a sand airmail tick on top */
+.feature-card { position: relative; }
+.value-prop-strip .card { overflow: hidden; }
+.value-prop-strip .card::before {
   content: "";
   display: block;
-  height: 18px;
-  background: var(--nd-sadu-band) center top / 12px 18px repeat-x;
+  height: 6px;
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
 }
-.site-footer a:hover { color: var(--nd-gold-light); }
-.site-footer__bottom { border-top-color: rgba(240, 206, 138, 0.18); }
+
+/* Steps: maroon numbered stamps */
+.steps li { border: 1.5px solid var(--color-border); border-radius: var(--radius); }
+.steps li::before {
+  border-radius: 8px;
+  background: var(--kp-maroon-700);
+  color: var(--kp-on-maroon);
+  font-weight: var(--weight-heavy);
+  box-shadow: inset 0 0 0 2px var(--kp-maroon-700), inset 0 0 0 3px rgba(255, 248, 238, 0.5);
+}
+:root[data-theme="dark"] .steps li::before { background: var(--color-accent); box-shadow: none; }
 
 /* ==========================================================================
-   Al Sadu (السدو) woven bands — Gulf Bedouin weaving, used as trim
-   Decorative only (pseudo-elements, no markup or text). Header and footer
-   are above; these add the band to the photo/brown title bands and the pass.
+   Badges, chips, tabs, alerts
    ========================================================================== */
-/* Home hero and inner title bands: a woven band resting on the arch row */
-.hero::after,
-.page-hero::after {
+.badge { border-radius: 6px; font-weight: var(--weight-bold); letter-spacing: 0.01em; }
+html[lang="ar"] .badge { letter-spacing: 0; }
+.badge--secondary { background: var(--color-secondary-100); color: var(--color-secondary-600); }
+.badge--sea, .badge--primary, .badge--info { background: var(--color-primary-100); color: var(--color-primary); }
+.card--sea .badge--secondary { background: rgba(255, 248, 238, 0.14); color: var(--hero-highlight); }
+
+.chip { border-width: 1.5px; border-radius: 8px; font-weight: var(--weight-semibold); }
+.chip:hover { border-color: var(--kp-sand); }
+.chip.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+
+.tabs { border-bottom: 1.5px solid var(--color-border); }
+.tab { font-weight: var(--weight-semibold); }
+.tab.is-active, .tab[aria-selected="true"] { color: var(--color-primary); border-bottom: 3px solid var(--color-accent-fg); }
+
+.alert { border-width: 1.5px; border-radius: var(--radius); border-inline-start-width: 5px; }
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.input, .select, .textarea { border-radius: var(--kp-radius-btn); background-color: var(--color-surface); }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--color-primary); }
+.field__label { font-weight: var(--weight-semibold); }
+.form-section__title { font-weight: var(--weight-heavy); color: var(--color-primary); }
+.switch input:checked { background-color: var(--color-accent); border-color: var(--color-accent); }
+.check input, input[type="checkbox"], input[type="radio"] { accent-color: var(--kp-maroon-700); }
+:root[data-theme="dark"] .check input,
+:root[data-theme="dark"] input[type="checkbox"],
+:root[data-theme="dark"] input[type="radio"] { accent-color: #F2C9BC; }
+.dropzone { border-radius: var(--radius); border-color: var(--kp-sand); background-color: var(--color-muted); }
+.flow-steps li { border-radius: 8px; border-width: 1.5px; }
+.flow-steps b { border-radius: 6px; }
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+.table-wrap { border-radius: var(--radius); }
+.table th {
+  background: var(--color-muted);
+  color: var(--color-secondary-600);
+  font-weight: var(--weight-bold);
+  border-bottom: 2px solid var(--kp-sand-300);
+}
+:root[data-theme="dark"] .table th { color: var(--color-foreground-muted); border-bottom-color: var(--color-border-strong); }
+.table td { border-bottom-color: var(--color-border); }
+.table tbody tr:hover { background: rgba(185, 162, 127, 0.10); }
+html[lang="ar"] .table th { letter-spacing: 0; }
+
+/* ==========================================================================
+   Dialogs, toasts, pagination
+   ========================================================================== */
+.dialog { border-radius: var(--radius-lg); overflow: hidden; }
+.dialog::before {
   content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 21px;           /* sits just on top of the 22px arch divider */
-  height: 14px;
-  background: var(--nd-sadu-band) center / 9.33px 14px repeat-x;
-  pointer-events: none;
+  display: block;
+  height: 8px;
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
+}
+.dialog__header h2, .dialog__header h3 { font-weight: var(--weight-heavy); }
+.dialog::backdrop { background: rgba(46, 11, 13, 0.55); }
+.toast { border-radius: var(--radius); background: var(--kp-maroon-900); color: var(--kp-on-maroon); }
+.pagination__pages a { border-radius: 8px; }
+.pagination__pages a[aria-current="page"] { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* ==========================================================================
+   Timeline (programme)
+   ========================================================================== */
+.timeline::before { background: repeating-linear-gradient(180deg, var(--kp-sand) 0 8px, transparent 8px 14px); width: 3px; }
+.timeline__dot { border-radius: 5px; background: var(--kp-maroon-700); }
+.timeline__card { border: 1.5px solid var(--color-border); border-radius: var(--radius); }
+.timeline__item.is-now .timeline__card { border: var(--kp-rule) solid var(--color-primary); }
+.timeline__time { font-weight: var(--weight-heavy); color: var(--color-primary); }
+
+/* ==========================================================================
+   Home hero — paper with the Kingdom Post stamp ("عيد المملكة")
+   ========================================================================== */
+.hero {
+  background-color: var(--color-background);
+  background-image: var(--kp-grain);
+  background-size: 220px 220px;
+  color: var(--color-foreground);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) calc(clamp(2.5rem, 5vw, 4.5rem) + 10px);
+}
+.hero__grid { align-items: center; }
+.hero h1 { color: var(--color-foreground); font-weight: var(--weight-heavy); text-shadow: none; }
+.hero h1 em { color: var(--color-accent-fg); }
+.hero__lede { color: var(--color-foreground-muted); }
+.hero__note { color: var(--color-foreground-muted); }
+.hero__jump-label { color: var(--color-secondary-600); font-weight: var(--weight-bold); }
+.hero .btn--outline, .hero .btn--ghost { background: transparent; border-color: var(--color-primary); color: var(--color-primary); }
+.hero .btn--outline:hover:not(:disabled), .hero .btn--ghost:hover:not(:disabled) {
+  background: var(--color-primary-100); border-color: var(--color-primary); color: var(--color-primary);
+}
+.hero .btn:focus-visible { box-shadow: var(--shadow-ring); }
+
+.jump-link {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-1);
+}
+.jump-link:hover { background: var(--color-surface); border-color: var(--kp-sand); color: var(--color-foreground); box-shadow: var(--shadow-2); }
+.jump-link:focus-visible { border-radius: var(--radius); box-shadow: var(--shadow-ring); }
+.jump-link__icon { border-radius: var(--kp-radius-btn); background: var(--color-primary-100); color: var(--color-primary); }
+.jump-link__text strong { font-weight: var(--weight-bold); }
+.jump-link__text small { color: var(--color-foreground-muted); }
+
+/* The stamp: tilted paper, thick + thin rounded maroon rules, the wordmark and the
+   postmark line. It keeps its paper colours in dark mode, like a real stamp. */
+.kp-stamp {
+  --stamp-paper: #FBF6EE;
+  width: min(440px, 100%);
+  margin-block-end: var(--space-5);
+  padding: 7px;
+  border: 5px solid var(--kp-maroon-700);
+  border-radius: 18px;
+  background: var(--stamp-paper);
+  transform: rotate(-2.5deg);
+  box-shadow: 0 10px 26px rgba(46, 11, 13, 0.16);
+}
+[dir="rtl"] .kp-stamp { transform: rotate(2.5deg); }
+.kp-stamp__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: clamp(0.9rem, 2.5vw, 1.4rem) clamp(1rem, 3vw, 1.6rem) clamp(0.8rem, 2vw, 1.1rem);
+  border: 2px solid var(--kp-maroon-700);
+  border-radius: 11px;
+  background: var(--kp-grain) 0 0 / 220px 220px, var(--stamp-paper);
+}
+.kp-stamp__wordmark { width: 100%; height: auto; }
+.kp-stamp__postmark {
+  margin: 0;
+  font: var(--weight-heavy) clamp(0.85rem, 0.75rem + 0.6vw, 1.1rem)/1.3 var(--font-display);
+  color: var(--kp-maroon-700);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+html[lang="ar"] .kp-stamp__postmark { letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .kp-stamp { transition: transform var(--duration-slow) var(--ease-out); }
+  .kp-stamp:hover { transform: rotate(-1deg); }
+  [dir="rtl"] .kp-stamp:hover { transform: rotate(1deg); }
+}
+@media (max-width: 480px) {
+  .kp-stamp { border-width: 4px; padding: 5px; border-radius: 14px; }
+  .kp-stamp__inner { border-radius: 9px; }
 }
 
-/* "How it works" photo band: woven edges top and bottom */
-.section--photo::before,
-.section--photo::after {
+/* ==========================================================================
+   Inner title bands (programme, gallery, map, guest and auth pages)
+   Maroon stamp ink with paper grain; airmail stripe on the bottom edge.
+   ========================================================================== */
+.page-hero {
+  background: var(--brand-surface);
+  padding-block: var(--space-7) calc(var(--space-7) + 10px);
+}
+.page-hero .eyebrow { color: var(--hero-highlight); }
+.page-hero .eyebrow::before {
+  background: repeating-linear-gradient(-45deg, var(--kp-cream) 0 9px, transparent 9px 14px, var(--kp-sand) 14px 23px, transparent 23px 28px);
+  background-size: 28px 28px;
+}
+.page-hero h1, .page-hero h2 { font-weight: var(--weight-heavy); }
+
+/* Photo backgrounds — public site and guest portal only (the staff portal has
+   neither .page-hero nor .hero). A maroon / paper wash sits over each photo,
+   strongest behind the text, so titles keep their contrast. */
+
+/* Title bands: the lantern-lit souq with flags. */
+.page-hero {
+  --kp-photo-wash: linear-gradient(to right,
+    rgba(74, 18, 21, 0.94) 0%, rgba(74, 18, 21, 0.86) 40%, rgba(74, 18, 21, 0.5) 100%);
+  background:
+    var(--kp-photo-wash),
+    url("../assets/images/bg-souq-lights.webp") center 30% / cover no-repeat,
+    var(--kp-maroon-800);
+}
+[dir="rtl"] .page-hero {
+  --kp-photo-wash: linear-gradient(to left,
+    rgba(74, 18, 21, 0.94) 0%, rgba(74, 18, 21, 0.86) 40%, rgba(74, 18, 21, 0.5) 100%);
+}
+@media (max-width: 720px) {
+  .page-hero, [dir="rtl"] .page-hero {
+    --kp-photo-wash: linear-gradient(rgba(74, 18, 21, 0.86), rgba(74, 18, 21, 0.86));
+  }
+}
+
+/* Homepage hero: the heritage telephone on a plaster wall. The photo is
+   mirrored in left-to-right pages so the empty wall sits behind the text and
+   the caller faces in from the far side; Arabic pages use it as shot. */
+.hero { isolation: isolate; }
+.hero::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  height: 14px;
-  background: var(--nd-sadu-band) center / 9.33px 14px repeat-x;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
+  background: url("../assets/images/bg-heritage-telephone.webp") center 35% / cover no-repeat;
+  transform: scaleX(-1);
 }
-.section--photo::before { top: 0; }
-.section--photo::after { bottom: 0; }
-
-/* Guest pass: a Sadu lanyard strap across the top of the card */
-.pass::after {
+[dir="rtl"] .hero::before { transform: none; }
+.hero::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 12px;
-  background: var(--nd-sadu-band) center / 8px 12px repeat-x;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--color-background) 94%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 80%, transparent) 45%,
+    color-mix(in srgb, var(--color-background) 30%, transparent) 100%);
+}
+[dir="rtl"] .hero::after {
+  background: linear-gradient(to left,
+    color-mix(in srgb, var(--color-background) 94%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 80%, transparent) 45%,
+    color-mix(in srgb, var(--color-background) 30%, transparent) 100%);
+}
+@media (max-width: 900px) {
+  .hero::after, [dir="rtl"] .hero::after {
+    background: color-mix(in srgb, var(--color-background) 82%, transparent);
+  }
+}
+/* Guest sign-in and registration pages: the same telephone photo, fixed behind
+   the whole page under a paper wash, so the forms read as on paper. Scoped by
+   the body's data-nav, which only these two public pages use. */
+body[data-nav="login"]::before,
+body[data-nav="register"]::before,
+body[data-nav="login"]::after,
+body[data-nav="register"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
 }
-
-/* Grand prize card on brown: a Sadu strip down its leading edge */
-.card--sea::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 12px;
-  background: var(--nd-sadu-band-v) left center / 12px 8px repeat-y;
-  pointer-events: none;
+body[data-nav="login"]::before,
+body[data-nav="register"]::before {
+  background: url("../assets/images/bg-heritage-telephone.webp") center 35% / cover no-repeat;
+  transform: scaleX(-1);
 }
-
-/* Section headings: a short Sadu tick under the eyebrow label */
-.section__head .eyebrow::after {
-  content: "";
-  width: 40px; height: 10px;
-  flex: none;
-  background: var(--nd-sadu-band) left center / 6.67px 10px repeat-x;
-  border-radius: 1px;
+[dir="rtl"] body[data-nav="login"]::before,
+[dir="rtl"] body[data-nav="register"]::before { transform: none; }
+body[data-nav="login"]::after,
+body[data-nav="register"]::after {
+  background:
+    var(--kp-grain) 0 0 / 220px 220px,
+    color-mix(in srgb, var(--color-background) 78%, transparent);
 }
 
 @media print {
-  .site-header::before, .site-footer::before, .pass::after,
-  .hero::after, .page-hero::after { display: none; }
+  body[data-nav="login"]::before, body[data-nav="register"]::before,
+  body[data-nav="login"]::after, body[data-nav="register"]::after { display: none; }
+  .hero::before, .hero::after { display: none; }
+  .page-hero { background: none; }
+}
+
+/* ==========================================================================
+   Page titles in the "عيد المملكة" wordmark style — public site and guest
+   portal only (the staff portal keeps plain titles). The letters sit on a
+   striped extrusion running down-left: a gap in the colour behind the
+   title, an ink stripe, another gap, another stripe. Offsets are in em so
+   the stripes scale with the title.
+   ========================================================================== */
+.hero h1,
+.page-hero h1,
+.auth__card h1,
+main:not(.staff-content) > .page-header h1,
+.not-found h1 {
+  --kp-x: 0.017em;
+  --kp-x-gap: var(--color-background);
+  --kp-x-stripe: var(--kp-maroon-700);
+  color: var(--kp-maroon-700);
+  text-shadow:
+    calc(var(--kp-x) * -1) calc(var(--kp-x) * 1) 0 var(--kp-x-gap),
+    calc(var(--kp-x) * -2) calc(var(--kp-x) * 2) 0 var(--kp-x-gap),
+    calc(var(--kp-x) * -3) calc(var(--kp-x) * 3) 0 var(--kp-x-stripe),
+    calc(var(--kp-x) * -4) calc(var(--kp-x) * 4) 0 var(--kp-x-stripe),
+    calc(var(--kp-x) * -5) calc(var(--kp-x) * 5) 0 var(--kp-x-stripe),
+    calc(var(--kp-x) * -6) calc(var(--kp-x) * 6) 0 var(--kp-x-gap),
+    calc(var(--kp-x) * -7) calc(var(--kp-x) * 7) 0 var(--kp-x-gap),
+    calc(var(--kp-x) * -8) calc(var(--kp-x) * 8) 0 var(--kp-x-stripe),
+    calc(var(--kp-x) * -9) calc(var(--kp-x) * 9) 0 var(--kp-x-stripe),
+    calc(var(--kp-x) * -10) calc(var(--kp-x) * 10) 0 var(--kp-x-stripe);
+}
+.auth__card h1 { --kp-x-gap: var(--color-surface); }
+/* On the maroon title bands the colours flip: cream letters, sand stripes. */
+.page-hero h1 {
+  --kp-x-gap: var(--kp-maroon-700);
+  --kp-x-stripe: var(--kp-sand);
+  color: var(--kp-on-maroon);
+}
+:root[data-theme="dark"] .hero h1,
+:root[data-theme="dark"] .auth__card h1,
+:root[data-theme="dark"] main:not(.staff-content) > .page-header h1,
+:root[data-theme="dark"] .not-found h1 {
+  --kp-x-stripe: var(--color-accent);
+  color: var(--color-foreground);
+}
+
+/* ==========================================================================
+   Home "How it works" band — cream paper with a maroon airmail frame
+   ========================================================================== */
+.section--photo {
+  position: relative;
+  background: var(--kp-grain) 0 0 / 220px 220px, var(--kp-cream);
+  border-block: 10px solid transparent;
+  border-image: var(--kp-airmail) 10;
+  color: var(--kp-ink);
+}
+.section--photo .eyebrow { color: var(--kp-maroon-700); }
+.section--photo h2 { color: var(--kp-ink); }
+.section--photo .steps li { background: var(--kp-ivory); border-color: var(--kp-sand-300); color: var(--kp-ink); box-shadow: var(--shadow-1); }
+.section--photo .steps h3 { color: var(--kp-ink); }
+.section--photo .steps p { color: var(--kp-ink-muted); }
+.section--photo .code-tag { color: var(--kp-ink); }
+:root[data-theme="dark"] .section--photo { background: var(--kp-grain) 0 0 / 220px 220px, #221314; color: var(--color-foreground); }
+:root[data-theme="dark"] .section--photo .eyebrow { color: var(--color-accent-fg); }
+:root[data-theme="dark"] .section--photo h2,
+:root[data-theme="dark"] .section--photo .steps h3,
+:root[data-theme="dark"] .section--photo .code-tag { color: var(--color-foreground); }
+:root[data-theme="dark"] .section--photo .steps li { background: var(--color-surface); border-color: var(--color-border); color: var(--color-foreground); }
+:root[data-theme="dark"] .section--photo .steps p { color: var(--color-foreground-muted); }
+
+/* ==========================================================================
+   Sign-in / register side panel and the staff sign-in screen
+   ========================================================================== */
+.auth__card { border-radius: var(--radius-lg); }
+.auth__aside {
+  background: var(--brand-surface);
+  border-radius: var(--radius-lg);
+}
+/* The KU postage stamp from the theme, tucked into the corner of the panel */
+.auth__aside::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -18px;
+  inset-inline-end: -26px;
+  width: 210px;
+  aspect-ratio: 720 / 506;
+  background: url("../assets/images/ku-stamp.webp") center / contain no-repeat;
+  transform: rotate(-8deg);
+  opacity: 0.95;
+  pointer-events: none;
+}
+.auth__aside > * { position: relative; z-index: 1; }
+.auth__aside { padding-block-end: calc(var(--space-6) + 120px); }
+.auth__aside .choice { background: rgba(255, 248, 238, 0.07); border-color: rgba(244, 236, 220, 0.28); }
+.auth__aside .choice:hover { border-color: rgba(244, 236, 220, 0.65); }
+.auth__aside .choice__icon { background: rgba(255, 248, 238, 0.12); color: var(--kp-on-maroon); }
+
+.staff-login {
+  background: var(--kp-airmail), var(--brand-surface);
+  background-size: 28px 28px, auto;
+}
+/* Airmail envelope: stripes only on the edges (the inner area is solid maroon) */
+.staff-login::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  background: var(--brand-surface);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.staff-login > :not(.staff-login__corner-group):not(.staff-login__corner) { position: relative; z-index: 1; }
+.staff-login__corner-group, .staff-login > .staff-login__corner { z-index: 2; }
+
+/* ==========================================================================
+   Guest pass — a maroon perforated stamp with a cream inner rule
+   ========================================================================== */
+.pass {
+  --perf-r: 7px;
+  --perf-step: 19px;
+  background: var(--brand-surface);
+  outline: 1.5px solid rgba(255, 248, 238, 0.5);
+  outline-offset: -16px;
+  padding: calc(var(--space-6) + 8px);
+  box-shadow: none;
+}
+.pass::before { display: none; }
+.pass__code { color: var(--hero-highlight); }
+.pass__name { font-weight: var(--weight-heavy); }
+.pass__footer { border-top: 1.5px dashed rgba(244, 236, 220, 0.35); }
+
+/* ==========================================================================
+   Footer — deep maroon with the airmail stripe and the national emblem
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  background: var(--kp-grain-light) 0 0 / 220px 220px, var(--kp-maroon-900);
+  color: var(--on-brand-muted);
+}
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--kp-airmail), var(--kp-cream);
+  background-size: 28px 28px, auto;
+}
+.site-footer h2 { color: var(--kp-on-maroon); font-weight: var(--weight-heavy); }
+.site-footer a:hover { color: var(--hero-highlight); }
+.site-footer__bottom { border-top-color: rgba(244, 236, 220, 0.18); }
+.site-footer__emblem { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.site-footer__emblem img { width: 76px; height: 76px; flex: none; }
+.site-footer__emblem small { color: var(--on-brand-subtle); font-size: var(--fs-caption); line-height: 1.5; max-width: 22ch; }
+
+/* ==========================================================================
+   Guest tab bar (phones)
+   ========================================================================== */
+.guest-tabbar { border-top: 1.5px solid var(--color-border); }
+.guest-tabbar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -5px;
+  height: 4px;
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
+}
+.guest-tabbar a.is-active { color: var(--color-primary); }
+
+/* ==========================================================================
+   Staff portal — maroon sidebar with an airmail edge, paper workspace
+   ========================================================================== */
+.staff-sidebar {
+  background-color: var(--kp-maroon-900);
+  background-image: var(--kp-grain-light), linear-gradient(180deg, var(--kp-maroon-900) 0%, var(--kp-maroon-950) 100%);
+  background-size: 220px 220px, auto;
+  color: rgba(255, 248, 238, 0.86);
+  border-inline-end: 6px solid transparent;
+  border-image: var(--kp-airmail-v) 6;
+}
+.staff-sidebar__brand strong { font-weight: var(--weight-heavy); }
+.staff-sidebar .logo-ku { background: var(--kp-cream); }
+.staff-sidebar__search .input { background: rgba(255, 248, 238, 0.08); border-color: rgba(244, 236, 220, 0.4); color: var(--kp-on-maroon); }
+.staff-sidebar__search .input::placeholder { color: rgba(255, 248, 238, 0.72); }
+.staff-nav__label { color: var(--hero-highlight); font-weight: var(--weight-bold); }
+html[lang="ar"] .staff-nav__label { letter-spacing: 0; }
+.staff-nav a { color: rgba(255, 248, 238, 0.86); border-radius: 8px; font-weight: var(--weight-medium); }
+.staff-nav a:hover { background: rgba(255, 248, 238, 0.09); color: #FFFFFF; }
+.staff-nav a.is-active,
+[dir="rtl"] .staff-nav a.is-active {
+  background: var(--kp-cream);
+  color: var(--kp-maroon-800);
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 0 0 1.5px var(--kp-cream), inset 0 0 0 2.5px rgba(106, 26, 31, 0.45);
+}
+.staff-nav__count { background: var(--kp-sand); color: var(--kp-maroon-950); font-weight: var(--weight-bold); }
+.staff-nav a.is-active .staff-nav__count { background: var(--kp-maroon-700); color: var(--kp-on-maroon); }
+.staff-sidebar__user { border-top-color: rgba(244, 236, 220, 0.18); }
+
+.staff-topbar {
+  background: rgba(250, 245, 236, 0.94);
+  border-bottom: 1.5px solid var(--kp-sand-200);
+}
+:root[data-theme="dark"] .staff-topbar { background: rgba(26, 15, 16, 0.94); border-bottom-color: var(--color-border); }
+.staff-content .page-header h1 { font-weight: var(--weight-heavy); color: var(--color-primary); }
+:root[data-theme="dark"] .staff-content .page-header h1 { color: var(--color-foreground); }
+.staff-content .page-header__text::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 6px;
+  margin-top: var(--space-3);
+  background: var(--kp-airmail);
+  background-size: 28px 28px;
+}
+.bulk-bar { background: var(--kp-maroon-900); border-radius: var(--radius); }
+
+/* ==========================================================================
+   Gallery placeholders, avatars, ranks: maroon / sand instead of sea
+   ========================================================================== */
+.avatar { background: var(--color-primary-100); color: var(--color-primary); font-weight: var(--weight-bold); }
+.avatar--dark { background: var(--kp-maroon-700); color: var(--kp-on-maroon); }
+.album-card { border: 1.5px solid var(--color-border); border-radius: var(--radius); }
+a.album-card:hover { border-color: var(--kp-sand); }
+.album-card__title { font-weight: var(--weight-bold); }
+.ph { background: linear-gradient(150deg, var(--kp-sand-300), var(--kp-maroon-700)); }
+.ph--2 { background: linear-gradient(150deg, var(--kp-cream), var(--kp-sand)); }
+.ph--3 { background: linear-gradient(150deg, var(--kp-maroon-600), var(--kp-maroon-950)); }
+.ph--4 { background: linear-gradient(150deg, #C9A77A, var(--kp-maroon-800)); }
+.ph--5 { background: linear-gradient(150deg, var(--kp-maroon-900), #1E0A0B); }
+.ph--6 { background: linear-gradient(150deg, var(--kp-sand), var(--kp-maroon-900)); }
+.ph--album-2026, .ph--album-lumiere { background: linear-gradient(135deg, var(--kp-gold), var(--kp-maroon-700)); }
+.ph--album-2025 { background: linear-gradient(135deg, var(--kp-sand), var(--kp-maroon-900)); }
+.ph--album-guests { background: linear-gradient(135deg, var(--kp-cream), var(--kp-sand) 55%, var(--kp-maroon-700)); }
+.progress__bar { background: var(--color-accent); }
+/* Registration chart categories: four clearly different theme tones */
+.c-student  { background: var(--kp-maroon-700); }
+.c-visitor  { background: var(--kp-sand); }
+.c-graduate { background: var(--kp-gold); }
+.c-staff    { background: #3F302C; }
+:root[data-theme="dark"] .c-student { background: #D9737A; }
+:root[data-theme="dark"] .c-staff   { background: #F4ECDC; }
+.code-tag { border-radius: 6px; }
+
+@media print {
+  .site-header::before, .site-footer::before, .dialog::before, .guest-tabbar::before,
+  .staff-content .page-header__text::after, .auth__aside::after { display: none; }
+  .pass, .card--sea, .kp-perforated { -webkit-mask: none; mask: none; filter: none; }
 }

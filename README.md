@@ -82,6 +82,8 @@ KU_NationalDay/
 │   ├── components.css         Buttons, cards, forms, tables, dialogs, badges…
 │   ├── pages.css              Hero, auth screens, guest pass, draw stage…
 │   └── responsive.css         Tablet/phone rules (drawers, tab bar, stacking)
+│   theme-national-day.css     "Kingdom Post" theme, linked after main.css on every page
+│                              (public, guest and staff): palette, Alexandria, stamp and airmail styling
 │
 ├── js/
 │   ├── i18n/                  Arabic dictionary (ar.js) and translation engine (i18n.js)
@@ -256,8 +258,9 @@ The first rebuilds `js/map/event-map.mjs`; the second must report 41 locations a
 
 ## Design
 
-- **Identity:** "Pearl & Sea". Deep sea blues and pearl whites from Bahrain's pearling heritage, with the flag red `#CE1126` as the single accent. Pearl rings and a wave divider are the recurring visual motifs.
-- **Fonts:** *Readex Pro* for headings and *Rubik* for body text. Both support Arabic.
+- **Identity:** "Kingdom Post" (بريد المملكة), from the official National Day 2026 theme document: deep maroon `#6A1A1F` ink on speckled stamp paper (`#FAF5EC` / cream `#F4ECDC`), sand `#B9A27F`, and a little gold `#E3A83A`. Recurring motifs: the tilted stamp with a thick and a thin rounded rule (home hero, with the "عيد المملكة" wordmark), perforated stamp edges (guest pass, grand prize card), and the diagonal maroon/sand airmail stripe (header, footer, title bands, dialogs, staff sidebar edge). All of it lives in `css/theme-national-day.css`, which every page links after `css/main.css`; `tokens.css` keeps the older base values underneath.
+- **Fonts:** *Alexandria* (Google Fonts) for both scripts: ExtraBold (800) for headlines as in the theme, Bold for buttons, Regular for body text.
+- **Theme artwork** (`assets/images/`): `eid-almamlaka-wordmark.webp`, `ku-stamp.webp` (sign-in side panel) and `isa-al-kabeer-2026.webp` (footer), exported from the theme document.
 - **Light by default, dark on request:** every page starts light (`<html data-theme="light">`), whatever the device's setting. The moon button beside the language button (public header, guest header, staff top bar, staff sign-in) switches to the dark theme and back (sun icon while dark); the choice is remembered in this browser (`kund-theme`) and applied before the page is drawn (`js/i18n/i18n.js`). The dark colours are in the CSS under `:root[data-theme="dark"]`. The event map follows it too (its dark colours are in `js/map/map-page.mjs`).
 - **Event map colours** match the site: the `theme` block and category colours in `tools/event-map/src/event-data.json` (sand ground, ivory panels, maroon accent, sea-blue route); the map uses the site's fonts. Rebuild after changing them (see *Event map*).
 - **Fully bilingual (English / Arabic):** the **العربية / English** button translates every page and flips the layout to right-to-left. The choice is remembered and applied before the page draws, so English never flashes. See *Arabic translation* below.

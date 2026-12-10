@@ -58,7 +58,7 @@
   var SEGMENTS = 24;
   var R_SEG = 214;          // segment radius
   var R_TEXT = 138;         // where the Guest ID sits
-  var COLORS = ["#0f3b53", "#ce1126", "#15516d", "#f7f5f0"]; // sea, flag, sea, pearl
+  var COLORS = ["#6a1a1f", "#b9a27f", "#4a1215", "#f4ecdc"]; // Kingdom Post: maroon, sand, deep maroon, cream
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var winner = null;
@@ -139,7 +139,7 @@
       var label = el("text", {
         class: "prize-wheel__label",
         transform: "rotate(" + (mid - 90) + ") translate(" + R_TEXT + " 0)",
-        fill: color === "#f7f5f0" ? "#0a2b3d" : "#ffffff",
+        fill: (color === "#f4ecdc" || color === "#b9a27f") ? "#2e1214" : "#fff8ee",   // dark ink on the light segments
         "text-anchor": "middle",
         "dominant-baseline": "central"
       });
