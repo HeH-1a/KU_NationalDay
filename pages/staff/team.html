@@ -66,10 +66,10 @@
       <div class="dialog__header"><div><h2 id="staff-title">Staff member</h2><p>Changing the role or deactivating signs the person out.</p></div>
         <button class="icon-btn" type="button" data-dialog-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg></button></div>
       <div class="dialog__body">
-        <div class="field"><label class="field__label" for="s-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-name" required maxlength="80"></div>
-        <div class="field"><label class="field__label" for="s-user">Username<span class="req" aria-hidden="true">*</span></label><input class="input ltr" id="s-user" required pattern="[a-z0-9._\-]{3,32}"><p class="field__hint">3–32 lowercase letters, digits, dots, dashes or underscores.</p></div>
+        <div class="field"><label class="field__label" for="s-name">Full name<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-name" required maxlength="120"></div>
+        <div class="field"><label class="field__label" for="s-user">Username<span class="req" aria-hidden="true">*</span></label><input class="input ltr" id="s-user" required pattern="[a-z0-9._\-]{3,60}" maxlength="60" autocapitalize="none" spellcheck="false"><p class="field__hint">3–60 lowercase letters, digits, dots, dashes or underscores.</p></div>
         <div class="field"><label class="field__label" for="s-role">Role<span class="req" aria-hidden="true">*</span></label><select class="select" id="s-role"><option value="admin">Administrator</option><option value="itdesk" selected>IT Desk</option></select></div>
-        <div class="field"><label class="field__label" for="s-pass">Password<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-pass" type="password" autocomplete="new-password" minlength="8"><p class="field__hint">Only when creating. At least 8 characters with a letter and a digit.</p></div>
+        <div class="field"><label class="field__label" for="s-pass">Password<span class="req" aria-hidden="true">*</span></label><input class="input" id="s-pass" type="password" autocomplete="new-password" minlength="8" maxlength="200"><p class="field__hint">Only when creating. At least 8 characters with a letter and a digit.</p></div>
         <label class="switch"><input type="checkbox" checked> Active</label>
       </div>
       <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--primary" type="submit"><span class="btn__text">Save</span><span class="btn__loading" aria-hidden="true"></span></button></div>

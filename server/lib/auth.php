@@ -13,7 +13,8 @@
  * Family members sign in through the account holder; inactive accounts are refused.
  *
  * The signed-in staff member or guest is read again from the database on every request, so
- * a role change or deactivation counts at once.
+ * a role change or deactivation counts at once. A new staff password (Team page) signs that
+ * person out everywhere: sessions started before staff.password_changed_at end.
  */
 
 declare(strict_types=1);
@@ -58,8 +59,9 @@ function kund_staff(): ?array
     }
     $now = time();
     $expired = $now - (int) ($_SESSION['staff_seen'] ?? 0) > KUND_STAFF_IDLE || $now - (int) ($_SESSION['staff_since'] ?? 0) > KUND_STAFF_MAX;
-    $row = $expired ? null : kund_row('SELECT id, name, username, role, is_active FROM staff WHERE id = ?', [$id]);
-    if (!$row || !(int) $row['is_active']) {
+    $row = $expired ? null : kund_row('SELECT id, name, username, role, is_active, UNIX_TIMESTAMP(password_changed_at) AS pw_at FROM staff WHERE id = ?', [$id]);
+    // Deactivated, or a new password was set after this sign-in ("signed out everywhere")
+    if (!$row || !(int) $row['is_active'] || ($row['pw_at'] !== null && (int) $row['pw_at'] > (int) ($_SESSION['staff_since'] ?? 0))) {
         unset($_SESSION['staff_id'], $_SESSION['staff_seen'], $_SESSION['staff_since']);
         return null;
     }

@@ -37,7 +37,8 @@ function kund_is_https(): bool
 
 /**
  * Security headers. Pages get the same Content-Security-Policy as their <meta> tag, plus
- * frame-ancestors (only possible as a header): no other site may show this one in a frame.
+ * frame-ancestors 'self' (only possible as a header): no other site may show these pages in a
+ * frame (clickjacking); the site itself may.
  * API replies are data only, so they allow nothing at all. HSTS only over HTTPS.
  */
 function kund_security_headers(bool $api): void
@@ -49,9 +50,9 @@ function kund_security_headers(bool $api): void
         ? "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         : "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
           . "font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; "
-          . "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"));
+          . "base-uri 'self'; form-action 'self'; frame-ancestors 'self'"));
     header('X-Content-Type-Options: nosniff');
-    header('X-Frame-Options: DENY');
+    header('X-Frame-Options: SAMEORIGIN');
     header('Referrer-Policy: same-origin');
     header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()');
     header('Cross-Origin-Opener-Policy: same-origin');

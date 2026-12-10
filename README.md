@@ -293,6 +293,10 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
 | `POST /api/staff/login` · `/api/staff/logout` | Staff sign-in / sign-out |
 | `POST /api/guest/login` · `/api/guest/logout` | Guest sign-in / sign-out |
 | `POST /api/guest/password` | The guest changes their password (also the required change after a reset) |
+| `GET /api/staff/list` · `POST /api/staff/save` · `POST /api/staff/password` | Team: staff accounts (administrators) |
+| `GET /api/settings/get` · `POST /api/settings/save` | Event settings and the active year's game limits (administrators) |
+| `POST /api/years/add` · `POST /api/years/activate` | Event years; activating switches the one active year in a transaction (administrators) |
+| `GET /api/activity/list?action=…` | Activity log, newest first, optionally one action (administrators) |
 
 - **Staff sign-in:** username + password, checked against the Argon2id hash. **5 wrong passwords lock the account for 1 minute.** Unknown usernames get the same message and the same lock, so the replies never reveal which usernames exist. Inactive accounts are refused.
 - **Guest sign-in:** Guest ID (`G-1001`, `g1001`, `1001`), email or mobile number (plain digits: up to 7 = Guest ID, 8 or more = mobile) + password; **every password is checked**. 5 wrong passwords lock that account for 1 minute, whichever identifier is used. Family members sign in through the account holder; inactive accounts are refused. After a reset the guest must choose a new password before using the other guest pages.
@@ -301,13 +305,14 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
 - **Who is signed in** is read again from the database on every request, so deactivating an account or changing a role counts at once. Pages keep a copy in the browser so they open quickly, and the server confirms it on every page load.
 - **Roles on the server:** `server/lib/permissions.php` (the same list as the staff menu): Administrator = everything, IT Desk = every section except Event content and System; sections turned off (IT Desk results, Awards) are refused for everyone. Stage 3 uses it for every saving request.
 - **Activity log:** every sign-in, refusal, lock, sign-out and password change is a row in `audit_log` (who, what, the time, the IP address; never a password).
-- **Security headers** on every page and reply: Content-Security-Policy (with `frame-ancestors 'none'`, so no other site can show these pages in a frame), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS over HTTPS.
+- **Security headers** on every page and reply: Content-Security-Policy (with `frame-ancestors 'self'`, so no other site can show these pages in a frame), `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS over HTTPS.
 - **Strict SQL mode** on every connection, prepared statements only, and transactions for anything that changes more than one row.
 
 ### Stages
 - **Stage 1 (done):** all Phase 1 sample data removed (pages, scripts, Arabic text, the Reset test data card, the test pop-up code); database schema and installer.
 - **Stage 2 (done):** server foundation — database connection, JSON API, sessions and request tokens, security headers, the role list checked on every request, staff sign-in with real passwords and a 1-minute lock after 5 failures, guest sign-in, audit log.
-- **Stage 3:** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
+- **Stage 3:** each section connected to the API, area by area. **3a System (done):** Team, Event settings and event years, Activity log. A new staff password signs that person out everywhere. Until Stage 4, staff pages copy the server's active year and game limits into the browser stand-in (`DB.mirrorServer`), so pages not connected yet show the same values. Next: 3b People, 3c Ceremony, 3d Gallery, 3e Content and the public/guest pages.
+- **Stage 3 (as planned):** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
 - **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
 - **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.
 

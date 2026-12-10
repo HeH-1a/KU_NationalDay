@@ -79,7 +79,11 @@
       if (s.staff.id !== me.id || s.staff.role !== me.role || s.staff.name !== me.name) {
         write(KEY, s.staff);
         window.location.reload();
+        return;
       }
+      // Temporary bridge (until Stage 4): the server's active year and game limits, copied into
+      // the browser stand-in; load again when they changed so the page shows them
+      if (DB.mirrorServer && DB.mirrorServer({ year: s.year, games: s.games })) window.location.reload();
     });
   }
   if (me && !isLogin) {

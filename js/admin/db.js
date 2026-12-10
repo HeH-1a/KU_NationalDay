@@ -529,6 +529,33 @@
       if (row) row.value = clone(value); else data.settings.push({ id: id, value: clone(value) });
       save();
     },
+    /**
+     * Temporary bridge (Phase 2, until every section reads the server — removed in Stage 4):
+     * copy the server's event years, active year and game limits, and event settings, into this
+     * stand-in so pages not connected yet show the same values. No role check (it only copies
+     * what the server already decided), no activity-log row. → true when something changed.
+     *   state = { year, games: {max, wins}, years: [{year, active, games}], event: {...} }
+     */
+    mirrorServer: function (state) {
+      if (!state) return false;
+      var before = JSON.stringify([data.events, data.settings]);
+      var years = state.years || (state.year ? [{ year: state.year, active: true, games: state.games }] : []);
+      data.events = data.events || [];
+      years.forEach(function (y) {
+        var row = data.events.filter(function (e) { return e.year === y.year; })[0];
+        if (!row) { row = { id: String(y.year), year: y.year, status: "inactive", created: nowIso() }; data.events.push(row); }
+        if (y.active) data.events.forEach(function (e) { e.status = e.year === y.year ? "active" : "inactive"; });
+        if (y.games) setRow("games:" + y.year, { max: y.games.max, wins: y.games.wins });
+      });
+      if (state.event) setRow("event", state.event);
+      function setRow(id, value) {
+        data.settings = data.settings || [];
+        var row = data.settings.filter(function (r) { return r.id === id; })[0];
+        if (row) row.value = clone(value); else data.settings.push({ id: id, value: clone(value) });
+      }
+      if (JSON.stringify([data.events, data.settings]) === before) return false;
+      return saveStrict();                   // false when storage is blocked (so no reload loop)
+    },
     /** Rank thresholds (National Days attended) — set on the Ranks page. */
     thresholds: function () { return api.setting("ranks", { silver: 1, gold: 2, platinum: 3, crystal: 5 }); }
   };

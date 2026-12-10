@@ -1,32 +1,45 @@
-/** Staff accounts — add, edit, (de)activate, set password (phase 1: test database). */
+/**
+ * Team — staff accounts: add, edit, (de)activate, set password. Saved on the server
+ * (GET /api/staff/list, POST /api/staff/save, POST /api/staff/password; administrators only).
+ *
+ * The server refuses (and the page shows its message): a username already taken, changing your
+ * own role or deactivating yourself, leaving no active administrator, a weak password.
+ * Deactivating signs that person out at once; a new password signs them out everywhere.
+ */
 (function () {
   "use strict";
-  var DB = window.KUND_DB, K = window.KUND_KIT;
-  if (!DB || !K) return;
+  var K = window.KUND_KIT, API = window.KUND_API;
+  if (!K || !API) return;
 
-  // The signed-in staff member, confirmed by the server (js/admin/staff-session.js).
-  // The test database also refuses a change to your own role or status, and removing the last
-  // active administrator (js/admin/db.js, "Staff permissions").
-  var signedIn = window.KUND_STAFF && window.KUND_STAFF.current;
-  var ME = signedIn ? signedIn.id : null;
   var dialog = document.getElementById("staff-dialog");
   var form = dialog.querySelector("form");
   var passDialog = document.getElementById("password-dialog");
   var passForm = passDialog.querySelector("form");
-  var editing = null, passFor = null;
+  var tbody = document.querySelector("table tbody");
+  var staff = [], ME = null, editing = null, passFor = null;
 
   function strong(p) { return p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); }
+  function find(id) { return staff.filter(function (s) { return s.id === id; })[0] || null; }
+  function emptyRow(text) { return '<tr><td colspan="5" class="muted" style="text-align:center;padding:var(--s-6)">' + K.esc(text) + "</td></tr>"; }
 
   function render() {
-    var staff = DB.all("staff");
-    document.querySelector("table tbody").innerHTML = staff.map(function (s) {
+    tbody.innerHTML = staff.length ? staff.map(function (s) {
       return '<tr><td><div class="cell-main"><span class="avatar">' + K.esc(K.initials(s.name)) + "</span><strong>" + K.esc(s.name) + "</strong>" +
         (s.id === ME ? '<span class="badge badge--info">You</span>' : "") + '</div></td><td class="ltr">' + K.esc(s.username) +
         '</td><td><span class="badge ' + K.ROLE_BADGE[s.role] + '">' + K.ROLE[s.role] + "</span></td><td>" +
         (s.active ? '<span class="badge badge--ok">Active</span>' : '<span class="badge badge--danger">Inactive</span>') +
-        '</td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog" data-edit="' + s.id +
-        '">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog" data-pass="' + s.id + '">Set password</button></td></tr>';
-    }).join("");
+        (s.locked ? ' <span class="badge badge--warning">Locked for 1 minute</span>' : "") +
+        '</td><td class="actions"><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="staff-dialog" data-edit="' + K.esc(s.id) +
+        '">Edit</button><button class="btn btn--ghost btn--sm" type="button" data-dialog-open="password-dialog" data-pass="' + K.esc(s.id) + '">Set password</button></td></tr>';
+    }).join("") : emptyRow("No staff accounts.");
+  }
+
+  function load() {
+    return API.get("staff/list").then(function (r) {
+      if (!r.ok) { tbody.innerHTML = emptyRow(r.data.error.message); return; }
+      staff = r.data.staff; ME = r.data.me;
+      render();
+    });
   }
 
   // Open the staff dialog for adding or editing
@@ -34,7 +47,7 @@
     var opener = event.target.closest('[data-dialog-open="staff-dialog"]');
     if (opener) {
       editing = opener.getAttribute("data-edit");
-      var s = editing ? DB.get("staff", editing) : null;
+      var s = editing ? find(editing) : null;
       form.reset();
       dialog.querySelector("#staff-title").textContent = s ? "Edit staff member" : "Add staff member";
       form.querySelector("#s-name").value = s ? s.name : "";
@@ -50,44 +63,37 @@
     if (p) {
       passFor = p.getAttribute("data-pass");
       passForm.reset();
-      var who = DB.get("staff", passFor);
-      passDialog.querySelector("#password-title").textContent = "Set a new password" + (who ? " for " + who.name : "");
+      var who = find(passFor);
+      // Title and name in separate parts, so the title is translated and the name stays as it is
+      passDialog.querySelector("#password-title").innerHTML = "<span>Set a new password</span>" + (who ? " · <bdi>" + K.esc(who.name) + "</bdi>" : "");
     }
   });
+
+  function busy(f, on) { var b = f.querySelector('[type="submit"]'); if (b) b.disabled = on; }
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    var name = form.querySelector("#s-name").value.trim();
-    var username = form.querySelector("#s-user").value.trim().toLowerCase();
-    var role = form.querySelector("#s-role").value;
-    var active = form.querySelector("input[type=checkbox]").checked;
-    var staff = DB.all("staff");
-
-    if (staff.some(function (s) { return s.username === username && s.id !== editing; })) { K.toast("That username is already taken."); return; }
-    if (editing === ME && (!active || role !== "admin")) { K.toast("You can't deactivate yourself or remove your own administrator role."); return; }
-    var adminsLeft = staff.filter(function (s) { return s.role === "admin" && s.active && s.id !== editing; }).length;
-    var current = editing ? DB.get("staff", editing) : null;
-    if (current && current.role === "admin" && current.active && (!active || role !== "admin") && adminsLeft === 0) {
-      K.toast("At least one active administrator is required."); return;
+    var body = {
+      id: editing || undefined,
+      name: form.querySelector("#s-name").value.trim(),
+      username: form.querySelector("#s-user").value.trim().toLowerCase(),
+      role: form.querySelector("#s-role").value,
+      active: form.querySelector("input[type=checkbox]").checked
+    };
+    if (!editing) {
+      body.password = form.querySelector("#s-pass").value;
+      if (!strong(body.password)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); return; }
     }
-
-    if (editing) {
-      DB.update("staff", editing, { name: name, username: username, role: role, active: active });
-      DB.log("staff.updated", username, K.ROLE[role] + (active ? "" : " · deactivated"));
-      K.toast("Staff member saved.");
-    } else {
-      var pass = form.querySelector("#s-pass").value;
-      if (!strong(pass)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); return; }
-      var id = "S-" + (staff.reduce(function (m, s) { return Math.max(m, parseInt(s.id.slice(2), 10) || 0); }, 0) + 1);
-      DB.insert("staff", { id: id, name: name, username: username, role: role, active: active });
-      // Only the hash is kept (phase 1 sign-in still doesn't check it; phase 2: password_hash())
-      K.hashPassword(pass).then(function (hash) { DB.update("staff", id, { passwordHash: hash }, true); });
-      DB.log("staff.created", username, K.ROLE[role]);
-      K.toast("Staff member added:", name);
-    }
-    dialog.close();
-    render();
+    busy(form, true);
+    API.post("staff/save", body).then(function (r) {
+      busy(form, false);
+      if (!r.ok) { K.toast(r.data.error.message); return; }
+      staff = r.data.staff;
+      dialog.close();
+      render();
+      if (r.data.created) K.toast("Staff member added:", body.name); else K.toast("Staff member saved.");
+    });
   });
 
   passForm.addEventListener("submit", function (event) {
@@ -95,13 +101,16 @@
     if (!passForm.reportValidity()) return;
     var pass = passForm.querySelector("#sp-new").value;
     if (!strong(pass)) { K.toast("The password needs at least 8 characters, with a letter and a digit."); return; }
-    var who = DB.get("staff", passFor);
-    if (!who) return;
-    K.hashPassword(pass).then(function (hash) { DB.update("staff", who.id, { passwordHash: hash }, true); });
-    DB.log("staff.password_set", who.username, "Signed out everywhere");
-    passDialog.close();
-    K.toast("New password set:", who ? who.name : null);
+    busy(passForm, true);
+    API.post("staff/password", { id: passFor, password: pass }).then(function (r) {
+      busy(passForm, false);
+      if (!r.ok) { K.toast(r.data.error.message); return; }
+      passDialog.close();
+      K.toast("New password set:", r.data.name);
+      load();
+    });
   });
 
-  render();
+  tbody.innerHTML = emptyRow("Loading…");
+  load();
 })();

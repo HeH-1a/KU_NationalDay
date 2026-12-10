@@ -1,7 +1,8 @@
 /**
  * api.js — how pages talk to the server (PHP API at /api/…, see server/api/).
  *
- *   KUND_API.session()            → Promise of {csrf, year, staff, guest} (asked once per page)
+ *   KUND_API.session()            → Promise of {csrf, year, games, staff, guest} (asked once per page)
+ *   KUND_API.get("staff/list")     → Promise of {ok, status, data} (a reading request)
  *   KUND_API.post("staff/login", {username, password})
  *                                 → Promise of {ok, status, data}; on refusal data.error.message
  *                                   is a plain English message (js/i18n translates it on screen)
@@ -62,5 +63,12 @@
     });
   }
 
-  window.KUND_API = { session: session, post: post, OFFLINE: OFFLINE };
+  /** GET a reading request, e.g. get("activity/list", {action: "staff.created"}). */
+  function get(path, params) {
+    var q = params ? Object.keys(params).filter(function (k) { return params[k] != null && params[k] !== ""; })
+      .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&") : "";
+    return call("GET", path + (q ? "?" + q : ""));
+  }
+
+  window.KUND_API = { session: session, get: get, post: post, OFFLINE: OFFLINE };
 })();
