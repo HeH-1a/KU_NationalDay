@@ -19,6 +19,7 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/api.js" defer></script>
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
@@ -53,11 +54,11 @@
         <section class="card card--level-1" aria-labelledby="quick-title">
           <div class="card__header"><h2 class="card__title" id="quick-title">Quick actions</h2></div>
           <div class="card__body cluster cluster--wrap">
-            <a class="btn btn--outline" href="registrations.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#inbox"/></svg>Review registrations <span class="badge badge--destructive">12</span></a>
+            <a class="btn btn--outline" href="registrations.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#inbox"/></svg>Review registrations <span class="badge badge--destructive" data-pending-count="registrations" hidden></span></a>
             <a class="btn btn--outline" href="reception.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user-check"/></svg>Reception desk</a>
             <a class="btn btn--outline" href="it-desk.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#bar-chart"/></svg>Record results</a>
             <a class="btn btn--outline" href="draw.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Grand prize draw</a>
-            <a class="btn btn--outline" href="photo-approval.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Approve photos <span class="badge badge--destructive">5</span></a>
+            <a class="btn btn--outline" href="photo-approval.html"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check-circle"/></svg>Approve photos <span class="badge badge--destructive" data-pending-count="photo-approval" hidden></span></a>
           </div>
         </section>
 

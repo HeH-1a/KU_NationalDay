@@ -8,7 +8,9 @@
  *
  * What it does:
  *  - Serves the existing static site (HTML, CSS, JS, SVG …) unchanged.
- *  - Runs .php files when they exist (for the backend added in later phases).
+ *  - Sends /api/<name> to the API file server/api/<name>.php (JSON; see server/lib/).
+ *  - Runs .php files when they exist.
+ *  - Adds the security headers (server/lib/http.php) to every page and file.
  *  - Blocks private folders (.git, .vscode, .claude, storage, tools, server internals).
  *  - Shows the site's own 404 page for missing pages.
  *
@@ -17,6 +19,9 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/lib/http.php';
+
 $root = realpath(__DIR__ . '/..');
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 
@@ -24,6 +29,22 @@ $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: 
 if (substr($path, -1) === '/') {
     $path .= 'index.html';
 }
+
+// The API: /api/session, /api/staff/login … → server/api/….php (only names made of letters,
+// dashes and one sub-folder, so a request can never reach another file)
+if (preg_match('#^/api/([a-z]+(?:/[a-z-]+)?)$#', $path, $m)) {
+    $api = __DIR__ . '/api/' . $m[1] . '.php';
+    if (is_file($api)) {
+        chdir(dirname($api));
+        require $api;
+        return true;
+    }
+    kund_security_headers(true);
+    kund_send_json(['error' => ['code' => 'not_found', 'message' => 'This request is not allowed.']], 404);
+    return true;
+}
+
+kund_security_headers(false);
 
 // Never expose private or internal folders/files
 $blocked = '#^/(\.git|\.vscode|\.claude|\.env|storage|tools|server/(?!health\.php$))#i';
@@ -63,5 +84,25 @@ if (strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'php') {
     return true;
 }
 
-// Everything else: let the built-in server send the file with the right content type
-return false;
+// Everything else is sent here (not handed back to the built-in server, which would drop the
+// security headers above). Only known file types; anything else is refused.
+$types = [
+    'html' => 'text/html; charset=utf-8', 'css' => 'text/css; charset=utf-8', 'js' => 'text/javascript; charset=utf-8',
+    'json' => 'application/json; charset=utf-8', 'webmanifest' => 'application/manifest+json', 'txt' => 'text/plain; charset=utf-8',
+    'xml' => 'application/xml', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
+    'webp' => 'image/webp', 'gif' => 'image/gif', 'ico' => 'image/x-icon', 'avif' => 'image/avif',
+    'woff2' => 'font/woff2', 'woff' => 'font/woff', 'ttf' => 'font/ttf', 'pdf' => 'application/pdf',
+];
+$type = $types[strtolower(pathinfo($file, PATHINFO_EXTENSION))] ?? null;
+if ($type === null) {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'Forbidden';
+    return true;
+}
+header('Content-Type: ' . $type);
+header('Content-Length: ' . filesize($file));
+if (strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+    readfile($file);
+}
+return true;

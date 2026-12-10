@@ -1,6 +1,6 @@
 /**
- * session.js — guest signed-in state (phase 1 stand-in for a real server session).
- * Loaded synchronously in <head>, after i18n, so it runs before the page is shown.
+ * session.js — the guest's signed-in state on public and guest pages.
+ * Loaded synchronously in <head>, after i18n, store.js and api.js, so it runs before the page is shown.
  *
  * Each public/guest page says who it is for on <html data-page-access="...">:
  *   guest    My pass, Rewards, My photos, Profile — signed-out visitors are sent to Sign in
@@ -9,77 +9,67 @@
  *   shared   Programme, Gallery, Album, Not found — include.js loads the guest header
  *            (and phone tab bar) when signed in, the public header otherwise
  *
- * While signed in, [data-visitor-only] items (footer Register / Guest sign in) are hidden.
- * Any [data-guest-signout] link clears the state. Phase 2 replaces the stored flag
- * with the server session; the page markup stays the same.
+ * Sign-in ([data-guest-login] form) goes to the server (POST /api/guest/login): a Guest ID,
+ * email or mobile number and the password, all checked by the server; 5 wrong passwords lock
+ * the account for 1 minute. Inactive accounts can't sign in, and a family member signs in
+ * through the account holder. The server's message is shown in [data-login-error]. The form
+ * never puts the identifier or password in the page address.
  *
- * The signed-in Guest ID (for congratulations pop-ups, js/notices.js) comes from the
- * sign-in form [data-guest-login]. The form never sends the password in the page address.
+ * The signed-in Guest ID (and "must change password") is kept in this browser (js/store.js)
+ * so pages open at once; on every page load the server confirms it, and a guest who is signed
+ * out, expired (12 hours idle) or deactivated is signed out here too.
  *
- * Temporary passwords (an administrator's reset on Reception desk or Guest detail, a walk-in at
- * Reception, a guest added by an administrator): the guest's record in the phase 1 test
- * database (localStorage "kund-db") gets a password hash and "mustChangePassword". Sign-in then
- * checks that password, and the guest must change it on Profile before using the guest pages.
- * Guests with no saved password keep the phase 1 behaviour (no password check). A Guest ID,
- * email or mobile number that matches no guest in the test database is refused.
- * Inactive accounts can't sign in, and a family member's Guest ID can't sign in on its own:
- * family members sign in through the account holder's account. A guest who becomes inactive is signed out.
- * Phase 2: the server checks password_hash() and keeps the "must change" flag.
+ * Temporary passwords (a reset, a walk-in at Reception, a guest added by an administrator):
+ * the guest must choose a new password on Profile (POST /api/guest/password) before using the
+ * other guest pages. Any [data-guest-signout] link ends the session on the server.
  *
- * [data-year-text="… {year} …"] elements (and <title>) show the active event year
- * (Event settings → Event years), also inside the shared header. Staff pages do the same in
- * js/admin/staff-session.js. Phase 2: the server writes the active year into the page.
+ * [data-year-text="… {year} …"] elements show the active event year from the server
+ * (staff pages: js/admin/staff-session.js).
  */
 (function () {
   "use strict";
 
   var STORE = window.KUND_STORE;   // js/store.js: the only place browser storage is touched
+  var API = window.KUND_API;       // js/api.js: the server
   var html = document.documentElement;
   var root = html.getAttribute("data-root") || "./";
   var access = html.getAttribute("data-page-access");
+  var page = location.pathname.split("/").pop();
 
-  function read() { return STORE.guestSignedIn(); }
-  function write(on) { if (on) STORE.signInGuest(); else STORE.signOutGuest(); }
+  var signedIn = STORE.guestSignedIn();
+  function signOutHere() { STORE.signOutGuest(); }
 
-  // "g1042", "1042" or "G-1042" → "G-1042"; anything else (mobile, email) → null
-  function normaliseId(value) {
-    var m = String(value || "").trim().match(/^g?-?(\d{4,})$/i);
-    return m ? "G-" + m[1] : null;
+  // ?next= only ever points to one of our own guest pages (never another site)
+  function nextPage() {
+    var m = /[?&]next=([^&]+)/.exec(location.search);
+    var p = m ? decodeURIComponent(m[1]) : "";
+    return /^(pass|rewards|photos|profile)\.html$/.test(p) ? p : "";
+  }
+  function toLogin(next) {
+    location.replace(root + "pages/public/login.html" + (next ? "?next=" + encodeURIComponent(next) : ""));
   }
 
-  var signedIn = read();
+  // Guest pages need a signed-in guest: send visitors to Sign in, then back here
+  if (access === "guest" && !signedIn) {
+    toLogin(page || "pass.html");
+    return;
+  }
+  if (access === "visitor" && signedIn) {
+    location.replace(root + "pages/guest/" + (nextPage() || "pass.html"));
+    return;
+  }
+  // After a password reset, the guest must choose a new password first
+  if (access === "guest" && signedIn && STORE.guestMustChange() && page !== "profile.html") {
+    location.replace(root + "pages/guest/profile.html");
+    return;
+  }
 
-  /* ---------- Phase 1 test database (delete in phase 2) ---------- */
-  function readDB() { var d = STORE.readDB(); return d && d.guests ? d : null; }
-  function findGuest(db, text) {
-    if (!db) return null;
-    var t = String(text || "").trim(), id = normaliseId(t), low = t.toLowerCase(), digits = t.replace(/\D/g, "");
-    return db.guests.filter(function (g) {
-      if (id) return g.id === id;
-      return (g.email && g.email.toLowerCase() === low) || (digits.length >= 8 && (g.phone || "").replace(/\D/g, "").slice(-digits.length) === digits);
-    })[0] || null;
-  }
-  // Same format as KUND_KIT.hashPassword (staff pages): "sha256:<salt>:<hex>"
-  function hashPassword(pass, salt) {
-    if (!salt) {
-      var b = new Uint8Array(16); window.crypto.getRandomValues(b);
-      salt = Array.prototype.map.call(b, function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
-    }
-    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pass)).then(function (buf) {
-      return "sha256:" + salt + ":" + Array.prototype.map.call(new Uint8Array(buf), function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
-    });
-  }
-  function checkPassword(pass, stored) {
-    return hashPassword(pass, String(stored).split(":")[1]).then(function (h) { return h === stored; });
-  }
-  // The active event year; null when the test database has none yet (the page's own year stays)
-  function activeYear() {
-    var db = readDB();
-    var e = db && (db.events || []).filter(function (x) { return x.status === "active"; })[0];
-    return e ? e.year : null;
-  }
+  window.KUND_SESSION = { signedIn: signedIn, guestId: signedIn ? (STORE.guestId() || null) : null };
+  if (signedIn) html.classList.add("is-guest-signed-in"); // hides [data-visitor-only] links
+
+  /* ---------- The server confirms the sign-in, and gives the active year ---------- */
+  var year = null;
   function fillYears() {
-    var year = activeYear();
     if (!year) return;
     document.querySelectorAll("[data-year-text]").forEach(function (el) {
       var text = el.getAttribute("data-year-text").replace("{year}", year);
@@ -92,48 +82,24 @@
   document.addEventListener("DOMContentLoaded", fillYears);
   document.addEventListener("components:ready", fillYears);   // shared header
 
-  function nowIso() {
-    var d = new Date(), p = function (n) { return ("0" + n).slice(-2); };
-    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
-  }
-
-  // Guest pages need a signed-in guest: send visitors to Sign in, then back here
-  if (access === "guest" && !signedIn) {
-    var here = location.pathname.split("/").pop() || "pass.html";
-    location.replace(root + "pages/public/login.html?next=" + encodeURIComponent(here));
-    return;
-  }
-
-  var guestId = STORE.guestId();
-  window.KUND_SESSION = { signedIn: signedIn, guestId: signedIn ? (guestId || null) : null };
-  if (signedIn) html.classList.add("is-guest-signed-in"); // hides [data-visitor-only] links
-
-  // After an administrator's password reset, the guest must choose a new password first
-  var page = location.pathname.split("/").pop();
-  var me = signedIn ? findGuest(readDB(), window.KUND_SESSION.guestId) : null;
-  // Deactivated (or a family member's Guest ID from an older sign-in): signed out
-  if (me && (me.active === false || me.parent)) {
-    write(false);
-    if (access === "guest") { location.replace(root + "pages/public/login.html"); return; }
-    window.KUND_SESSION = { signedIn: false, guestId: null };
-    html.classList.remove("is-guest-signed-in");
-    me = null;
-  }
-  if (access === "guest" && me && me.mustChangePassword && page !== "profile.html") {
-    location.replace(root + "pages/guest/profile.html");
-    return;
-  }
-
-  // ?next= only ever points to one of our own guest pages (never another site)
-  function nextPage() {
-    var m = /[?&]next=([^&]+)/.exec(location.search);
-    var page = m ? decodeURIComponent(m[1]) : "";
-    return /^(pass|rewards|photos|profile)\.html$/.test(page) ? page : "";
-  }
-
-  if (access === "visitor" && signedIn) {
-    location.replace(root + "pages/guest/" + (nextPage() || "pass.html"));
-    return;
+  if (API) {
+    API.session().then(function (s) {
+      if (s.offline) return;                                   // can't tell: keep the page as it is
+      year = s.year || null;
+      if (document.readyState !== "loading") fillYears();
+      var g = s.guest;
+      if (signedIn && (!g || g.id !== STORE.guestId())) {
+        // Signed out on the server (signed out elsewhere, expired, or deactivated)
+        signOutHere();
+        if (access === "guest") { toLogin(page); return; }
+        location.reload();
+        return;
+      }
+      if (g) {
+        STORE.setGuestMustChange(g.mustChangePassword);
+        if (access === "guest" && g.mustChangePassword && page !== "profile.html") location.replace(root + "pages/guest/profile.html");
+      }
+    });
   }
 
   // Sign-in page: say why the visitor was sent here
@@ -147,77 +113,70 @@
     });
   }
 
+  // Sign out: end the session on the server, then follow the link
   document.addEventListener("click", function (event) {
-    if (event.target.closest && event.target.closest("[data-guest-signout]")) write(false);
+    var link = event.target.closest && event.target.closest("[data-guest-signout]");
+    if (!link) return;
+    event.preventDefault();
+    var go = function () { signOutHere(); window.location.href = link.href || root + "pages/public/login.html"; };
+    if (API) API.post("guest/logout", {}).then(go); else go();
   });
 
-  // Sign-in form: remember the Guest ID, then open My pass without putting the
-  // identifier or password in the address (phase 2 posts them to the server instead)
+  /* ---------- Sign-in form ---------- */
   document.addEventListener("submit", function (event) {
     var form = event.target.closest && event.target.closest("[data-guest-login]");
     if (!form) return;
     event.preventDefault();
-    var identifier = (form.querySelector("[name=identifier]") || {}).value;
-    var db = readDB();
-    var guest = findGuest(db, identifier);
+    var idField = form.querySelector("[name=identifier]"), pw = form.querySelector("[name=password]");
     var error = form.parentNode.querySelector("[data-login-error]");
-    function signIn() {
-      STORE.signInGuest(guest.id);
-      window.location.href = guest && guest.mustChangePassword ? root + "pages/guest/profile.html"
-        : nextPage() ? root + "pages/guest/" + nextPage() : form.getAttribute("action");
-    }
-    function refuse(message) {
-      if (!error) return;
-      var text = error.querySelector("[data-login-error-text]");
-      if (text) text.textContent = message;
-      error.hidden = false;
-    }
-    if (!guest) { refuse("The Guest ID or password is not correct."); return; }
-    if (guest && guest.active === false) { refuse("This account is not active. Please ask at the IT Desk."); return; }
-    if (guest && guest.parent) { refuse("Family members sign in through the main account. Use the account holder's Guest ID."); return; }
-    // Only a password saved by the system (a reset, walk-in or added guest) is checked in phase 1
-    if (!guest || !guest.passwordHash) { signIn(); return; }
-    checkPassword((form.querySelector("[name=password]") || {}).value || "", guest.passwordHash).then(function (ok) {
-      if (ok) { signIn(); return; }
-      refuse("The Guest ID or password is not correct.");
-      var pw = form.querySelector("[name=password]");
+    var text = error && error.querySelector("[data-login-error-text]");
+    var button = form.querySelector('[type="submit"]');
+    if (error) error.hidden = true;
+    if (!API) return;
+    if (button) { button.disabled = true; button.setAttribute("aria-busy", "true"); }
+    API.post("guest/login", { identifier: (idField && idField.value || "").trim(), password: pw ? pw.value : "" }).then(function (r) {
+      if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
+      if (r.ok && r.data.guest) {
+        STORE.signInGuest(r.data.guest.id);
+        STORE.setGuestMustChange(r.data.guest.mustChangePassword);
+        window.location.href = r.data.guest.mustChangePassword ? root + "pages/guest/profile.html"
+          : nextPage() ? root + "pages/guest/" + nextPage() : form.getAttribute("action");
+        return;
+      }
+      if (text) text.textContent = r.data.error.message;
+      if (error) error.hidden = false;
       if (pw) { pw.value = ""; pw.focus(); }
     });
   });
 
-  /* ---------- Profile: change password (live for guests whose password was reset) ---------- */
-  if (page === "profile.html" && me && me.passwordHash) {
+  /* ---------- Profile: change password ---------- */
+  if (page === "profile.html" && signedIn) {
     document.addEventListener("DOMContentLoaded", function () {
-      var box = document.querySelector("[data-must-change]");
-      if (box && me.mustChangePassword) box.hidden = false;
       var form = document.querySelector("form[data-password-form]");
       if (!form) return;
       form.removeAttribute("data-preview");
-      if (me.mustChangePassword) form.querySelector("#pw-current").focus();
+      var box = document.querySelector("[data-must-change]");
+      var forced = STORE.guestMustChange();
+      if (box && forced) box.hidden = false;
+      if (forced) form.querySelector("#pw-current").focus();
       function say(msg) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg); }
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        if (!form.reportValidity()) return;
+        if (!form.reportValidity() || !API) return;
         var current = form.querySelector("#pw-current").value, next = form.querySelector("#pw-new").value;
         if (next !== form.querySelector("#pw-confirm").value) { say("The new passwords don't match."); return; }
         if (next.length < 8 || !/[A-Za-z]/.test(next) || !/\d/.test(next)) { say("The password needs at least 8 characters, with a letter and a digit."); return; }
-        if (next === current) { say("Choose a password that is different from the temporary one."); return; }
-        var db = readDB(), guest = db && findGuest(db, me.id);
-        if (!guest || !guest.passwordHash) return;
-        checkPassword(current, guest.passwordHash).then(function (ok) {
-          if (!ok) { say("The current password is not correct."); return null; }
-          return hashPassword(next).then(function (hash) {
-            var wasForced = guest.mustChangePassword;
-            guest.passwordHash = hash;
-            guest.mustChangePassword = false;
-            db.activity = db.activity || [];
-            db.activity.unshift({ at: nowIso(), actor: guest.name, action: "guest.password_changed", target: guest.id, detail: "Changed by the guest" });
-            STORE.writeDB(db);
-            form.reset();
-            if (box) box.hidden = true;
-            say("Your password has been changed.");
-            if (wasForced) setTimeout(function () { window.location.href = "pass.html"; }, 1200);
-          });
+        if (next === current) { say("Choose a password that is different from the current one."); return; }
+        var button = form.querySelector('[type="submit"]');
+        if (button) button.disabled = true;
+        API.post("guest/password", { current: current, password: next }).then(function (r) {
+          if (button) button.disabled = false;
+          if (!r.ok) { say(r.data.error.message); return; }
+          form.reset();
+          STORE.setGuestMustChange(false);
+          if (box) box.hidden = true;
+          say("Your password has been changed.");
+          if (forced) setTimeout(function () { window.location.href = "pass.html"; }, 1200);
         });
       });
     });

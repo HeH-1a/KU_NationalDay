@@ -4,7 +4,7 @@
   var DB = window.KUND_DB, K = window.KUND_KIT;
   if (!DB || !K) return;
 
-  // The signed-in staff member (null when not signed in: phase 1 testing as Event Administrator).
+  // The signed-in staff member, confirmed by the server (js/admin/staff-session.js).
   // The test database also refuses a change to your own role or status, and removing the last
   // active administrator (js/admin/db.js, "Staff permissions").
   var signedIn = window.KUND_STAFF && window.KUND_STAFF.current;

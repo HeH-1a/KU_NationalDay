@@ -19,6 +19,7 @@
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
   <!-- Phase 1 test database (delete in phase 2) -->
+  <script src="../../js/api.js" defer></script>
   <script src="../../js/admin/db.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
@@ -37,16 +38,10 @@
         <div><p class="eyebrow">Staff portal</p><h1 id="page-title" style="font-size:1.5rem" data-year-text="KU National Day {year}">KU National Day 2026</h1></div>
       </div>
 
-      <!-- Phase 2: shown for wrong credentials, or after 5 failed attempts (locked for 1 minute). Not used in phase 1. -->
+      <!-- The server's reply when sign-in is refused: wrong username or password, locked for 1 minute after 5 failures, inactive account, or the server can't be reached -->
       <div class="alert alert--destructive" role="alert" style="margin-bottom:var(--space-4)" hidden data-login-error>
         <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
-        <p>Too many attempts. Try again in 1 minute.</p>
-      </div>
-
-      <!-- Phase 1: the username isn't an active staff account (no password check yet) -->
-      <div class="alert alert--destructive" role="alert" style="margin-bottom:var(--space-4)" hidden data-login-unknown>
-        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
-        <p>No active staff account has that username. Check it, or ask an administrator.</p>
+        <p data-login-error-text>The username or password is not correct.</p>
       </div>
 
       <!-- On success: redirect to ?next= or the role's home (Dashboard for both roles: admin and itdesk) -->
@@ -55,14 +50,14 @@
           <label class="field__label" for="staff-user">Username</label>
           <div class="input-group">
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#user"/></svg>
-            <input class="input ltr" id="staff-user" name="username" autocomplete="username">
+            <input class="input ltr" id="staff-user" name="username" autocomplete="username" required maxlength="60" autocapitalize="none" spellcheck="false">
           </div>
         </div>
         <div class="field">
           <label class="field__label" for="staff-password">Password</label>
           <div class="input-group">
             <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#lock"/></svg>
-            <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password">
+            <input class="input" id="staff-password" name="password" type="password" autocomplete="current-password" required maxlength="200">
           </div>
         </div>
         <button class="btn btn--primary btn--lg btn--block" type="submit"><span class="btn__text">Sign in</span><span class="btn__loading" aria-hidden="true"></span></button>

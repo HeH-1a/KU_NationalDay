@@ -7,7 +7,7 @@
  * - Serves the project at http://127.0.0.1:8000 (this computer only), using server/router.php.
  * - Applies the project's PHP settings with -d flags, ONLY for this server:
  *   your global php.ini is never edited.
- * - Turns on required extensions that your php.ini leaves off (mbstring, fileinfo, openssl, pdo_sqlite).
+ * - Turns on required extensions that your php.ini leaves off (mbstring, fileinfo, openssl, pdo_mysql).
  * - If port 8000 is busy it uses the next free port.
  * - Use another PHP by setting PHP_BIN, e.g.  set PHP_BIN=C:\xampp\php\php.exe
  */
@@ -21,7 +21,7 @@ const ROOT = path.resolve(__dirname, "..");
 const HOST = "127.0.0.1";
 const FIRST_PORT = Number(process.env.PORT) || 8000;
 const PHP = process.env.PHP_BIN || "php";
-const WANTED_EXTENSIONS = ["mbstring", "fileinfo", "openssl", "pdo_sqlite"];
+const WANTED_EXTENSIONS = ["mbstring", "fileinfo", "openssl", "pdo_mysql"];
 
 // Development settings (applied to this server only)
 const SETTINGS = {

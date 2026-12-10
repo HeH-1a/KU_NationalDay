@@ -33,21 +33,23 @@ node tools/dev-server.js
 ```
 Then open the address it prints, for example http://127.0.0.1:5500/index.html.
 
-**Option D: PHP server (ready for the PHP backend)**
+**Option D: PHP server (needed for sign-in and everything saved on the server)**
+Since Phase 2 Stage 2, staff and guest sign-in go to the PHP API, so use this option (with MySQL running and the database installed, see *Installing the database* below). Options A–C still show the pages, but signing in says the server can't be reached.
+
 In VS Code, open the **Run and Debug** panel (Ctrl+Shift+D), choose **"Run KU National Day (PHP)"**, then press **Ctrl+F5**. From a terminal, run:
 ```powershell
 node tools/php-server.js
 ```
 - It uses PHP's built-in server at **http://127.0.0.1:8000**, or the next free port, and serves this computer only.
-- `server/router.php` serves the site and runs any `.php` files. It blocks private folders (`.git`, `.vscode`, `storage`, `tools`) and shows the site's 404 page for missing pages.
+- `server/router.php` serves the site with the security headers, sends `/api/…` to the API (`server/api/`), and runs any `.php` files. It blocks private folders (`.git`, `.vscode`, `.env`, `storage`, `tools`, `server` except `health.php`) and shows the site's 404 page for missing pages.
 - **PHP settings:** `tools/php-server.js` applies them with `-d` flags only for this server, so your global `php.ini` is not changed. The settings are:
   - **Errors:** all shown, and logged to `storage/logs/php-error.log`.
   - **Uploads:** up to 4 MB each.
   - **Timezone:** `Asia/Bahrain`.
-  - **Extensions:** it turns on `mbstring`, `fileinfo`, `openssl` and `pdo_sqlite` if your `php.ini` leaves them off.
+  - **Extensions:** it turns on `mbstring`, `fileinfo`, `openssl` and `pdo_mysql` if your `php.ini` leaves them off.
 - **Check:** http://127.0.0.1:8000/server/health.php shows the PHP version, extensions and storage status. It is read-only.
 - **Requirements:** PHP 8.1 or newer; it was tested with 8.3.36. To use a different `php.exe`, set `PHP_BIN`, for example `$env:PHP_BIN="C:\xampp\php\php.exe"`.
-- **No database is configured yet.** The database is chosen and connected in Phase 2. Both `pdo_mysql` and `pdo_sqlite` are available.
+- **Database:** MySQL/MariaDB, settings in `.env`. To try it on another database without editing `.env`, set it for the server only, e.g. `$env:DB_NAME="ku_national_day_test"; node tools/php-server.js`.
 
 | Start here | URL |
 |---|---|
@@ -257,9 +259,9 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 The staff pages still save to a **stand-in database in the browser** (`js/admin/db.js`, localStorage `kund-db`) until Stage 3 connects them to MySQL. **Since Phase 2 Stage 1 it holds no sample data:** every table starts empty, and data saved in a browser during Phase 1 is discarded automatically.
 - `js/admin/db.js` — the stand-in database (empty; one active event year); records every action in the activity log.
 - `js/admin/kit.js` — small helpers shared by the page scripts.
-- `js/admin/staff-session.js` — staff sign-in for testing: **the username only** (an active staff member's username signs in as that person; an unknown, empty or inactive username is refused and logged; no password check yet); role-based menu and page access, live menu badges. Phase 2: real password check, and 5 failed attempts lock sign-in for **1 minute**.
+- `js/admin/staff-session.js` — staff sign-in through the server (see *Sign-in and the API* below); role-based menu and page access, live menu badges. Not signed in → the sign-in page.
 - `js/admin/pages/*.js` — one script per staff page.
-- `js/session.js` — guest sign-in for testing: a Guest ID, email or mobile number must match a guest in the test database (otherwise "The Guest ID or password is not correct."); inactive accounts and family members' own IDs are refused; the password is checked only for guests given one by the system (reset, walk-in, added by staff). Phase 2: the server checks every guest's password.
+- `js/session.js` — guest sign-in, sign-out and password change through the server (see *Sign-in and the API* below).
 - `js/pages/photos.js` — My photos: consent dialog, then the photos go to Photo approval (placeholder pictures; no image files are kept in Phase 1).
 - **Event years in the stand-in database:** data version 3 (`events`, `participation`, `consents`, and a `year` on registrations, draws and winners; guest photos keep their year only as a label).
 Changes stay in the browser that made them. Phase 2 replaces `db.js` with calls to the PHP API; the page scripts and the rules they enforce stay.
@@ -282,9 +284,29 @@ The installer **only installs into a new or empty database**: if `ku_national_da
 - `server/config.php` — reads `.env` (real environment variables win, for hosting).
 - `server/install.php` — the installer above (terminal only; the web server blocks `/server/`).
 
+### Sign-in and the API (Stage 2)
+The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `server/api/` is one request; the shared code is in `server/lib/`.
+
+| Request | What it does |
+|---|---|
+| `GET /api/session` | Who is signed in (staff, guest), the active year, and the CSRF token |
+| `POST /api/staff/login` · `/api/staff/logout` | Staff sign-in / sign-out |
+| `POST /api/guest/login` · `/api/guest/logout` | Guest sign-in / sign-out |
+| `POST /api/guest/password` | The guest changes their password (also the required change after a reset) |
+
+- **Staff sign-in:** username + password, checked against the Argon2id hash. **5 wrong passwords lock the account for 1 minute.** Unknown usernames get the same message and the same lock, so the replies never reveal which usernames exist. Inactive accounts are refused.
+- **Guest sign-in:** Guest ID (`G-1001`, `g1001`, `1001`), email or mobile number (plain digits: up to 7 = Guest ID, 8 or more = mobile) + password; **every password is checked**. 5 wrong passwords lock that account for 1 minute, whichever identifier is used. Family members sign in through the account holder; inactive accounts are refused. After a reset the guest must choose a new password before using the other guest pages.
+- **Sessions:** a cookie scripts can't read (HttpOnly), never sent by other sites (SameSite=Strict), Secure over HTTPS, a new session ID at every sign-in and sign-out. Staff are signed out after 2 hours idle (12 hours at most), guests after 12 hours idle. Session files are in `storage/sessions` (not committed, blocked from the web).
+- **Forged requests (CSRF):** every POST must come from this site and carry the session's token (`X-CSRF-Token`) as JSON.
+- **Who is signed in** is read again from the database on every request, so deactivating an account or changing a role counts at once. Pages keep a copy in the browser so they open quickly, and the server confirms it on every page load.
+- **Roles on the server:** `server/lib/permissions.php` (the same list as the staff menu): Administrator = everything, IT Desk = every section except Event content and System; sections turned off (IT Desk results, Awards) are refused for everyone. Stage 3 uses it for every saving request.
+- **Activity log:** every sign-in, refusal, lock, sign-out and password change is a row in `audit_log` (who, what, the time, the IP address; never a password).
+- **Security headers** on every page and reply: Content-Security-Policy (with `frame-ancestors 'none'`, so no other site can show these pages in a frame), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS over HTTPS.
+- **Strict SQL mode** on every connection, prepared statements only, and transactions for anything that changes more than one row.
+
 ### Stages
 - **Stage 1 (done):** all Phase 1 sample data removed (pages, scripts, Arabic text, the Reset test data card, the test pop-up code); database schema and installer.
-- **Stage 2:** server foundation — database connection, JSON API, sessions and request tokens, security headers, the role list checked on every request, staff sign-in with real passwords and a 1-minute lock after 5 failures, guest sign-in, audit log.
+- **Stage 2 (done):** server foundation — database connection, JSON API, sessions and request tokens, security headers, the role list checked on every request, staff sign-in with real passwords and a 1-minute lock after 5 failures, guest sign-in, audit log.
 - **Stage 3:** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
 - **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
 - **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.

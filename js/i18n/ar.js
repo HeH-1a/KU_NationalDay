@@ -563,7 +563,6 @@ window.KUND_AR = {
 
   /* ===================== Staff sign-in ===================== */
   "Staff sign in": "دخول الموظفين",
-  "Too many attempts. Try again in 1 minute.": "عدد كبير جدًا من المحاولات. يُرجى المحاولة مرة أخرى بعد دقيقة.",
   "← Back to the public site": "→ العودة إلى الموقع العام",
 
   /* ===================== Dashboard ===================== */
@@ -1128,7 +1127,6 @@ window.KUND_AR = {
   "Choose a new password to continue.": "اختر كلمة مرور جديدة للمتابعة.",
   "Your password was reset by an event administrator. Enter the temporary password, then your new one.": "أعاد أحد مديري الفعالية تعيين كلمة المرور الخاصة بك. أدخل كلمة المرور المؤقتة، ثم كلمة المرور الجديدة.",
   "The new passwords don't match.": "كلمتا المرور الجديدتان غير متطابقتين.",
-  "Choose a password that is different from the temporary one.": "اختر كلمة مرور مختلفة عن كلمة المرور المؤقتة.",
   "The current password is not correct.": "كلمة المرور الحالية غير صحيحة.",
   "Your password has been changed.": "تم تغيير كلمة المرور الخاصة بك.",
 
@@ -1337,10 +1335,23 @@ window.KUND_AR = {
   /* ===================== Staff permissions (js/admin/db.js) ===================== */
   "Your role can't make this change.": "لا تسمح صلاحيات دورك بهذا التغيير.",
   "Your staff account is no longer active. Sign in again.": "لم يعد حساب الموظف الخاص بك نشطًا. سجّل الدخول مرة أخرى.",
-  "Your staff account is no longer active. Ask an administrator.": "لم يعد حساب الموظف الخاص بك نشطًا. تواصل مع مدير النظام.",
 
-  /* ===================== Staff sign-in: unknown or inactive username ===================== */
-  "No active staff account has that username. Check it, or ask an administrator.": "لا يوجد حساب موظف نشط بهذا الاسم. تحقّق منه، أو تواصل مع مدير النظام.",
+  /* ===================== Sign-in and server messages (js/api.js, server/lib) ===================== */
+  "Too many failed attempts. Sign-in is locked for 1 minute.": "محاولات فاشلة كثيرة. تم إيقاف تسجيل الدخول لمدة دقيقة واحدة.",
+  "This staff account is not active. Ask an administrator.": "حساب الموظف هذا غير نشط. تواصل مع مدير النظام.",
+  "Enter your username and password.": "أدخل اسم المستخدم وكلمة المرور.",
+  "Enter your Guest ID and password.": "أدخل رقم الضيف وكلمة المرور.",
+  "Please sign in again.": "يُرجى تسجيل الدخول مرة أخرى.",
+  "Your session has ended. Please sign in again.": "انتهت جلستك. يُرجى تسجيل الدخول مرة أخرى.",
+  "Your session has expired. Please try again.": "انتهت صلاحية الجلسة. يُرجى المحاولة مرة أخرى.",
+  "Choose a password that is different from the current one.": "اختر كلمة مرور مختلفة عن كلمة المرور الحالية.",
+  "This request is not allowed.": "هذا الطلب غير مسموح به.",
+  "This request is too large.": "حجم هذا الطلب كبير جدًا.",
+  "This request is not valid.": "هذا الطلب غير صالح.",
+  "Some of the text is too long.": "بعض النصوص أطول من المسموح به.",
+  "Something went wrong. Please try again.": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+  "The system is not available right now. Please try again shortly.": "النظام غير متاح حاليًا. يُرجى المحاولة بعد قليل.",
+  "The server can't be reached. Check your connection and try again.": "تعذّر الاتصال بالخادم. تحقّق من اتصالك وحاول مرة أخرى.",
 
   /* ===================== Home: "How the celebration works" strip ===================== */
   "How the celebration works": "كيف تسير الاحتفالية",

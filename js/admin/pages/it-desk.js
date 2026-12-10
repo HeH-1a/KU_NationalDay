@@ -21,7 +21,7 @@
 
   // Can the signed-in account use everything on this page? True for both roles (the Event desks
   // section belongs to administrators and IT Desk); false for an account deactivated mid-session.
-  // Not signed in = Event Administrator in phase 1.
+  // Not signed in = false (and staff-session.js sends the page to sign-in).
   function canManage() { return DB.canOpen("it-desk"); }
   function readOnly() { return !!(DB.readOnly && DB.readOnly()); }
   function show(played, won) { return window.KUND_ITDESK ? window.KUND_ITDESK.show(played, won) : K.eligible({ played: played, won: won }); }

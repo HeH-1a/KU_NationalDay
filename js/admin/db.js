@@ -141,8 +141,8 @@
    *
    * The signed-in person's role is read from the saved staff table at the moment of each
    * check, so a role change or deactivation made in another tab counts at once.
-   * Phase 1 only: not signed in on a staff page = Event Administrator (so everything can be
-   * tested); guest pages (no staff session) may only save their own photos and consent. */
+   * Not signed in on a staff page = no role (nothing may be saved; staff-session.js sends the
+   * page to sign-in); guest pages (no staff session) may only save their own photos and consent. */
   var PAGE_ROLES = {};                                                  // pages not listed: admin only
   [
     "dashboard",                                                        // Overview
@@ -178,18 +178,16 @@
     var latest = savedStaff();
     if (latest) data.staff = latest;
   }
-  // The signed-in staff member as saved now (null = not signed in)
+  // The signed-in staff member (null = not signed in). Confirmed by the server on every page
+  // load (js/admin/staff-session.js); the server checks the role again on every request.
   function staffNow() {
     var s = window.KUND_STAFF, me = s && s.current;
-    if (!me) return null;
-    return (savedStaff() || data.staff || []).filter(function (r) { return r.id === me.id; })[0] || { id: me.id, active: false };
+    return me ? { id: me.id, name: me.name, username: me.username, role: me.role, active: true } : null;
   }
   // "admin" | "itdesk" | "guest" (guest pages) | null (signed-in account no longer active)
   function role() {
     if (!STAFF_PAGE) return "guest";
-    var s = window.KUND_STAFF;
-    if (!s || !s.current) return "admin";        // phase 1: not signed in = Event Administrator
-    var me = staffNow();
+    var me = staffNow();                         // not signed in = no role: nothing may be saved
     return me && me.active ? me.role : null;
   }
   function isAdmin() { return role() === "admin"; }
@@ -275,7 +273,7 @@
   }
 
   var api = {
-    actor: "Event Administrator",           // phase 1: the signed-in admin
+    actor: "Event Administrator",           // replaced by the signed-in staff member's name (staff-session.js)
     /** Rows of a table; year tables return the viewed year only, guests get that year's results. */
     all: function (table) {
       var rows = data[table] || [];

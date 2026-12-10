@@ -25,5 +25,6 @@ dist/
 # Runtime storage: keep the folders, never commit their contents
 storage/logs/*
 storage/uploads/*
+storage/sessions/
 !storage/logs/.gitkeep
 !storage/uploads/.gitkeep
