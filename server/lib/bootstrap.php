@@ -21,6 +21,7 @@ require_once __DIR__ . '/permissions.php';
 require_once __DIR__ . '/system.php';
 require_once __DIR__ . '/people.php';
 require_once __DIR__ . '/ceremony.php';
+require_once __DIR__ . '/reception.php';
 
 ini_set('display_errors', '0');          // errors go to the log, never into a JSON reply
 date_default_timezone_set('Asia/Bahrain');

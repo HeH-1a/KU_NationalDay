@@ -1382,6 +1382,9 @@ window.KUND_AR = {
   "That announcement was already withdrawn.": "تم سحب هذا الإعلان بالفعل.",
   "Use whole numbers from 1 to 100.": "استخدم أعدادًا صحيحة من 1 إلى 100.",
 
+  /* ===================== Reception desk (server/api/reception) ===================== */
+  "This guest is already checked in.": "تم تسجيل حضور هذا الضيف بالفعل.",
+
   /* ===================== Light / dark theme button (js/i18n/i18n.js) ===================== */
   "Dark mode": "الوضع الداكن",
 

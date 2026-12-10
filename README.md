@@ -328,6 +328,7 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
 | `GET /api/draws/state?year=` · `POST /api/draws/draw` · `POST /api/draws/decide` | Grand prize draw: history, entry pool; the server picks and records each winner; confirm or cancel (Ceremony) |
 | `GET /api/winners/list?year=` · `POST /api/winners/announce` · `/withdraw` | Prize winners: check then announce (two steps), withdraw (Ceremony) |
 | `GET /api/ranks/get` · `POST /api/ranks/thresholds` | Ranks & attendance and the rank thresholds (Ceremony) |
+| `GET /api/reception/find?q=` · `/recent` · `POST /api/reception/checkin` · `/walkin` | Reception desk: find a guest, check in for the active year, register a walk-in with family, recent guests (Event desks) |
 
 - **Staff sign-in:** username + password, checked against the Argon2id hash. **5 wrong passwords lock the account for 1 minute.** Unknown usernames get the same message and the same lock, so the replies never reveal which usernames exist. Inactive accounts are refused.
 - **Guest sign-in:** Guest ID (`G-1001`, `g1001`, `1001`), email or mobile number (plain digits: up to 7 = Guest ID, 8 or more = mobile) + password; **every password is checked**. 5 wrong passwords lock that account for 1 minute, whichever identifier is used. Family members sign in through the account holder; inactive accounts are refused. After a reset the guest must choose a new password before using the other guest pages.
@@ -353,7 +354,12 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
   - Confirming announces "Grand prize" to the winner and creates their congratulations message, in one transaction; cancelling (absent) announces nothing. Either way that Guest ID is never drawn again that year.
   - Winners: a free-text prize; the same prize can't be announced twice to one guest in a year; withdrawing removes it (and its message) but keeps the draw history. Rank thresholds are whole numbers 1–100, each higher than the one before. Past event years are read-only.
   - The wheel (`js/pages/draw-wheel.js`) still only animates: it waits for the server's pick, then lands on it.
-  - **Not connected yet (still the browser stand-in):** the Reception desk (walk-ins and check-ins), Dashboard, IT Desk and the gallery pages. Until then, **check-ins come only from the server's own records** — the draw pool fills once the Reception desk is connected. Next: 3d Gallery, 3e Content and the public/guest pages, and the Event desks.
+  **Reception desk (done):** find, check in, walk-ins, password reset, recent guests — `server/lib/reception.php`, `server/api/reception/*`. Rules the server enforces:
+  - Search returns every match (up to 9) and staff choose; a Guest ID or exact email finds one guest, digits with no such Guest ID search mobile numbers, `%` and `_` are plain text.
+  - A check-in is for the active year, only for active guests (family members follow their own status). A second desk checking in the same guest is told "already checked in" with the time and who did it; nothing changes. A check-in counts as a National Day attended and puts an account holder in the grand prize draw.
+  - A walk-in and their family members (up to 12, own Guest IDs, no password) are created — and checked in — together or not at all; a temporary password is shown once. The same mobile number asks first; an email already used is refused.
+  - Password reset at the desk: generate one, or type one (8+ characters with a letter and a digit); the guest is signed out on every device.
+  - **Not connected yet (still the browser stand-in):** the Dashboard, the IT Desk (switched off) and the gallery pages. Next: 3d Gallery, 3e Content and the public/guest pages.
 - **Stage 3 (as planned):** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
 - **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
 - **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.
