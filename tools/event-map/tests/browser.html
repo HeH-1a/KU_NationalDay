@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Event map acceptance checks</title>
+<body><h1>Event map acceptance checks</h1><pre id="log">Running…</pre><div id="fixture"></div>
+<script type="module">
+const log=document.querySelector('#log'),fixture=document.querySelector('#fixture');
+const dist=location.pathname.includes('/tests/')?'../dist/':'./';
+const {createNationalDayMap,eventData}=await import(dist+'map-component.mjs');
+const lines=[],assert=(v,m)=>{if(!v)throw Error(m);};
+const record=m=>{lines.push(m);log.textContent=lines.join('\n');};
+const painted=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+const errs=[];window.addEventListener('error',e=>errs.push(e.message));
+try{
+ fixture.style.cssText='height:700px;width:1440px';
+ const app=createNationalDayMap(fixture,{reducedMotion:true});
+ const root=fixture.firstElementChild.shadowRoot,q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+ const click=(s)=>q(s).click();let count=0;
+ for(const d of eventData.destinations){
+   app.resetView();app.clearRoute();await painted();
+   const view=q('.viewport'),r=view.getBoundingClientRect(),span=102*1.16,scale=Math.min((r.width-24)/span,r.height/(39*span/107));
+   const a=-.135,e=.84,x=d.position.x-51,z=d.position.z-5.5;
+   const y=(d.row==='central'?.07:.175)+(d.activityArea?.dimensions.height||0)+.015+d.dimensions.height;
+   const xy={clientX:r.x+r.width/2+(x*Math.cos(a)-z*Math.sin(a))*scale,clientY:r.y+r.height/2+((x*Math.sin(a)+z*Math.cos(a))*Math.sin(e)-y*Math.cos(e))*scale,pointerId:1,pointerType:'mouse',bubbles:true};
+   for(const type of ['pointerdown','pointerup'])view.dispatchEvent(new PointerEvent(type,xy));
+   assert(q('.mapcard h2')?.textContent===d.name,'3D mesh selection '+d.id);count++;
+ }
+ record('PASS · All '+count+' 3D meshes opened the correct destination panel.');
+ app.resetView();click('[data-action="close-card"]');await painted();
+ const view=q('.viewport'),vr=view.getBoundingClientRect();
+ const dispatch=(type,x,y,id=1,t='mouse')=>view.dispatchEvent(new PointerEvent(type,{pointerType:t,pointerId:id,clientX:x,clientY:y,buttons:type==='pointerup'?0:1,bubbles:true}));
+ const cx=vr.x+vr.width/2,cy=vr.y+vr.height/2;
+ dispatch('pointerdown',cx,cy);dispatch('pointermove',cx+80,cy+25);dispatch('pointerup',cx+80,cy+25);await painted();assert(q('.mapcard').hidden,'drag selected a location');
+ const cameraSignature=()=>[q('.scale i').style.width,...all('.label:not([hidden])').map(n=>n.style.transform)].join('|');const before=cameraSignature();
+ dispatch('pointerdown',cx,cy,11,'touch');dispatch('pointerdown',cx+100,cy,12,'touch');dispatch('pointermove',cx+150,cy+24,12,'touch');dispatch('pointerup',cx,cy,11,'touch');dispatch('pointerup',cx+150,cy+24,12,'touch');await painted();
+ assert(cameraSignature()!==before,'pinch and twist');
+ click('[data-action="plan"]');await painted();assert(q('[data-action="plan"]').getAttribute('aria-pressed')==='true','plan toggle');
+ click('[data-action="turn"]');click('[data-action="plus"]');click('[data-action="minus"]');click('[data-action="reset"]');await painted();
+ record('PASS · Drag suppression, touch pinch and twist, zoom, rotate, plan and reset.');
+ const search=q('input');function type(s){search.value=s;search.dispatchEvent(new Event('input',{bubbles:true}));}
+ type('rIfF');assert(all('.result').length===1&&q('.result').dataset.id==='FNB-01','partial search');
+ type('coffee');assert(all('.result').length===11,'category search');type('ZZZ');assert(!!q('.empty'),'empty state');
+ click('[data-action="clear-search"]');assert(all('.result').length===41,'directory count');
+ for(const [k,cat] of Object.entries(eventData.categories)){app.filterCategory(k);assert(all('.result').length===eventData.destinations.filter(d=>d.category===k).length,'filter '+k);}
+ app.filterCategory(null);type('pearl');q('.result').click();click('[data-action="directions"]');
+ const select=q('select');select.value='ATR-03';select.dispatchEvent(new Event('change',{bubbles:true}));await painted();
+ assert(q('.overlay polyline')&&q('.route-summary').textContent.includes('m'),'route');
+ click('[data-action="clear-route"]');await painted();assert(!q('.overlay polyline'),'clear route');click('[data-action="close-card"]');
+ record('PASS · Search, empty state, all eight filters, manual origin selection and route clearing.');
+ for(const width of [375,390,430,768,1024,1440,1920]){
+   fixture.style.width=width+'px';fixture.style.height=(width<600?620:650)+'px';await painted();app.resetView();await painted();
+   const rb=q('.ku').getBoundingClientRect();assert(q('.ku').scrollWidth<=width+1,'overflow '+width);
+   for(const btn of all('button').filter(n=>n.offsetWidth&&n.offsetHeight)){const b=btn.getBoundingClientRect();assert(b.left>=rb.left-1&&b.right<=rb.right+1&&b.top>=rb.top-1&&b.bottom<=rb.bottom+1,'clipped '+width+' '+btn.textContent);}
+   app.selectDestination('BUS-05');await painted();const c=q('.mapcard').getBoundingClientRect();assert(c.width&&c.right<=rb.right+1&&c.left>=rb.left-1,'card width');if(width<600){assert(view.getBoundingClientRect().bottom<=c.top+2,'mobile sheet overlaps map');click('[data-action="legend"]');await painted();assert(q('.chip').offsetHeight>0,'mobile filter');click('[data-action="legend"]');}
+   click('[data-action="close-card"]');
+ }
+ record('PASS · All seven requested viewport widths, visible controls, collapsible legend and mobile sheet.');
+ const changed=structuredClone(eventData);changed.destinations[0].name='Edited test vendor';app.updateData(changed);type('Edited test');q('.result').click();
+ assert(q('.mapcard h2').textContent==='Edited test vendor','data update');
+ app.unmount();assert(!fixture.firstChild,'unmount');const fallback=createNationalDayMap(fixture,{force2D:true,reducedMotion:true});await painted();
+ assert(fixture.firstChild.shadowRoot.querySelector('[data-action="3d"]').disabled,'2D fallback');fallback.selectDestination('CRN-01');assert(fixture.firstChild.shadowRoot.querySelector('.mapcard h2').textContent==='Carnival Games','fallback selection');fallback.unmount();
+ record('PASS · Dataset update, scoped source module, unmount, remount and forced 2D fallback.');
+ const frame=document.createElement('iframe');frame.style.cssText='width:390px;height:650px';frame.src=dist+'ku-national-day-2026-map.html';fixture.replaceChildren(frame);await new Promise((r,j)=>{frame.onload=r;frame.onerror=j;});assert(frame.contentWindow.eventMap.selectDestination('EXP-02'),'standalone embed');await painted();
+ assert(frame.contentDocument.querySelector('#event-map').firstChild.shadowRoot.querySelector('h2:last-of-type'),'iframe rendering');frame.remove();assert(!errs.length,errs.join('; '));record('PASS · Standalone iframe and no uncaught errors during tested interactions.');record('Complete.');
+}catch(e){record('FAIL · '+e.message);console.error(e);}
+</script></body></html>

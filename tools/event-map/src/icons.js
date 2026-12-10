@@ -1,0 +1,26 @@
+const paths={
+ map:'<path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/>',
+ cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+ plan:'<path d="M3 4h18v16H3zM9 4v7h12M9 15v5"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 4.8 4.8"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ reset:'<path d="M4 9V4m0 5h5M4.5 8A8 8 0 1 1 4 15"/>',
+ full:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+ turn:'<path d="M4 9a8 5 0 1 1-.3 5M4 4v5h5"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>', chevron:'<path d="m8 10 4 4 4-4"/>',
+ route:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 0 3-3"/>',
+ pin:'<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>',
+ food:'<path d="M5 3v5c0 3 5 3 5 0V3M7.5 3v18M18 21V3c-4 3-5 10 0 10"/>',
+ coffee:'<path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M3 21h16M7 3v2m5-2v2"/>',
+ carnival:'<circle cx="12" cy="9" r="6.8"/><path d="m7 21 5-12 5 12M5 21h14M12 2v7m-6-3 6 3 6-3M6 13l6-4 6 4"/>',
+ shop:'<path d="m3 9 2-5h14l2 5v2a3 3 0 0 1-4 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-4-2zM5 14v6h14v-6"/>',
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="3.5"/>',
+ museum:'<path d="m2 8 10-6 10 6H2Zm2 12h16M6 10v7m6-7v7m6-7v7"/>',
+ brush:'<path d="m9 13 8.8-9a2.1 2.1 0 0 1 3 3l-9 8.8M9 13l3 3M9 14c-5-1-4 4-7 5 6 3 11-1 7-5Z"/>',
+ stage:'<path d="M3 18h18v3H3zM6 18V5h12v13M9 8h6"/>',
+ locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+ check:'<path d="m5 12 4 4L19 6"/>', hand:'<path d="M8 12V6c0-2 3-2 3 0v5-7c0-2 3-2 3 0v7-5c0-2 3-2 3 0v6-3c0-2 3-2 3 0v6c0 4-2 7-6 7h-2c-3 0-5-2-7-5l-2-3c-1-2 1-3 3-2l2 2"/>'
+};
+function icon(name,size=18){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(paths[name]||paths.pin)+'</svg>';}

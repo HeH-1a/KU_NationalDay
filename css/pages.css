@@ -648,8 +648,10 @@ html:has(dialog.draw-stage[open]), html:has(dialog.grand-pop[open]) { overflow: 
 /* ==========================================================================
    EVENT MAP (page: pages/public/map.html)
    ========================================================================== */
-/* Empty area reserved for the future interactive venue map */
-.map-area { min-height: 60vh; }
+/* The interactive event map (js/map/map-page.mjs) needs a set height: its search, model,
+   details card and legend fit inside it. Taller on wide screens, never too short on phones. */
+.map-area { height: clamp(620px, 80vh, 880px); overflow: hidden; }
+.map-area[data-map-failed] { height: auto; }
 
 /* ==========================================================================
    LIGHTBOX

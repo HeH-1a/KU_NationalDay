@@ -23,6 +23,8 @@
   <script src="../../js/ui.js" defer></script>
   <script src="../../js/game-rules.js" defer></script>
   <script src="../../js/notices.js" defer></script>
+  <!-- The interactive event map (js/map/event-map.mjs, built from tools/event-map) -->
+  <script type="module" src="../../js/map/map-page.mjs"></script>
 </head>
 <body data-nav="map">
   <div data-include="site-header" data-include-guest="guest-header"></div>
@@ -37,9 +39,10 @@
     </section>
 
     <div class="container section">
-      <!-- Reserved for the interactive venue map (to be provided later).
-           Intentionally empty: no sample locations, markers or images. -->
-      <section class="map-area card card--level-1" aria-label="Event Map" data-map-root></section>
+      <!-- The interactive event map is drawn here by js/map/map-page.mjs -->
+      <section class="map-area card card--level-1" aria-label="Event Map" data-map-root>
+        <noscript><p class="muted" style="padding:var(--space-6)">The event map needs JavaScript.</p></noscript>
+      </section>
     </div>
   </main>
 

@@ -1336,6 +1336,10 @@ window.KUND_AR = {
   "Your role can't make this change.": "لا تسمح صلاحيات دورك بهذا التغيير.",
   "Your staff account is no longer active. Sign in again.": "لم يعد حساب الموظف الخاص بك نشطًا. سجّل الدخول مرة أخرى.",
 
+  /* ===================== Event map page (js/map/map-page.mjs) ===================== */
+  "The map couldn't be opened in this browser.": "تعذّر فتح الخريطة في هذا المتصفح.",
+  "The event map needs JavaScript.": "تحتاج خريطة الفعالية إلى تفعيل JavaScript.",
+
   /* ===================== Sign-in and server messages (js/api.js, server/lib) ===================== */
   "Enter the full name.": "أدخل الاسم الكامل.",
   "The username needs 3–60 letters, digits, dots, dashes or underscores.": "يجب أن يتكوّن اسم المستخدم من 3 إلى 60 حرفًا أو رقمًا أو نقطة أو شرطة أو شرطة سفلية.",

@@ -141,7 +141,7 @@ Inside components, `{{root}}` is replaced with the page's `data-root`, so links 
 | `../../index.html` | Hero, how it works, programme preview, gallery preview, prize rules, announcements, contact |
 | `programme.html` | Timeline grouped by date (past / now / upcoming), Arabic titles, "all evening" attractions |
 | `gallery.html` | Album folders (yearly and themed) plus the Guest photos album |
-| `map.html` | Event Map — empty area reserved for the interactive venue map (to be provided) |
+| `map.html` | Event Map — the interactive event map: 41 booths and attractions, search, directory, walking directions, 3D and plan views, category filters; English and Arabic (see *Event map* below) |
 | `album.html` | Category chips, photo grid, lightbox |
 | `register.html` | Type chooser (student, visitor, graduate, staff) → fields for that type, family children, honeypot → confirmation |
 | `login.html` | Guest sign-in (Guest ID, phone or email) and an "Are you part of our family?" panel for new guests |
@@ -232,6 +232,27 @@ Guest categories (student, visitor, graduate, staff) and activity categories are
 - The "forgot password" text points to an administrator, who is the only role that can reset passwords.
 
 ---
+
+## Event map
+The Event Map page (`pages/public/map.html`) shows the interactive map of the event strip (102 × 19 m): 41 places — 11 food booths, 11 coffee shops, 7 carnival booths, 7 business booths, the Photobooth, the Pearl Booth, the Museum, Live Graffiti and the Stage. Visitors can search, open the directory, filter by category, switch between 3D and Plan, zoom and rotate, and get approximate walking directions between any two places. It follows the site's language: in Arabic the text is Arabic and the panels are right-to-left; the map itself is never mirrored, so the strip keeps its real left and right.
+
+- **No data leaves the page:** no outside connections, no tracking, no location, nothing stored. Places are shown as text, never as HTML; links in a place's details must be `http`/`https`.
+- `js/map/event-map.mjs` — the map (built file; don't edit it by hand). It draws inside its own shadow root, so its styles and the site's never mix. It runs under the site's strict security policy (a module file, no inline script).
+- `js/map/map-page.mjs` — starts the map on the page in the current language and starts it again when the language changes.
+- `tools/event-map/` — the map's source, as delivered, plus the site's additions (never served on the web):
+  - `src/event-data.json` — every place: `id`, `name` (as the vendor spells it), optional `nameAr`, category, row, position and size in metres; the 8 categories with their colours and Arabic names (`nameAr`); the entrance.
+  - `src/strings.js` — the map's interface text in English and Arabic (added for this site).
+  - `src/map.js`, `src/styles.css` — changed only to use those texts and switch panels right-to-left; `geometry.js`, `renderer.js`, `navigation.js` and `icons.js` are unchanged.
+  - `build.py` — rebuilds the map; `tests/routes.mjs` — checks all 41 places and every route between them; `README.md`, `ku-map-guide.md`, `verification.md` — the map maker's guides.
+
+**To change a booth** (a new vendor name, an Arabic name, a moved booth): edit `tools/event-map/src/event-data.json` (keep each `id` the same), then run:
+```powershell
+python tools/event-map/build.py
+```
+```powershell
+node tools/event-map/tests/routes.mjs
+```
+The first rebuilds `js/map/event-map.mjs`; the second must report 41 locations and 1,640 routes. Brand names stay as the vendor spells them; give `nameAr` only to places with a real Arabic name. Optional details per place: `description`, `menu`, `prices`, `phone`, `hours`, `schedule`, `website`, `instagram` (see `tools/event-map/ku-map-guide.md`).
 
 ## Design
 
