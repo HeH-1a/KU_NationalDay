@@ -1,6 +1,6 @@
 /**
  * staff-session.js — who is signed in to the staff portal.
- * Loaded on every staff page after api.js, db.js and kit.js.
+ * Loaded on every staff page after api.js, access.js and kit.js.
  *
  *  - Staff sign-in (pages/staff/login.html, form[data-staff-login]) goes to the server
  *    (POST /api/staff/login): username + password, checked against the password hash; after 5
@@ -13,18 +13,18 @@
  *    The server checks the role again on every request.
  *  - NOT signed in: every staff page goes to the sign-in page (?next= brings you back).
  *  - The menu shows only the pages for the role. Roles and pages are one list in
- *    js/admin/db.js ("Staff permissions"), the same as server/lib/permissions.php:
+ *    js/admin/access.js, the same as server/lib/permissions.php:
  *    Administrator = everything, IT Desk = every section except Event content and System.
  *  - Sign out (sidebar icon) ends the staff session on the server.
  *  - Menu badges (and [data-pending-count] badges): pending registrations and guest photos, live.
  *  - Year labels: [data-year-text="… {year} …"] shows the active event year (sidebar, sign-in
  *    page); [data-view-year-text] shows the year the page is showing (a past year while viewing).
  *  - Viewing a past event year (Event settings → View records): a banner says so, with a
- *    button back to the active year; any change is refused by the test database (read-only).
+ *    button back to the active year; the server refuses any change to that year (read-only).
  */
 (function () {
   "use strict";
-  var DB = window.KUND_DB;
+  var DB = window.KUND_ACCESS;           // permissions, switched-off sections, event years (js/admin/access.js)
   if (!DB) return;
 
   var KEY = "kund-staff", LOCK = "kund-staff-lock", ENDED_KEY = "kund-staff-ended";
@@ -42,16 +42,15 @@
     window.location.replace("login.html?next=" + encodeURIComponent(thisPage));
     return;
   }
-  if (me) DB.actor = me.name;
 
   window.KUND_STAFF = { current: me };
 
   /* ---------- Page access by role ---------- */
   // Hiding a menu item is not enough: a page opened by its address is checked too
-  // (DB.canOpen, page = body data-nav). Phase 2: the server refuses every request the role may not make.
+  // (DB.canOpen, page = body data-nav); the server also refuses every request the role may not make.
   var NOTICE_KEY = "kund-staff-denied";
   var pageId = document.body && document.body.getAttribute("data-nav");
-  // A section turned off for now (DB.SECTIONS_OFF in js/admin/db.js) is closed to every role
+  // A section turned off for now (SECTIONS_OFF in js/admin/access.js) is closed to every role
   if (pageId && DB.sectionOff && DB.sectionOff(pageId)) {
     try { window.sessionStorage.setItem(NOTICE_KEY, "off"); } catch (e) { /* ignore */ }
     window.location.replace(me ? DB.homeFor(me.role) : "dashboard.html");
@@ -59,7 +58,6 @@
   }
   if (me && pageId && !DB.canOpen(pageId, me.role)) {
     try { window.sessionStorage.setItem(NOTICE_KEY, "1"); } catch (e) { /* ignore */ }
-    DB.log("staff.access_denied", me.username, pageId);
     window.location.replace(DB.homeFor(me.role));
     return;
   }
@@ -81,9 +79,8 @@
         window.location.reload();
         return;
       }
-      // Temporary bridge (until Stage 4): the server's active year and game limits, copied into
-      // the browser stand-in; load again when they changed so the page shows them
-      if (DB.mirrorServer && DB.mirrorServer({ year: s.year, games: s.games })) window.location.reload();
+      // The server's active year and game limits: load again when they changed so the page shows them
+      if (DB.remember({ year: s.year, games: s.games })) window.location.reload();
     });
   }
   if (me && !isLogin) {
@@ -105,6 +102,7 @@
   /* ---------- Year labels ---------- */
   function fillYears() {
     [["data-year-text", DB.ACTIVE_YEAR], ["data-view-year-text", DB.YEAR]].forEach(function (pair) {
+      if (!pair[1]) return;                              // not known yet: the page loads again once the server answers
       document.querySelectorAll("[" + pair[0] + "]").forEach(function (el) {
         var text = el.getAttribute(pair[0]).replace("{year}", pair[1]);
         if (el.getAttribute("data-year-shown") !== text) {   // set once; i18n then translates it
@@ -231,22 +229,6 @@
       window.location.reload();
     });
   }
-
-  // A change refused by the test database (a past year, or not allowed for this role): say why
-  var REFUSED = ["Your role can't make this change.", "Your staff account is no longer active. Sign in again.",
-    "At least one active administrator is required.", "You can't deactivate yourself or remove your own administrator role."];
-  function readOnlyMessage(message) {
-    message = String(message || "");
-    var say = function (m) { if (window.KUND && window.KUND.toast) window.KUND.toast(m); };
-    if (message.indexOf(DB.READ_ONLY) !== -1) { say("You're viewing a past event. Its records can't be changed."); return true; }
-    var hit = REFUSED.filter(function (m) { return message.indexOf(m) !== -1; })[0];
-    if (hit) { say(hit); return true; }
-    return false;
-  }
-  window.addEventListener("error", function (event) { if (readOnlyMessage(event.message)) event.preventDefault(); });
-  window.addEventListener("unhandledrejection", function (event) {
-    if (readOnlyMessage(event.reason && event.reason.message)) event.preventDefault();
-  });
 
   // Menu badges from the server: applications waiting (People) and guest photos waiting for
   // approval (Gallery). fresh = ask the server again.

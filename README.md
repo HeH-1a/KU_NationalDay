@@ -383,7 +383,7 @@ The pages talk to a small JSON API at `/api/…` (`js/api.js`). Each file in `se
   - Guests see only their own data: pass, rank (from the National Days attended and the rank thresholds), attendance history, family, confirmed grand prizes; they can change their own mobile number and email (one guest per email), not their name.
   - Congratulations pop-ups come from the server: confirming a grand prize draw creates one. The guest's page checks on load and every 30 seconds; closing it marks it seen (and the Winners page shows the prize as seen). Family members' award messages are shown to the account holder.
   - The game limits shown on public pages come from the server session. The Activity log now shows only the server's log.
-  - **Still the browser stand-in (Stage 4 removes it):** the IT Desk and Awards sections (switched off), the staff menu's permissions and year switch helpers in `js/admin/db.js`, and `js/pages/rewards.js` (no longer loaded; replaced by `js/pages/me.js`).
+  **Stage 4 (done):** the browser stand-ins are gone: `js/admin/db.js` and `js/pages/rewards.js` were deleted; staff pages load `js/admin/access.js` (permission list, switched-off sections, event year being viewed, from the server). IT Desk results and Awards stay switched off with their code kept; they need a server part before they can be turned back on.
 - **Stage 3 (as planned):** each section connected to the API (People, Ceremony, Gallery and photos, Content, System, public and guest pages), with transactions for multi-step saves.
 - **Stage 4:** remove the browser stand-ins (`js/admin/db.js`, test sign-ins, `js/pages/draw-service.js`, localStorage storage).
 - **Stage 5:** full testing by role, language, screen size, transactions, concurrency and security.

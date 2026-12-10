@@ -9,7 +9,7 @@
  */
 (function () {
   "use strict";
-  var K = window.KUND_KIT, API = window.KUND_API, DB = window.KUND_DB;
+  var K = window.KUND_KIT, API = window.KUND_API, DB = window.KUND_ACCESS;
   if (!K || !API) return;
 
   var q = K.param("q").toLowerCase(), status = K.param("status"), category = K.param("category");

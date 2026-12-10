@@ -1,6 +1,6 @@
 /**
  * kit.js — small helpers shared by the staff page scripts (js/admin/pages/*.js).
- * Phase 1: used with the test database (db.js). Phase 2 keeps these helpers.
+ * Used by every staff page script.
  */
 (function () {
   "use strict";
@@ -116,14 +116,14 @@
     },
     /**
      * Award rule: at least the year's "wins needed" (default 4, out of at most 6 games).
-     * The limits come from Event settings (KUND_DB.gameRules); rules can be passed in.
+     * The limits come from Event settings (the server, via KUND_ACCESS.gameRules); rules can be passed in.
      */
     eligible: function (guest, rules) {
-      var r = rules || (window.KUND_DB && window.KUND_DB.gameRules ? window.KUND_DB.gameRules() : { max: 6, wins: 4 });
+      var r = rules || kit.gameRules();
       return (guest.won || 0) >= r.wins;
     },
     /** The year's game limits → { max, wins } (defaults 6 and 4). */
-    gameRules: function () { return window.KUND_DB && window.KUND_DB.gameRules ? window.KUND_DB.gameRules() : { max: 6, wins: 4 }; },
+    gameRules: function () { return window.KUND_ACCESS ? window.KUND_ACCESS.gameRules() : { max: 6, wins: 4 }; },
     winRate: function (guest) { return guest.played > 0 ? Math.round((guest.won / guest.played) * 1000) / 10 + "%" : "—"; },
     /** Rank from the number of National Days attended (thresholds from Ranks settings). */
     rank: function (attended, thresholds) {

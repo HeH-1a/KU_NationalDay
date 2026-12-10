@@ -2,7 +2,7 @@
 /**
  * permissions.php — what each staff role may do, checked by the server on every request.
  *
- * Two roles (the same list as the staff menu in js/admin/db.js, "Staff permissions"):
+ * Two roles (the same list as the staff menu in js/admin/access.js):
  *   admin   Administrator: everything.
  *   itdesk  IT Desk: every section except Event content and System — Overview, Event desks,
  *           Ceremony & ranks, People, Gallery library.

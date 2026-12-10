@@ -4,13 +4,12 @@
  * POST /api/years/add, POST /api/years/activate; administrators only). The server checks every
  * value and activates a year in one transaction (always exactly one active year).
  *
- * Temporary bridge (until Stage 4): after a save, the same values are copied into the browser
- * stand-in (DB.mirrorServer) for the pages not connected to the server yet, and award pop-ups
- * there follow new game limits.
+ * The staff pages remember the active year, its game limits and the list of years
+ * (js/admin/access.js) so "View records" can open a past year.
  */
 (function () {
   "use strict";
-  var DB = window.KUND_DB, K = window.KUND_KIT, API = window.KUND_API;
+  var DB = window.KUND_ACCESS, K = window.KUND_KIT, API = window.KUND_API;
   if (!DB || !K || !API) return;
 
   var form = document.querySelector("[data-settings]");
@@ -30,22 +29,6 @@
     form.querySelector("#set-wins").value = a ? a.games.wins : "";
   }
 
-  // New game limits: send or withdraw award pop-ups in the browser stand-in for every guest of
-  // the active year, by the same rule as the IT Desk (until Stage 3c moves pop-ups to the server)
-  function syncAwardNotices() {
-    var N = window.KUND_NOTICES;
-    if (!N) return 0;
-    var key = function () { return JSON.stringify(N.list()); };
-    var changed = 0;
-    DB.all("guests").forEach(function (x) {
-      var before = key();
-      if (K.eligible(x)) N.send({ to: x.id, type: "award" });
-      else N.withdraw(x.id, "award");
-      if (key() !== before) changed++;
-    });
-    return changed;
-  }
-
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
@@ -59,12 +42,8 @@
       if (!r.ok) { K.toast(r.data.error.message, r.data.error.values || null); return; }
       var a = activeYear();
       years.forEach(function (y) { if (y.active) y.games = r.data.games; });
-      DB.mirrorServer({ years: a ? [{ year: a, active: true, games: r.data.games }] : [], event: r.data.event });
+      DB.remember({ year: a, games: r.data.games });
       K.toast("Settings saved.");
-      if (r.data.gamesChanged) {
-        var popups = syncAwardNotices();
-        if (popups) K.toast("Award pop-ups updated for the new limits. Guests affected:", popups);
-      }
     });
   });
 
@@ -90,7 +69,8 @@
 
   function setYears(list) {
     years = list;
-    DB.mirrorServer({ years: years });
+    var a = list.filter(function (y) { return y.active; })[0];
+    DB.remember({ year: a ? a.year : null, games: a ? a.games : null, years: list.map(function (y) { return y.year; }) });
     renderYears();
   }
 
@@ -149,6 +129,5 @@
     if (!r.ok) { K.toast(r.data.error.message); return; }
     setYears(r.data.years);
     fill(r.data.event);
-    DB.mirrorServer({ event: r.data.event });
   });
 })();

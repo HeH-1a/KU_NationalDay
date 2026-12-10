@@ -18,9 +18,9 @@
   <script src="../../js/include.js" defer></script>
   <script src="../../js/navigation.js" defer></script>
   <script src="../../js/ui.js" defer></script>
-  <!-- Phase 1 test database (delete in phase 2) -->
+  <!-- Staff page permissions and event years (js/admin/access.js) -->
   <script src="../../js/api.js" defer></script>
-  <script src="../../js/admin/db.js" defer></script>
+  <script src="../../js/admin/access.js" defer></script>
   <script src="../../js/admin/kit.js" defer></script>
   <script src="../../js/admin/staff-session.js" defer></script>
   <script src="../../js/admin/pages/guest-detail.js" defer></script>
@@ -125,7 +125,7 @@
   </dialog>
   <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
     <div class="dialog__header"><div><h2 id="delete-title">Delete this guest?</h2><p>This can't be undone.</p></div></div>
-    <!-- Only a guest with nothing recorded can be deleted (KUND_DB.guestLinks); otherwise deactivate -->
+    <!-- Only a guest with nothing recorded can be deleted (the server checks); otherwise deactivate -->
     <div class="dialog__body" data-delete-ok>
       <ul class="consequences">
         <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Deleted: the guest's account. Nothing else is recorded for them.</li>

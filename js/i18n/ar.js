@@ -1004,7 +1004,7 @@ window.KUND_AR = {
 
   /* ===================== Toasts & misc JS ===================== */
   "Preview only — saving is connected in the next phase.": "معاينة فقط — يُفعَّل الحفظ في المرحلة القادمة.",
-  /* ===================== Staff control panel — phase 1 test database ===================== */
+  /* ===================== Staff control panel ===================== */
   "No applications match.": "لا توجد طلبات مطابقة.",
   "Application not found": "الطلب غير موجود",
   "No": "لا",
@@ -1333,7 +1333,7 @@ window.KUND_AR = {
   /* ===================== Award pop-up for a family member ===================== */
   "Your family member won the award": "فاز أحد أفراد عائلتك بالجائزة",
 
-  /* ===================== Staff permissions (js/admin/db.js) ===================== */
+  /* ===================== Staff permissions (js/admin/access.js, server/lib/permissions.php) ===================== */
   "Your role can't make this change.": "لا تسمح صلاحيات دورك بهذا التغيير.",
   "Your staff account is no longer active. Sign in again.": "لم يعد حساب الموظف الخاص بك نشطًا. سجّل الدخول مرة أخرى.",
 

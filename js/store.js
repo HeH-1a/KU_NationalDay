@@ -1,18 +1,15 @@
 /**
  * store.js — the one place page scripts read and write browser storage.
  *
- * The browser stand-in database is js/admin/db.js (KUND_DB) until Phase 2 Stage 3; this file
- * is for the public and guest pages, which don't load db.js, and for small bits of state
- * outside the database (pop-up notices, draw records), plus a copy of the guest's sign-in
- * (Guest ID, "must change password") so pages open at once. The sign-in itself is the server
- * session: js/session.js confirms the copy with the server on every page load.
+ * All the data lives on the server. The browser keeps only a copy of the guest's sign-in
+ * (Guest ID, "must change password") so pages open at once; the sign-in itself is the server
+ * session, and js/session.js confirms the copy with the server on every page load.
  *
  * Loaded in <head> on every page, right after the language files.
  */
 (function () {
   "use strict";
 
-  var DB_KEY = "kund-db";              // the test database (js/admin/db.js)
   var GUEST_KEY = "kund-guest";        // "1" while a guest is signed in (js/session.js)
   var GUEST_ID_KEY = "kund-guest-id";  // the signed-in guest's Guest ID
   var MUST_CHANGE_KEY = "kund-guest-must-change";  // "1" until a reset password is changed
@@ -37,8 +34,6 @@
     remove: remove,
     getJSON: getJSON,
     setJSON: setJSON,
-    /** The whole test database, read-only use (null when there is none yet). */
-    readDB: function () { return getJSON(DB_KEY, null); },
     /** Guest session */
     guestSignedIn: function () { return get(GUEST_KEY) === "1"; },
     guestId: function () { return get(GUEST_ID_KEY); },

@@ -8,7 +8,7 @@
  */
 (function () {
   "use strict";
-  var K = window.KUND_KIT, API = window.KUND_API, DB = window.KUND_DB;
+  var K = window.KUND_KIT, API = window.KUND_API, DB = window.KUND_ACCESS;
   if (!K || !API) return;
 
   var form = document.querySelector("[data-announce]");
