@@ -16,7 +16,7 @@
  * (lang="ar"). Elements with data-en="…" show that English text while the
  * page is in Arabic (used for the "other language" subtitles).
  *
- * Public API: window.KUND_I18N.setLocale("ar"|"en"), .locale(), .t(english)
+ * Public API: window.KUND_I18N.setLocale("ar"|"en"), .locale(), .t(english), .theme(), .setTheme("light"|"dark")
  */
 (function () {
   "use strict";
@@ -271,6 +271,40 @@
     setLocale(locale === "ar" ? "en" : "ar");
   });
 
+  /* ---------- Light / dark theme ----------
+   * Light is the default on every page (<html data-theme="light">). The moon button
+   * ([data-theme-toggle], beside the language button) switches to dark and back; the choice is
+   * remembered in this browser ("kund-theme") and applied here, before the page is drawn.
+   * The dark colours are in the CSS under :root[data-theme="dark"]. The event map keeps its own
+   * light colours. */
+  var THEME_KEY = "kund-theme";
+  function readTheme() { try { return window.localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } }
+  var theme = readTheme();
+  function syncThemeButtons() {
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      var use = b.querySelector("use");
+      if (use) use.setAttribute("href", use.getAttribute("href").replace(/#(moon|sun)$/, theme === "dark" ? "#sun" : "#moon"));
+    });
+  }
+  function setTheme(next) {
+    theme = next === "dark" ? "dark" : "light";
+    html.setAttribute("data-theme", theme);
+    try { window.localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+    syncThemeButtons();
+    document.dispatchEvent(new CustomEvent("theme:change", { detail: { theme: theme } }));
+  }
+  html.setAttribute("data-theme", theme);
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest("[data-theme-toggle]")) return;
+    setTheme(theme === "dark" ? "light" : "dark");
+  });
+  // The buttons arrive with the page and with the shared headers (js/include.js)
+  document.addEventListener("DOMContentLoaded", syncThemeButtons);
+  document.addEventListener("components:ready", syncThemeButtons);
+  // Another tab changed it: follow
+  window.addEventListener("storage", function (event) { if (event.key === THEME_KEY) setTheme(readTheme()); });
+
   /* ---------- Initial state (runs in <head>, before the body is drawn) ---------- */
   setDocumentLocale();
   if (locale === "ar") {
@@ -328,6 +362,8 @@
   window.KUND_I18N = {
     setLocale: setLocale,
     locale: function () { return locale; },
+    theme: function () { return theme; },
+    setTheme: setTheme,
     t: t
   };
 })();

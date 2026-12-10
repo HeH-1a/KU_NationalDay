@@ -1373,6 +1373,9 @@ window.KUND_AR = {
   "Other records": "سجلات أخرى",
   "Congratulations messages": "رسائل التهنئة",
 
+  /* ===================== Light / dark theme button (js/i18n/i18n.js) ===================== */
+  "Dark mode": "الوضع الداكن",
+
   /* ===================== Sign-in and server messages (js/api.js, server/lib) ===================== */
   "Enter the full name.": "أدخل الاسم الكامل.",
   "The username needs 3–60 letters, digits, dots, dashes or underscores.": "يجب أن يتكوّن اسم المستخدم من 3 إلى 60 حرفًا أو رقمًا أو نقطة أو شرطة أو شرطة سفلية.",

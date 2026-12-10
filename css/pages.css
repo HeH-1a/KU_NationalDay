@@ -219,6 +219,9 @@ html[lang="ar"] .hero__jump-label { letter-spacing: 0; }
 .staff-login__brand { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); }
 .staff-login__brand .logo-ku { --logo-height: 44px; }
 .staff-login__corner { position: absolute; top: var(--space-4); inset-inline-end: var(--space-4); }
+/* Dark mode and language buttons side by side in the corner */
+.staff-login__corner-group { position: absolute; top: var(--space-4); inset-inline-end: var(--space-4); display: flex; gap: var(--space-2); }
+.staff-login__corner-group .staff-login__corner { position: static; }
 
 /* ==========================================================================
    REGISTRATION FLOW

@@ -79,8 +79,8 @@
 
 /* Dark mode tokens — follow the OS preference, unless the page forces a theme
    with <html data-theme="light|dark"> (also used for testing). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] {
     --color-primary:         #E3F0F4;   /* Sea-100 */
     --color-primary-600:     #BCD9E3;   /* Sea-200 */
     --color-primary-100:     #0A2B3D;   /* Sea-900 */
@@ -129,7 +129,7 @@
     --color-rank-crystal:    #22D3EE;
 
   }
-}
+
 
 /* ============================================================
    MISSING TOKENS (referenced but undefined)

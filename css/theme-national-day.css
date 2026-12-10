@@ -109,8 +109,8 @@
 html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex Pro", serif; }
 
 /* ---- Dark mode (OS preference), public/guest only ---- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] {
     --color-primary:         #F0C9B5;   /* 11.4:1 on the dark surface */
     --color-primary-600:     #E7B9A0;
     --color-primary-100:     #3A2219;
@@ -137,7 +137,7 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
     --color-input-border:    #8C735F;   /* 3.9:1 */
     --color-muted:           var(--color-primary-100);
   }
-}
+
 
 /* White focus ring on the dark surfaces (same rule as tokens.css, re-applied
    because this file redeclares --shadow-ring on :root) */
@@ -171,9 +171,9 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
 @media (max-width: 1199px) {
   .site-nav { padding-top: calc(var(--header-height) + 18px + var(--space-2)); }
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-header { background: rgba(23, 16, 12, 0.94); }
-}
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .site-header { background: rgba(23, 16, 12, 0.94); }
+
 @media (max-width: 1199px) {
   .site-header { background: var(--color-surface); }
 }
@@ -185,11 +185,11 @@ html[lang="ar"] .brand__text strong { font-family: "Noto Naskh Arabic", "Readex 
   background: var(--nd-plate);
   box-shadow: 0 0 0 1px rgba(201, 160, 74, 0.35);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-header .logo-ku,
-  :root:not([data-theme="light"]) .not-found .logo-ku { background: var(--nd-plate); }
-  :root:not([data-theme="light"]) .site-header .logo-ku { padding: 3px 5px; }
-}
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .site-header .logo-ku,
+  :root[data-theme="dark"] .not-found .logo-ku { background: var(--nd-plate); }
+  :root[data-theme="dark"] .site-header .logo-ku { padding: 3px 5px; }
+
 
 /* ==========================================================================
    Small ornaments
@@ -366,12 +366,12 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
 .section--photo .steps p { color: var(--nd-ink-muted); }
 .section--photo .steps li::before { background: var(--nd-maroon-900); color: var(--white); }
 .section--photo .code-tag { color: var(--nd-ink); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: var(--nd-cream); }
-  :root:not([data-theme="light"]) .section--photo .steps h3 { color: var(--nd-cream); }
-  :root:not([data-theme="light"]) .section--photo .steps p { color: #D6C4B0; }
-  :root:not([data-theme="light"]) .section--photo .code-tag { color: var(--nd-cream); }
-}
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .section--photo .steps li { background: rgba(34, 24, 19, 0.95); color: var(--nd-cream); }
+  :root[data-theme="dark"] .section--photo .steps h3 { color: var(--nd-cream); }
+  :root[data-theme="dark"] .section--photo .steps p { color: #D6C4B0; }
+  :root[data-theme="dark"] .section--photo .code-tag { color: var(--nd-cream); }
+
 
 /* ==========================================================================
    Guest sign-in side panel — golden-hour campus photo
@@ -394,9 +394,9 @@ body[data-nav="map"] .page-hero .pearl-field { display: none; }
    ========================================================================== */
 .card--sea { position: relative; overflow: hidden; background: var(--nd-pattern-faint) right -10px top -10px / 56px 56px, var(--brand-surface); }
 .steps li::before { background: var(--nd-maroon-900); color: var(--white); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .steps li::before { background: #F0C9B5; color: #2A1210; }
-}
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .steps li::before { background: #F0C9B5; color: #2A1210; }
+
 .btn--primary { box-shadow: 0 2px 8px rgba(86, 23, 25, 0.28); }
 .btn--primary:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(86, 23, 25, 0.34); }
 

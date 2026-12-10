@@ -798,16 +798,16 @@
   border-radius: 8px;
   background: var(--white);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .site-header .logo-ku,
-  :root:not([data-theme="light"]) .staff-login .logo-ku,
-  :root:not([data-theme="light"]) .not-found .logo-ku {
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .site-header .logo-ku,
+  :root[data-theme="dark"] .staff-login .logo-ku,
+  :root[data-theme="dark"] .not-found .logo-ku {
     box-sizing: content-box;
     padding: 4px 8px;
     border-radius: 8px;
     background: var(--white);
   }
-}
+
 @media print {
   .logo-ku { filter: grayscale(100%) contrast(1.2); }
 }

@@ -53,11 +53,12 @@
   border-bottom: 1px solid var(--color-border);
   transition: background var(--duration-smooth) ease, box-shadow var(--duration-smooth) ease;
 }
-@media (prefers-color-scheme: dark) {  :root:not([data-theme="light"]) .site-header {
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .site-header {
     background: var(--sea-shade-a92);
     border-bottom-color: var(--color-border);
   }
-}
+
 
 .site-header__inner {
   display: flex;
@@ -327,11 +328,12 @@
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
-@media (prefers-color-scheme: dark) {  :root:not([data-theme="light"]) .staff-topbar {
+/* Dark theme: on when the visitor turns it on (js/i18n/i18n.js, data-theme="dark") */
+  :root[data-theme="dark"] .staff-topbar {
     background: rgba(10, 43, 61, 0.9);
     border-bottom-color: var(--color-border);
   }
-}
+
 .staff-topbar__spacer { flex: 1; }
 .staff-content { padding: var(--space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-lg); align-content: start; }
 /* Side-by-side cards in the staff portal need ~1200px of content for their tables (dashboard

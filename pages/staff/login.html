@@ -28,9 +28,14 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main" class="staff-login">
     <div class="pearl-field" aria-hidden="true"></div>
-    <button class="btn btn--outline btn--sm staff-login__corner" type="button" data-locale-toggle>
-      <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#globe"/></svg><span data-locale-label>العربية</span>
-    </button>
+    <div class="staff-login__corner-group">
+      <button class="btn btn--outline btn--sm staff-login__corner" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#moon"/></svg>
+      </button>
+      <button class="btn btn--outline btn--sm staff-login__corner" type="button" data-locale-toggle>
+        <svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#globe"/></svg><span data-locale-label>العربية</span>
+      </button>
+    </div>
 
     <section class="card card--level-1 staff-login__card" aria-labelledby="page-title">
       <div class="staff-login__brand">
