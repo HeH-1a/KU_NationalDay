@@ -1373,6 +1373,15 @@ window.KUND_AR = {
   "Other records": "سجلات أخرى",
   "Congratulations messages": "رسائل التهنئة",
 
+  /* ===================== Ceremony: draw, winners, ranks (server/api/draws, winners, ranks) ===================== */
+  "Drawing…": "جارٍ السحب…",
+  "The decision couldn't be saved. The draw is still waiting.": "تعذّر حفظ القرار. السحب لا يزال بانتظار القرار.",
+  "That draw was not found.": "لم يُعثر على هذا السحب.",
+  "This draw has already been decided.": "تم البتّ في هذا السحب بالفعل.",
+  "Enter the prize.": "أدخل الجائزة.",
+  "That announcement was already withdrawn.": "تم سحب هذا الإعلان بالفعل.",
+  "Use whole numbers from 1 to 100.": "استخدم أعدادًا صحيحة من 1 إلى 100.",
+
   /* ===================== Light / dark theme button (js/i18n/i18n.js) ===================== */
   "Dark mode": "الوضع الداكن",
 

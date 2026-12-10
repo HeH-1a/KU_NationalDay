@@ -1,36 +1,33 @@
 /**
- * draw-service.js — picks the next grand prize winner (phase 1 stand-in for the server draw).
+ * draw-service.js — asks the server for the next grand prize winner (POST /api/draws/draw).
  *
- * The wheel (draw-wheel.js) never chooses a winner; it asks this service for the next draw
- * and animates to the Guest ID it returns.
- *
- * Phase 1: a random pick from the entry pool in the test database (checked-in guests never drawn
- * before — see draw-records.js), skipping any Guest ID passed in "excluded".
- * Phase 2: replace next() with a call to the draw API; the server does the random pick from
- * the real entry pool and records it in the database.
+ * The wheel (draw-wheel.js) never chooses a winner: it asks this service and animates to the
+ * Guest ID the server returns. The server picks at random from the entry pool, records the
+ * draw at once as waiting for a decision, and never picks a Guest ID already drawn this year.
+ * If a draw is already waiting (for example another desk drew it), that one comes back.
  */
 (function () {
   "use strict";
 
-  function randomIndex(max) {
-    if (window.crypto && window.crypto.getRandomValues) {
-      var buf = new Uint32Array(1);
-      window.crypto.getRandomValues(buf);
-      return buf[0] % max;
-    }
-    return Math.floor(Math.random() * max);
-  }
+  var API = window.KUND_API;
+  function toast(msg) { if (window.KUND_KIT) window.KUND_KIT.toast(msg); }
 
   window.KUND_DRAW = {
-    /** @param {string[]} excluded Guest IDs already drawn. @returns {{id:string,name:string}|null} */
-    next: function (excluded) {
-      var records = window.KUND_DRAW_RECORDS;
-      var pool = records && records.pool ? records.pool() : [];
-      var skip = {};
-      (excluded || []).forEach(function (id) { skip[id] = true; });
-      var eligible = pool.filter(function (g) { return !skip[g.id]; });
-      if (!eligible.length) return null;
-      return eligible[randomIndex(eligible.length)];
+    /**
+     * @returns Promise of {id, name, no, draw} for the next winner, null when nobody is left, or
+     * {failed: true} when the draw was refused (the reason is shown as a message).
+     */
+    next: function () {
+      if (!API) return Promise.resolve(null);
+      return API.post("draws/draw", {}).then(function (r) {
+        if (!r.ok) {
+          if (r.data.error.code === "empty") return null;
+          toast(r.data.error.message);
+          return { failed: true };
+        }
+        var d = r.data.draw;
+        return { id: d.guest, name: d.name, no: d.no, draw: d };
+      });
     }
   };
 })();

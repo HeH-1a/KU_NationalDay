@@ -27,10 +27,18 @@
  * spin if it is given a winner who was already drawn. A confirmed or cancelled winner is added
  * to data-drawn straight away (phase 2: the server keeps this list in the database, and the
  * next draw sets a new data-winner / data-winner-name before Start spin).
+ *
+ * Phase 2 (server): the draw records load from the server first (KUND_DRAW_RECORDS.ready), then
+ * the wheel starts. Each new draw is picked and recorded by the server (draw-service.js); the
+ * wheel waits for its answer before spinning. Viewing a past event year: nothing can be drawn.
  */
 (function () {
   "use strict";
 
+  var READY = window.KUND_DRAW_RECORDS && window.KUND_DRAW_RECORDS.ready;
+  if (READY) READY.then(start, start); else start();
+
+  function start() {
   var wheel = document.querySelector("[data-wheel]");
   if (!wheel) return;
 
@@ -188,29 +196,41 @@
     pointer.classList.add("is-ticking");
   }
 
-  // Ask the draw for the next winner (never one already drawn), without leaving the ceremony
+  // Ask the server for the next winner (never one already drawn), without leaving the ceremony.
+  // The server records the draw at once, so closing mid-spin still leaves it waiting.
   function nextDraw() {
-    if (!window.KUND_DRAW) return false;
-    var next = window.KUND_DRAW.next(Object.keys(drawn));
-    if (!next) {
-      state = "empty";
-      spinBtn.disabled = true;
-      statusEl.textContent = "No eligible entries are left for the draw.";
-      return false;
-    }
-    wheel.setAttribute("data-winner", next.id);
-    wheel.setAttribute("data-winner-name", next.name || "");
-    drawNo += 1;
-    if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
-    // The draw has happened: record it now, so closing mid-spin still leaves it waiting
-    if (records) records.record(next.id, next.name || "", drawNo);
-    prepare();
-    return state === "idle";
+    if (!window.KUND_DRAW) return Promise.resolve(false);
+    var before = state;
+    state = "drawing";
+    spinBtn.disabled = true;
+    statusEl.textContent = "Drawing…";
+    return window.KUND_DRAW.next(Object.keys(drawn)).then(function (next) {
+      if (next && next.failed) {                      // refused (the message is shown): try again later
+        state = before;
+        spinBtn.disabled = false;
+        statusEl.textContent = "Ready for a new draw";
+        return false;
+      }
+      if (!next) {
+        state = "empty";
+        spinBtn.disabled = true;
+        statusEl.textContent = "No eligible entries are left for the draw.";
+        return false;
+      }
+      wheel.setAttribute("data-winner", next.id);
+      wheel.setAttribute("data-winner-name", next.name || "");
+      drawNo = next.no || drawNo + 1;
+      if (drawNoEl) drawNoEl.textContent = "#" + drawNo;
+      if (records) records.record(next.draw);
+      prepare();
+      return state === "idle";
+    });
   }
 
   function spin() {
     if (state === "decided" || state === "needs-draw") {
-      if (!nextDraw()) return;
+      nextDraw().then(function (ok) { if (ok) spin(); });
+      return;
     }
     if (state !== "idle") return;
     state = "spinning";
@@ -246,7 +266,6 @@
     var slot = svg.querySelector(".is-winner-slot");
     if (slot) slot.classList.add("is-winner");
     statusEl.textContent = "Winner";
-    if (records) records.record(winner, wheel.getAttribute("data-winner-name") || "", drawNo);
     codeEl.hidden = false;
     nameEl.hidden = false;
     decisionBtns.forEach(function (btn) { btn.disabled = false; });
@@ -269,7 +288,9 @@
     // Confirmed or cancelled, this Guest ID is never drawn again
     drawn[winner] = true;
     wheel.setAttribute("data-drawn", Object.keys(drawn).join(" "));
-    if (records) records.decide(winner, kind);
+    if (records) records.decide(winner, kind).then(function (saved) {
+      if (!saved) statusEl.textContent = "The decision couldn't be saved. The draw is still waiting.";
+    });
     decisionBtns.forEach(function (btn) { btn.disabled = true; });
     statusEl.textContent = kind === "confirm" ? "Winner confirmed" : "Draw cancelled · winner absent";
     stage.classList.toggle("is-cancelled", kind === "cancel");
@@ -300,6 +321,11 @@
     state = "idle";
     spinBtn.disabled = false;
     statusEl.textContent = "Ready to spin";
+    if (records && records.readOnly()) {
+      state = "readonly";
+      spinBtn.disabled = true;
+      statusEl.textContent = "You're viewing a past event. Its records can't be changed.";
+    }
   }
 
   spinBtn.addEventListener("click", spin);
@@ -312,4 +338,5 @@
   });
 
   prepare();
+  }
 })();

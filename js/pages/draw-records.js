@@ -1,67 +1,58 @@
 /**
- * draw-records.js — grand prize draw records on the draw page (phase 1: test database, js/admin/db.js).
+ * draw-records.js — grand prize draw records on the draw page, from the server
+ * (GET /api/draws/state?year=…, POST /api/draws/decide; Ceremony & ranks).
  *
- * Keeps every draw — Guest ID, name, draw number, entries, time and decision (pending /
- * confirm / cancel) — in the "draws" table, and shows it on the page:
+ * Shows every draw — Guest ID, name, draw number, entries, time and decision (pending /
+ * confirm / cancel) — and:
  *   - Draw history (tbody[data-draw-history]), newest first.
  *   - Waiting message ([data-pending-draw]) while a drawn winner has no decision yet.
  *   - Counters: registered guests, eligible entries, winners; the entry pool card.
- * Entry pool: guests checked in for the event year (active or not), not family members, never
- * drawn before this year.
- * Confirming a draw also announces "Grand prize" to the winner (Winners page).
+ * Entry pool (worked out by the server): account holders checked in for the event year (active
+ * or not), never drawn this year. Family members are not in the draw.
+ * The server picks each winner (js/pages/draw-service.js) and records it at once; confirming
+ * announces "Grand prize" to the winner (Winners page).
  * Also sets the wheel's entry sample (data-entries) and already-drawn list (data-drawn).
  *
- * Phase 2: the server returns the same data; this file is replaced, draw-wheel.js stays.
+ * window.KUND_DRAW_RECORDS.ready is a promise: the wheel (draw-wheel.js) starts once the
+ * records have loaded. Viewing a past event year: readOnly is true and nothing can be drawn.
  */
 (function () {
   "use strict";
 
-  var DB = window.KUND_DB, K = window.KUND_KIT;
-  if (!DB) return;
+  var K = window.KUND_KIT, API = window.KUND_API, DB = window.KUND_DB;
+  if (!API) return;
 
   var banner = document.querySelector("[data-pending-draw]");
   var tbody = document.querySelector("[data-draw-history]");
   var wheel = document.querySelector("[data-wheel]");
+  // Found by data-draw-counters: the aria-label is translated on the Arabic page
+  var stats = document.querySelectorAll("[data-draw-counters] .stat__value");
   var STATUS = {
     pending: ["badge--warn", "Awaiting decision"],
     confirm: ["badge--ok", "Confirmed"],
     cancel: ["badge--danger", "Cancelled · absent"]
   };
-
-  function draws() { return DB.all("draws").sort(function (a, b) { return b.no - a.no; }); }
-  function find(id) { return draws().filter(function (d) { return d.guest === id; })[0] || null; }
-  function drawnIds() { return draws().map(function (d) { return d.guest; }); }
-
-  /**
-   * The entry pool: guests checked in for the event year, not family members, and not drawn
-   * before this year (confirmed or cancelled). A guest deactivated after check-in stays in.
-   */
-  function pool() {
-    var drawn = drawnIds();
-    return DB.all("guests").filter(function (g) {
-      return !g.parent && !!g.checkIn && drawn.indexOf(g.id) === -1;
-    });
-  }
+  var state = { draws: [], pool: [], registered: 0, confirmed: 0, readOnly: false };
 
   function esc(s) { return K ? K.esc(s) : String(s); }
   function time(iso) { var m = /T(\d{2}:\d{2})/.exec(iso || ""); return m ? m[1] : ""; }
+  function toast(msg, detail) { if (K) K.toast(msg, detail); }
 
   function render() {
-    var list = draws();
+    var list = state.draws;
     if (tbody) {
       tbody.innerHTML = list.length ? list.map(function (d) {
         var s = STATUS[d.status];
-        return '<tr data-draw-row="' + d.guest + '"><td class="num">' + d.no + '</td><td><div class="cell-main"><span class="code-tag">' + d.guest +
+        return '<tr data-draw-row="' + esc(d.guest) + '"><td class="num">' + d.no + '</td><td><div class="cell-main"><span class="code-tag">' + esc(d.guest) +
           "</span><strong>" + esc(d.name) + '</strong></div></td><td class="num">' + d.entries + '</td><td><span class="badge ' + s[0] + '" data-draw-status>' +
           s[1] + '</span></td><td class="small">' + time(d.at) + '</td><td class="small' + (d.decidedBy ? "" : " muted") + '" data-draw-by>' + esc(d.decidedBy || "—") + "</td></tr>";
       }).join("") : '<tr><td colspan="6" class="muted" style="text-align:center;padding:var(--s-5)">No draws yet.</td></tr>';
     }
 
-    var stats = document.querySelectorAll('[aria-label="Draw counters"] .stat__value');
     if (stats.length === 3) {
-      stats[0].textContent = DB.all("guests").length;
-      stats[1].textContent = pool().length;
-      stats[2].textContent = list.filter(function (d) { return d.status === "confirm"; }).length;
+      stats[0].textContent = state.registered;
+      stats[1].textContent = state.pool.length;
+      stats[2].textContent = state.confirmed;
     }
 
     if (banner) {
@@ -76,64 +67,75 @@
 
     // Entry pool card: count and Guest IDs (first 30)
     var countEl = document.querySelector("[data-pool-count]"), listEl = document.querySelector("[data-pool-list]");
-    if (countEl || listEl) {
-      var ids = pool().map(function (g) { return g.id; });
-      if (countEl) countEl.textContent = ids.length;
-      if (listEl) {
-        // One unbreakable span per Guest ID, so an ID never splits across lines ("G-" / "1017")
-        listEl.textContent = ids.length ? "" : "—";
-        ids.slice(0, 30).forEach(function (id, i) {
-          if (i) listEl.appendChild(document.createTextNode(" · "));
-          var span = document.createElement("span");
-          span.className = "nowrap";
-          span.textContent = id;
-          listEl.appendChild(span);
-        });
-        if (ids.length > 30) listEl.appendChild(document.createTextNode(" · …"));
-      }
+    var ids = state.pool.map(function (g) { return g.id; });
+    if (countEl) countEl.textContent = ids.length;
+    if (listEl) {
+      // One unbreakable span per Guest ID, so an ID never splits across lines ("G-" / "1017")
+      listEl.textContent = ids.length ? "" : "—";
+      ids.slice(0, 30).forEach(function (id, i) {
+        if (i) listEl.appendChild(document.createTextNode(" · "));
+        var span = document.createElement("span");
+        span.className = "nowrap";
+        span.textContent = id;
+        listEl.appendChild(span);
+      });
+      if (ids.length > 30) listEl.appendChild(document.createTextNode(" · …"));
     }
 
     // The wheel's segments show a sample of the real entry pool; decided draws never appear
     if (wheel) {
-      wheel.setAttribute("data-entries", pool().map(function (g) { return g.id; }).slice(0, 40).join(" "));
+      wheel.setAttribute("data-entries", ids.slice(0, 40).join(" "));
       wheel.setAttribute("data-drawn", api.decidedIds().join(" "));
     }
   }
 
+  function apply(data) {
+    if (!data) return;
+    ["draws", "pool", "registered", "confirmed"].forEach(function (k) { if (data[k] !== undefined) state[k] = data[k]; });
+    if (data.readOnly !== undefined) state.readOnly = !!data.readOnly;
+    render();
+  }
+  function load() {
+    return API.get("draws/state", { year: DB && DB.YEAR }).then(function (r) {
+      if (!r.ok) { toast(r.data.error.message); return; }
+      apply(r.data);
+    });
+  }
+
   var api = {
-    /** The drawn winner still waiting for a decision, or null — { no, id, name, at }. */
+    ready: null,
+    /** True while staff view a past event year (nothing can be drawn or decided). */
+    readOnly: function () { return state.readOnly; },
+    /** The drawn winner still waiting for a decision, or null — { no, id, guest, name, at }. */
     pending: function () {
-      var p = draws().filter(function (d) { return d.status === "pending"; })[0];
+      var p = state.draws.filter(function (d) { return d.status === "pending"; })[0];
       return p ? { no: p.no, id: p.guest, guest: p.guest, name: p.name, at: p.at } : null;
     },
-    decidedIds: function () { return draws().filter(function (d) { return d.status !== "pending"; }).map(function (d) { return d.guest; }); },
-    lastNo: function () { return draws().reduce(function (m, d) { return Math.max(m, d.no); }, 0); },
-    /** Entry pool for the next draw (used by draw-service.js). */
-    pool: function () { return pool().map(function (g) { return { id: g.id, name: g.name }; }); },
-    /** A winner was drawn: record it as waiting for a decision. */
-    record: function (id, name, no) {
-      if (!find(id)) {
-        var entries = pool().length;
-        DB.insert("draws", { id: DB.nextId("draws", "D-"), no: no, guest: id, name: name, entries: entries, at: DB.now(), status: "pending", decidedBy: "" });
-        DB.log("draw.drawn", id, "Draw #" + no + " · " + name);
+    decidedIds: function () { return state.draws.filter(function (d) { return d.status !== "pending"; }).map(function (d) { return d.guest; }); },
+    lastNo: function () { return state.draws.reduce(function (m, d) { return Math.max(m, d.no); }, 0); },
+    /** Entry pool for the next draw ({id, name}); the server makes the real pick. */
+    pool: function () { return state.pool.slice(); },
+    /** A winner was drawn by the server (draw-service.js): show it as waiting for a decision. */
+    record: function (draw) {
+      if (draw && draw.guest && !state.draws.some(function (d) { return d.no === draw.no; })) {
+        state.draws.unshift(draw);
+        state.pool = state.pool.filter(function (g) { return g.id !== draw.guest; });
       }
       render();
     },
-    /** Confirm or cancel: record the decision; a confirmed winner is announced the grand prize. */
+    /** Confirm or cancel the waiting draw on the server; a confirmed winner is announced the grand prize. */
     decide: function (id, kind) {
-      var d = find(id);
-      if (!d || d.status !== "pending") { render(); return; }
-      DB.update("draws", d.id, { status: kind, decidedBy: DB.actor });
-      if (kind === "confirm") {
-        DB.insert("winners", { id: DB.nextId("winners", "W-"), guest: d.guest, name: d.name, prize: "Grand prize", message: "", at: DB.now(), seen: false });
-        DB.log("draw.finalized", d.guest, "Draw #" + d.no + " confirmed · grand prize announced");
-      } else {
-        DB.log("draw.cancelled", d.guest, "Draw #" + d.no + " · winner absent");
-      }
-      render();
-    }
+      var d = state.draws.filter(function (x) { return x.guest === id && x.status === "pending"; })[0];
+      if (!d) { render(); return Promise.resolve(false); }
+      return API.post("draws/decide", { no: d.no, decision: kind }).then(function (r) {
+        if (!r.ok) { toast(r.data.error.message); load(); return false; }
+        apply(r.data);
+        return true;
+      });
+    },
+    reload: load
   };
 
+  api.ready = load();
   window.KUND_DRAW_RECORDS = api;
-  render();
 })();
