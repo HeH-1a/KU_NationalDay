@@ -79,6 +79,16 @@ function kund_require_staff(): array
     return $staff;
 }
 
+/**
+ * A short fingerprint of a guest's stored password hash, kept in their session: when staff reset
+ * the password (or the guest changes it on another device) the stored hash changes and every
+ * other session of that guest ends ("signed out everywhere").
+ */
+function kund_guest_pw_mark(?string $hash): string
+{
+    return substr(hash('sha256', (string) $hash), 0, 16);
+}
+
 /** The signed-in guest (active account holder, read now from the database), or null. */
 function kund_guest(): ?array
 {
@@ -92,11 +102,14 @@ function kund_guest(): ?array
     }
     $now = time();
     $row = $now - (int) ($_SESSION['guest_seen'] ?? 0) > KUND_GUEST_IDLE ? null
-        : kund_row('SELECT id, name, is_active, parent_id, must_change_password FROM guests WHERE id = ?', [$id]);
-    if (!$row || !(int) $row['is_active'] || $row['parent_id'] !== null) {
-        unset($_SESSION['guest_id'], $_SESSION['guest_seen']);
+        : kund_row('SELECT id, name, is_active, parent_id, must_change_password, password_hash FROM guests WHERE id = ?', [$id]);
+    // Deactivated, now a family member, or the password was reset or changed since this sign-in
+    if (!$row || !(int) $row['is_active'] || $row['parent_id'] !== null
+        || !hash_equals(kund_guest_pw_mark($row['password_hash']), (string) ($_SESSION['guest_pw'] ?? ''))) {
+        unset($_SESSION['guest_id'], $_SESSION['guest_seen'], $_SESSION['guest_pw']);
         return null;
     }
+    unset($row['password_hash']);
     $_SESSION['guest_seen'] = $now;
     return $GLOBALS['kund_current_guest'] = $row;
 }
@@ -323,6 +336,7 @@ function kund_guest_sign_in(string $identifier, string $password): array
     kund_session_renew();
     $_SESSION['guest_id'] = (int) $guest['id'];
     $_SESSION['guest_seen'] = time();
+    $_SESSION['guest_pw'] = kund_guest_pw_mark(kund_row('SELECT password_hash FROM guests WHERE id = ?', [(int) $guest['id']])['password_hash'] ?? null);
     unset($GLOBALS['kund_current_guest']);
     return $guest;
 }

@@ -9,7 +9,7 @@ kund_run(function (): array {
     if ($guest) {
         kund_audit('guest.signed_out', 'G-' . $guest['id']);
     }
-    unset($_SESSION['guest_id'], $_SESSION['guest_seen']);
+    unset($_SESSION['guest_id'], $_SESSION['guest_seen'], $_SESSION['guest_pw']);
     kund_session_renew();
     return ['ok' => true, 'csrf' => kund_csrf()];
 });

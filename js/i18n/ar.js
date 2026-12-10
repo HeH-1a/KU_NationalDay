@@ -1340,6 +1340,39 @@ window.KUND_AR = {
   "The map couldn't be opened in this browser.": "تعذّر فتح الخريطة في هذا المتصفح.",
   "The event map needs JavaScript.": "تحتاج خريطة الفعالية إلى تفعيل JavaScript.",
 
+  /* ===================== People: registrations and guests (server/api/registrations, server/api/guests) ===================== */
+  "Application not found.": "الطلب غير موجود.",
+  "Choose a category.": "اختر الفئة.",
+  "Choose a registration type.": "اختر نوع التسجيل.",
+  "Choose whether this is the same person as an existing guest.": "حدّد ما إذا كان هذا الشخص هو نفسه ضيفًا مسجّلًا من قبل.",
+  "Enter a valid mobile number.": "أدخل رقم جوال صحيحًا.",
+  "Enter a year from 2000 to the active event year:": "أدخل سنة من 2000 حتى سنة الفعالية النشطة:",
+  "Enter your full name.": "أدخل اسمك الكامل.",
+  "Enter your job title.": "أدخل مسمّاك الوظيفي.",
+  "Enter your mobile number.": "أدخل رقم جوالك.",
+  "Enter your previous student ID (4–20 letters, digits or dashes).": "أدخل رقمك الجامعي السابق (من 4 إلى 20 حرفًا أو رقمًا أو شَرطة).",
+  "Enter your university email address.": "أدخل بريدك الجامعي.",
+  "Family members sign in through the account holder. Reset the account holder's password instead.": "يسجّل أفراد العائلة الدخول عبر صاحب الحساب. أعِد تعيين كلمة مرور صاحب الحساب بدلًا من ذلك.",
+  "Guest not found.": "الضيف غير موجود.",
+  "This application has already been decided.": "تم البتّ في هذا الطلب بالفعل.",
+  "This email already belongs to another guest. Choose that guest if it is the same person, or reject the application.": "هذا البريد الإلكتروني مسجّل لضيف آخر. اختر ذلك الضيف إن كان الشخص نفسه، أو ارفض الطلب.",
+  "This email already belongs to another guest:": "هذا البريد الإلكتروني مسجّل لضيف آخر:",
+  "This person may already have a Guest ID.": "قد يكون لدى هذا الشخص رقم ضيف بالفعل.",
+  "This year is already recorded.": "هذه السنة مسجّلة بالفعل.",
+  "This year is not recorded.": "هذه السنة غير مسجّلة.",
+  "Too many applications from this connection. Please try again in a few minutes.": "طلبات كثيرة من هذا الاتصال. يُرجى المحاولة مرة أخرى بعد بضع دقائق.",
+  "You can add up to 12 family members.": "يمكنك إضافة 12 فردًا من العائلة كحدّ أقصى.",
+  "An application with this email is already waiting for review.": "يوجد طلب بهذا البريد الإلكتروني بانتظار المراجعة بالفعل.",
+  "An application with this mobile number is already waiting for review.": "يوجد طلب برقم الجوال هذا بانتظار المراجعة بالفعل.",
+  "That guest doesn't share this applicant's email or mobile number.": "لا يشترك هذا الضيف مع مقدّم الطلب في البريد الإلكتروني أو رقم الجوال.",
+  "This year's game results or award are recorded, so the check-in can't be undone.": "سُجّلت نتائج ألعاب أو جائزة لهذه السنة، لذا لا يمكن التراجع عن تسجيل الحضور.",
+  "submitted": "قُدّم في",
+  "family application": "طلب عائلي",
+  "This email already belongs to a guest, so a different person can't use it. If it is not the same person, reject the application.": "هذا البريد الإلكتروني مسجّل لضيف، فلا يمكن لشخص آخر استخدامه. إن لم يكن الشخص نفسه، فارفض الطلب.",
+  "No guests yet.": "لا يوجد ضيوف بعد.",
+  "Other records": "سجلات أخرى",
+  "Congratulations messages": "رسائل التهنئة",
+
   /* ===================== Sign-in and server messages (js/api.js, server/lib) ===================== */
   "Enter the full name.": "أدخل الاسم الكامل.",
   "The username needs 3–60 letters, digits, dots, dashes or underscores.": "يجب أن يتكوّن اسم المستخدم من 3 إلى 60 حرفًا أو رقمًا أو نقطة أو شرطة أو شرطة سفلية.",
@@ -1394,6 +1427,7 @@ window.KUND_AR = {
  * Arabic number form: 1, 2, 3–10 (plural) and 11+ (singular), e.g. "صورتان", "5 صور", "27 صورة".
  */
 window.KUND_AR_PATTERNS = [
+  [/^Guest (G-\d+)$/, function (m) { return "الضيف " + m[1]; }],   // guest record page title (js/admin/pages/guest-detail.js)
   [/^(\d+) photos?$/, function (m, tr, count) { return count(+m[1], "صورة واحدة", "صورتان", "صور", "صورة"); }],
   [/^(\d+) played · (\d+) won$/, function (m) { return "الألعاب: " + m[1] + " · مرات الفوز: " + m[2]; }],
   [/^Draft · last edited (.+)$/, function (m, tr) { return "مسودة · آخر تعديل " + tr(m[1]); }],

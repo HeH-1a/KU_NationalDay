@@ -33,5 +33,8 @@ kund_run(function (): array {
         kund_fail(422, 'wrong_current', 'The current password is not correct.');
     }
     kund_session_renew();
+    // This session stays signed in; the guest's other sessions end (their fingerprint no longer matches)
+    $_SESSION['guest_pw'] = kund_guest_pw_mark(kund_row('SELECT password_hash FROM guests WHERE id = ?', [(int) $guest['id']])['password_hash'] ?? null);
+    unset($GLOBALS['kund_current_guest']);
     return ['ok' => true, 'csrf' => kund_csrf()];
 });

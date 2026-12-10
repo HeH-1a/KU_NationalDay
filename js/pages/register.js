@@ -1,11 +1,13 @@
 /**
- * register.js — online registration form (phase 1: checked in the browser, not saved yet).
+ * register.js — online registration form. Saved on the server as a pending application
+ * (POST /api/registrations/submit); staff approve it under People → Registrations.
  *  - Shows only the fields that apply to the chosen registration type (data-for="<types>").
  *  - Family: every type can register family members (up to 12); "Add a family member" / remove work.
  *  - Checks before the confirmation step: a university email for students and staff (the domains
  *    in Event settings, default ku.edu.bh; subdomains allowed),
  *    password strength (8+ characters, a letter and a digit) and matching confirmation.
- * Phase 2: the server repeats every check and saves the application as "pending".
+ * The server repeats every check (and refuses a second waiting application with the same email
+ * or mobile number); its message is shown when it refuses.
  */
 (function () {
   "use strict";
@@ -19,20 +21,15 @@
   var toggle = form.querySelector("[data-family-toggle]");
   var addBtn = list.querySelector("button:not(.icon-btn)");
 
-  // University email domains from Event settings (phase 1: the browser test database)
-  function domains() {
-    try {
-      var d = window.KUND_STORE.readDB();
-      var row = d && (d.settings || []).filter(function (s) { return s.id === "event"; })[0];
-      var list = String(row && row.value && row.value.domains || "ku.edu.bh").split(",")
-        .map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
-      return list.length ? list : ["ku.edu.bh"];
-    } catch (e) { return ["ku.edu.bh"]; }
-  }
+  var API = window.KUND_API;
+  // University email domains from Event settings (GET /api/registrations/form; default ku.edu.bh)
+  var DOMAINS = ["ku.edu.bh"];
+  function domains() { return DOMAINS; }
   function universityEmail(email) {
     var host = String(email).trim().toLowerCase().split("@")[1] || "";
     return domains().some(function (d) { return host === d || host.slice(-(d.length + 1)) === "." + d; });
   }
+  function toast(msg, detail) { if (window.KUND && window.KUND.toast) window.KUND.toast(msg, detail); }
 
   // Messages are shown by the browser, so translate them here (js/i18n/i18n.js)
   function t(s) { return window.KUND_I18N && window.KUND_I18N.t ? window.KUND_I18N.t(s) : s; }
@@ -111,20 +108,46 @@
     if (event.target === uniEmail || event.target === pass || event.target === pass2 || event.target.closest(".child-row")) check();
   });
 
+  function value(selector) { var el = form.querySelector(selector); return el && !el.disabled ? el.value.trim() : ""; }
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var sending = false;
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     check();
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity() || sending) return;
+    if (!API) { toast("The server can't be reached. Check your connection and try again."); return; }
     var type = form.querySelector("input[name=type]:checked").value;
-    document.querySelector("[data-signin-id]").textContent =
-      type === "student" || type === "staff" ? "your university email" : "your mobile number";
-    var people = childNames().length + 1;
-    document.querySelector("[data-family-note]").hidden = people === 1;
-    document.querySelector("[data-family-size]").textContent = people + " people";
-    form.hidden = true;
-    document.getElementById("done-step").hidden = false;
-    document.querySelectorAll("[data-flow-step]").forEach(function (step) {
-      step.classList.toggle("is-current", step.getAttribute("data-flow-step") === "3");
+    var body = {
+      type: type,
+      name: value("#reg-name"),
+      email: value('input[name="email"]:not(:disabled)'),
+      country: form.querySelector('select[name="country"]').value,
+      phone: value("#reg-phone"),
+      studentId: value("#reg-student-id"),
+      jobTitle: value("#reg-job"),
+      family: childNames(),
+      password: pass.value,
+      website: form.querySelector("#reg-website").value      // the bot trap (empty for people)
+    };
+    sending = true;
+    submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true");
+    API.post("registrations/submit", body).then(function (r) {
+      sending = false;
+      submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy");
+      if (!r.ok) { toast(r.data.error.message, r.data.error.detail); return; }
+      pass.value = ""; pass2.value = "";                       // never kept in the page
+      document.querySelector("[data-signin-id]").textContent =
+        r.data.signIn === "email" ? "your university email" : "your mobile number";
+      var people = r.data.people || 1;
+      document.querySelector("[data-family-note]").hidden = people === 1;
+      document.querySelector("[data-family-size]").textContent = people + " people";
+      form.hidden = true;
+      document.getElementById("done-step").hidden = false;
+      document.querySelectorAll("[data-flow-step]").forEach(function (step) {
+        step.classList.toggle("is-current", step.getAttribute("data-flow-step") === "3");
+      });
+      document.getElementById("done-step").scrollIntoView({ block: "center" });
     });
   });
 
@@ -136,4 +159,11 @@
   var hint = form.querySelector("[data-uni-domain]");
   if (hint) hint.textContent = "@" + domains()[0];
   applyType(form.querySelector("input[name=type]:checked").value);
+  if (API) API.get("registrations/form").then(function (r) {
+    if (!r.ok || !r.data.domains || !r.data.domains.length) return;
+    DOMAINS = r.data.domains;
+    if (hint) hint.textContent = "@" + DOMAINS[0];
+    uniEmail.placeholder = "name@" + DOMAINS[0];
+    check();
+  });
 })();
