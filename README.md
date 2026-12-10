@@ -258,6 +258,8 @@ The first rebuilds `js/map/event-map.mjs`; the second must report 41 locations a
 
 - **Identity:** "Pearl & Sea". Deep sea blues and pearl whites from Bahrain's pearling heritage, with the flag red `#CE1126` as the single accent. Pearl rings and a wave divider are the recurring visual motifs.
 - **Fonts:** *Readex Pro* for headings and *Rubik* for body text. Both support Arabic.
+- **Always light:** every page has `data-theme="light"` on `<html>`, so the site keeps its light sand-and-ivory theme even when the device is in dark mode. The dark-mode styles are still in the CSS (they only apply without that attribute); removing the attribute from the pages turns them back on.
+- **Event map colours** match the site: the `theme` block and category colours in `tools/event-map/src/event-data.json` (sand ground, ivory panels, maroon accent, sea-blue route); the map uses the site's fonts. Rebuild after changing them (see *Event map*).
 - **Fully bilingual (English / Arabic):** the **العربية / English** button translates every page and flips the layout to right-to-left. The choice is remembered and applied before the page draws, so English never flashes. See *Arabic translation* below.
 - **Responsive:** the staff sidebar and public menu become drawers, guests get a bottom tab bar on phones, and wide tables scroll inside their cards.
 

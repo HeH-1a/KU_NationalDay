@@ -6,78 +6,78 @@ const DEFAULT_DATA={
     "lowerWidth": 6
   },
   "theme": {
-    "background": "#f4f5f7",
-    "base": "#e4e6e8",
-    "paving": "#e1e3e5",
-    "curb": "#f7f8f9",
-    "road": "#b5b9bf",
-    "line": "#f8f9fa",
-    "building": "#d9dce0",
-    "roof": "#e9ebed",
-    "wall": "#c5c9ce",
-    "bed": "#d9dcdf",
-    "trunk": "#aab0b6",
-    "foliage": "#c3c8cc",
-    "leaf": "#b9bfc5",
-    "shadow": "#c3c7cc",
-    "roadShadow": "#9fa4ac",
-    "text": "#252a32",
-    "muted": "#626871",
-    "border": "#d9dcdf",
-    "surface": "#ffffff",
-    "accent": "#a12842",
-    "accentTint": "#faeff1",
-    "route": "#065ad8",
-    "stageArea": "#c8d5e7",
-    "lowerFood": "#ea6f70"
+    "background": "#f7f1e8",
+    "base": "#efe4d3",
+    "paving": "#eadcc6",
+    "curb": "#fbf6ee",
+    "road": "#c9b293",
+    "line": "#fbf6ee",
+    "building": "#e6d8c3",
+    "roof": "#f3eadc",
+    "wall": "#d6c3a6",
+    "bed": "#e2d3bc",
+    "trunk": "#b39675",
+    "foliage": "#cfcfae",
+    "leaf": "#c3c39d",
+    "shadow": "#d8c7ad",
+    "roadShadow": "#ad9474",
+    "text": "#2a1c15",
+    "muted": "#6b5646",
+    "border": "#e2d3bc",
+    "surface": "#fffcf7",
+    "accent": "#7a1e2b",
+    "accentTint": "#f6e8e4",
+    "route": "#1c6a86",
+    "stageArea": "#ead9bf",
+    "lowerFood": "#d9787b"
   },
   "categories": {
     "food": {
       "name": "Food & Beverages",
       "nameAr": "المأكولات والمشروبات",
-      "color": "#c74140",
+      "color": "#b8434a",
       "icon": "food"
     },
     "coffee": {
       "name": "Coffee Shops",
       "nameAr": "المقاهي",
-      "color": "#ffba6b",
+      "color": "#d99a52",
       "icon": "coffee"
     },
     "carnival": {
       "name": "Carnival Games",
       "nameAr": "ألعاب الكرنفال",
-      "color": "#8ed86b",
+      "color": "#86b25f",
       "icon": "carnival"
     },
     "business": {
       "name": "Business Booths",
       "nameAr": "أركان الأعمال",
-      "color": "#e2a9f1",
+      "color": "#c79bd6",
       "icon": "shop"
     },
     "experience": {
       "name": "Photo & Pearl Booths",
       "nameAr": "ركنا التصوير واللؤلؤ",
-      "color": "#dc52ff",
+      "color": "#a557c0",
       "icon": "camera"
     },
     "museum": {
       "name": "Museum",
       "nameAr": "المتحف",
-      "color": "#ffde59",
+      "color": "#e0bb4f",
       "icon": "museum"
     },
     "graffiti": {
       "name": "Live Graffiti",
       "nameAr": "الجرافيتي المباشر",
-      "color": "#efb3bc",
+      "color": "#e3a1a8",
       "icon": "brush"
     },
     "stage": {
       "name": "Stage",
       "nameAr": "المسرح",
-      "color": "#4875b1",
+      "color": "#2f6d8c",
       "icon": "stage"
     }
   },
@@ -895,7 +895,7 @@ const DEFAULT_DATA={
   }
 }
 ;
-const STYLES=":host{display:block;position:relative;height:100%;min-height:0;color-scheme:light}\n*{box-sizing:border-box}\n.ku{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);color:var(--text);font:15px/1.4 \"Helvetica Neue\",Helvetica,Arial,sans-serif;isolation:isolate;container-type:inline-size}\nbutton,input,select{font:inherit;color:inherit}\nbutton,select{cursor:pointer}\nbutton{border:0;background:none;padding:0}\nbutton:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--route);outline-offset:2px}\nbutton:disabled{cursor:default;opacity:.45}\n[hidden]{display:none!important}\n.bar{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:19px 28px;background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:5}\n.brand,.actions,.identity,.group,.segment,.tag,.title-row,.legend-heading,.legend-items,.result,.legend-toggle,.primary,.plain,.route-summary{display:flex;align-items:center}\n.identity{gap:14px;min-width:0}.brand{height:45px;width:45px;justify-content:center;flex:none;border-radius:11px;color:var(--surface);background:var(--accent)}\n.brand svg{width:26px;height:26px}\n.venue{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}\nh1{font-size:clamp(21px,2.05vw,31px);line-height:1.08;letter-spacing:-.047em;font-weight:650;margin:0}\n.actions{gap:10px}.searchwrap{width:clamp(200px,23vw,360px);height:43px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--background);color:var(--muted)}\n.searchwrap:focus-within{outline:2px solid var(--accent);outline-offset:1px}\n.searchwrap input{width:100%;min-width:0;background:transparent;border:0;outline:none!important;color:var(--text);font-size:14px}.searchwrap input::placeholder{color:var(--muted)}\n.searchwrap svg,.result svg,.plain svg,.tag svg,.primary svg{flex:none}\n.clear{height:38px;min-width:28px;display:grid;place-items:center}\n.plain,.primary,.legend-toggle{gap:8px;justify-content:center;font-weight:600;border-radius:8px;min-height:43px;padding:0 14px;font-size:14px;white-space:nowrap}\n.plain{background:var(--surface);border:1px solid var(--border)}.plain:hover,.tool:hover,.segment button:hover,.chip:hover,.result:hover,.legend-toggle:hover{background:var(--background)}.plain[aria-expanded=true],.primary{background:var(--text);color:var(--surface);border-color:var(--text)}\n.stagewrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--background)}\n.viewport,.overlay,.names{position:absolute;inset:0}.viewport{touch-action:none;cursor:grab;outline-offset:-4px}.viewport:active{cursor:grabbing}.viewport canvas,.overlay{display:block;width:100%;height:100%}.overlay,.names,.label{pointer-events:none}\n.segment,.group,.drawer,.scale,.mapcard,.legend-menu{border:1px solid var(--border);background:var(--surface);box-shadow:0 2px 7px #1e25310b}\n.segment{position:absolute;inset-inline-start:25px;top:21px;padding:3px;border-radius:9px;gap:2px}\n.segment button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;min-height:36px;padding:0 13px;font-size:13px;font-weight:650}\n.segment button[aria-pressed=true]{background:var(--text);color:var(--surface)}\n.controls{position:absolute;bottom:20px;inset-inline-end:25px;display:flex;align-items:center;gap:7px}\n.group{border-radius:8px;overflow:hidden}.tool{width:42px;height:42px;display:grid;place-items:center;background:var(--surface);position:relative}.group .tool+.tool:before{content:\"\";position:absolute;inset-inline-start:0;height:16px;border-inline-start:1px solid var(--border)}\n.context{position:absolute;inset-inline-start:25px;bottom:21px;display:flex;gap:13px;align-items:center;color:var(--muted);font-size:12px;pointer-events:none}\n.scale{border:0;box-shadow:none;background:transparent;display:grid;gap:1px;text-align:center;font:11px/1.4 Helvetica,Arial,sans-serif;color:var(--text)}.scale i{height:5px;width:100%;display:block;border:1px solid currentColor;border-top:0}\n.hint{display:flex;align-items:center;gap:6px}\n.legend{padding:17px 28px 20px;border-top:1px solid var(--border);background:var(--surface);z-index:4}\n.legend-heading{justify-content:space-between;margin-bottom:11px}.legend-heading strong,.drawer h2{letter-spacing:-.025em;font-size:16px}.count,.sub{font-size:13px;color:var(--muted)}\n.legend-items{gap:6px 7px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;background:var(--surface);line-height:1.1}\n.chip[aria-pressed=true]{border-color:var(--text);background:var(--text);color:var(--surface)}\n.dot{width:10px;height:10px;flex:none;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px #1a22201c}\n.legend-toggle{display:none}\n.label{position:absolute;display:flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 7px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:5px;box-shadow:0 1px 3px #20283314;font-size:12px;line-height:16px;font-weight:600}\n.label.selected{border-color:var(--text);z-index:1}.label .dot{width:7px;height:7px;border-radius:50%}\n.drawer,.mapcard{position:absolute;z-index:4;max-height:calc(100% - 24px);border-radius:12px;overflow:auto;overscroll-behavior:contain}\n.drawer{width:320px;inset-inline-end:24px;top:12px;display:flex;flex-direction:column;overflow:hidden}\n.drawer header,.mapcard header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px}.drawer h2,.mapcard h2{margin:0}.mapcard h2{font-size:22px;line-height:1.16;letter-spacing:-.042em;margin:5px 0}\n.drawer header{align-items:center;border-bottom:1px solid var(--border)}.drawer header h2{font-size:17px}\n.dismiss{width:36px;height:36px;display:grid;place-items:center;border-radius:7px;flex:none}.dismiss:hover{background:var(--background)}\n.results{overflow:auto;overscroll-behavior:contain;padding:4px 8px 8px}.result{width:100%;text-align:start;min-height:47px;border-radius:6px;gap:10px;padding:6px 9px}.result .copy{flex:1}.copy strong,.copy small{display:block}.copy strong{font-size:14px}.copy small{font-size:12px;color:var(--muted)}.result .id{font-size:11px;color:var(--muted);letter-spacing:.025em}\n.empty{padding:16px 10px 21px;color:var(--muted);font-size:14px}.mapcard{inset-inline-start:24px;bottom:73px;width:282px}.cardbody{padding:0 16px 16px}.cardbody p{margin:0 0 8px;font-size:14px}.cardbody a{color:var(--route);display:block}.cardbody .primary{width:100%;margin-top:8px}.tag{gap:6px;color:var(--muted);font-size:13px}.eyeline{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.065em}\n.routeform label,.routeform select{display:block;width:100%;font-size:14px}.routeform select{margin:5px 0 8px;height:42px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0 8px}\n.textbtn{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:36px}\n.route-summary{gap:8px;font-size:15px;margin:4px 0 8px}.route-note{font-size:12px!important;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n.ku:fullscreen{height:100dvh;width:100vw}\n@container (max-width:800px){.bar{gap:12px;padding:13px 17px}.searchwrap{width:190px}.legend{padding:12px 17px}.segment{inset-inline-start:15px;top:15px}.controls{inset-inline-end:15px;bottom:14px}.context{inset-inline-start:15px;bottom:15px}.hint{display:none}.chip{font-size:12px;min-height:36px}}\n@container (max-width:620px){.bar{display:block;padding:14px 14px 10px}.identity{gap:10px}.brand{width:36px;height:36px;border-radius:8px}.brand svg{width:22px}.venue{font-size:9px;margin-bottom:2px}h1{font-size:22px}.actions{margin-top:12px;gap:7px}.searchwrap{height:44px;width:auto;flex:1}.plain{min-height:44px}.segment{top:12px;inset-inline-start:12px}.segment button{min-height:40px;padding:0 11px}.controls{bottom:10px;inset-inline-end:10px;gap:4px}.tool{width:42px;height:44px}.context{inset-inline-start:11px;bottom:13px}.legend{padding:5px 12px}.legend-heading{margin:0;min-height:44px}.legend-heading>strong{display:none}.legend-toggle{display:flex;padding:0 4px}.legend-items{display:none;max-height:140px;overflow:auto;padding:4px 0 8px}.legend.open .legend-items{display:flex}.chip{min-height:42px}.drawer{top:6px;inset-inline-end:8px;width:calc(100% - 16px);max-height:calc(100% - 12px)}.mapcard{bottom:0;inset-inline-start:0;width:100%;border-radius:14px 14px 0 0;max-height:min(55%,260px)}.mapcard header{padding:9px 14px 3px;align-items:center}.mapcard h2{font-size:19px;margin:2px 0}.cardbody{padding:0 14px 10px}.cardbody .primary{min-height:42px;margin-top:5px}.dismiss{width:44px;height:44px}.mapcard .route-summary{margin:4px 0}.label{font-size:11px;padding:2px 4px}.legend .count{font-size:12px}.ku.has-card .controls,.ku.has-card .context{visibility:hidden}}\n@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n@container (max-width:620px){.ku.has-card .viewport{bottom:var(--card-h,0px)}}\n.ku:has(.drawer:not([hidden])) .mapcard{visibility:hidden}\n\n.vendor-logo{display:block;max-width:90px;max-height:50px;object-fit:contain;margin:0 0 10px}\n/* Right-to-left (Arabic): panels switch sides through the inline-start/end rules above. The map\n   surface is geography, so it is never mirrored; each label keeps its own text direction. */\n.viewport{direction:ltr}.label{unicode-bidi:plaintext}\n.ku[dir=rtl]{font-family:var(--font-arabic-body,\"Segoe UI\",Tahoma,Arial,sans-serif)}\n.ku[dir=rtl],.ku[dir=rtl] *{letter-spacing:0!important}\n.ku[dir=rtl] .venue{text-transform:none}\n";
+const STYLES=":host{display:block;position:relative;height:100%;min-height:0;color-scheme:light}\n*{box-sizing:border-box}\n.ku{height:100%;width:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);color:var(--text);font:15px/1.4 var(--font-body,\"Helvetica Neue\",Helvetica,Arial,sans-serif);isolation:isolate;container-type:inline-size}\nbutton,input,select{font:inherit;color:inherit}\nbutton,select{cursor:pointer}\nbutton{border:0;background:none;padding:0}\nbutton:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--route);outline-offset:2px}\nbutton:disabled{cursor:default;opacity:.45}\n[hidden]{display:none!important}\n.bar{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:19px 28px;background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:5}\n.brand,.actions,.identity,.group,.segment,.tag,.title-row,.legend-heading,.legend-items,.result,.legend-toggle,.primary,.plain,.route-summary{display:flex;align-items:center}\n.identity{gap:14px;min-width:0}.brand{height:45px;width:45px;justify-content:center;flex:none;border-radius:11px;color:var(--surface);background:var(--accent)}\n.brand svg{width:26px;height:26px}\n.venue{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}\nh1{font-family:var(--font-display,inherit);font-size:clamp(21px,2.05vw,31px);line-height:1.15;letter-spacing:-.01em;font-weight:600;margin:0}\n.actions{gap:10px}.searchwrap{width:clamp(200px,23vw,360px);height:43px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--background);color:var(--muted)}\n.searchwrap:focus-within{outline:2px solid var(--accent);outline-offset:1px}\n.searchwrap input{width:100%;min-width:0;background:transparent;border:0;outline:none!important;color:var(--text);font-size:14px}.searchwrap input::placeholder{color:var(--muted)}\n.searchwrap svg,.result svg,.plain svg,.tag svg,.primary svg{flex:none}\n.clear{height:38px;min-width:28px;display:grid;place-items:center}\n.plain,.primary,.legend-toggle{gap:8px;justify-content:center;font-weight:600;border-radius:8px;min-height:43px;padding:0 14px;font-size:14px;white-space:nowrap}\n.plain{background:var(--surface);border:1px solid var(--border)}.plain:hover,.tool:hover,.segment button:hover,.chip:hover,.result:hover,.legend-toggle:hover{background:var(--background)}.plain[aria-expanded=true],.primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}\n.stagewrap{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--background)}\n.viewport,.overlay,.names{position:absolute;inset:0}.viewport{touch-action:none;cursor:grab;outline-offset:-4px}.viewport:active{cursor:grabbing}.viewport canvas,.overlay{display:block;width:100%;height:100%}.overlay,.names,.label{pointer-events:none}\n.segment,.group,.drawer,.scale,.mapcard,.legend-menu{border:1px solid var(--border);background:var(--surface);box-shadow:0 2px 7px #2a1c150d}\n.segment{position:absolute;inset-inline-start:25px;top:21px;padding:3px;border-radius:9px;gap:2px}\n.segment button{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;min-height:36px;padding:0 13px;font-size:13px;font-weight:650}\n.segment button[aria-pressed=true]{background:var(--accent);color:var(--surface)}\n.controls{position:absolute;bottom:20px;inset-inline-end:25px;display:flex;align-items:center;gap:7px}\n.group{border-radius:8px;overflow:hidden}.tool{width:42px;height:42px;display:grid;place-items:center;background:var(--surface);position:relative}.group .tool+.tool:before{content:\"\";position:absolute;inset-inline-start:0;height:16px;border-inline-start:1px solid var(--border)}\n.context{position:absolute;inset-inline-start:25px;bottom:21px;display:flex;gap:13px;align-items:center;color:var(--muted);font-size:12px;pointer-events:none}\n.scale{border:0;box-shadow:none;background:transparent;display:grid;gap:1px;text-align:center;font:11px/1.4 var(--font-body,Helvetica,Arial,sans-serif);color:var(--text)}.scale i{height:5px;width:100%;display:block;border:1px solid currentColor;border-top:0}\n.hint{display:flex;align-items:center;gap:6px}\n.legend{padding:17px 28px 20px;border-top:1px solid var(--border);background:var(--surface);z-index:4}\n.legend-heading{justify-content:space-between;margin-bottom:11px}.legend-heading strong,.drawer h2{letter-spacing:-.025em;font-size:16px}.count,.sub{font-size:13px;color:var(--muted)}\n.legend-items{gap:6px 7px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:13px;background:var(--surface);line-height:1.1}\n.chip[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--surface)}\n.dot{width:10px;height:10px;flex:none;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px #1a22201c}\n.legend-toggle{display:none}\n.label{position:absolute;display:flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 7px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:5px;box-shadow:0 1px 3px #2a1c1514;font-size:12px;line-height:16px;font-weight:600}\n.label.selected{border-color:var(--accent);z-index:1}.label .dot{width:7px;height:7px;border-radius:50%}\n.drawer,.mapcard{position:absolute;z-index:4;max-height:calc(100% - 24px);border-radius:12px;overflow:auto;overscroll-behavior:contain}\n.drawer{width:320px;inset-inline-end:24px;top:12px;display:flex;flex-direction:column;overflow:hidden}\n.drawer header,.mapcard header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px}.drawer h2,.mapcard h2{margin:0}.mapcard h2{font-size:22px;line-height:1.16;letter-spacing:-.042em;margin:5px 0}\n.drawer header{align-items:center;border-bottom:1px solid var(--border)}.drawer header h2{font-size:17px}\n.dismiss{width:36px;height:36px;display:grid;place-items:center;border-radius:7px;flex:none}.dismiss:hover{background:var(--background)}\n.results{overflow:auto;overscroll-behavior:contain;padding:4px 8px 8px}.result{width:100%;text-align:start;min-height:47px;border-radius:6px;gap:10px;padding:6px 9px}.result .copy{flex:1}.copy strong,.copy small{display:block}.copy strong{font-size:14px}.copy small{font-size:12px;color:var(--muted)}.result .id{font-size:11px;color:var(--muted);letter-spacing:.025em}\n.empty{padding:16px 10px 21px;color:var(--muted);font-size:14px}.mapcard{inset-inline-start:24px;bottom:73px;width:282px}.cardbody{padding:0 16px 16px}.cardbody p{margin:0 0 8px;font-size:14px}.cardbody a{color:var(--route);display:block}.cardbody .primary{width:100%;margin-top:8px}.tag{gap:6px;color:var(--muted);font-size:13px}.eyeline{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:.065em}\n.routeform label,.routeform select{display:block;width:100%;font-size:14px}.routeform select{margin:5px 0 8px;height:42px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0 8px}\n.textbtn{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:36px}\n.route-summary{gap:8px;font-size:15px;margin:4px 0 8px}.route-note{font-size:12px!important;color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n.ku:fullscreen{height:100dvh;width:100vw}\n@container (max-width:800px){.bar{gap:12px;padding:13px 17px}.searchwrap{width:190px}.legend{padding:12px 17px}.segment{inset-inline-start:15px;top:15px}.controls{inset-inline-end:15px;bottom:14px}.context{inset-inline-start:15px;bottom:15px}.hint{display:none}.chip{font-size:12px;min-height:36px}}\n@container (max-width:620px){.bar{display:block;padding:14px 14px 10px}.identity{gap:10px}.brand{width:36px;height:36px;border-radius:8px}.brand svg{width:22px}.venue{font-size:9px;margin-bottom:2px}h1{font-size:22px}.actions{margin-top:12px;gap:7px}.searchwrap{height:44px;width:auto;flex:1}.plain{min-height:44px}.segment{top:12px;inset-inline-start:12px}.segment button{min-height:40px;padding:0 11px}.controls{bottom:10px;inset-inline-end:10px;gap:4px}.tool{width:42px;height:44px}.context{inset-inline-start:11px;bottom:13px}.legend{padding:5px 12px}.legend-heading{margin:0;min-height:44px}.legend-heading>strong{display:none}.legend-toggle{display:flex;padding:0 4px}.legend-items{display:none;max-height:140px;overflow:auto;padding:4px 0 8px}.legend.open .legend-items{display:flex}.chip{min-height:42px}.drawer{top:6px;inset-inline-end:8px;width:calc(100% - 16px);max-height:calc(100% - 12px)}.mapcard{bottom:0;inset-inline-start:0;width:100%;border-radius:14px 14px 0 0;max-height:min(55%,260px)}.mapcard header{padding:9px 14px 3px;align-items:center}.mapcard h2{font-size:19px;margin:2px 0}.cardbody{padding:0 14px 10px}.cardbody .primary{min-height:42px;margin-top:5px}.dismiss{width:44px;height:44px}.mapcard .route-summary{margin:4px 0}.label{font-size:11px;padding:2px 4px}.legend .count{font-size:12px}.ku.has-card .controls,.ku.has-card .context{visibility:hidden}}\n@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}\n@container (max-width:620px){.ku.has-card .viewport{bottom:var(--card-h,0px)}}\n.ku:has(.drawer:not([hidden])) .mapcard{visibility:hidden}\n\n.vendor-logo{display:block;max-width:90px;max-height:50px;object-fit:contain;margin:0 0 10px}\n/* Right-to-left (Arabic): panels switch sides through the inline-start/end rules above. The map\n   surface is geography, so it is never mirrored; each label keeps its own text direction. */\n.viewport{direction:ltr}.label{unicode-bidi:plaintext}\n.ku[dir=rtl]{font-family:var(--font-arabic-body,\"Segoe UI\",Tahoma,Arial,sans-serif)}\n.ku[dir=rtl],.ku[dir=rtl] *{letter-spacing:0!important}\n.ku[dir=rtl] .venue{text-transform:none}\n";
 
 // Interface text in English and Arabic (KU National Day site addition).
 // The map uses config.locale ('en' or 'ar'); booth names come from the data (name, nameAr).

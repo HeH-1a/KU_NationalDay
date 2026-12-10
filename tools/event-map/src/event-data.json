@@ -6,78 +6,78 @@
     "lowerWidth": 6
   },
   "theme": {
-    "background": "#f4f5f7",
-    "base": "#e4e6e8",
-    "paving": "#e1e3e5",
-    "curb": "#f7f8f9",
-    "road": "#b5b9bf",
-    "line": "#f8f9fa",
-    "building": "#d9dce0",
-    "roof": "#e9ebed",
-    "wall": "#c5c9ce",
-    "bed": "#d9dcdf",
-    "trunk": "#aab0b6",
-    "foliage": "#c3c8cc",
-    "leaf": "#b9bfc5",
-    "shadow": "#c3c7cc",
-    "roadShadow": "#9fa4ac",
-    "text": "#252a32",
-    "muted": "#626871",
-    "border": "#d9dcdf",
-    "surface": "#ffffff",
-    "accent": "#a12842",
-    "accentTint": "#faeff1",
-    "route": "#065ad8",
-    "stageArea": "#c8d5e7",
-    "lowerFood": "#ea6f70"
+    "background": "#f7f1e8",
+    "base": "#efe4d3",
+    "paving": "#eadcc6",
+    "curb": "#fbf6ee",
+    "road": "#c9b293",
+    "line": "#fbf6ee",
+    "building": "#e6d8c3",
+    "roof": "#f3eadc",
+    "wall": "#d6c3a6",
+    "bed": "#e2d3bc",
+    "trunk": "#b39675",
+    "foliage": "#cfcfae",
+    "leaf": "#c3c39d",
+    "shadow": "#d8c7ad",
+    "roadShadow": "#ad9474",
+    "text": "#2a1c15",
+    "muted": "#6b5646",
+    "border": "#e2d3bc",
+    "surface": "#fffcf7",
+    "accent": "#7a1e2b",
+    "accentTint": "#f6e8e4",
+    "route": "#1c6a86",
+    "stageArea": "#ead9bf",
+    "lowerFood": "#d9787b"
   },
   "categories": {
     "food": {
       "name": "Food & Beverages",
       "nameAr": "المأكولات والمشروبات",
-      "color": "#c74140",
+      "color": "#b8434a",
       "icon": "food"
     },
     "coffee": {
       "name": "Coffee Shops",
       "nameAr": "المقاهي",
-      "color": "#ffba6b",
+      "color": "#d99a52",
       "icon": "coffee"
     },
     "carnival": {
       "name": "Carnival Games",
       "nameAr": "ألعاب الكرنفال",
-      "color": "#8ed86b",
+      "color": "#86b25f",
       "icon": "carnival"
     },
     "business": {
       "name": "Business Booths",
       "nameAr": "أركان الأعمال",
-      "color": "#e2a9f1",
+      "color": "#c79bd6",
       "icon": "shop"
     },
     "experience": {
       "name": "Photo & Pearl Booths",
       "nameAr": "ركنا التصوير واللؤلؤ",
-      "color": "#dc52ff",
+      "color": "#a557c0",
       "icon": "camera"
     },
     "museum": {
       "name": "Museum",
       "nameAr": "المتحف",
-      "color": "#ffde59",
+      "color": "#e0bb4f",
       "icon": "museum"
     },
     "graffiti": {
       "name": "Live Graffiti",
       "nameAr": "الجرافيتي المباشر",
-      "color": "#efb3bc",
+      "color": "#e3a1a8",
       "icon": "brush"
     },
     "stage": {
       "name": "Stage",
       "nameAr": "المسرح",
-      "color": "#4875b1",
+      "color": "#2f6d8c",
       "icon": "stage"
     }
   },
