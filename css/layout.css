@@ -81,19 +81,17 @@
 }
 .brand:hover { color: inherit; }
 
-/* Year of Isa Al Kabeer 2026 banner (public and guest headers): the supplied image, sized by
-   height only so it keeps its proportions; never stretched or cropped */
-.site-header__banner { display: block; height: 34px; width: auto; max-width: none; flex-shrink: 0; border-radius: 8px; }
-.site-header__inner:has(.site-header__banner) { gap: var(--space-5); } /* room for the banner beside the Arabic menu */
-@media (max-width: 1199px) {
-  .site-header__banner { height: 40px; margin-inline-start: auto; }
-  .site-header__banner + .site-nav + .site-header__menu, .site-header__banner ~ .site-header__menu { margin-inline-start: var(--space-2); }
-}
+/* Year of Isa Al Kabeer 2026 banner (public and guest headers): the supplied image, first in the
+   header (left in English, right in Arabic), sized by height only so it keeps its proportions */
+.site-header__banner { display: block; height: 52px; width: auto; max-width: none; flex-shrink: 0; border-radius: 10px; }
+/* With the banner the header needs more room than the page column (the Arabic menu is long) */
+.site-header__inner:has(.site-header__banner) { gap: var(--space-5); max-width: 1440px; padding-inline: clamp(1rem, 2.5vw, 2rem); }
+@media (min-width: 1200px) and (max-width: 1399px) { .site-header__banner { height: 48px; } }
+@media (min-width: 1200px) and (max-width: 1299px) { .site-header__banner { height: 44px; } }
 /* Phones: the banner gets its own centred row under the logo and menu button, so the title is not squeezed */
 @media (max-width: 560px) {
   .site-header__inner:has(.site-header__banner) { flex-wrap: wrap; row-gap: 0; }
-  .site-header__banner { order: 3; height: 40px; margin: 0 auto var(--space-2); }
-  .site-header__banner ~ .site-header__menu { margin-inline-start: auto; }
+  .site-header__banner { order: 3; height: 48px; margin: 0 auto var(--space-2); }
 }
 .brand__text { display: grid; line-height: 1.15; white-space: nowrap; }
 .brand__text strong { font: var(--weight-bold) 1.0625rem var(--font-display); }
