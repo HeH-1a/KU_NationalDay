@@ -68,11 +68,11 @@ const DEFAULT_DATA={
       "color": "#e0bb4f",
       "icon": "museum"
     },
-    "graffiti": {
-      "name": "Live Graffiti",
-      "nameAr": "الجرافيتي المباشر",
-      "color": "#e3a1a8",
-      "icon": "brush"
+    "it": {
+      "name": "IT Table",
+      "nameAr": "طاولة تقنية المعلومات",
+      "color": "#2b63d9",
+      "icon": "pin"
     },
     "stage": {
       "name": "Stage",
@@ -439,6 +439,26 @@ const DEFAULT_DATA={
         "width": 2.95,
         "depth": 1.94,
         "height": 1.8
+      },
+      "rotation": 0,
+      "colorOverride": null,
+      "approach": "south"
+    },
+    {
+      "id": "IT-01",
+      "name": "IT Table",
+      "nameAr": "طاولة تقنية المعلومات",
+      "category": "it",
+      "row": "upper",
+      "variant": "small-booth",
+      "position": {
+        "x": 67.2,
+        "z": 3.11
+      },
+      "dimensions": {
+        "width": 1.6,
+        "depth": 1.6,
+        "height": 1.2
       },
       "rotation": 0,
       "colorOverride": null,
@@ -836,26 +856,6 @@ const DEFAULT_DATA={
       "approach": "north"
     },
     {
-      "id": "ATR-02",
-      "name": "Live Graffiti",
-      "nameAr": "الجرافيتي المباشر",
-      "category": "graffiti",
-      "row": "central",
-      "variant": "wall",
-      "position": {
-        "x": 1.93,
-        "z": 9.47
-      },
-      "dimensions": {
-        "width": 0.43,
-        "depth": 5.71,
-        "height": 1.72
-      },
-      "rotation": 0,
-      "colorOverride": null,
-      "approach": "east"
-    },
-    {
       "id": "ATR-03",
       "name": "Stage",
       "nameAr": "المسرح",
@@ -892,6 +892,39 @@ const DEFAULT_DATA={
     "nameAr": "مدخل الفعالية",
     "x": 73.35,
     "gateWidth": 3.8
+  },
+  "removed": {
+    "note": "Taken off the map on 11 Dec 2026 (kept for the record; the map ignores this section). To bring it back, move the destination into \"destinations\" and the category into \"categories\".",
+    "categories": {
+      "graffiti": {
+        "name": "Live Graffiti",
+        "nameAr": "الجرافيتي المباشر",
+        "color": "#e3a1a8",
+        "icon": "brush"
+      }
+    },
+    "destinations": [
+      {
+        "id": "ATR-02",
+        "name": "Live Graffiti",
+        "nameAr": "الجرافيتي المباشر",
+        "category": "graffiti",
+        "row": "central",
+        "variant": "wall",
+        "position": {
+          "x": 1.93,
+          "z": 9.47
+        },
+        "dimensions": {
+          "width": 0.43,
+          "depth": 5.71,
+          "height": 1.72
+        },
+        "rotation": 0,
+        "colorOverride": null,
+        "approach": "east"
+      }
+    ]
   }
 }
 ;
@@ -1354,7 +1387,7 @@ function createNationalDayMap(host,config={}) {
       svg('polygon',{points,fill:'none',stroke:data.theme.surface,'stroke-width':4,'stroke-linejoin':'round'});
       svg('polygon',{points,fill:'none',stroke:data.theme.text,'stroke-width':1.7,'stroke-linejoin':'round'});
     }
-    const priority=u=>u.id===current?0:u.id===hover?1:u.d.category==='stage'?2:u.d.category==='museum'?3:u.d.category==='experience'?4:u.d.row==='central'?5:6;
+    const priority=u=>u.id===current?0:u.id===hover?1:u.d.category==='stage'?2:u.d.category==='museum'?3:u.d.category==='experience'?4:u.d.row==='central'||u.d.category==='it'?5:6;
     const ordered=units.slice().sort((a,b)=>priority(a)-priority(b)),taken=[];
     if(data.entrance){
       const gate=data.entrance;
@@ -1383,7 +1416,7 @@ function createNationalDayMap(host,config={}) {
       if(!n){n=el('div','label');n.append(swatch(color(d)),document.createTextNode(nameOf(d)));names.append(n);labelNodes.set(u.id,n);}
       n.hidden=false;n.classList.toggle('selected',active);
       const w=n.offsetWidth,h=n.offsetHeight, lower=d.row==='lower';
-      const spots=lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:[[0,-33],[0,-54],[0,30]];
+      const spots=lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:d.category==='it'?[[0,30],[0,-33],[0,52],[0,-54],[-46,30],[46,30]]:[[0,-33],[0,-54],[0,30]];
       let chosen=null;
       for(const [dx,dy] of spots){
         const x=bound(px-w/2+dx,4,Math.max(4,W-w-4)),y=bound(py+dy-h/2,4,Math.max(4,H-h-4));

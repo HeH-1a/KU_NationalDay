@@ -82,7 +82,7 @@ function createNationalDayMap(host,config={}) {
       svg('polygon',{points,fill:'none',stroke:data.theme.surface,'stroke-width':4,'stroke-linejoin':'round'});
       svg('polygon',{points,fill:'none',stroke:data.theme.text,'stroke-width':1.7,'stroke-linejoin':'round'});
     }
-    const priority=u=>u.id===current?0:u.id===hover?1:u.d.category==='stage'?2:u.d.category==='museum'?3:u.d.category==='experience'?4:u.d.row==='central'?5:6;
+    const priority=u=>u.id===current?0:u.id===hover?1:u.d.category==='stage'?2:u.d.category==='museum'?3:u.d.category==='experience'?4:u.d.row==='central'||u.d.category==='it'?5:6;
     const ordered=units.slice().sort((a,b)=>priority(a)-priority(b)),taken=[];
     if(data.entrance){
       const gate=data.entrance;
@@ -111,7 +111,7 @@ function createNationalDayMap(host,config={}) {
       if(!n){n=el('div','label');n.append(swatch(color(d)),document.createTextNode(nameOf(d)));names.append(n);labelNodes.set(u.id,n);}
       n.hidden=false;n.classList.toggle('selected',active);
       const w=n.offsetWidth,h=n.offsetHeight, lower=d.row==='lower';
-      const spots=lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:[[0,-33],[0,-54],[0,30]];
+      const spots=lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:d.category==='it'?[[0,30],[0,-33],[0,52],[0,-54],[-46,30],[46,30]]:[[0,-33],[0,-54],[0,30]];
       let chosen=null;
       for(const [dx,dy] of spots){
         const x=bound(px-w/2+dx,4,Math.max(4,W-w-4)),y=bound(py+dy-h/2,4,Math.max(4,H-h-4));

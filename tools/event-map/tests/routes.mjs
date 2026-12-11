@@ -7,8 +7,8 @@ const data=JSON.parse(text('src/event-data.json'));
 const build=vm.runInNewContext(text('src/navigation.js')+'\nbuildNavigation');
 const d=data.destinations,graph=build(data),ids=new Set(d.map(v=>v.id));
 assert.equal(ids.size,41);
-for(const [row,count] of Object.entries({upper:19,lower:19,central:3}))assert.equal(d.filter(v=>v.row===row).length,count);
-for(const [cat,count] of Object.entries({food:11,coffee:11,carnival:7,business:7,experience:2,museum:1,graffiti:1,stage:1}))assert.equal(d.filter(v=>v.category===cat).length,count);
+for(const [row,count] of Object.entries({upper:20,lower:19,central:2}))assert.equal(d.filter(v=>v.row===row).length,count);
+for(const [cat,count] of Object.entries({food:11,coffee:11,carnival:7,business:7,experience:2,museum:1,it:1,stage:1}))assert.equal(d.filter(v=>v.category===cat).length,count);
 assert.equal(data.site.length,102);assert.equal(data.site.upperWidth,6);assert.equal(data.site.roadWidth,7);assert.equal(data.site.lowerWidth,6);
 let pairs=0;
 for(const from of ids)for(const to of ids){
@@ -20,4 +20,5 @@ for(const from of ids)for(const to of ids){
 }
 assert.ok(graph.manual({x:45,z:9}));assert.ok(!graph.manual({x:41,z:-3}));
 assert.ok(graph.route({x:45,z:9},'ATR-01'));assert.equal(graph.route({x:-10,z:9},'ATR-01'),null);
-console.log('41 unique locations, 19/19/3 rows, 8 categories, 6/7/6 m bands, '+pairs+' ordered routes clear all expanded footprints.');
+// IT Table (IT-01) added and Live Graffiti (ATR-02) taken off the map on 11 Dec 2026
+console.log('41 unique locations, 20/19/2 rows, 8 categories, 6/7/6 m bands, '+pairs+' ordered routes clear all expanded footprints.');
