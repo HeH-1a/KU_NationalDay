@@ -2,8 +2,8 @@
 /**
  * GET /api/gallery/album?id=<album ID>|guests — one public album: its names, its photos (title,
  * caption, category, size) newest first, and the categories used in it (for the filter chips).
- * id=guests: the Guest photos album (approved photos of every year except the active one, no
- * categories, never the sharer). No sign-in needed.
+ * id=guests: the Guest photos album (approved photos of every year, the active one included; no
+ * categories, never the sharer; view only). No sign-in needed.
  */
 declare(strict_types=1);
 require __DIR__ . '/../../lib/bootstrap.php';

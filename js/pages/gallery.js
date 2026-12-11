@@ -7,8 +7,9 @@
  *  - album.html?album=<id>: the album's photos, category chips (only when the album uses more
  *    than one category; photos whose category was deleted appear under "All" only) and the
  *    lightbox with Previous / Next.
- *  - album.html?album=guests: approved guest photos of every year except the active one (while
- *    an event runs only the official albums are public). Sharers are never shown.
+ *  - album.html?album=guests: approved guest photos of every year, shown as soon as they are
+ *    approved. View only: no saving, dragging or long-press menu on them (.no-save). Sharers
+ *    are never shown.
  * Album and category names show in Arabic on the Arabic page when they have an Arabic name.
  */
 (function () {
@@ -55,6 +56,7 @@
     if (g.cover.length) {
       cover.classList.remove("album-card__cover--empty");
       cover.innerHTML = thumbs("guest", g.cover);
+      cover.classList.add("no-save");                     // guest photos: view only
     } else {
       cover.classList.add("album-card__cover--empty");
       cover.innerHTML = EMPTY_COVER;
@@ -67,6 +69,13 @@
 
   /* ---------- Album page: album.html?album=… ---------- */
   var grid = document.querySelector("[data-album-grid]");
+  // View-only pictures (.no-save): no right-click "Save image", no dragging the picture out
+  ["contextmenu", "dragstart"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (e.target.closest && e.target.closest(".no-save img, img.no-save")) e.preventDefault();
+    });
+  });
+
   var albumId = new URLSearchParams(window.location.search).get("album");
   var album = null, photos = [], categories = [], filter = "", shown = [], at = 0;
   var box = document.getElementById("lightbox");
@@ -91,6 +100,8 @@
 
     shown = photos.filter(function (p) { return !filter || p.category === filter; });
     var kind = guests ? "guest" : "photo";
+    grid.classList.toggle("no-save", guests);              // guest photos: view only
+    if (box) box.classList.toggle("no-save", guests);
     grid.innerHTML = shown.length ? shown.map(function (p, i) {
       var t = p.title ? esc(p.title) : "Untitled photo";
       return '<figure class="photo-tile" style="margin:0"><button class="photo-tile__img" type="button" data-open="' + i + '" aria-label="' + t + '" style="padding:0;border:0;overflow:hidden">' +

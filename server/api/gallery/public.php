@@ -2,8 +2,8 @@
 /**
  * GET /api/gallery/public — the public Gallery page (and the home page preview): every official
  * album (names in English and Arabic, year, photo count, up to 3 cover photos; an empty album
- * says "No photos yet") and the Guest photos album (approved photos of every year except the
- * active one; sharers are never shown). No sign-in needed.
+ * says "No photos yet") and the Guest photos album (approved photos of every year, the active
+ * one included; view only; sharers are never shown). No sign-in needed.
  */
 declare(strict_types=1);
 require __DIR__ . '/../../lib/bootstrap.php';

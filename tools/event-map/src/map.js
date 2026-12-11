@@ -27,6 +27,7 @@ function createNationalDayMap(host,config={}) {
     <button class="plain" data-action="directory" aria-expanded="false" aria-controls="ku-results">${icon('list')} ${T.directory}</button></div></div>
     <div class="stagewrap"><div class="viewport" tabindex="0" role="region" aria-label="${T.model}"><svg class="overlay" aria-hidden="true"></svg><div class="names" aria-hidden="true"></div></div>
     <div class="segment" role="group" aria-label="${T.mapView}"><button data-action="3d">${icon('cube',16)} ${T.view3d}</button><button data-action="plan">${icon('plan',16)} ${T.plan}</button></div>
+    <button type="button" class="names-toggle" data-action="names" aria-pressed="false">${icon('pin',16)} ${T.allNames}</button>
     <div class="context"><div class="scale"><span>${F.metres(10)}</span><i></i></div><span class="hint">${icon('hand',14)} ${T.drag} <b>·</b> ${T.scroll}</span></div>
     <div class="controls"><div class="group">${markup('turn',T.rotate,'turn')}${markup('reset',T.reset,'reset')}${markup('full',T.full,'full')}</div><div class="group">${markup('minus',T.zoomOut,'minus')}${markup('plus',T.zoomIn,'plus')}</div></div>
     <aside class="drawer" id="ku-results" aria-label="${T.dirList}" hidden><header><h2>${T.directory}</h2><button class="dismiss" data-action="close-directory" aria-label="${T.closeDir}">${icon('close')}</button></header><div class="results"></div></aside>
@@ -35,7 +36,7 @@ function createNationalDayMap(host,config={}) {
     <div class="sr" role="status" aria-live="polite"></div></section>`;
   const ui=$('.ku'),view=$('.viewport'),card=$('.mapcard'),drawer=$('.drawer'),input=$('input'),overlay=$('.overlay'),names=$('.names'),status=$('.sr');
   const ac=new AbortController(),on=(el,type,fn,opts={})=>el.addEventListener(type,fn,{...opts,signal:ac.signal});
-  let current=null,hover=null,category=null,isPlan=false,lookup,mode='',route=null,start=null,routeMessage='',dead=false,raf=0,hoverFrame=0,animation=null,pr=null,W=1,H=1;
+  let current=null,hover=null,category=null,isPlan=false,allNames=false,lookup,mode='',route=null,start=null,routeMessage='',dead=false,raf=0,hoverFrame=0,animation=null,pr=null,W=1,H=1;
   const renderer=createRenderer(view,data,!!config.force2D);
   const reduced=config.reducedMotion?{matches:true}:window.matchMedia('(prefers-reduced-motion: reduce)');
   const labelNodes=new Map(), pointers=new Map();let dragging=false,lastTouch=null,clickAt=null;
@@ -104,20 +105,22 @@ function createNationalDayMap(host,config={}) {
     }
     for(const u of ordered){
       const d=u.d,important=priority(u)<6,active=d.id===current||d.id===hover;
-      if(!active&&((category&&d.category!==category)||(!important&&pr.scale<15&&!category)))continue;
+      // Show all names (button): every location gets a label at any zoom (category filter still applies)
+      if(!active&&((category&&d.category!==category)||(!important&&pr.scale<15&&!category&&!allNames)))continue;
       const [px,py]=pr.project(u.x,u.h,u.z);
       if(px<0||px>W||py<0||py>H)continue;
       let n=labelNodes.get(u.id);
       if(!n){n=el('div','label');n.append(swatch(color(d)),document.createTextNode(nameOf(d)));names.append(n);labelNodes.set(u.id,n);}
       n.hidden=false;n.classList.toggle('selected',active);
       const w=n.offsetWidth,h=n.offsetHeight, lower=d.row==='lower';
-      const spots=lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:d.category==='it'?[[0,30],[0,-33],[0,52],[0,-54],[-46,30],[46,30]]:[[0,-33],[0,-54],[0,30]];
+      const spots=allNames&&!active?(lower?[[0,22],[0,40],[0,58],[0,76],[0,94],[0,-28],[0,-46]]:[[0,-26],[0,-44],[0,-62],[0,-80],[0,-98],[0,24],[0,42]]):lower?[[0,25],[0,48],[0,-35]]:d.category==='graffiti'?[[0,-52],[0,36],[0,-28]]:d.category==='museum'?[[0,31],[0,-36],[18,52]]:d.category==='it'?[[0,30],[0,-33],[0,52],[0,-54],[-46,30],[46,30]]:[[0,-33],[0,-54],[0,30]];
       let chosen=null;
       for(const [dx,dy] of spots){
         const x=bound(px-w/2+dx,4,Math.max(4,W-w-4)),y=bound(py+dy-h/2,4,Math.max(4,H-h-4));
         if(!taken.some(r=>x<r.x+r.w+5&&x+w+5>r.x&&y<r.y+r.h+4&&y+h+4>r.y)){chosen={x,y,w,h};break;}
       }
-      if(!chosen){n.hidden=true;continue;}taken.push(chosen);
+      if(!chosen){if(!allNames){n.hidden=true;continue;}const [dx,dy]=spots[0];chosen={x:bound(px-w/2+dx,4,Math.max(4,W-w-4)),y:bound(py+dy-h/2,4,Math.max(4,H-h-4)),w,h};}
+      taken.push(chosen);
       const {x,y}=chosen;n.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
       const lx=bound(px,x+4,x+w-4),ly=y>py?y:y+h;
       svg('line',{x1:px,y1:py,x2:lx,y2:ly,stroke:data.theme.muted,'stroke-width':.85});svg('circle',{cx:px,cy:py,r:1.65,fill:data.theme.text});
@@ -226,6 +229,9 @@ function createNationalDayMap(host,config={}) {
       case 'directions':mode='choose';showCard();card.querySelector('select').focus({preventScroll:true});break;
       case 'pick-start':mode='pick';showCard();target(overview());view.focus({preventScroll:true});break;
       case 'clear-route':clearRoute();break;
+      case 'names':{allNames=!allNames;b.setAttribute('aria-pressed',String(allNames));$('.ku').classList.toggle('all-names',allNames);
+        // On a small map (phones) the names need room: zoom in to about 10 px per metre; swipe along the strip to read the rest
+        const fit=W/10;if(allNames&&(animation?.to.span||cam.span)>fit*1.05)target({span:fit});else invalidate();break;}
       case '3d':setView(false);break;case 'plan':setView(true);break;
       case 'turn':target({yaw:(animation?.to.yaw??cam.yaw)+Math.PI/8});break;
       case 'reset':reset();break;case 'plus':zoom(.76);break;case 'minus':zoom(1/.76);break;

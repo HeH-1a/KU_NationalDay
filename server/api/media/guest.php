@@ -2,7 +2,7 @@
 /**
  * GET /api/media/guest?id=S-12[&size=t] — a guest photo's image (size=t: the thumbnail).
  * Who may see it:
- *  - everyone: approved photos of a year other than the active one (the public Guest photos album);
+ *  - everyone: approved photos of any year (the public Guest photos album, view only);
  *  - the guest who shared it (any status);
  *  - staff who can open Guest photo approval.
  * Answers with the image itself (not JSON), or 404 — the same for "missing" and "not allowed".
@@ -18,7 +18,7 @@ $p = $id ? kund_row('SELECT guest_id, file_name, status, year_label FROM guest_p
 if (!$p) {
     kund_media_missing();
 }
-$public = $p['status'] === 'approved' && (int) $p['year_label'] !== kund_active_year();
+$public = $p['status'] === 'approved';
 if (!$public) {
     $staff = kund_staff();
     $guest = $staff ? null : kund_guest();

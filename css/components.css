@@ -465,6 +465,9 @@
 }
 .input-group > .input { padding-inline-start: 3rem; }
 
+/* View-only pictures (guest photos): no long-press menu, selection or dragging (js/pages/gallery.js) */
+.no-save img, img.no-save { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+
 /* Password fields: eye button to show / hide the password (js/ui.js) */
 .password-field { position: relative; display: block; }
 .password-field > .input { width: 100%; padding-inline-end: 3rem; }

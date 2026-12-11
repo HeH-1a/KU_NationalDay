@@ -331,11 +331,12 @@ function kund_guest_photo_out(array $p, bool $withGuest): array
     return $out;
 }
 
-/** Approved guest photos the public may see: every year except the active one, newest first. */
+/** Approved guest photos everyone may see (every year, the active one included), newest first.
+ *  View only: the pages offer no download (user decision 2026-12-11). */
 function kund_public_guest_photos(): array
 {
-    $q = kund_db()->prepare("SELECT * FROM guest_photos WHERE status = 'approved' AND year_label <> ? ORDER BY uploaded_at DESC, id DESC");
-    $q->execute([(int) kund_active_year()]);
+    $q = kund_db()->prepare("SELECT * FROM guest_photos WHERE status = 'approved' ORDER BY uploaded_at DESC, id DESC");
+    $q->execute();
     return array_map(fn ($p) => kund_guest_photo_out($p, false), $q->fetchAll());
 }
 

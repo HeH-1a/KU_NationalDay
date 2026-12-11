@@ -103,7 +103,7 @@
     },
     {
       "id": "FNB-02",
-      "name": "Kabab",
+      "name": "مذاق الاصيل",
       "category": "food",
       "row": "upper",
       "variant": "small-booth",
@@ -217,7 +217,7 @@
     },
     {
       "id": "CAF-01",
-      "name": "Candy",
+      "name": "Yummy Gmy",
       "category": "coffee",
       "row": "upper",
       "variant": "small-booth",
@@ -262,25 +262,6 @@
       "position": {
         "x": 30.66,
         "z": 2.75
-      },
-      "dimensions": {
-        "width": 2.15,
-        "depth": 1.91,
-        "height": 1.55
-      },
-      "rotation": 0,
-      "colorOverride": null,
-      "approach": "south"
-    },
-    {
-      "id": "CAF-04",
-      "name": "Ash",
-      "category": "coffee",
-      "row": "upper",
-      "variant": "small-booth",
-      "position": {
-        "x": 33.85,
-        "z": 2.79
       },
       "dimensions": {
         "width": 2.15,
@@ -465,25 +446,6 @@
       "approach": "south"
     },
     {
-      "id": "FNB-08",
-      "name": "Nuy",
-      "category": "food",
-      "row": "lower",
-      "variant": "large-booth",
-      "position": {
-        "x": 7.97,
-        "z": 16.46
-      },
-      "dimensions": {
-        "width": 3.81,
-        "depth": 2.32,
-        "height": 1.65
-      },
-      "rotation": 0,
-      "colorOverride": "lowerFood",
-      "approach": "north"
-    },
-    {
       "id": "FNB-09",
       "name": "One Tikka",
       "category": "food",
@@ -523,7 +485,7 @@
     },
     {
       "id": "FNB-11",
-      "name": "Abu Alwaleed",
+      "name": "Pizza Abu Alwaleed",
       "category": "food",
       "row": "lower",
       "variant": "large-booth",
@@ -894,7 +856,7 @@
     "gateWidth": 3.8
   },
   "removed": {
-    "note": "Taken off the map on 11 Dec 2026 (kept for the record; the map ignores this section). To bring it back, move the destination into \"destinations\" and the category into \"categories\".",
+    "note": "Taken off the map on 11 Dec 2026 (Live Graffiti, Nuy, Ash) (kept for the record; the map ignores this section). To bring it back, move the destination into \"destinations\" and the category into \"categories\".",
     "categories": {
       "graffiti": {
         "name": "Live Graffiti",
@@ -923,6 +885,44 @@
         "rotation": 0,
         "colorOverride": null,
         "approach": "east"
+      },
+      {
+        "id": "CAF-04",
+        "name": "Ash",
+        "category": "coffee",
+        "row": "upper",
+        "variant": "small-booth",
+        "position": {
+          "x": 33.85,
+          "z": 2.79
+        },
+        "dimensions": {
+          "width": 2.15,
+          "depth": 1.91,
+          "height": 1.55
+        },
+        "rotation": 0,
+        "colorOverride": null,
+        "approach": "south"
+      },
+      {
+        "id": "FNB-08",
+        "name": "Nuy",
+        "category": "food",
+        "row": "lower",
+        "variant": "large-booth",
+        "position": {
+          "x": 7.97,
+          "z": 16.46
+        },
+        "dimensions": {
+          "width": 3.81,
+          "depth": 2.32,
+          "height": 1.65
+        },
+        "rotation": 0,
+        "colorOverride": "lowerFood",
+        "approach": "north"
       }
     ]
   }

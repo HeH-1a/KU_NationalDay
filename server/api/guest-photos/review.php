@@ -1,7 +1,7 @@
 <?php
 /**
  * POST /api/guest-photos/review {id: "S-12", decision: "approve" | "reject", reason?} — approve a
- * guest photo (it joins the public Guest photos album once its year is no longer the active one;
+ * guest photo (it joins the public Guest photos album straight away, view only;
  * the sharer is never shown) or reject it with an optional reason (up to 300 characters; the
  * guest sees it in My photos). A decision can be changed later. Gallery library (administrators
  * and IT Desk).

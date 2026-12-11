@@ -2,8 +2,8 @@
  * Guest photo approval — pending / approved / rejected, view, approve, reject, delete. Saved on
  * the server (Gallery library): GET /api/guest-photos/list, POST /api/guest-photos/review and
  * /api/guest-photos/delete; pictures from /api/media/guest (staff may see every status).
- * Approved photos join the public Guest photos album once their year is no longer the active
- * one; the sharer's name is never shown there.
+ * Approved photos join the public Guest photos album straight away (view only); the sharer's
+ * name is never shown there.
  */
 (function () {
   "use strict";
