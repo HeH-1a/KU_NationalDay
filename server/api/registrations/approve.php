@@ -100,6 +100,15 @@ kund_run(function (): array {
             kund_exec('UPDATE registration_family SET guest_id = ? WHERE id = ?', [$childId, $f['id']]);
         }
 
+        // Registering counts as attending: everyone on the application is checked in for the year
+        // (grand prize draw for the account holder, attendance and rank for all). Inactive guests are skipped.
+        $ids = array_merge([$holderId], array_map(fn ($g) => kund_guest_num($g), array_merge($created, $kept)));
+        foreach (array_unique($ids) as $gid) {
+            if (kund_row('SELECT 1 FROM guests WHERE id = ? AND is_active = 1', [$gid])) {
+                kund_check_in($gid, (int) $r['event_year'], (int) $me['id']);
+            }
+        }
+
         kund_exec("UPDATE registrations SET status = 'approved', reviewed_by = ?, reviewed_at = NOW(), reason = NULL, guest_id = ? WHERE id = ?",
             [$me['id'], $holderId, $id]);
         kund_audit('registration.approved', 'R-' . $id, array_filter(['kept' => $kept, 'created' => $created]));

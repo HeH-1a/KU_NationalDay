@@ -483,6 +483,9 @@ html[lang="ar"] .table th { letter-spacing: 0; }
    Dialogs, toasts, pagination
    ========================================================================== */
 .dialog { border-radius: var(--radius-lg); overflow: hidden; }
+/* Forms taller than the screen scroll inside the pop-up (Save stays reachable); the award and
+   grand prize pop-ups keep their own layout */
+.dialog:not(.award-pop):not(.grand-pop) { overflow-y: auto; overscroll-behavior: contain; }
 .dialog::before {
   content: "";
   display: block;
@@ -933,4 +936,23 @@ a.album-card:hover { border-color: var(--kp-sand); }
   .site-header::before, .site-footer::before, .dialog::before, .guest-tabbar::before,
   .staff-content .page-header__text::after, .auth__aside::after { display: none; }
   .pass, .card--sea, .kp-perforated { -webkit-mask: none; mask: none; filter: none; }
+}
+
+/* ==========================================================================
+   Scroll bars — slim, in the theme's maroon and sand (page, pop-ups, tables);
+   light cream on the maroon staff sidebar. Browsers without scrollbar-color
+   (older Safari) get the same look through ::-webkit-scrollbar.
+   ========================================================================== */
+:root { scrollbar-width: thin; scrollbar-color: rgba(106, 26, 31, 0.55) var(--kp-cream); }
+:root[data-theme="dark"] { scrollbar-color: #7A4A45 #1A0F10; }
+.staff-sidebar { scrollbar-color: rgba(255, 248, 238, 0.32) transparent; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--kp-cream); }
+  ::-webkit-scrollbar-thumb { background: rgba(106, 26, 31, 0.55); border-radius: 999px; border: 2px solid var(--kp-cream); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--kp-maroon-700); }
+  :root[data-theme="dark"] ::-webkit-scrollbar-track { background: #1A0F10; }
+  :root[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #7A4A45; border-color: #1A0F10; }
+  .staff-sidebar::-webkit-scrollbar-track { background: transparent; }
+  .staff-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 248, 238, 0.32); border-color: transparent; }
 }

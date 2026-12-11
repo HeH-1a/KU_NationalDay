@@ -1,11 +1,11 @@
 <?php
 /**
- * POST /api/guests/add {name, category, phone, email, notes, checkIn, confirmSame} — add a guest
+ * POST /api/guests/add {name, category, phone, email, notes, confirmSame} — add a guest
  * (Guests page → Add guest). People section (administrators and IT Desk).
  *
  * The new guest gets the next permanent Guest ID and a temporary password, returned once and
- * saved only as a hash; they must choose their own password after signing in. checkIn: also
- * check them in for the active event year.
+ * saved only as a hash; they must choose their own password after signing in. Registering counts
+ * as attending: the guest is checked in for the active event year straight away (draw, rank).
  * A guest with the same mobile number is probably the same person, who must keep their Guest ID:
  * the first request is refused with the matching guests ("same_contact"); sending it again with
  * confirmSame: true creates a new Guest ID. An email already used by a guest is always refused
@@ -24,7 +24,7 @@ kund_run(function (): array {
     $phone = kund_phone($in, 'phone');
     $email = kund_email($in, 'email');
     $notes = kund_text($in, 'notes', 300);
-    $checkIn = ($in['checkIn'] ?? false) === true;
+    $checkIn = true;                                // registering = attending the active year
     $confirmSame = ($in['confirmSame'] ?? false) === true;
     if ($name === '') {
         kund_fail(422, 'name', 'Enter the full name.');
@@ -47,9 +47,7 @@ kund_run(function (): array {
             ['name' => $name, 'category' => $category, 'phone' => $phone, 'email' => $email, 'notes' => $notes, 'source' => 'admin'],
             password_hash($password, PASSWORD_ARGON2ID), true
         );
-        if ($checkIn) {
-            kund_exec('INSERT INTO participation (guest_id, event_year, checked_in_at, checked_in_by) VALUES (?, ?, NOW(), ?)', [$id, $year, $me['id']]);
-        }
+        kund_check_in($id, $year, (int) $me['id']);
         kund_audit('guest.created', 'G-' . $id, array_filter(['category' => $category, 'checked in' => $checkIn ? $year : null]));
         return $id;
     });

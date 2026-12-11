@@ -129,7 +129,9 @@
   .card__header { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
   .card__footer { justify-content: stretch; }
   .card__footer .btn { flex: 1; }
-  .dialog { width: calc(100% - 24px); margin: var(--space-4); }
+  /* centred with 12px each side (a fixed margin pinned pop-ups to the top-left and cut off the award medal);
+     the grand prize pop-up stays full screen */
+  .dialog:not(.grand-pop) { width: calc(100% - 24px); margin: auto; }
   .hero__actions { flex-direction: column; }
   .hero__actions .btn { width: 100%; }
   .steps { gap: var(--space-3); }

@@ -465,6 +465,20 @@
 }
 .input-group > .input { padding-inline-start: 3rem; }
 
+/* Password fields: eye button to show / hide the password (js/ui.js) */
+.password-field { position: relative; display: block; }
+.password-field > .input { width: 100%; padding-inline-end: 3rem; }
+.password-field > input::-ms-reveal { display: none; }          /* Edge's own eye: one is enough */
+.password-toggle {
+  position: absolute; inset-block: 0; inset-inline-end: 4px; margin-block: auto;
+  display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: var(--radius); background: transparent;
+  color: var(--color-foreground-muted); cursor: pointer;
+}
+.password-toggle:hover { color: var(--color-primary); }
+.password-toggle:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+.password-toggle .icon { width: 20px; height: 20px; }
+
 /* Select — native with custom arrow */
 .select {
   appearance: none;

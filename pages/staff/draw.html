@@ -28,6 +28,7 @@
   <script src="../../js/pages/draw-service.js" defer></script>
   <script src="../../js/pages/draw-records.js" defer></script>
   <script src="../../js/pages/draw-wheel.js" defer></script>
+  <script src="../../js/pages/draw-redo.js" defer></script>
 </head>
 <body class="layout-staff" data-nav="draw">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -40,9 +41,11 @@
         <header class="page-header">
           <div class="page-header__text">
             <h1>Grand prize draw</h1>
-            <p>The server picks a winner at random from the entry pool. Drawn Guest IDs — confirmed or cancelled — are never drawn again.</p>
+            <p>The server picks a winner at random from the entry pool. A drawn Guest ID is not drawn again, unless an administrator redoes the spin for them.</p>
           </div>
           <div class="page-header__actions">
+            <!-- Administrators only (js/pages/draw-redo.js shows it; the server refuses others) -->
+            <button class="btn btn--outline btn--lg" type="button" data-redo-open hidden><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#undo"/></svg>Redo the spin for guests</span></button>
             <button class="btn btn--primary btn--lg" type="button" data-dialog-open="draw-stage"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Start the draw</span><span class="btn__loading" aria-hidden="true"></span></button>
           </div>
         </header>
@@ -58,7 +61,7 @@
              without a decision) and hides it once that draw is confirmed or cancelled.
              The data-pending-* values are the sample draw (phase 2: from the server). -->
         <div class="alert alert--warning" data-pending-draw="" data-pending-name="" data-pending-no="" data-pending-at=""><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#alert"/></svg>
-          <div><p class="alert__title">A drawn winner is waiting for a decision</p><p><span class="ltr" data-pending-id></span> · <span data-pending-name></span> <span>was drawn at</span> <span class="ltr" data-pending-time>20:14</span>. <span>Confirm or cancel it before starting another draw.</span></p></div>
+          <div><p class="alert__title">A drawn winner is waiting for a decision</p><p><span class="ltr" data-pending-id></span> · <span data-pending-name></span> <span>was drawn at</span> <span class="ltr" data-pending-time>20:14</span>. <span>Confirm it before starting another draw, or an administrator can redo the spin for this guest if they are absent.</span></p></div>
           <button class="btn btn--outline btn--sm" type="button" data-dialog-open="draw-stage" data-wheel-reveal style="margin-inline-start:auto">Show again</button>
         </div>
 
@@ -95,8 +98,9 @@
     </div>
   </div>
 
-  <!-- Full-screen draw ceremony: prize wheel, reveal, then confirm or cancel.
-       Confirm / Cancel record the decision and keep the ceremony open; only the X button (or Esc) leaves it.
+  <!-- Full-screen draw ceremony: prize wheel, reveal, then confirm.
+       Confirm records the decision and keeps the ceremony open; only the X button (or Esc) leaves it.
+       Redo the spin for guests (administrators only) puts chosen drawn guests back into the draw.
        The wheel never picks a winner. data-winner is the Guest ID chosen by the draw (phase 1:
        js/pages/draw-service.js; phase 2: the draw API); the wheel only animates to land on it.
        The page never sets a winner itself: data-winner is filled only from a draw that is waiting
@@ -130,10 +134,22 @@
         <button class="btn btn--primary btn--lg draw-stage__spin" type="button" data-wheel-spin><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#shuffle"/></svg>Start spin</span><span class="btn__loading" aria-hidden="true"></span></button>
         <div class="cluster draw-stage__decision">
           <button class="btn btn--success btn--lg" type="button" data-wheel-decision="confirm" disabled><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Confirm winner</span><span class="btn__loading" aria-hidden="true"></span></button>
-          <button class="btn btn--outline btn--lg" type="button" data-wheel-decision="cancel" disabled><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#x"/></svg>Cancel draw (winner absent)</span><span class="btn__loading" aria-hidden="true"></span></button>
+          <button class="btn btn--outline btn--lg" type="button" data-redo-open hidden><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#undo"/></svg>Redo the spin for guests</span></button>
         </div>
       </div>
     </div>
+  </dialog>
+
+  <!-- Redo the spin for guests (administrators only): choose drawn guests to put back into the draw.
+       A winner loses the win and its "Grand prize"; a draw waiting for a decision is cleared
+       (an absent winner). POST /api/draws/redo (js/pages/draw-redo.js). -->
+  <dialog class="dialog" id="redo-dialog" aria-labelledby="redo-title">
+    <div class="dialog__header"><div><h2 id="redo-title">Redo the spin for guests</h2><p>Choose the drawn guests to put back into the draw. A winner loses the win and its prize; all of them can be drawn again in the next spins.</p></div></div>
+    <div class="dialog__body stack-sm">
+      <label class="check"><input type="checkbox" data-redo-all> <strong>Select all</strong></label>
+      <div class="stack-sm" data-redo-list></div>
+    </div>
+    <div class="dialog__footer"><button class="btn btn--ghost" type="button" data-dialog-close>Cancel</button><button class="btn btn--destructive" type="button" data-redo-confirm disabled><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#undo"/></svg>Put back into the draw</span><span class="btn__loading" aria-hidden="true"></span></button></div>
   </dialog>
 
 </body>

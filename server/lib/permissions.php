@@ -19,7 +19,7 @@ const KUND_ROLES = ['admin' => 'Administrator', 'itdesk' => 'IT Desk'];
 /** Areas IT Desk may use (everything else is admin only). */
 const KUND_ITDESK_AREAS = [
     'dashboard', 'reception',                                    // Overview, Event desks
-    'draws', 'winners', 'settings.ranks',                        // Ceremony & ranks
+    'draws', 'winners', 'settings.ranks',                        // Ceremony & ranks (not draws.redo: administrators only)
     'registrations', 'guests',                                   // People
     'photos', 'albums', 'categories', 'guest_photos',            // Gallery library, Photo approval
 ];

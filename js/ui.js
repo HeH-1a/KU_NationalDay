@@ -113,6 +113,42 @@
     if (dialog) dialog.showModal();
   });
 
+  /* ---------- Show / hide password (eye button on every password field) ---------- */
+  // Each <input type="password"> gets a button inside the field that shows the password as
+  // plain text and hides it again. Fields added later (dialogs, pages built by scripts) too.
+  function revealButtons(scope) {
+    (scope || document).querySelectorAll('input[type="password"]:not([data-reveal])').forEach(function (input) {
+      input.setAttribute("data-reveal", "");
+      var wrap = document.createElement("span");
+      wrap.className = "password-field";
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "password-toggle";
+      btn.setAttribute("aria-label", "Show password");
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="' + root + 'assets/icons/icons.svg#eye"/></svg>';
+      function set(show) {
+        input.type = show ? "text" : "password";
+        btn.setAttribute("aria-pressed", show ? "true" : "false");
+        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        btn.querySelector("use").setAttribute("href", root + "assets/icons/icons.svg#" + (show ? "eye-off" : "eye"));
+      }
+      btn.addEventListener("click", function () { set(input.type === "password"); input.focus(); });
+      wrap.appendChild(btn);
+      // Hidden again when the form is sent or reset, so it is never left on screen
+      if (input.form) {
+        ["submit", "reset"].forEach(function (type) { input.form.addEventListener(type, function () { set(false); }); });
+      }
+    });
+  }
+  revealButtons();
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      m.addedNodes.forEach(function (n) { if (n.nodeType === 1) revealButtons(n.parentNode || n); });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 
   window.KUND = window.KUND || {};
   window.KUND.toast = toast;

@@ -71,7 +71,7 @@
   if (records) {
     records.decidedIds().forEach(function (id) { drawn[id] = true; });
     // Draw numbers come from this year's draw records only (a new year starts at #1)
-    drawNo = records.lastNo();
+    drawNo = records.nextNo() - 1;
     var waiting = records.pending();
     if (waiting) {
       wheel.setAttribute("data-winner", waiting.id);
@@ -281,11 +281,11 @@
     finish();
   }
 
-  // Confirm / Cancel: record the decision, stay on the wheel
+  // Confirm: record the decision, stay on the wheel (an absent winner: an administrator redoes the spin)
   function decide(kind) {
     if (state !== "done") return;
     state = "decided";
-    // Confirmed or cancelled, this Guest ID is never drawn again
+    // Decided: this Guest ID is not drawn again (unless an administrator redoes the spin for them)
     drawn[winner] = true;
     wheel.setAttribute("data-drawn", Object.keys(drawn).join(" "));
     if (records) records.decide(winner, kind).then(function (saved) {
@@ -327,6 +327,27 @@
       statusEl.textContent = "You're viewing a past event. Its records can't be changed.";
     }
   }
+
+  // After "Redo the spin for guests" (js/pages/draw-redo.js): take the drawn list, the waiting draw
+  // and the next number from the records again. Never during a spin.
+  function resync() {
+    if (!records || state === "spinning" || state === "drawing") return;
+    drawn = {};
+    records.decidedIds().forEach(function (id) { drawn[id] = true; });
+    var w = records.pending();
+    if (w) {
+      wheel.setAttribute("data-winner", w.id);
+      wheel.setAttribute("data-winner-name", w.name);
+      drawNo = w.no;
+    } else {
+      wheel.removeAttribute("data-winner");            // the next spin asks the server for a new draw
+      wheel.removeAttribute("data-winner-name");
+      drawNo = records.nextNo() - 1;
+    }
+    if (drawNoEl) drawNoEl.textContent = "#" + (w ? drawNo : drawNo + 1);
+    prepare();
+  }
+  window.KUND_WHEEL = { resync: resync, busy: function () { return state === "spinning" || state === "drawing"; } };
 
   spinBtn.addEventListener("click", spin);
   decisionBtns.forEach(function (btn) {

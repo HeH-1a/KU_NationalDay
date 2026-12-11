@@ -1,12 +1,11 @@
 <?php
 /**
- * POST /api/reception/walkin {name, category, phone, email, notes, family: [names], checkIn,
- * confirmSame} — register a walk-in at the Reception desk (Event desks; administrators and
+ * POST /api/reception/walkin {name, category, phone, email, notes, family: [names], confirmSame} — register a walk-in at the Reception desk (Event desks; administrators and
  * IT Desk). Everything is saved together or not at all:
  *  - the guest gets the next permanent Guest ID and a temporary password (returned once, saved
  *    only as a hash; they choose their own after signing in);
  *  - each family member (up to 12) gets their own Guest ID linked to them (no password);
- *  - checkIn: all of them are checked in for the active year.
+ *  - all of them are checked in for the active year straight away (registering = attending).
  * Same mobile number as a guest → refused once with the matches ("same_contact"); sending it
  * again with confirmSame: true registers a new Guest ID. An email already used is refused.
  */
@@ -23,7 +22,7 @@ kund_run(function (): array {
     $phone = kund_phone($in, 'phone');
     $email = kund_email($in, 'email');
     $notes = kund_text($in, 'notes', 300);
-    $checkIn = ($in['checkIn'] ?? false) === true;
+    $checkIn = true;                                // registering = attending the active year
     $confirmSame = ($in['confirmSame'] ?? false) === true;
     if ($name === '') {
         kund_fail(422, 'name', 'Enter the full name.');

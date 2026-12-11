@@ -33,7 +33,7 @@ kund_run(function (): array {
             kund_fail(409, 'empty', 'No eligible entries are left for the draw.');
         }
         $pick = $pool[random_int(0, count($pool) - 1)];
-        $no = (int) kund_row('SELECT COALESCE(MAX(draw_no), 0) + 1 AS n FROM draws WHERE event_year = ?', [$year])['n'];
+        $no = kund_next_draw_no($year);
         $me = kund_staff();
         kund_exec('INSERT INTO draws (event_year, draw_no, guest_id, entries, drawn_by) VALUES (?, ?, ?, ?, ?)',
             [$year, $no, $pick['id'], count($pool), $me['id']]);

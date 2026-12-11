@@ -222,14 +222,14 @@ function kund_guest_one(int $id, int $year): ?array
 function kund_guest_links(int $id): array
 {
     $checks = [
-        'Check-ins or game results' => 'SELECT 1 FROM participation WHERE guest_id = ? AND (checked_in_at IS NOT NULL OR games_played > 0) LIMIT 1',
+        // A check-in for the active year is made by registering itself, so it doesn't block deleting
+        'Check-ins in earlier years or game results' => 'SELECT 1 FROM participation WHERE guest_id = ? AND (games_played > 0 OR (checked_in_at IS NOT NULL AND event_year <> (SELECT year FROM event_years WHERE is_active = 1 LIMIT 1))) LIMIT 1',
         'Attendance years'          => 'SELECT 1 FROM guest_attendance WHERE guest_id = ? LIMIT 1',
         'Collected awards'          => 'SELECT 1 FROM participation WHERE guest_id = ? AND award_collected_at IS NOT NULL LIMIT 1',
         'Announced prizes'          => 'SELECT 1 FROM winners WHERE guest_id = ? LIMIT 1',
         'Grand prize draws'         => 'SELECT 1 FROM draws WHERE guest_id = ? LIMIT 1',
         'Shared photos'             => 'SELECT 1 FROM guest_photos WHERE guest_id = ? LIMIT 1',
         'Photo consents'            => 'SELECT 1 FROM photo_consents WHERE guest_id = ? LIMIT 1',
-        'An approved application'   => 'SELECT 1 FROM registrations r WHERE r.guest_id = ? UNION SELECT 1 FROM registration_family f WHERE f.guest_id = ? LIMIT 1',
         'Family members'            => 'SELECT 1 FROM guests WHERE parent_id = ? LIMIT 1',
         'Congratulations messages'  => 'SELECT 1 FROM notifications WHERE guest_id = ? LIMIT 1',
     ];

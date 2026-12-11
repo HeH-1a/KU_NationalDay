@@ -1,8 +1,10 @@
 <?php
 /**
- * POST /api/guests/delete {id} — delete a guest who has nothing recorded (no check-in, results,
- * attendance years, award, prize, draw, photo, consent, approved application, family members or
- * messages). Otherwise it is refused with the list of what is recorded: deactivate them instead.
+ * POST /api/guests/delete {id} — delete a guest who has nothing recorded (no game results,
+ * check-ins in earlier years, attendance years, award, prize, draw, photo, consent, family members
+ * or messages). This year's check-in (made by registering) is deleted with them, and an online
+ * application stays on record without its link. Otherwise it is refused with the list of what is
+ * recorded: deactivate them instead.
  * The Guest ID is never given to anyone else. People section (administrators and IT Desk).
  */
 declare(strict_types=1);
@@ -23,8 +25,11 @@ kund_run(function (): array {
             kund_fail(409, 'has_records', "This guest has records and can't be deleted. Deactivate them instead.", ['links' => $links]);
         }
         try {
-            // Empty participation rows hold nothing (no check-in, results or award)
-            kund_exec('DELETE FROM participation WHERE guest_id = ? AND checked_in_at IS NULL AND games_played = 0 AND award_collected_at IS NULL', [$id]);
+            // Rows with no results or award: at most this year's check-in, made by registering
+            kund_exec('DELETE FROM participation WHERE guest_id = ? AND games_played = 0 AND award_collected_at IS NULL', [$id]);
+            // An online application stays on record (Registrations) without its link to the deleted guest
+            kund_exec('UPDATE registrations SET guest_id = NULL WHERE guest_id = ?', [$id]);
+            kund_exec('UPDATE registration_family SET guest_id = NULL WHERE guest_id = ?', [$id]);
             kund_exec('DELETE FROM guests WHERE id = ?', [$id]);
         } catch (PDOException $e) {
             if ($e->getCode() === '23000') {           // a record the list missed: the database refuses

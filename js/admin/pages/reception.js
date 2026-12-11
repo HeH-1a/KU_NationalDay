@@ -230,8 +230,7 @@
     var body = {
       name: walkin.querySelector("#w-name").value.trim(), category: walkin.querySelector("#w-category").value,
       phone: walkin.querySelector("#w-phone").value.trim(), email: walkin.querySelector("#w-email").value.trim(),
-      notes: walkin.querySelector("#w-notes").value.trim(), family: familyNames(),
-      checkIn: walkin.querySelector("[data-w-checkin]").checked
+      notes: walkin.querySelector("#w-notes").value.trim(), family: familyNames()   // registering checks them in (server)
     };
     // Same mobile or email as a guest: the server asks once; submitting the same details again goes ahead
     var key = body.phone + "|" + body.email;

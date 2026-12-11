@@ -79,8 +79,7 @@
       category: addForm.querySelector("#g-category").value,
       phone: addForm.querySelector("#g-phone").value.trim(),
       email: addForm.querySelector("#g-email").value.trim(),
-      notes: addForm.querySelector("#g-notes").value.trim(),
-      checkIn: addForm.querySelector("input[type=checkbox]").checked
+      notes: addForm.querySelector("#g-notes").value.trim()        // registering checks them in (server)
     };
     // Submitting again with the same contact details after the warning = "a different person"
     var key = body.phone + "|" + body.email;

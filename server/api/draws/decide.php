@@ -4,8 +4,10 @@
  * active event year. Ceremony & ranks (administrators and IT Desk).
  *  - confirm: the winner is announced "Grand prize" (Winners page) and gets the congratulations
  *    message, all in one transaction.
- *  - cancel: the winner was absent; nothing is announced.
- * Either way that Guest ID is never drawn again this year. A draw already decided is refused.
+ *  - cancel: kept for older pages; the draw page no longer offers it (an absent winner is handled
+ *    by an administrator with Redo the spin for guests, api/draws/redo.php).
+ * Either way that Guest ID is not drawn again this year, unless an administrator redoes the spin
+ * for them. A draw already decided is refused.
  */
 declare(strict_types=1);
 require __DIR__ . '/../../lib/bootstrap.php';

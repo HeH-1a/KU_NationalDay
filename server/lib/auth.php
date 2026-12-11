@@ -9,7 +9,7 @@
  *
  * Guest sign-in: Guest ID (G-1001, g1001 or 1001), email or mobile number + password (plain
  * digits: up to 7 are a Guest ID, 8 or more a mobile number). Every
- * password is checked. 5 wrong passwords lock that account (or identifier) for 1 minute.
+ * password is checked. 5 wrong passwords lock that account (or identifier) for 30 seconds.
  * Family members sign in through the account holder; inactive accounts are refused.
  *
  * The signed-in staff member or guest is read again from the database on every request, so
@@ -20,7 +20,8 @@
 declare(strict_types=1);
 
 const KUND_MAX_FAILURES = 5;
-const KUND_LOCK_SECONDS = 60;
+const KUND_LOCK_SECONDS = 60;                      // staff sign-in
+const KUND_GUEST_LOCK_SECONDS = 30;                // guest sign-in (user decision 2026-12-11)
 // A real Argon2id hash of a random value, checked when the account doesn't exist, so a wrong
 // username takes as long as a wrong password.
 const KUND_DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$akJ2ZjloRC5mSzgzTXhNWA$jt9t+cwtstw/4Tm8fblHlyVgxlNe0xJP3CPUAJDCK5o';
@@ -28,6 +29,7 @@ const KUND_DUMMY_HASH = '$argon2id$v=19$m=65536,t=4,p=1$akJ2ZjloRC5mSzgzTXhNWA$j
 const KUND_WRONG_STAFF = 'The username or password is not correct.';
 const KUND_WRONG_GUEST = 'The Guest ID or password is not correct.';
 const KUND_LOCKED      = 'Too many failed attempts. Sign-in is locked for 1 minute.';
+const KUND_GUEST_LOCKED = 'Too many failed attempts. Sign-in is locked for 30 seconds.';
 
 function kund_strong_password(string $p): bool
 {
@@ -139,15 +141,15 @@ function kund_throttle_wait(string $key): int
     return $row ? (int) $row['wait'] : 0;
 }
 
-/** One more failure for a key; returns true when it is now locked. */
-function kund_throttle_fail(string $key): bool
+/** One more failure for a key; returns true when it is now locked (for $seconds). */
+function kund_throttle_fail(string $key, int $seconds = KUND_LOCK_SECONDS): bool
 {
     $hash = hash('sha256', $key);
     $row = kund_row('SELECT failures FROM login_throttle WHERE throttle_key = ? FOR UPDATE', [$hash]);
     $failures = ($row ? (int) $row['failures'] : 0) + 1;
     $locked = $failures >= KUND_MAX_FAILURES;
     kund_exec(
-        'INSERT INTO login_throttle (throttle_key, failures, locked_until) VALUES (?, ?, ' . ($locked ? 'NOW() + INTERVAL ' . KUND_LOCK_SECONDS . ' SECOND' : 'NULL') . ')
+        'INSERT INTO login_throttle (throttle_key, failures, locked_until) VALUES (?, ?, ' . ($locked ? 'NOW() + INTERVAL ' . $seconds . ' SECOND' : 'NULL') . ')
          ON DUPLICATE KEY UPDATE failures = VALUES(failures), locked_until = VALUES(locked_until)',
         [$hash, $locked ? 0 : $failures]
     );
@@ -159,9 +161,9 @@ function kund_throttle_clear(string $key): void
     kund_exec('DELETE FROM login_throttle WHERE throttle_key = ?', [hash('sha256', $key)]);
 }
 
-function kund_locked_error(int $wait): never
+function kund_locked_error(int $wait, string $message = KUND_LOCKED): never
 {
-    kund_fail(429, 'locked', KUND_LOCKED, ['retryAfter' => max(1, $wait)]);
+    kund_fail(429, 'locked', $message, ['retryAfter' => max(1, $wait)]);
 }
 
 /* ---------------------------------------------------------------- staff sign-in */
@@ -304,9 +306,9 @@ function kund_guest_sign_in(string $identifier, string $password): array
             password_verify($password, KUND_DUMMY_HASH);
         }
         if (!$match) {
-            $locked = kund_throttle_fail($key);
+            $locked = kund_throttle_fail($key, KUND_GUEST_LOCK_SECONDS);
             kund_audit($locked ? 'guest.sign_in_locked' : 'guest.sign_in_refused', $target, ['reason' => $holders ? 'wrong password' : 'unknown identifier'], $actor);
-            return [$locked ? 'locked' : 'wrong', null, KUND_LOCK_SECONDS];
+            return [$locked ? 'locked' : 'wrong', null, KUND_GUEST_LOCK_SECONDS];
         }
         $actor = ['type' => 'guest', 'id' => (int) $match['id'], 'name' => $match['name']];
         if (!(int) $match['is_active']) {
@@ -322,7 +324,7 @@ function kund_guest_sign_in(string $identifier, string $password): array
     });
 
     if ($outcome === 'locked') {
-        kund_locked_error($wait);
+        kund_locked_error($wait, KUND_GUEST_LOCKED);
     }
     if ($outcome === 'family') {
         kund_fail(403, 'family', "Family members sign in through the main account. Use the account holder's Guest ID.");

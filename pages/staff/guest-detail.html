@@ -98,7 +98,7 @@
         <section class="card card--level-1" aria-labelledby="danger-title" style="border-color:var(--color-border)">
           <div class="card__header"><h2 class="card__title" id="danger-title">Account status</h2></div>
           <div class="card__body cluster cluster--between">
-            <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results or collect an award. If they were checked in this year, they stay in the draw and can still receive prizes. A guest can only be deleted while nothing is recorded for them, and their Guest ID is never given to anyone else.</p>
+            <p class="muted" style="max-width:60ch">Inactive guests can't sign in, check in, record results or collect an award. If they were checked in this year, they stay in the draw and can still receive prizes. A guest can be deleted while nothing else is recorded for them (game results, earlier years, prizes, photos, family members); this year's check-in from registering doesn't count. Their Guest ID is never given to anyone else.</p>
             <div class="cluster">
               <button class="btn btn--outline" type="button" data-toggle-active>Deactivate</button>
               <button class="btn btn--destructive" type="button" data-dialog-open="delete-dialog"><span class="btn__text"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Delete guest</span><span class="btn__loading" aria-hidden="true"></span></button>
@@ -129,7 +129,7 @@
     <!-- Only a guest with nothing recorded can be deleted (the server checks); otherwise deactivate -->
     <div class="dialog__body" data-delete-ok>
       <ul class="consequences">
-        <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Deleted: the guest's account. Nothing else is recorded for them.</li>
+        <li class="is-delete"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#trash"/></svg>Deleted: the guest's account and their check-in for this year. Any online application stays on record.</li>
         <li class="is-keep"><svg class="icon" aria-hidden="true"><use href="../../assets/icons/icons.svg#check"/></svg>Kept: the activity log. The Guest ID is never given to anyone else.</li>
       </ul>
     </div>

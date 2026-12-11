@@ -32,6 +32,19 @@ function kund_draw_pool(int $year, bool $lock = false): array
     return $q->fetchAll();
 }
 
+/**
+ * The number the next draw of $year gets. Numbers only count up: a draw removed by "Redo the spin"
+ * (api/draws/redo.php) keeps its number used, through the 'draw_numbers' setting {year: last}.
+ */
+function kund_next_draw_no(int $year): int
+{
+    $max = (int) kund_row('SELECT COALESCE(MAX(draw_no), 0) AS n FROM draws WHERE event_year = ?', [$year])['n'];
+    $row = kund_row("SELECT value FROM settings WHERE setting_key = 'draw_numbers'");
+    $used = $row ? json_decode($row['value'], true) : [];
+    $last = is_array($used) ? (int) ($used[(string) $year] ?? 0) : 0;
+    return max($max, $last) + 1;
+}
+
 /** One draw row → the shape the draw page uses (status: pending | confirm | cancel). */
 function kund_draw_out(array $d): array
 {
@@ -61,6 +74,7 @@ function kund_draw_state(int $year): array
         'pool' => array_map(fn ($g) => ['id' => 'G-' . $g['id'], 'name' => $g['name']], $pool),
         'registered' => (int) kund_db()->query('SELECT COUNT(*) FROM guests')->fetchColumn(),
         'confirmed' => count(array_filter($draws, fn ($d) => $d['status'] === 'confirm')),
+        'nextNo' => kund_next_draw_no($year),
     ];
 }
 
