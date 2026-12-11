@@ -649,12 +649,12 @@
       "row": "lower",
       "variant": "small-booth",
       "position": {
-        "x": 55.59,
-        "z": 16.65
+        "x": 73.36,
+        "z": 16.91
       },
       "dimensions": {
         "width": 1.99,
-        "depth": 2.29,
+        "depth": 2.3,
         "height": 1.42
       },
       "rotation": 0,
@@ -765,12 +765,12 @@
       "row": "lower",
       "variant": "small-booth",
       "position": {
-        "x": 73.36,
-        "z": 16.91
+        "x": 55.59,
+        "z": 16.65
       },
       "dimensions": {
         "width": 1.99,
-        "depth": 2.3,
+        "depth": 2.29,
         "height": 1.42
       },
       "rotation": 0,
